@@ -216,3 +216,55 @@ body.aim .band,body.esg .band{background:var(--main);color:var(--on-main)}
 /* 큰 숫자 */
 .stat b{display:block;font-size:clamp(28px,3.4vw,40px);font-weight:800;color:var(--main-ink);line-height:1.1}
 .stat span{font-size:14px;color:var(--ink-3)}
+
+/* 일러스트 */
+.photo.illust{background:transparent}
+.photo.illust img{filter:none;object-fit:contain}
+
+/* 롤링 배너 */
+.banner{position:relative;border-radius:var(--radius);overflow:hidden;background:var(--bg-2);border:1px solid var(--line)}
+.banner-track{display:flex;transition:transform .5s ease}
+.banner-slide{flex:0 0 100%;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px 32px;padding:clamp(22px,3.5vw,36px) clamp(22px,4vw,48px);min-height:150px;text-decoration:none;color:inherit}
+.banner-slide small{display:inline-block;font-weight:700;font-size:13px;color:var(--main-ink);margin-bottom:6px}
+.banner-slide b{display:block;font-size:clamp(19px,2.4vw,26px);font-weight:800;line-height:1.3}
+.banner-slide span{display:block;color:var(--ink-2);margin-top:6px;font-size:15px}
+.banner-slide .go{font-weight:700;white-space:nowrap;color:var(--sub-ink)}
+.banner-slide.t-main{background:color-mix(in srgb,var(--main) 14%,var(--bg))}
+.banner-slide.t-sub{background:color-mix(in srgb,var(--sub) 12%,var(--bg))}
+.banner-slide img{grid-column:1/-1;width:100%;border-radius:4px}
+.banner-ctrl{position:absolute;right:14px;bottom:12px;display:flex;align-items:center;gap:6px}
+.banner-ctrl button{font:inherit;font-size:13px;min-width:32px;height:32px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink-2);cursor:pointer}
+.banner-ctrl .count{font-size:13px;color:var(--ink-3);padding:0 4px}
+@media (max-width:640px){.banner-slide{grid-template-columns:1fr;padding-bottom:56px}}
+@media (prefers-reduced-motion:reduce){.banner-track{transition:none}}
+
+/* 창업팀 카드 (로고·미션) */
+.team-head{display:flex;gap:12px;align-items:center}
+.team-logo{width:52px;height:52px;flex:none;border-radius:8px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;overflow:hidden;font-weight:800;font-size:20px;color:#fff}
+.team-logo img{width:100%;height:100%;object-fit:contain}
+.team-logo.mono{border:0}
+.missions{display:flex;flex-wrap:wrap;gap:4px}
+.missions i{font-style:normal;font-size:12px;font-weight:600;padding:1px 8px;border-radius:999px;background:var(--bg-2);color:var(--ink-2);border:1px solid var(--line)}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin:-12px 0 28px}
+.filters button{font:inherit;font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;border:1px dashed var(--line);background:transparent;color:var(--ink-2);cursor:pointer}
+.filters button[aria-pressed="true"]{border-style:solid;border-color:var(--sub);background:var(--sub);color:var(--on-sub)}
+.team .links{display:flex;gap:10px;margin-top:auto}
+
+/* 기관소개 */
+.subnav{position:sticky;top:72px;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.subnav .wrap{display:flex;gap:4px 22px;overflow-x:auto;scrollbar-width:none}
+.subnav a{padding:14px 0;white-space:nowrap;text-decoration:none;font-weight:600;font-size:15px;color:var(--ink-2)}
+.subnav a:hover{color:var(--ink)}
+.info-table{width:100%;border-collapse:collapse;font-size:15px}
+.info-table th,.info-table td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.info-table th{color:var(--ink-3);font-weight:600;white-space:nowrap;width:1%}
+.table-wrap{overflow-x:auto}
+.org{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.org .card h3{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.org .card h3 small{font-size:13px;font-weight:600;color:var(--sub-ink)}
+.year-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}
+.year-tabs button{font:inherit;font-weight:700;font-size:14px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink-2);cursor:pointer}
+.year-tabs button[aria-pressed="true"]{background:var(--main);border-color:var(--main);color:var(--on-main)}
+.hist li{grid-template-columns:52px 1fr}
+.map-card{display:grid;gap:8px}
+.map-card b{font-size:18px}
