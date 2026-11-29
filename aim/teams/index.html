@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>창업팀 소개 · AIM 창업지원 · 사람과세상</title>
+<title>창업팀 소개 · AIM센터 · 사람과세상</title>
 <meta name="description" content="사람과세상 AIM이 2016년부터 함께한 사회적기업 창업팀을 연도별로 소개합니다.">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#15181b" media="(prefers-color-scheme: dark)">
@@ -15,16 +15,15 @@
 <div class="family"><div class="wrap">
   <nav aria-label="사람과세상 가족 사이트">
     <a href="../../">사람과세상</a>
-    <a href="../../aim/" aria-current="page">AIM 창업</a>
+    <a href="../../aim/" aria-current="page">AIM센터</a>
     <a href="../../esg/">ESG센터</a>
   </nav>
   <span>창업지원팀 031-894-5122</span>
 </div></div>
 
 <header class="header"><div class="wrap">
-  <a class="brand aim-mark" href="../" aria-label="AIM 창업지원 홈">
-    <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="5" fill="#2f5bea"/><path d="M9 25l7-7 4 4 7-9" fill="none" stroke="#f0b43a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <span><b>AIM</b><small>사람과세상 창업지원</small></span>
+  <a class="brand aim-mark" href="../" aria-label="AIM센터 홈">
+    <span class="logo-mark" aria-hidden="true"><img src="https://www.pns.or.kr/default/img/_images/logo.png" alt=""></span><span><b>AIM센터</b><small>Alliance of Impact Makers</small></span>
   </a>
   <nav class="gnb" aria-label="주 메뉴">
     <a href="../#programs">프로그램</a><a href="../#support">지원내용</a><a href="../#apply">신청 방법</a><a href="../#news">소식</a><a href="../teams/" aria-current="page">창업팀 소개</a>
@@ -64,14 +63,17 @@
   var COLORS=['#2f5bea','#d99a12','#1f3b5c','#1f6b45','#6b7378'];
   var state={y:'2026',m:''};
   function esc(t){return String(t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-  function mono(n){var b=n.replace(/주식회사|\(주\)|㈜|사회적협동조합|협동조합|농업회사법인|유한회사|\s/g,'')||n,h=0;for(var i=0;i<b.length;i++)h=(h*31+b.charCodeAt(i))>>>0;return '<span class="team-logo mono" style="background:'+COLORS[h%COLORS.length]+'">'+esc(b.charAt(0))+'</span>'}
+  function clean(n){return n.replace(/\(.*?\)|주식회사|\(주\)|㈜|사회적협동조합|협동조합|농업회사법인|유한회사/g,'').trim()||n}
+  function mono(n){var b=clean(n),h=0;for(var i=0;i<b.length;i++)h=(h*31+b.charCodeAt(i))>>>0;return '<span class="team-logo mono" style="background:'+COLORS[h%COLORS.length]+';font-size:'+(b.length>6?22:28)+'px">'+esc(b.length>10?b.slice(0,10)+'…':b)+'</span>'}
   function card(t){
-    var logo=t[6]?'<span class="team-logo"><img src="'+LOGO+t[6]+'" alt="" loading="lazy"></span>':mono(t[1]);
+    var src=t[6]?(/^https?:/.test(t[6])?t[6]:LOGO+t[6]):'';
+    var logo=src?'<span class="team-logo"><img src="'+esc(src)+'" alt="'+esc(clean(t[1]))+' 로고" loading="lazy" data-n="'+esc(t[1])+'"></span>':mono(t[1]);
     var m=t[4]?'<div class="missions">'+t[4].split(',').map(function(x){return '<i>'+esc(x)+'</i>'}).join('')+'</div>':'';
     var u=t[5]?(/^https?:/.test(t[5])?t[5]:'http://'+t[5]):'';
-    var link=u?'<div class="links"><a href="'+esc(u)+'" target="_blank" rel="noopener">'+(/instagram|blog\.naver|facebook|cafe\.daum/.test(u)?'SNS →':'홈페이지 →')+'</a></div>':'';
-    return '<li class="team"><div class="team-head">'+logo+'<div>'+(t[2]?'<span class="tag">'+esc(t[2])+'</span>':'')+'<b style="display:block">'+esc(t[1])+'</b></div></div>'+(t[3]?'<p>'+esc(t[3])+'</p>':'')+m+link+'</li>';
+    var link=u?'<div class="links"><a href="'+esc(u)+'" target="_blank" rel="noopener">'+(/instagram|blog\.naver|facebook|cafe\.daum|youtube/.test(u)?'SNS →':'홈페이지 →')+'</a></div>':'';
+    return '<li class="team has-logo">'+logo+'<div class="team-body">'+(t[2]?'<span class="tag">'+esc(t[2])+'</span>':'')+'<b style="display:block">'+esc(t[1])+'</b>'+(t[3]?'<p>'+esc(t[3])+'</p>':'')+m+link+'</div></li>';
   }
+  document.addEventListener('error',function(e){var i=e.target;if(i.tagName==='IMG'&&i.dataset.n){var w=document.createElement('span');w.innerHTML=mono(i.dataset.n);i.parentNode.replaceWith(w.firstChild)}},true);
   function render(){
     var html='';
     YEARS.forEach(function(y){
@@ -104,7 +106,7 @@
     <span>[16686] 경기도 수원시 영통구 동탄지성로 470번길 34, 상가동 2층 (망포동)</span>
     <span>창업지원팀 031-894-5122 · E-mail pns@pns.or.kr</span>
   </div>
-  <nav aria-label="가족 사이트"><b>가족 사이트</b><a href="../../">사람과세상</a><a href="../">AIM 창업</a><a href="../../esg/">ESG센터</a></nav>
+  <nav aria-label="가족 사이트"><b>가족 사이트</b><a href="../../">사람과세상</a><a href="../">AIM센터</a><a href="../../esg/">ESG센터</a></nav>
   <div class="copy">Copyright © Social Cooperative People &amp; Society.</div>
 </div></footer>
 <div class="callbar"><a class="btn btn-main" href="tel:031-894-5122">창업 상담 전화</a><a class="btn btn-line" href="../#apply">신청 방법</a></div>
