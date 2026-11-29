@@ -273,3 +273,37 @@ body.aim .band,body.esg .band{background:var(--main);color:var(--on-main)}
 /* 센터 로고 (사람과세상 심볼 + 센터명) */
 .logo-mark{display:block;width:30px;height:40px;overflow:hidden;flex:none}
 .logo-mark img{height:40px;width:auto;max-width:none;display:block}
+
+/* ---- visual refresh: photos, icons, bullets ---- */
+.lc{display:block;width:24px;height:24px;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+.ico{width:48px;height:48px;border-radius:12px}
+.ico .lc{width:24px;height:24px}
+.card .ico+h3,.card .ico+.eyebrow,.card .ico+.muted{margin-top:4px}
+.card ul{list-style:none;padding-left:0}
+.card li{position:relative;padding-left:24px}
+.card li::before{content:"";position:absolute;left:0;top:.38em;width:16px;height:16px;background:var(--main);-webkit-mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/circle-check.svg) center/contain no-repeat;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/circle-check.svg) center/contain no-repeat}
+.card{transition:transform .2s,box-shadow .2s}
+.card.top:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(20,30,40,.08)}
+.photo img{filter:none}
+.collage{position:relative;padding:0 0 36px 36px}
+.collage>.photo:first-child{aspect-ratio:4/3;border-radius:14px;box-shadow:0 18px 40px rgba(20,30,40,.14)}
+.collage .photo.sub{position:absolute;left:0;bottom:0;width:38%;aspect-ratio:1;border-radius:12px;border:6px solid var(--bg);box-shadow:0 10px 24px rgba(20,30,40,.16)}
+.collage .chip{position:absolute;right:14px;top:14px;display:flex;align-items:center;gap:8px;background:var(--bg);color:var(--ink);font-size:13px;font-weight:700;padding:8px 14px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+.collage .chip .lc{width:18px;height:18px;color:var(--main-ink)}
+.split .photo,.split .collage>.photo:first-child{border-radius:14px}
+@media (max-width:860px){.hero .collage{order:-1}.collage{padding:0 0 24px 24px}}
+.mosaic{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:220px 220px;gap:12px}
+.mosaic .photo{border-radius:12px}
+.mosaic .photo:first-child{grid-row:span 2}
+.mosaic .photo img{transition:transform .5s}
+.mosaic .photo:hover img{transform:scale(1.04)}
+.mosaic figcaption{font-weight:700;font-size:13px;background:rgba(0,0,0,.55)}
+@media (max-width:760px){.mosaic{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:150px}.mosaic .photo:first-child{grid-column:span 2;grid-row:auto}}
+.pband{position:relative;background:#1c2226 var(--bgi) center/cover no-repeat;color:#fff}
+.pband::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,20,24,.82),rgba(15,20,24,.45) 70%,rgba(15,20,24,.25))}
+.pband .wrap{position:relative;padding-block:clamp(56px,9vw,110px)}
+.pband-in{max-width:620px;display:flex;flex-direction:column;gap:14px}
+.pband-in .lc{width:34px;height:34px;color:var(--main)}
+.pband-in p{margin:0;font-size:clamp(22px,3vw,32px);font-weight:800;line-height:1.4;letter-spacing:-.02em}
+.pband-in span{font-size:14px;opacity:.8}
+.page-head .collage>.photo:first-child{aspect-ratio:3/2}
