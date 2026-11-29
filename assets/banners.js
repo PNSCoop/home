@@ -6,9 +6,9 @@
    - img: 포스터 이미지를 쓰고 싶을 때만 주소를 넣으세요(가로 1200×400 권장). 비우면 글자 배너. */
 window.BANNERS = [
   { tag: "모집 중", title: "2026 사회적기업 창업지원 추가모집", sub: "아이디어 단계부터 법인 설립·인증까지 1:1 멘토링과 사업비를 지원합니다.", link: "aim/", theme: "main", start: "", end: "" },
-  { tag: "입주 안내", title: "사회적경제 성장지원센터 입주기업 모집", sub: "사무공간·회의실과 함께 성장 단계별 컨설팅을 제공합니다.", link: "#contact", theme: "sub", start: "", end: "" },
-  { tag: "매월 첫째 목요일", title: "가치가SE+ 사회가치 월례 세미나", sub: "사회적경제 현장의 고민을 함께 나누는 공개 세미나에 초대합니다.", link: "#news", theme: "main", start: "", end: "" },
-  { tag: "ESG센터", title: "기업 ESG·사회공헌(CSR) 연계 상담", sub: "지역 사회적경제 기업과 함께하는 ESG 프로그램을 설계해 드립니다.", link: "partner/", theme: "sub", start: "", end: "" }
+  { tag: "입주 안내", title: "사회연대경제 성장지원센터 입주기업 모집", sub: "사무공간·회의실과 함께 성장 단계별 컨설팅을 제공합니다.", link: "#contact", theme: "sub", start: "", end: "" },
+  { tag: "매월 첫째 목요일", title: "가치가SE+ 사회가치 월례 세미나", sub: "사회연대경제 현장의 고민을 함께 나누는 공개 세미나에 초대합니다.", link: "#news", theme: "main", start: "", end: "" },
+  { tag: "ESG센터", title: "기업 ESG·사회공헌(CSR) 연계 상담", sub: "지역 사회연대경제 기업과 함께하는 ESG 프로그램을 설계해 드립니다.", link: "partner/", theme: "sub", start: "", end: "" }
 ];
 
 (function () {
