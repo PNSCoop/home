@@ -426,3 +426,8 @@ a.card{color:inherit;text-decoration:none}
 .pband[style*="bandsse"]{background-size:auto 150%;background-position:40% 65%}
 @media (max-width:700px){.pband[style*="band"]{background-size:cover}}
 .g3 .map-card{justify-content:flex-start}.g3 .map-card .btns{margin-top:auto}
+
+/* AI 상담 버튼 (assets/chatbot.js) */
+button.btn{font-family:inherit;cursor:pointer}
+.header .btn.js-chat{margin-right:-20px}
+.callbar .btn{padding:0 10px}
