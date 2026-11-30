@@ -326,3 +326,13 @@ body.aim .band,body.esg .band{background:var(--main);color:var(--on-main)}
 .award div span{font-size:14px;color:var(--ink-3)}
 .award em{font-style:normal;font-size:12px;font-weight:700;color:var(--main-ink);justify-self:start}
 .awards{background:linear-gradient(180deg,color-mix(in srgb,var(--main) 8%,var(--bg)),var(--bg))}
+
+/* ---- en page & language link ---- */
+.family .lang-link{color:var(--main-ink);font-weight:700}
+.en-timeline{list-style:none;margin:0;padding:0;border-left:2px solid var(--line);margin-left:8px}
+.en-timeline li{position:relative;display:grid;grid-template-columns:72px 1fr;gap:12px;padding:14px 0 14px 24px}
+.en-timeline li::before{content:"";position:absolute;left:-7px;top:20px;width:12px;height:12px;border-radius:50%;background:var(--main)}
+.en-timeline b{font-size:18px;color:var(--main-ink)}
+.en-timeline span{line-height:1.6}
+@media (max-width:560px){.en-timeline li{grid-template-columns:1fr;gap:2px}}
+a.card{color:inherit;text-decoration:none}
