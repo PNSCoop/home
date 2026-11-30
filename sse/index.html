@@ -41,7 +41,7 @@
   </div>
   <div class="collage"><figure class="photo" style="margin:0;aspect-ratio:3/2"><img src="../assets/photos/ssehero.jpg" alt="우리동네 사회연대경제 만나는 날" loading="lazy"></figure><figure class="photo sub" style="margin:0"><img src="../assets/photos/ssesub.jpg" alt="" loading="lazy"></figure></div>
 </div></section>
-<nav class="subnav" aria-label="사회연대경제 메뉴"><div class="wrap"><a href="#what">사회연대경제란</a><a href="#types">주요 주체</a><a href="#role">사람과세상의 역할</a><a href="#path">함께하는 과정</a></div></nav>
+<nav class="subnav" aria-label="사회연대경제 메뉴"><div class="wrap"><a href="#what">사회연대경제란</a><a href="#types">주요 주체</a><a href="#role">사람과세상의 역할</a><a href="#path">함께하는 과정</a><a href="#videos">영상 자료</a></div></nav>
 
 <section class="section" id="what"><div class="wrap">
   <div class="sec-head"><div><span class="eyebrow">사회연대경제란</span><h2>시장과 정부 사이에서 공동체의 문제를 함께 풉니다</h2>
@@ -78,6 +78,15 @@
     <div class="btns"><a class="btn btn-main" href="../#contact">상담 신청</a><a class="btn btn-line" href="tel:031-894-5120">031-894-5120</a></div>
   </div>
 </div></section>
+<section class="section videos" id="videos"><div class="wrap">
+  <div class="sec-head"><div><span class="eyebrow">영상 자료</span><h2>설명회·교육 영상으로 먼저 알아보세요</h2><p>(예비)사회적기업 인증·지정, 사업보고서, 재정지원 설명회와 경영 실무 강좌, 현장의 사회적기업가 인터뷰를 모았습니다.</p></div>
+  <a class="btn btn-line" href="https://www.youtube.com/channel/UCImvs8jMNp8mggX1YIaOlzw" target="_blank" rel="noopener">유튜브 채널 ↗</a></div>
+  <h3 class=vh>인증·지정·사업보고서 교육</h3><div class="vgrid" data-cats="cert" data-limit="8"></div>
+  <h3 class=vh>경영 실무 강좌 (공공구매·세무회계·인사노무)</h3><div class="vgrid" data-cats="biz"></div>
+  <h3 class=vh>사회적기업가 인터뷰</h3><div class="vgrid" data-cats="story" data-limit="4"></div>
+  <noscript><p><a href="https://www.youtube.com/channel/UCImvs8jMNp8mggX1YIaOlzw">사람과세상 유튜브 채널에서 영상 보기</a></p></noscript>
+</div></section>
+
 </main>
 
 <script>(function(){var l=[].slice.call(document.querySelectorAll(".subnav a[href^='#']"));if(!l.length||!("IntersectionObserver" in window))return;var m={};l.forEach(function(a){var s=document.querySelector(a.getAttribute("href"));if(s)m[s.id]=a});var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&m[e.target.id]){l.forEach(function(x){x.classList.remove("on")});m[e.target.id].classList.add("on")}})},{rootMargin:"-40% 0px -55% 0px"});Object.keys(m).forEach(function(id){o.observe(document.getElementById(id))})})();</script>
@@ -94,5 +103,6 @@
 
 <div class="callbar"><a class="btn btn-main" href="tel:031-894-5120">전화 상담</a><a class="btn btn-line" href="../#contact">문의하기</a></div>
 <script>(function(){var r=document.documentElement,b=document.querySelectorAll(".theme-toggle"),q=matchMedia("(prefers-color-scheme: dark)");function cur(){return r.dataset.theme||(q.matches?"dark":"light")}function sync(){var d=cur()==="dark";b.forEach(function(x){x.setAttribute("aria-pressed",d?"true":"false")})}b.forEach(function(x){x.addEventListener("click",function(){var n=cur()==="dark"?"light":"dark";var sys=q.matches?"dark":"light";try{if(n===sys){localStorage.removeItem("pns-theme");delete r.dataset.theme}else{localStorage.setItem("pns-theme",n);r.dataset.theme=n}}catch(e){r.dataset.theme=n}sync()})});q.addEventListener&&q.addEventListener("change",sync);sync()})();</script>
+<script src="../assets/videos.js" defer></script>
 </body>
 </html>
