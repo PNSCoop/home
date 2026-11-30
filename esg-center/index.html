@@ -9,6 +9,7 @@
 <meta name="theme-color" content="#15181b" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="../assets/site.css">
+<script>try{var t=localStorage.getItem("pns-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="sub-esgcenter">
 
@@ -18,7 +19,7 @@
     <a href="../aim/" target="_blank" rel="noopener">AIM+</a><a href="../aim/" target="_blank" rel="noopener">StartUP+</a>
     <a href="../esg/" target="_blank" rel="noopener">SVI+</a><a href="../esg/" target="_blank" rel="noopener">ESG+</a>
   </nav>
-  <span>대표전화 031-894-5120 · <a class="lang-link" href="../en/" hreflang="en" lang="en">English</a></span>
+  <span>대표전화 031-894-5120 · <a class="lang-link" href="../en/" hreflang="en" lang="en">English</a> <button class="theme-toggle" type="button" aria-pressed="false" aria-label="다크 모드"><span class="tt-track" aria-hidden="true"><span class="tt-thumb"></span></span><span class="tt-label">다크</span></button></span>
 </div></div>
 
 <header class="header"><div class="wrap">
@@ -40,7 +41,7 @@
     <p class="lead">사람과세상 ESG센터는 기관과 기업의 ESG 수준을 객관적으로 진단하고, 교육과 컨설팅으로 개선 방향을 함께 찾습니다. 진단 결과는 지속가능경영보고서로 정리해 이해관계자와 나눌 수 있게 돕습니다.</p>
     <div class="btns"><a class="btn btn-main" href="#contact">ESG 진단 문의</a><a class="btn btn-line" href="#services">서비스 보기</a></div>
   </div>
-  <div class="collage"><figure class="photo" style="margin:0;aspect-ratio:3/2"><img src="https://images.unsplash.com/photo-1558449028-b53a39d100fc?auto=format&fit=crop&w=1200&q=75" alt="태양광 발전 설비" loading="lazy"></figure><figure class="photo sub" style="margin:0"><img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=600&q=75" alt="" loading="lazy"></figure></div>
+  <div class="collage"><figure class="photo" style="margin:0;aspect-ratio:3/2"><img src="../assets/photos/esghero.jpg" alt="사회연대경제 정책 토론회" loading="lazy"></figure><figure class="photo sub" style="margin:0"><img src="../assets/photos/seminar.jpg" alt="" loading="lazy"></figure></div>
 </div></section>
 <nav class="subnav" aria-label="ESG센터 메뉴"><div class="wrap"><a href="#services">서비스</a><a href="#svi">SVI 측정</a><a href="#process">진행 방식</a><a href="#work">수행 실적</a><a href="#about">센터 소개</a><a href="#contact">문의</a><a href="../esg/" target="_blank" rel="noopener">ESG센터 사이트 ↗</a></div></nav>
 
@@ -104,7 +105,7 @@
       <li><div><b>본부</b><span>경기도 수원시 영통구 동탄지성로 470번길 34, 상가동 2층</span></div></li>
     </ul>
   </div>
-  <figure class="photo" style="margin:0"><img src="https://images.unsplash.com/photo-1565688256340-249dbb31f25d?auto=format&fit=crop&w=1200&q=75" alt="ESG 데이터를 함께 분석하는 팀" loading="lazy"></figure>
+  <figure class="photo" style="margin:0"><img src="../assets/photos/esgteam.jpg" alt="ESG·사회적가치 교육 현장" loading="lazy"></figure>
 </div></section>
 <section class="section" id="contact"><div class="wrap">
   <div class="band">
@@ -127,5 +128,6 @@
   <div class="copy">Copyright © Social Cooperative People &amp; Society.</div>
 </div></footer>
 <div class="callbar"><a class="btn btn-main" href="tel:031-894-5120">전화 문의</a><a class="btn btn-line" href="#contact">진단 문의</a></div>
+<script>(function(){var r=document.documentElement,b=document.querySelectorAll(".theme-toggle"),q=matchMedia("(prefers-color-scheme: dark)");function cur(){return r.dataset.theme||(q.matches?"dark":"light")}function sync(){var d=cur()==="dark";b.forEach(function(x){x.setAttribute("aria-pressed",d?"true":"false")})}b.forEach(function(x){x.addEventListener("click",function(){var n=cur()==="dark"?"light":"dark";var sys=q.matches?"dark":"light";try{if(n===sys){localStorage.removeItem("pns-theme");delete r.dataset.theme}else{localStorage.setItem("pns-theme",n);r.dataset.theme=n}}catch(e){r.dataset.theme=n}sync()})});q.addEventListener&&q.addEventListener("change",sync);sync()})();</script>
 </body>
 </html>
