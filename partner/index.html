@@ -9,6 +9,7 @@
 <meta name="theme-color" content="#15181b" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="../assets/site.css">
+<script>try{var t=localStorage.getItem("pns-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
 
@@ -18,7 +19,7 @@
     <a href="../aim/" target="_blank" rel="noopener">AIM+</a><a href="../aim/" target="_blank" rel="noopener">StartUP+</a>
     <a href="../esg/" target="_blank" rel="noopener">SVI+</a><a href="../esg/" target="_blank" rel="noopener">ESG+</a>
   </nav>
-  <span>대표전화 031-894-5120 · <a class="lang-link" href="../en/" hreflang="en" lang="en">English</a></span>
+  <span>대표전화 031-894-5120 · <a class="lang-link" href="../en/" hreflang="en" lang="en">English</a> <button class="theme-toggle" type="button" aria-pressed="false" aria-label="다크 모드"><span class="tt-track" aria-hidden="true"><span class="tt-thumb"></span></span><span class="tt-label">다크</span></button></span>
 </div></div>
 
 <header class="header"><div class="wrap">
@@ -67,7 +68,7 @@
     </ul>
     <p style="margin-top:20px"><a class="btn btn-line" href="../aim/teams/">함께한 창업팀 보기</a></p>
   </div>
-  <div class="collage"><figure class="photo" style="margin:0"><img src="https://images.unsplash.com/photo-1577415124269-fc1140a69e91?auto=format&fit=crop&w=1200&q=75" alt="기업과 사회연대경제의 협력" loading="lazy"></figure><figure class="photo sub" style="margin:0"><img src="https://images.unsplash.com/photo-1758599668429-121d54188b9c?auto=format&fit=crop&w=600&q=75" alt="" loading="lazy"></figure></div>
+  <div class="collage"><figure class="photo" style="margin:0"><img src="../assets/photos/partner.jpg" alt="사회연대경제 교육·네트워킹 현장" loading="lazy"></figure><figure class="photo sub" style="margin:0"><img src="../assets/photos/bandsse.jpg" alt="" loading="lazy"></figure></div>
 </div></section>
 <section class="section" id="contact" style="padding-top:0"><div class="wrap">
   <div class="band">
@@ -88,5 +89,6 @@
   <div class="copy">Copyright © Social Cooperative People &amp; Society.</div>
 </div></footer>
 <div class="callbar"><a class="btn btn-main" href="tel:031-894-5120">전화 문의</a><a class="btn btn-line" href="mailto:pns@pns.or.kr">메일 문의</a></div>
+<script>(function(){var r=document.documentElement,b=document.querySelectorAll(".theme-toggle"),q=matchMedia("(prefers-color-scheme: dark)");function cur(){return r.dataset.theme||(q.matches?"dark":"light")}function sync(){var d=cur()==="dark";b.forEach(function(x){x.setAttribute("aria-pressed",d?"true":"false")})}b.forEach(function(x){x.addEventListener("click",function(){var n=cur()==="dark"?"light":"dark";var sys=q.matches?"dark":"light";try{if(n===sys){localStorage.removeItem("pns-theme");delete r.dataset.theme}else{localStorage.setItem("pns-theme",n);r.dataset.theme=n}}catch(e){r.dataset.theme=n}sync()})});q.addEventListener&&q.addEventListener("change",sync);sync()})();</script>
 </body>
 </html>
