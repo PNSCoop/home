@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>사람과세상 파일 받기</title>
+<style>body{font:16px/1.6 system-ui,-apple-system,"Malgun Gothic",sans-serif;display:grid;place-items:center;min-height:90vh;margin:0;padding:20px;color:#222}a{color:#b47b00}</style>
+</head>
+<body>
+<p id="m">파일 받는 곳으로 이동하는 중…</p>
+<script>
+/* 짧은 공유 주소: …/s/?코드 → 나스의 공유 페이지로 이동 */
+(function () {
+  var NAS = 'https://lgnas-ksr.duckdns.org/neo1/pns/%EC%B2%A8%EB%B6%80%ED%8C%8C%EC%9D%BC/share/';
+  var code = (location.search.slice(1) || location.hash.slice(1)).split('&')[0];
+  if (!/^[A-Za-z0-9]{6,16}$/.test(code)) { document.getElementById('m').textContent = '주소가 올바르지 않습니다. 받은 링크를 다시 확인해 주세요.'; return; }
+  var to = NAS + code + '/index.html';
+  document.getElementById('m').innerHTML = '파일 받는 곳으로 이동하는 중… <a href="' + to + '">바로 가기</a>';
+  location.replace(to);
+})();
+</script>
+</body>
+</html>

@@ -61,17 +61,40 @@
     });
   }
   function b64(blob) { return new Promise(function (res, rej) { var fr = new FileReader(); fr.onload = function () { res(String(fr.result).split(',')[1]); }; fr.onerror = rej; fr.readAsDataURL(blob); }); }
+  /* 나스로 바로 올리기: 4MB 조각으로 나눠 보내므로 파일 크기 제한이 없습니다 */
+  function nasSign(act, paths) { return api('nas-sign', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ act: act, paths: paths }) }); }
+  function nasUrl(base, path) { return base + '/' + path.split('/').map(encodeURIComponent).join('/'); }
+  function nasPut(file, item, endpoint, onProg) {
+    var CH = 4 * 1024 * 1024, off = 0, size = file.size;
+    function step() {
+      var q = '?act=put&path=' + encodeURIComponent(item.path) + '&off=' + off + '&exp=' + item.exp + '&sig=' + item.sig;
+      return fetch(endpoint + q, { method: 'POST', body: file.slice(off, Math.min(off + CH, size)) }).then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok) throw new Error(d.error || ('나스 오류 ' + r.status)); return d; });
+      }).then(function (d) { off = d.size; if (onProg) onProg(Math.min(1, off / (size || 1))); return off < size ? step() : d; });
+    }
+    return size ? step() : fetch(endpoint + '?act=put&path=' + encodeURIComponent(item.path) + '&off=0&exp=' + item.exp + '&sig=' + item.sig, { method: 'POST', body: '' });
+  }
+  function nasDel(path) {
+    return nasSign('del', [path]).then(function (s) {
+      var it = s.items[0];
+      return fetch(s.endpoint + '?act=del&path=' + encodeURIComponent(it.path) + '&exp=' + it.exp + '&sig=' + it.sig, { method: 'POST' }).then(function (r) { if (!r.ok) throw new Error('나스에서 지우지 못했습니다 ' + r.status); });
+    });
+  }
+  function safeName(n) { return String(n).replace(/[\\/:*?"<>|#%]/g, '_').replace(/^\.+/, '_').slice(-150); }
   function flush(message) {
     var P = API.pending.slice();
-    /* 1) 첨부파일을 먼저 저장소(원드라이브/나스)에 올리고 주소를 글에 넣음 */
+    /* 1) 첨부파일을 먼저 나스(첨부파일/new/글번호/)에 올리고 주소를 글에 넣음 */
     var ups = P.filter(function (x) { return x.kind === 'blob' && /^files\//.test(x.path); });
-    return ups.reduce(function (pr, x) {
-      return pr.then(function () {
-        var fd = new FormData(); fd.append('file', x.data, x.data.name || x.path.split('/').pop()); fd.append('folder', x.path.split('/')[1]);
-        return api('upload', { method: 'POST', body: fd }).then(function (r) {
-          P.forEach(function (y) { if (y.kind === 'json' && y.data && y.data.files) y.data.files.forEach(function (f) { if (f.pendingUpload === x.path) { f.url = r.url; delete f.pendingUpload; } }); });
+    var paths = ups.map(function (x) { var a = x.path.split('/'); return 'new/' + a[1] + '/' + safeName(a.slice(2).join('/')); });
+    return (ups.length ? nasSign('put', paths) : Promise.resolve(null)).then(function (sg) {
+      return ups.reduce(function (pr, x, i) {
+        return pr.then(function () {
+          toast('첨부 올리는 중 ' + (i + 1) + '/' + ups.length + ': ' + x.data.name);
+          return nasPut(x.data, sg.items[i], sg.endpoint).then(function () {
+            var url = nasUrl(sg.base, paths[i]);
+            P.forEach(function (y) { if (y.kind === 'json' && y.data && y.data.files) y.data.files.forEach(function (f) { if (f.pendingUpload === x.path) { f.url = url; delete f.pendingUpload; } }); });
+          });
         });
-      });
     }, Promise.resolve()).then(function () {
       /* 2) 나머지를 한 번에 GitHub에 저장 */
       return Promise.all(P.filter(function (x) { return !/^files\//.test(x.path); }).map(function (x) {
@@ -83,6 +106,7 @@
         if (x.kind === 'blob') return b64(x.data).then(function (c) { return { target: target, path: path, base64: c }; });
         return { target: target, path: path, text: JSON.stringify(x.data, null, path.indexOf('data/posts/') === 0 ? 0 : 1) };
       }));
+    });
     }).then(function (files) { return api('commit', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ message: message, files: files }) }); }).then(function (r) { r.sent = P; return r; });
   }
 
@@ -441,44 +465,71 @@
     if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t).then(function () { toast('링크를 복사했습니다.'); });
     var ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); toast('링크를 복사했습니다.'); return Promise.resolve();
   }
-  function shareCard(x, withDel) {
+  function randCode() { var c = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789', a = new Uint32Array(8), o = ''; crypto.getRandomValues(a); for (var i = 0; i < 8; i++) o += c[a[i] % c.length]; return o; }
+  /* 공유 묶음 페이지(나스에 저장되는 index.html): 파일마다 내려받기 버튼 */
+  function bundlePage(title, files) {
+    var rows = files.map(function (f) { return '<li><span><b>' + esc(f.name) + '</b><small>' + fsize(f.bytes) + '</small></span><a class="dl" href="' + encodeURIComponent(f.stored) + '" download="' + esc(f.name) + '">내려받기</a></li>'; }).join('');
+    return '<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>' + esc(title) + ' | 사람과세상</title>' +
+      '<style>:root{color-scheme:light dark;--bg:#fff;--ink:#1f2328;--mute:#6b7280;--line:#e5e7eb;--main:#d8960f}@media (prefers-color-scheme:dark){:root{--bg:#16181c;--ink:#eceef1;--mute:#9aa0a8;--line:#2c3036}}' +
+      'body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Malgun Gothic",sans-serif}main{max-width:720px;margin:0 auto;padding:32px 18px 60px}' +
+      'header small{color:var(--mute)}h1{font-size:24px;margin:6px 0 18px;overflow-wrap:anywhere}ul{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}' +
+      'li{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:14px 4px;border-bottom:1px solid var(--line)}li span{display:flex;flex-direction:column;min-width:0}li b{overflow-wrap:anywhere;font-weight:600}li small{color:var(--mute);font-size:13px}' +
+      '.dl,#all{flex:none;background:var(--main);color:#fff;text-decoration:none;font-weight:700;border:0;border-radius:8px;padding:9px 16px;font-size:15px;cursor:pointer}#all{margin:18px 0 0}footer{margin-top:30px;color:var(--mute);font-size:13px}</style></head>' +
+      '<body><main><header><small>사회적협동조합 사람과세상 · 파일 받기</small><h1>' + esc(title) + '</h1></header><ul>' + rows + '</ul>' + (files.length > 1 ? '<button id="all" type="button">모두 내려받기 (' + files.length + '개)</button>' : '') +
+      '<footer>문의: 사람과세상 031-894-5120 · pns@pns.or.kr</footer></main>' +
+      (files.length > 1 ? '<script>document.getElementById("all").onclick=function(){var a=document.querySelectorAll(".dl"),i=0;(function n(){if(i<a.length){a[i++].click();setTimeout(n,900)}})()}</script>' : '') + '</body></html>';
+  }
+  function shareCard(x) {
     var el = document.createElement('div'); el.className = 'adm-share';
-    el.innerHTML = '<div class="adm-share-q" aria-label="QR 코드"></div><div class="adm-share-b"><b>' + esc(x.name) + '</b><small>' + (x.bytes ? fsize(x.bytes) : '') + (x.by ? ' · ' + esc(x.by) : '') + (x.at ? ' · ' + esc(String(x.at).slice(0, 10)) : '') + '</small>' +
-      '<div class="adm-inline"><input class="adm-in" readonly value="' + esc(x.url) + '" aria-label="공유 링크"><button class="adm-btn sm pri" type="button" data-a="copy">링크 복사</button><button class="adm-btn sm" type="button" data-a="qr">QR 내려받기</button><a class="adm-btn sm" href="' + esc(x.url) + '" target="_blank" rel="noopener">열기</a>' + (withDel ? '<button class="adm-btn sm del" type="button" data-a="del">지우기</button>' : '') + '</div></div>';
+    el.innerHTML = '<div class="adm-share-q" aria-label="QR 코드"></div><div class="adm-share-b"><b>' + esc(x.title) + '</b><small>파일 ' + (x.files || []).length + '개 · ' + fsize((x.files || []).reduce(function (a, f) { return a + (f.bytes || 0); }, 0)) + (x.by ? ' · ' + esc(x.by) : '') + (x.at ? ' · ' + esc(String(x.at).slice(0, 10)) : '') + '</small>' +
+      '<div class="adm-inline"><input class="adm-in" readonly value="' + esc(x.link) + '" aria-label="공유 링크"><button class="adm-btn sm pri" type="button" data-a="copy">링크 복사</button><button class="adm-btn sm" type="button" data-a="qr">QR 내려받기</button><a class="adm-btn sm" href="' + esc(x.link) + '" target="_blank" rel="noopener">열기</a><button class="adm-btn sm del" type="button" data-a="del">지우기</button></div>' +
+      '<details><summary>파일 목록</summary><ul class="adm-files">' + (x.files || []).map(function (f) { return '<li>📎 ' + esc(f.name) + ' <small>' + fsize(f.bytes) + '</small></li>'; }).join('') + '</ul></details></div>';
     var q = el.querySelector('.adm-share-q');
-    if (window.QRCode) new QRCode(q, { text: x.url, width: 132, height: 132, correctLevel: QRCode.CorrectLevel.M }); else q.textContent = 'QR 준비 안 됨';
+    if (window.QRCode) new QRCode(q, { text: x.link, width: 132, height: 132, correctLevel: QRCode.CorrectLevel.M }); else q.textContent = 'QR 준비 안 됨';
     el.onclick = function (e) {
       var a = e.target.getAttribute('data-a'); if (!a) return;
-      if (a === 'copy') copyText(x.url);
+      if (a === 'copy') copyText(x.link);
       if (a === 'qr') {
-        var c = q.querySelector('canvas'); if (!c) { toast('QR을 만들지 못했습니다.'); return; }
-        var big = document.createElement('div'); new QRCode(big, { text: x.url, width: 600, height: 600, correctLevel: QRCode.CorrectLevel.M });
-        var bc = big.querySelector('canvas'), ln = document.createElement('a'); ln.href = (bc || c).toDataURL('image/png'); ln.download = 'QR_' + x.name.replace(/\.[^.]+$/, '') + '.png'; ln.click();
+        var big = document.createElement('div'); new QRCode(big, { text: x.link, width: 600, height: 600, correctLevel: QRCode.CorrectLevel.M });
+        var c = big.querySelector('canvas'); if (!c) { toast('QR을 만들지 못했습니다.'); return; }
+        var ln = document.createElement('a'); ln.href = c.toDataURL('image/png'); ln.download = 'QR_' + x.title.replace(/[\\/:*?"<>|]/g, '_') + '.png'; ln.click();
       }
       if (a === 'del') {
-        if (!confirm('"' + x.name + '" 파일을 나스에서 지울까요? 이 링크로는 더 이상 받을 수 없습니다.')) return;
-        api('shares?rel=' + encodeURIComponent(x.rel), { method: 'DELETE' }).then(function () { el.remove(); toast('지웠습니다.'); }).catch(function (er) { toast(er.message); });
+        if (!confirm('"' + x.title + '" 공유를 지울까요? 나스에서 파일도 지워져, 이 링크로는 더 이상 받을 수 없습니다.')) return;
+        nasDel('share/' + x.code).then(function () { return api('shares?code=' + encodeURIComponent(x.code), { method: 'DELETE' }); }).then(function () { el.remove(); toast('지웠습니다.'); }).catch(function (er) { toast(er.message); });
       }
     };
     return el;
   }
   function viewShare() {
-    main('<h1>파일 공유</h1><p class="lead">파일을 올리면 누구나 받을 수 있는 링크와 QR 코드를 만들어 줍니다. 문자, 카톡, 인쇄물에 넣을 때 쓰세요. 파일은 나스의 첨부파일/share 폴더에 저장됩니다.</p>' +
+    main('<h1>파일 공유</h1><p class="lead">파일을 한꺼번에 끌어다 놓으면 <b>링크 하나</b>가 만들어집니다. 링크를 열면 파일마다 내려받기 버튼이 있는 페이지가 나옵니다. 크기 제한은 없습니다.</p>' +
       (API.mode === 'live' ? '' : '<div class="adm-note" style="margin-bottom:16px">미리보기 모드에서는 파일이 올라가지 않습니다. 로그인 연결 뒤 사용할 수 있습니다.</div>') +
-      '<label class="adm-drop" id="sh-drop"><input type="file" id="sh-file" multiple hidden><b>공유할 파일을 여기로 끌어다 놓으세요</b><span>여러 개를 한 번에 놓을 수 있습니다 · 눌러서 고르기 · 한 파일 95MB까지</span></label>' +
+      '<div class="adm-row" style="margin-bottom:10px"><label for="sh-title">제목(선택)</label><div><input class="adm-in" id="sh-title" style="width:100%" placeholder="비우면 첫 파일 이름으로 붙습니다. 예: 2027 창업팀 모집 서식"></div></div>' +
+      '<label class="adm-drop" id="sh-drop"><input type="file" id="sh-file" multiple hidden><b>공유할 파일을 여기로 끌어다 놓으세요</b><span>여러 개를 한 번에 놓으면 링크 하나로 묶입니다 · 눌러서 고르기</span></label>' +
       '<div id="sh-new" class="adm-share-list"></div><div class="adm-card" style="margin-top:20px"><h2>지금까지 공유한 파일</h2><div id="sh-old" class="adm-share-list"><p class="adm-empty">' + (API.mode === 'live' ? '불러오는 중…' : '연결 뒤에 보입니다.') + '</p></div></div>');
     function up(list) {
       if (API.mode !== 'live') { toast('로그인 연결 뒤에 올릴 수 있습니다.'); return; }
-      Array.prototype.forEach.call(list, function (f) {
-        if (!f.size) return;
-        var row = document.createElement('p'); row.className = 'adm-empty'; row.textContent = f.name + ' 올리는 중…'; $('#sh-new').prepend(row);
-        var fd = new FormData(); fd.append('file', f, f.name); fd.append('kind', 'share');
-        api('upload', { method: 'POST', body: fd }).then(function (r) {
-          var x = { name: f.name, url: r.url, rel: r.rel, bytes: f.size, by: USER.name, at: new Date().toISOString() };
-          row.replaceWith(shareCard(x, true));
-          return api('shares', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(x) });
-        }).catch(function (e) { row.textContent = f.name + ': ' + e.message; });
-      });
+      var files = Array.prototype.filter.call(list, function (f) { return f.size || f.type; });
+      if (!files.length) return;
+      var code = randCode(), title = $('#sh-title').value.trim() || (files[0].name + (files.length > 1 ? ' 외 ' + (files.length - 1) + '개' : ''));
+      var used = {}, items = files.map(function (f) { var n = safeName(f.name); while (used[n] || n === 'index.html') n = '1_' + n; used[n] = 1; return { file: f, stored: n, path: 'share/' + code + '/' + n }; });
+      var box = document.createElement('div'); box.className = 'adm-card'; box.innerHTML = '<b>' + esc(title) + '</b><div class="adm-prog"><i style="width:0"></i></div><small id="sh-st">준비 중…</small>'; $('#sh-new').prepend(box);
+      var bar = box.querySelector('i'), st = box.querySelector('small');
+      var total = files.reduce(function (a, f) { return a + f.size; }, 0) || 1, done = 0;
+      nasSign('put', items.map(function (x) { return x.path; }).concat('share/' + code + '/index.html')).then(function (sg) {
+        return items.reduce(function (pr, x, i) {
+          return pr.then(function () {
+            st.textContent = (i + 1) + '/' + items.length + ' 올리는 중: ' + x.file.name;
+            return nasPut(x.file, sg.items[i], sg.endpoint, function (p) { bar.style.width = Math.round((done + p * x.file.size) / total * 100) + '%'; }).then(function () { done += x.file.size; });
+          });
+        }, Promise.resolve()).then(function () {
+          var page = new Blob([bundlePage(title, items.map(function (x) { return { name: x.file.name, stored: x.stored, bytes: x.file.size }; }))], { type: 'text/html' });
+          return nasPut(page, sg.items[items.length], sg.endpoint);
+        }).then(function () {
+          var rec = { code: code, title: title, link: sg.site.replace(/\/?$/, '/') + 's/?' + code, files: items.map(function (x) { return { name: x.file.name, url: nasUrl(sg.base, x.path), bytes: x.file.size }; }), by: USER.name, at: new Date().toISOString() };
+          return api('shares', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(rec) }).then(function () { box.replaceWith(shareCard(rec)); $('#sh-title').value = ''; toast('링크를 만들었습니다.'); });
+        });
+      }).catch(function (e) { st.textContent = '실패: ' + e.message; });
     }
     $('#sh-file').onchange = function () { up(this.files); this.value = ''; };
     var dz = $('#sh-drop');
@@ -486,9 +537,9 @@
     ['dragleave', 'drop'].forEach(function (t) { dz.addEventListener(t, function (e) { e.preventDefault(); dz.classList.remove('on'); }); });
     dz.addEventListener('drop', function (e) { up(e.dataTransfer.files); });
     if (API.mode === 'live') api('shares').then(function (d) {
-      var box = $('#sh-old'); box.innerHTML = '';
-      (d.shares || []).forEach(function (x) { box.appendChild(shareCard(x, true)); });
-      if (!(d.shares || []).length) box.innerHTML = '<p class="adm-empty">아직 공유한 파일이 없습니다.</p>';
+      var box = $('#sh-old'), L = (d.shares || []).filter(function (x) { return x.code; }); box.innerHTML = '';
+      L.forEach(function (x) { box.appendChild(shareCard(x)); });
+      if (!L.length) box.innerHTML = '<p class="adm-empty">아직 공유한 파일이 없습니다.</p>';
     }).catch(function (e) { $('#sh-old').innerHTML = '<p class="adm-empty">' + esc(e.message) + '</p>'; });
   }
 

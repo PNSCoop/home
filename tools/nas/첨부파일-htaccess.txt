@@ -1,0 +1,12 @@
+# 이 내용을 나스의 pns/첨부파일 폴더에 ".htaccess"라는 이름으로 저장하세요.
+# 첨부 폴더 안에서는 어떤 프로그램도 실행되지 않고, 폴더 목록도 보이지 않게 합니다.
+Options -Indexes -ExecCGI
+<FilesMatch "\.(php\d?|phtml|pht|phar|inc|cgi|pl|py|sh|asp|aspx|jsp)$">
+  Require all denied
+</FilesMatch>
+<IfModule mod_php7.c>
+  php_flag engine off
+</IfModule>
+<IfModule mod_php.c>
+  php_flag engine off
+</IfModule>

@@ -105,3 +105,7 @@ body.adm{background:var(--bg-2);min-height:100vh}
 .adm-share-b small{color:var(--ink-3);font-size:13px}
 .adm-share-b .adm-in{flex:1;min-width:200px;font-size:13px}
 @media (max-width:860px){.adm-share{grid-template-columns:1fr}.adm-share-q{margin:0 auto}}
+.adm-prog{height:8px;border-radius:999px;background:var(--bg-2);overflow:hidden;margin:10px 0 6px}
+.adm-prog i{display:block;height:100%;background:var(--main);transition:width .2s}
+.adm-share details{font-size:13px;color:var(--ink-2)}
+.adm-share summary{cursor:pointer}
