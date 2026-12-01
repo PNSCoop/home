@@ -339,6 +339,7 @@ body.aim .band,body.esg .band{background:var(--main);color:var(--on-main)}
 .award b{display:block;font-size:17px;line-height:1.35}
 .award div span{font-size:14px;color:var(--ink-3)}
 .award em{font-style:normal;font-size:12px;font-weight:700;color:var(--main-ink);justify-self:start}
+.section.awards{padding-bottom:clamp(32px,4vw,48px)}
 .awards{background:linear-gradient(180deg,color-mix(in srgb,var(--main) 8%,var(--bg)),var(--bg))}
 
 /* ---- en page & language link ---- */
