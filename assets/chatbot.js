@@ -29,7 +29,7 @@
 
   var panel = document.createElement('section');
   panel.className = 'chat-panel'; panel.hidden = true;
-  panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', 'AI 상담');
+  panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', '챗봇 상담');
   panel.innerHTML =
     '<div class="chat-head"><b>지침 상담 도우미<small>사회적기업 인증·지정, 창업지원사업·성장패키지 회계 기초 안내</small></b>' +
     '<button class="chat-x" type="button" aria-label="닫기">×</button></div>' +

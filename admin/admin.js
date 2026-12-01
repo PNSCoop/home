@@ -368,10 +368,10 @@
     draw();
   }
 
-  /* ---------- AI 상담 답변 ---------- */
+  /* ---------- 챗봇 상담 답변 ---------- */
   function viewChatbot() {
     var D = window.PNS_CHAT_DATA || { cats: [], items: [] };
-    main('<h1>AI 상담 답변</h1><p class="lead">홈페이지 \'AI 상담\'이 보여 주는 질문과 답입니다. 공식 안내처럼 읽히므로, 고친 답은 다른 한 사람이 승인해야 게시됩니다.</p>' +
+    main('<h1>챗봇 상담 답변</h1><p class="lead">홈페이지 \'챗봇 상담\'이 보여 주는 질문과 답입니다. 공식 안내처럼 읽히므로, 고친 답은 다른 한 사람이 승인해야 게시됩니다.</p>' +
       '<div class="adm-bar"><select class="adm-sel" id="c-cat"><option value="">전체 ' + D.items.length + '개</option>' + D.cats.map(function (c) { return '<option value="' + c.id + '">' + esc(c.label) + '</option>'; }).join('') + '</select><input class="adm-in" id="c-q" type="search" placeholder="질문 검색"></div>' +
       '<div class="adm-scroll"><table class="adm-table"><thead><tr><th>분야</th><th>질문</th><th>근거</th></tr></thead><tbody id="c-list"></tbody></table></div><div id="c-form"></div>');
     var lab = {}; D.cats.forEach(function (c) { lab[c.id] = c.label; });
