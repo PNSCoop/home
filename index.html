@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#15181b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="https://www.pns.or.kr/default/img/_images/logo.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v=20261201c">
 <script>try{var t=localStorage.getItem("pns-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
@@ -25,12 +25,12 @@
 
 <header class="header"><div class="wrap">
   <a class="brand" href="./" aria-label="사람과세상 홈"><img class="logo-img" src="https://www.pns.or.kr/default/img/_images/logo.png" alt="사람과세상 PEOPLE&amp;SOCIETY" width="143" height="44"></a>
-  <nav class="gnb" aria-label="주 메뉴"><a href="sse/">사회연대경제</a><a href="startup/">창업지원</a><a href="partner/">사업제휴</a><a href="recruit/">인재모집</a><a href="#news">소통공간</a><a href="about/">기관소개</a><a href="#give">후원하기</a><a href="esg-center/">ESG센터</a></nav>
+  <nav class="gnb" aria-label="주 메뉴"><a href="sse/">사회연대경제</a><a href="startup/">창업지원</a><a href="partner/">사업제휴</a><a href="recruit/">인재모집</a><a href="board/">소통공간</a><a href="about/">기관소개</a><a href="#give">후원하기</a><a href="esg-center/">ESG센터</a></nav>
   <button class="btn btn-line js-chat" type="button">AI 상담</button>
   <a class="btn btn-sub" href="#contact">상담 신청</a>
   <details class="menu">
     <summary aria-label="메뉴 열기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></summary>
-    <nav aria-label="모바일 메뉴"><a href="sse/">사회연대경제</a><a href="startup/">창업지원</a><a href="partner/">사업제휴</a><a href="recruit/">인재모집</a><a href="#news">소통공간</a><a href="about/">기관소개</a><a href="#give">후원하기</a><a href="esg-center/">ESG센터</a><a href="#chat" class="js-chat">AI 상담</a><a href="#contact">상담 신청</a></nav>
+    <nav aria-label="모바일 메뉴"><a href="sse/">사회연대경제</a><a href="startup/">창업지원</a><a href="partner/">사업제휴</a><a href="recruit/">인재모집</a><a href="board/">소통공간</a><a href="about/">기관소개</a><a href="#give">후원하기</a><a href="esg-center/">ESG센터</a><a href="#chat" class="js-chat">AI 상담</a><a href="#contact">상담 신청</a></nav>
   </details>
 </div></header>
 
@@ -89,26 +89,13 @@
 
 <section class="section" id="news"><div class="wrap">
   <div class="sec-head"><div><span class="eyebrow">소통공간</span><h2>최근 소식</h2></div></div>
-  <div class="grid g3">
-    <div class="board"><h3>공지사항 <a href="https://www.pns.or.kr/default/mp3/mp3_sub1.php?sub=01">더보기</a></h3><ul>
-      <li><a href="#"><span class="tag">공고</span>이사장 선거일 및 후보자 등록 공고</a></li>
-      <li><a href="#"><span class="tag">모집</span>2026 사회적기업 창업지원 [인증전환형] 기업 모집</a></li>
-      <li><a href="#"><span class="tag">공개</span>2025년 연간 기부금 모금액 및 활용실적 명세서</a></li>
-      <li><a href="#"><span class="tag">안내</span>취업사기 주의 안내문</a></li>
-    </ul></div>
-    <div class="board"><h3>사회연대경제 소식 <a href="https://www.pns.or.kr/default/mp1/mp1_sub1.php?sub=01">더보기</a></h3><ul>
-      <li><a href="#"><span class="tag">공고</span>[통일부] 2026년 2차 통일형 예비사회적기업 재공고</a></li>
-      <li><a href="#"><span class="tag">행사</span>제19회 가치가SE+ 세미나</a></li>
-      <li><a href="#"><span class="tag">안내</span>2026년 사회적가치지표(SVI) 측정 접수 마감 계획</a></li>
-      <li><a href="#"><span class="tag">공고</span>2026년 사회적기업 성장지원센터(경기북부) 입주기업 모집</a></li>
-    </ul></div>
-    <div class="board"><h3>자료실 <a href="https://www.pns.or.kr/default/mp3/mp3_sub4.php?sub=04">더보기</a></h3><ul>
-      <li><a href="#"><span class="tag">매뉴얼</span>2026년 예비사회적기업 사업보고서 작성 매뉴얼</a></li>
-      <li><a href="#"><span class="tag">통계</span>2024 사회적기업 기초 통계 분석 보고서</a></li>
-      <li><a href="#"><span class="tag">지침</span>사회적기업 제품 우선구매지침(2026)</a></li>
-      <li><a href="#"><span class="tag">가이드</span>사회적기업 인증 신청가이드</a></li>
-    </ul></div>
+  <div class="grid g3" id="home-boards" aria-live="polite">
+    <div class="board"><h3>공지사항 <a href="board/?b=notice">더보기</a></h3><ul></ul></div>
+    <div class="board"><h3>사회연대경제 소식 <a href="board/?b=news">더보기</a></h3><ul></ul></div>
+    <div class="board"><h3>자료실 <a href="board/?b=data">더보기</a></h3><ul></ul></div>
   </div>
+  <div class="board" style="margin-top:36px"><h3>블로그 <a href="board/?b=blog">더보기</a></h3></div>
+  <div class="home-blog" id="home-blog"></div>
 </div></section>
 
 <section class="section videos" id="videos"><div class="wrap">
@@ -194,6 +181,7 @@
 <script src="assets/banners.js"></script>
 <script>(function(){var r=document.documentElement,b=document.querySelectorAll(".theme-toggle"),q=matchMedia("(prefers-color-scheme: dark)");function cur(){return r.dataset.theme||(q.matches?"dark":"light")}function sync(){var d=cur()==="dark";b.forEach(function(x){x.setAttribute("aria-pressed",d?"true":"false")})}b.forEach(function(x){x.addEventListener("click",function(){var n=cur()==="dark"?"light":"dark";var sys=q.matches?"dark":"light";try{if(n===sys){localStorage.removeItem("pns-theme");delete r.dataset.theme}else{localStorage.setItem("pns-theme",n);r.dataset.theme=n}}catch(e){r.dataset.theme=n}sync()})});q.addEventListener&&q.addEventListener("change",sync);sync()})();</script>
 <script src="assets/videos.js" defer></script>
+<script src="assets/board.js" data-root="./"></script>
 <script src="assets/chatbot-data.js"></script>
 <script src="assets/chatbot.js"></script>
 </body>
