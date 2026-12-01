@@ -594,3 +594,19 @@ button.btn{font-family:inherit;cursor:pointer}
 .board.feed li a{align-items:center}
 .board.feed .bd-t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .board.feed time{flex:none;font-size:14px;color:var(--ink-3)}
+.feed-split{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:32px;align-items:start}
+.blog-side{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;padding-top:14px}
+.blog-side .tag{align-self:flex-start}
+.blog-side b{font-size:17px;line-height:1.45;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.blog-side .muted{font-size:14px;color:var(--ink-2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.blog-side time{font-size:13px;color:var(--ink-3)}
+.blog-side:hover b{color:var(--main-ink)}
+@media (max-width:860px){.feed-split{grid-template-columns:1fr}}
+.blog-side .bd-thumb{aspect-ratio:16/9}
+.feed-split{align-items:stretch}
+.feed-split>.board{display:flex;flex-direction:column}
+.blog-fill{flex:1;display:flex}
+.blog-fill .blog-side{flex:1;padding-top:14px;gap:10px}
+.blog-fill .bd-thumb{flex:1;aspect-ratio:auto;min-height:150px}
+.blog-fill .blog-side b{-webkit-line-clamp:1;display:block;white-space:nowrap;text-overflow:ellipsis;font-size:16px}
+@media (max-width:860px){.blog-fill .bd-thumb{flex:none;aspect-ratio:2/1}}

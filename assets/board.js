@@ -124,6 +124,20 @@
     });
   }
 
+
+  /* 관련 블로그 글: <div data-blog-feed data-match="창업|육성사업" data-limit="1"> */
+  function renderBlogFeeds(){
+    document.querySelectorAll('[data-blog-feed]').forEach(function(box){
+      var re = new RegExp(box.getAttribute('data-match')||'.'), n = +(box.getAttribute('data-limit')||1), compact = box.hasAttribute('data-compact');
+      getJSON(root+'data/blog.json').then(function(d){
+        var L = d.posts.filter(function(p){ return re.test(p.t); }).slice(0,n);
+        return Promise.all(L.map(function(p){ return getJSON(root+'data/posts/blog/'+encodeURIComponent(p.id)+'.json').then(function(x){ p.s=String(x.body||'').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim().slice(0,90); return p; }).catch(function(){ return p; }); }));
+      }).then(function(L){
+        box.innerHTML = L.map(function(p){ return '<a class="blog-side" href="'+root+'board/view.html?b=blog&id='+encodeURIComponent(p.id)+'"><span class="bd-thumb">'+(p.th?'<img src="'+esc(media(p.th))+'" alt="" loading="lazy" onerror="this.remove()">':'')+'</span>'+(compact?'':'<span class="tag">블로그</span>')+'<b>'+esc(p.t)+'</b>'+(!compact&&p.s?'<span class="muted">'+esc(p.s)+'</span>':'')+(compact?'':'<time>'+dateText(p)+'</time>')+'</a>'; }).join('');
+      }).catch(function(){});
+    });
+  }
+
   window.PNSBoard = { list:renderList, view:renderView, home:renderHome, BOARDS:BOARDS };
-  document.addEventListener('DOMContentLoaded', function(){ renderList(); renderView(); renderHome(); renderFeeds(); });
+  document.addEventListener('DOMContentLoaded', function(){ renderList(); renderView(); renderHome(); renderFeeds(); renderBlogFeeds(); });
 })();
