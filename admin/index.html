@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>관리자 | 사람과세상</title>
+<script>try{var t=localStorage.getItem("pns-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=20261202d">
+<link rel="stylesheet" href="https://uicdn.toast.com/editor/3.2.2/toastui-editor.min.css">
+<link rel="stylesheet" href="admin.css?v=1">
+</head>
+<body class="adm">
+<header class="adm-top">
+  <a class="adm-brand" href="#home">사람과세상 <b>관리자</b></a>
+  <span class="adm-mode" id="adm-mode">미리보기 모드</span>
+  <span class="adm-user" id="adm-user"></span>
+  <a class="adm-site" href="../" target="_blank" rel="noopener">홈페이지 보기 ↗</a>
+  <button class="adm-logout" type="button" id="adm-logout">로그아웃</button>
+  <button class="adm-menu-btn" type="button" id="adm-menu-btn" aria-label="메뉴">☰</button>
+</header>
+<div class="adm-wrap">
+  <nav class="adm-nav" id="adm-nav" aria-label="관리 메뉴">
+    <a href="#home" data-r="home">대시보드</a>
+    <b>게시판</b>
+    <a href="#board/notice" data-r="board/notice">공지사항</a>
+    <a href="#board/news" data-r="board/news">사회연대경제 소식</a>
+    <a href="#board/data" data-r="board/data">자료실</a>
+    <a href="#board/blog" data-r="board/blog">블로그</a>
+    <a href="#board/press" data-r="board/press">보도자료·뉴스레터</a>
+    <a href="#board/archive" data-r="board/archive" class="adm-muted">옛 게시판(관리자만)</a>
+    <b>사이트</b>
+    <a href="#banners" data-r="banners">배너</a>
+    <a href="#videos" data-r="videos">유튜브 영상</a>
+    <a href="#chatbot" data-r="chatbot">AI 상담 답변</a>
+    <a href="#settings" data-r="settings">기본 정보</a>
+    <b>관리</b>
+    <a href="#staff" data-r="staff">직원·권한</a>
+    <a href="#pending" data-r="pending">저장 대기 <span class="adm-badge" id="adm-pending-n">0</span></a>
+  </nav>
+  <main class="adm-main" id="adm-main"><p class="adm-empty">불러오는 중…</p></main>
+</div>
+<div class="adm-toast" id="adm-toast" role="status" aria-live="polite"></div>
+<script src="../assets/banners.js"></script>
+<script src="../assets/videos.js"></script>
+<script src="../assets/chatbot-data.js"></script>
+<script src="https://uicdn.toast.com/editor/3.2.2/toastui-editor-all.min.js"></script>
+<script src="https://uicdn.toast.com/editor/3.2.2/i18n/ko-kr.min.js"></script>
+<script src="admin.js?v=1"></script>
+</body>
+</html>

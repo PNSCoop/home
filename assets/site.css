@@ -611,3 +611,4 @@ button.btn{font-family:inherit;cursor:pointer}
 .blog-fill .blog-side b{-webkit-line-clamp:1;display:block;white-space:nowrap;text-overflow:ellipsis;font-size:16px}
 @media (max-width:860px){.blog-fill .bd-thumb{flex:none;aspect-ratio:2/1}}
 .section.tight-top{padding-top:clamp(8px,1.5vw,20px)}
+.st-pin{background:var(--sub);color:var(--on-sub)}

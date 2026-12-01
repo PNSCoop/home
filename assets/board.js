@@ -38,7 +38,8 @@
     $('#bd-desc').textContent = BOARDS[b].desc;
     $('#bd-tabs').innerHTML = ORDER.map(function(k){ return '<a href="?b='+k+'"'+(k===b?' aria-current="page"':'')+'>'+BOARDS[k].name+'</a>'; }).join('');
     getJSON(root+'data/'+b+'.json').then(function(data){
-      var all = data.posts, cat = q('c')||'', kw = q('q')||'', only = q('open')==='1', page = Math.max(1,+(q('p')||1));
+      var vis = data.posts.filter(function(p){ return !p.at || p.at <= TODAY; });
+      var all = vis.filter(function(p){ return p.pin; }).concat(vis.filter(function(p){ return !p.pin; })), cat = q('c')||'', kw = q('q')||'', only = q('open')==='1', page = Math.max(1,+(q('p')||1));
       var cats = {}; all.forEach(function(p){ cats[p.c]=(cats[p.c]||0)+1; });
       var hasRecruit = all.some(function(p){ return p.r; });
       function link(o){ var u=new URLSearchParams({b:b}); var v=Object.assign({c:cat,q:kw,open:only?'1':'',p:''},o); Object.keys(v).forEach(function(k){ if(v[k]) u.set(k,v[k]); }); return '?'+u.toString(); }
@@ -61,7 +62,7 @@
         box.innerHTML = rows.map(function(p){ return '<a class="bd-card" href="view.html?b='+b+'&id='+encodeURIComponent(p.id)+'"><span class="bd-thumb">'+(p.th?'<img src="'+esc(media(p.th))+'" alt="" loading="lazy" onerror="this.remove()">':'')+'</span><span class="tag">'+esc(p.c)+'</span><b>'+esc(p.t)+'</b><time>'+dateText(p)+'</time></a>'; }).join('');
       } else {
         box.className='bd-list';
-        box.innerHTML = rows.map(function(p){ return '<a class="bd-row" href="view.html?b='+b+'&id='+encodeURIComponent(p.id)+'"><span class="tag">'+esc(p.c)+'</span><span class="bd-t">'+badge(p.r)+esc(p.t)+(p.f?' <i class="bd-clip" title="첨부 '+p.f+'개" aria-label="첨부 있음"></i>':'')+'</span><time>'+dateText(p)+'</time></a>'; }).join('');
+        box.innerHTML = rows.map(function(p){ return '<a class="bd-row" href="view.html?b='+b+'&id='+encodeURIComponent(p.id)+'"><span class="tag">'+esc(p.c)+'</span><span class="bd-t">'+(p.pin?'<span class="st st-pin">고정</span>':'')+badge(p.r)+esc(p.t)+(p.f?' <i class="bd-clip" title="첨부 '+p.f+'개" aria-label="첨부 있음"></i>':'')+'</span><time>'+dateText(p)+'</time></a>'; }).join('');
       }
       var pg=''; var s=Math.max(1,page-4), e=Math.min(pages,s+9);
       if(pages>1){
@@ -118,7 +119,7 @@
     document.querySelectorAll('[data-feed]').forEach(function(ul){
       var b = ul.getAttribute('data-feed'), cat = ul.getAttribute('data-cat'), n = +(ul.getAttribute('data-limit')||5);
       getJSON(root+'data/'+b+'.json').then(function(d){
-        var L = d.posts.filter(function(p){ return !cat || p.c===cat; }).slice(0,n);
+        var L = d.posts.filter(function(p){ return (!cat || p.c===cat) && (!p.at || p.at <= TODAY); }).slice(0,n);
         ul.innerHTML = L.map(function(p){ return '<li><a href="'+root+'board/view.html?b='+b+'&id='+encodeURIComponent(p.id)+'"><span class="tag">'+kind(p.t)+'</span><span class="bd-t">'+badge(p.r)+esc(p.t)+'</span><time>'+dateText(p)+'</time></a></li>'; }).join('');
       }).catch(function(){});
     });
