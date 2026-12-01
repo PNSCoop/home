@@ -5,7 +5,7 @@
      GH_TOKEN        GitHub 토큰 (home, home-media, home-archive 쓰기 + Actions 쓰기)  ※ 비밀(secret)
      GH_OWNER        PNSCoop
      SUPER_ADMINS    kimsr@pns.or.kr   (쉼표로 여러 명)
-     FILES_PROVIDER  onedrive | webdav   (첨부 저장소)
+     FILES_PROVIDER  webdav(나스, 기본) | onedrive   (첨부 저장소)
      ── onedrive일 때: MS_TENANT, MS_CLIENT_ID, MS_CLIENT_SECRET(비밀), MS_DRIVE_ID, MS_FOLDER
      ── webdav(나스)일 때: DAV_URL(예: https://pns.synology.me:5006/home-files), DAV_USER, DAV_PASS(비밀), FILES_PUBLIC_BASE(예: https://pns.synology.me/home-files)
 */

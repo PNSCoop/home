@@ -110,6 +110,7 @@
     if (v === 'videos') return viewVideos();
     if (v === 'chatbot') return viewChatbot();
     if (v === 'settings') return viewSettings();
+    if (v === 'share') return viewShare();
     if (v === 'staff') return viewStaff();
     if (v === 'pending') return viewPending();
     return viewHome();
@@ -174,7 +175,7 @@
       '<div class="adm-row" id="w-link-row" hidden><label for="w-link">기사 원문 주소</label><div><input class="adm-in" id="w-link" type="url" style="width:100%" placeholder="https://"></div></div>' +
       '<div class="adm-row"><label>본문</label><div><div id="adm-editor"></div><div class="hint">사진은 끌어다 놓거나 붙여 넣으면 들어갑니다. 가로 1600px로 줄이고 위치정보는 지워서 올립니다.</div></div></div>' +
       '<div class="adm-row" id="w-thumb-row" hidden><label>썸네일</label><div><div class="adm-thumb-box"><span class="adm-thumb-prev" id="w-thumb-prev"></span><div><label class="adm-drop sm" id="w-thumb-drop"><input type="file" id="w-thumb-file" accept="image/*" hidden><b>썸네일 사진을 끌어다 놓으세요</b><span>안 넣으면 본문 첫 사진을 자동으로 씁니다</span></label><button class="adm-btn sm" type="button" id="w-thumb-clear" hidden>자동으로 되돌리기</button></div></div></div></div>' +
-      '<div class="adm-row"><label>첨부파일</label><div><ul class="adm-files" id="w-files"></ul><label class="adm-drop" id="w-drop"><input type="file" id="w-file" multiple hidden><b>파일을 여기로 끌어다 놓으세요</b><span>여러 개를 한 번에 놓을 수 있습니다 · 또는 눌러서 고르기</span></label><div class="hint">첨부는 원드라이브에 올라가고 글에는 내려받기 링크가 붙습니다(4단계에서 연결).</div></div></div>' +
+      '<div class="adm-row"><label>첨부파일</label><div><ul class="adm-files" id="w-files"></ul><label class="adm-drop" id="w-drop"><input type="file" id="w-file" multiple hidden><b>파일을 여기로 끌어다 놓으세요</b><span>여러 개를 한 번에 놓을 수 있습니다 · 또는 눌러서 고르기</span></label><div class="hint">첨부는 나스에 올라가고 글에는 내려받기 링크가 붙습니다.</div></div></div>' +
       '<div class="adm-inline" style="justify-content:flex-end"><a class="adm-btn" href="#board/' + b + '">취소</a>' + (isNew ? '' : '<button class="adm-btn del" type="button" id="w-del">삭제</button>') + '<button class="adm-btn" type="button" id="w-preview">미리보기</button><button class="adm-btn pri" type="submit">' + (isNew ? '게시' : '저장') + '</button></div>' +
       '</form>');
     var files = [];
@@ -432,6 +433,63 @@
       $('#cf').onsubmit = function (ev) { ev.preventDefault(); var f = ev.target; x.q = f.q.value; x.a = f.a.value; x.src = f.src.value; API.queue('review:chatbot/' + x.id, 'json', x, '챗봇 답 검토 요청: ' + x.q); toast('검토 요청에 담았습니다. 승인되면 게시됩니다.'); draw(); };
     };
     draw();
+  }
+
+  /* ---------- 파일 공유 (나스에 올리고 링크·QR 받기) ---------- */
+  function fsize(b) { return b > 1048576 ? (b / 1048576).toFixed(1) + 'MB' : Math.max(1, Math.round(b / 1024)) + 'KB'; }
+  function copyText(t) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t).then(function () { toast('링크를 복사했습니다.'); });
+    var ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); toast('링크를 복사했습니다.'); return Promise.resolve();
+  }
+  function shareCard(x, withDel) {
+    var el = document.createElement('div'); el.className = 'adm-share';
+    el.innerHTML = '<div class="adm-share-q" aria-label="QR 코드"></div><div class="adm-share-b"><b>' + esc(x.name) + '</b><small>' + (x.bytes ? fsize(x.bytes) : '') + (x.by ? ' · ' + esc(x.by) : '') + (x.at ? ' · ' + esc(String(x.at).slice(0, 10)) : '') + '</small>' +
+      '<div class="adm-inline"><input class="adm-in" readonly value="' + esc(x.url) + '" aria-label="공유 링크"><button class="adm-btn sm pri" type="button" data-a="copy">링크 복사</button><button class="adm-btn sm" type="button" data-a="qr">QR 내려받기</button><a class="adm-btn sm" href="' + esc(x.url) + '" target="_blank" rel="noopener">열기</a>' + (withDel ? '<button class="adm-btn sm del" type="button" data-a="del">지우기</button>' : '') + '</div></div>';
+    var q = el.querySelector('.adm-share-q');
+    if (window.QRCode) new QRCode(q, { text: x.url, width: 132, height: 132, correctLevel: QRCode.CorrectLevel.M }); else q.textContent = 'QR 준비 안 됨';
+    el.onclick = function (e) {
+      var a = e.target.getAttribute('data-a'); if (!a) return;
+      if (a === 'copy') copyText(x.url);
+      if (a === 'qr') {
+        var c = q.querySelector('canvas'); if (!c) { toast('QR을 만들지 못했습니다.'); return; }
+        var big = document.createElement('div'); new QRCode(big, { text: x.url, width: 600, height: 600, correctLevel: QRCode.CorrectLevel.M });
+        var bc = big.querySelector('canvas'), ln = document.createElement('a'); ln.href = (bc || c).toDataURL('image/png'); ln.download = 'QR_' + x.name.replace(/\.[^.]+$/, '') + '.png'; ln.click();
+      }
+      if (a === 'del') {
+        if (!confirm('"' + x.name + '" 파일을 나스에서 지울까요? 이 링크로는 더 이상 받을 수 없습니다.')) return;
+        api('shares?rel=' + encodeURIComponent(x.rel), { method: 'DELETE' }).then(function () { el.remove(); toast('지웠습니다.'); }).catch(function (er) { toast(er.message); });
+      }
+    };
+    return el;
+  }
+  function viewShare() {
+    main('<h1>파일 공유</h1><p class="lead">파일을 올리면 누구나 받을 수 있는 링크와 QR 코드를 만들어 줍니다. 문자, 카톡, 인쇄물에 넣을 때 쓰세요. 파일은 나스의 첨부파일/share 폴더에 저장됩니다.</p>' +
+      (API.mode === 'live' ? '' : '<div class="adm-note" style="margin-bottom:16px">미리보기 모드에서는 파일이 올라가지 않습니다. 로그인 연결 뒤 사용할 수 있습니다.</div>') +
+      '<label class="adm-drop" id="sh-drop"><input type="file" id="sh-file" multiple hidden><b>공유할 파일을 여기로 끌어다 놓으세요</b><span>여러 개를 한 번에 놓을 수 있습니다 · 눌러서 고르기 · 한 파일 95MB까지</span></label>' +
+      '<div id="sh-new" class="adm-share-list"></div><div class="adm-card" style="margin-top:20px"><h2>지금까지 공유한 파일</h2><div id="sh-old" class="adm-share-list"><p class="adm-empty">' + (API.mode === 'live' ? '불러오는 중…' : '연결 뒤에 보입니다.') + '</p></div></div>');
+    function up(list) {
+      if (API.mode !== 'live') { toast('로그인 연결 뒤에 올릴 수 있습니다.'); return; }
+      Array.prototype.forEach.call(list, function (f) {
+        if (!f.size) return;
+        var row = document.createElement('p'); row.className = 'adm-empty'; row.textContent = f.name + ' 올리는 중…'; $('#sh-new').prepend(row);
+        var fd = new FormData(); fd.append('file', f, f.name); fd.append('kind', 'share');
+        api('upload', { method: 'POST', body: fd }).then(function (r) {
+          var x = { name: f.name, url: r.url, rel: r.rel, bytes: f.size, by: USER.name, at: new Date().toISOString() };
+          row.replaceWith(shareCard(x, true));
+          return api('shares', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(x) });
+        }).catch(function (e) { row.textContent = f.name + ': ' + e.message; });
+      });
+    }
+    $('#sh-file').onchange = function () { up(this.files); this.value = ''; };
+    var dz = $('#sh-drop');
+    ['dragenter', 'dragover'].forEach(function (t) { dz.addEventListener(t, function (e) { e.preventDefault(); dz.classList.add('on'); }); });
+    ['dragleave', 'drop'].forEach(function (t) { dz.addEventListener(t, function (e) { e.preventDefault(); dz.classList.remove('on'); }); });
+    dz.addEventListener('drop', function (e) { up(e.dataTransfer.files); });
+    if (API.mode === 'live') api('shares').then(function (d) {
+      var box = $('#sh-old'); box.innerHTML = '';
+      (d.shares || []).forEach(function (x) { box.appendChild(shareCard(x, true)); });
+      if (!(d.shares || []).length) box.innerHTML = '<p class="adm-empty">아직 공유한 파일이 없습니다.</p>';
+    }).catch(function (e) { $('#sh-old').innerHTML = '<p class="adm-empty">' + esc(e.message) + '</p>'; });
   }
 
   /* ---------- 기본 정보 ---------- */

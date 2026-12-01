@@ -96,3 +96,12 @@ body.adm{background:var(--bg-2);min-height:100vh}
 #w-thumb-clear{margin-top:8px}
 @media (max-width:860px){.adm-thumb-box{grid-template-columns:1fr}}
 .adm-mode.live{background:color-mix(in srgb,var(--main) 18%,var(--bg));color:var(--main-ink)}
+.adm-share-list{display:grid;gap:10px;margin-top:14px}
+.adm-share{display:grid;grid-template-columns:140px minmax(0,1fr);gap:14px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:12px}
+.adm-share-q{width:140px;height:140px;display:grid;place-items:center;background:#fff;border-radius:8px;padding:4px}
+.adm-share-q img,.adm-share-q canvas{max-width:132px;height:auto}
+.adm-share-b{display:flex;flex-direction:column;gap:6px;min-width:0}
+.adm-share-b b{overflow-wrap:anywhere}
+.adm-share-b small{color:var(--ink-3);font-size:13px}
+.adm-share-b .adm-in{flex:1;min-width:200px;font-size:13px}
+@media (max-width:860px){.adm-share{grid-template-columns:1fr}.adm-share-q{margin:0 auto}}
