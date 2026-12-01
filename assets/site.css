@@ -433,7 +433,8 @@ button.btn{font-family:inherit;cursor:pointer}
 .callbar .btn{padding:0 10px}
 
 /* 기관 표창 (월계관) */
-.aw-certs{margin-top:22px}
+.aw-certs{margin-top:6px}
+.aw-sub{font-size:17px;margin:30px 0 12px}
 .aw-certs h3{font-size:17px;margin:0 0 12px}
 .aw-certs ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px}
 @media (max-width:560px){.aw-certs li{padding:16px 10px 14px}.aw-emblem{width:92px}.aw-emblem span{font-size:19px}}
@@ -490,9 +491,18 @@ button.btn{font-family:inherit;cursor:pointer}
   .cs-bot .cs-list{top:calc(clamp(104px,11.6vw,128px)/2 + 12px)}
 }
 
-/* 전문인력: 캐리커처를 줄이고 한 줄에 3명 */
+/* 사람들: 정사각 캐리커처 옆에 이름·학력·태그, 경력은 사진 아래 전체 폭, 한 줄에 3명 */
 .people{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.person{padding:18px;gap:14px}
-.person .ava{width:112px}
+.person{display:grid;grid-template-columns:96px minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:16px;row-gap:0;align-items:start;padding:18px}
+.person .ava{grid-column:1;grid-row:1;width:96px;height:auto;aspect-ratio:1/1}
+.person .p-body{display:contents}
+.person .p-head{grid-column:2;grid-row:1;min-width:0}
+.person .p-head>h3{margin:2px 0 4px}
+.person .p-head>.p-meta{margin:0 0 8px}
+.person .p-head>.p-tags{margin:0}
+.person .p-body>ul{grid-column:1/-1;grid-row:2;margin:16px 0 0}
 @media (max-width:959px){.people{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:600px){.people{grid-template-columns:1fr}.person{flex-direction:row}.person .ava{width:84px}}
+@media (max-width:600px){.people{grid-template-columns:1fr}.person{grid-template-columns:84px minmax(0,1fr)}.person .ava{width:84px}}
+
+/* 숫자 박스: 가운데 정렬 */
+.fact,.fact:first-child{text-align:center;padding-left:14px;padding-right:14px}
