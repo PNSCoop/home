@@ -615,3 +615,5 @@ button.btn{font-family:inherit;cursor:pointer}
 .bd-thumbs .bd-row{grid-template-columns:96px auto 1fr auto}
 .bd-thumb.sm{width:96px;aspect-ratio:4/3;border-radius:8px;background-size:24px}
 @media (max-width:760px){.bd-thumbs .bd-row{grid-template-columns:72px 1fr auto}.bd-thumbs .bd-row .bd-thumb{grid-row:span 2;width:72px}.bd-thumbs .bd-row .tag{grid-column:2/-1}}
+.footer .adm-link{margin-left:10px;font-size:12px;color:var(--ink-3);text-decoration:none;opacity:.8}
+.footer .adm-link:hover{opacity:1;text-decoration:underline}

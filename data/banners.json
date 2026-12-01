@@ -1,0 +1,22 @@
+[
+ {
+  "tag": "매월 첫째 목요일",
+  "title": "가치가SE+ 사회가치 월례 세미나",
+  "sub": "사회연대경제 현장의 고민을 함께 나누는 공개 세미나에 초대합니다.",
+  "link": "#news",
+  "theme": "main",
+  "start": "",
+  "end": "",
+  "basic": true
+ },
+ {
+  "tag": "ESG센터",
+  "title": "기업 ESG·사회공헌(CSR) 연계 상담",
+  "sub": "지역 사회연대경제 기업과 함께하는 ESG 프로그램을 설계해 드립니다.",
+  "link": "partner/",
+  "theme": "sub",
+  "start": "",
+  "end": "",
+  "basic": true
+ }
+]

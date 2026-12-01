@@ -95,3 +95,4 @@ body.adm{background:var(--bg-2);min-height:100vh}
 .adm-thumb-prev small{font-size:12px;color:var(--ink-3)}
 #w-thumb-clear{margin-top:8px}
 @media (max-width:860px){.adm-thumb-box{grid-template-columns:1fr}}
+.adm-mode.live{background:color-mix(in srgb,var(--main) 18%,var(--bg));color:var(--main-ink)}

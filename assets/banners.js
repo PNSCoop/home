@@ -12,6 +12,8 @@ window.BANNERS = [
 ];
 
 (function () {
+  var me = document.currentScript, base = me && me.src ? me.src.replace(/assets\/banners\.js.*$/, '') : '';
+  function render() {
   var box = document.getElementById("banner");
   if (!box) return;
   var today = new Date().toISOString().slice(0, 10);
@@ -69,4 +71,10 @@ window.BANNERS = [
     start();
   });
   go(0); setPlay(playing);
+}
+  /* 관리자 화면에서 고친 배너(data/banners.json)를 먼저 읽고, 못 읽으면 위 목록을 씁니다 */
+  fetch(base + 'data/banners.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (d) { if (Array.isArray(d)) window.BANNERS = d; }).catch(function () {})
+    .then(function () { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', render); else render(); });
 })();
+

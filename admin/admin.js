@@ -5,6 +5,7 @@
   'use strict';
   var ROOT = '../';
   var MEDIA = 'https://pnscoop.github.io/home-media/';
+  /* API.mode: 'preview'(github.io에서 열었을 때) | 'live'(Cloudflare에서 로그인했을 때) */
   var TODAY = new Date().toISOString().slice(0, 10);
   var BOARDS = {
     notice: { name: '공지사항', cats: ['공지', '모집'] },
@@ -14,7 +15,7 @@
     press:  { name: '보도자료·뉴스레터', cats: ['보도자료', '언론보도', '뉴스레터'] }
   };
   var VCATS = { cert: '인증·지정 교육', startup: '창업 교육·안내', teams: '창업팀 소개', biz: '사업 안내', story: '현장 이야기', esg: 'ESG', esgc: 'ESG센터' };
-  var USER = { email: '', name: '관리자', role: 'super' }; /* 4단계에서 로그인한 직원 정보로 바뀝니다 */
+  var USER = { email: '', name: '관리자', role: 'super' }; /* 연결되면 로그인한 직원 정보로 바뀝니다 */
 
   /* ---------- 공통 ---------- */
   function $(s, el) { return (el || document).querySelector(s); }
@@ -42,10 +43,48 @@
       var n = $('#adm-pending-n'); n.textContent = API.pending.length; n.classList.toggle('on', API.pending.length > 0);
     },
     commit: function (message) {
-      if (API.mode === 'preview') { toast('저장 대기에 담았습니다. GitHub 저장은 4단계에서 연결됩니다.'); return Promise.resolve(false); }
-      return Promise.resolve(true);
+      if (API.mode === 'preview') { toast('저장 대기에 담았습니다. (미리보기 모드라 홈페이지에는 반영되지 않습니다)'); return Promise.resolve(false); }
+      if (API.busy) return API.busy;
+      toast('저장하는 중…');
+      API.busy = flush(message).then(function (r) {
+        API.busy = null; API.pending = API.pending.filter(function (x) { return r.sent.indexOf(x) < 0; }); cache = {};
+        var n = $('#adm-pending-n'); n.textContent = API.pending.length; n.classList.toggle('on', API.pending.length > 0);
+        toast('저장했습니다. 1~2분 뒤 홈페이지에 반영됩니다.'); return true;
+      }).catch(function (e) { API.busy = null; toast('저장하지 못했습니다: ' + e.message + ' (저장 대기에 남아 있습니다)'); return false; });
+      return API.busy;
     }
   };
+
+  function api(path, opt) {
+    return fetch('../api/' + path, Object.assign({ credentials: 'same-origin' }, opt || {})).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok) throw new Error(d.error || ('오류 ' + r.status)); return d; });
+    });
+  }
+  function b64(blob) { return new Promise(function (res, rej) { var fr = new FileReader(); fr.onload = function () { res(String(fr.result).split(',')[1]); }; fr.onerror = rej; fr.readAsDataURL(blob); }); }
+  function flush(message) {
+    var P = API.pending.slice();
+    /* 1) 첨부파일을 먼저 저장소(원드라이브/나스)에 올리고 주소를 글에 넣음 */
+    var ups = P.filter(function (x) { return x.kind === 'blob' && /^files\//.test(x.path); });
+    return ups.reduce(function (pr, x) {
+      return pr.then(function () {
+        var fd = new FormData(); fd.append('file', x.data, x.data.name || x.path.split('/').pop()); fd.append('folder', x.path.split('/')[1]);
+        return api('upload', { method: 'POST', body: fd }).then(function (r) {
+          P.forEach(function (y) { if (y.kind === 'json' && y.data && y.data.files) y.data.files.forEach(function (f) { if (f.pendingUpload === x.path) { f.url = r.url; delete f.pendingUpload; } }); });
+        });
+      });
+    }, Promise.resolve()).then(function () {
+      /* 2) 나머지를 한 번에 GitHub에 저장 */
+      return Promise.all(P.filter(function (x) { return !/^files\//.test(x.path); }).map(function (x) {
+        var target = 'home', path = x.path;
+        if (/^home-media:/.test(path)) { target = 'media'; path = path.replace(/^home-media:/, ''); }
+        else if (/^private:/.test(path)) { target = 'private'; path = path.replace(/^private:/, ''); }
+        else if (/^review:/.test(path)) { target = 'private'; path = 'reviews/' + path.replace(/^review:/, '') + '.json'; }
+        if (x.kind === 'delete') return { target: target, path: path, delete: true };
+        if (x.kind === 'blob') return b64(x.data).then(function (c) { return { target: target, path: path, base64: c }; });
+        return { target: target, path: path, text: JSON.stringify(x.data, null, path.indexOf('data/posts/') === 0 ? 0 : 1) };
+      }));
+    }).then(function (files) { return api('commit', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ message: message, files: files }) }); }).then(function (r) { r.sent = P; return r; });
+  }
 
   /* ---------- 데이터 ---------- */
   var cache = {};
@@ -208,7 +247,7 @@
       board(b).then(function (d) {
         d.posts = d.posts.filter(function (x) { return x.id !== id; });
         API.queue('data/posts/' + b + '/' + id + '.json', 'delete', null, '글 삭제: ' + id);
-        queueIndex(b, d); API.commit('글 삭제'); location.hash = '#board/' + b;
+        queueIndex(b, d).then(function () { API.commit('글 삭제'); }); location.hash = '#board/' + b;
       });
     };
     $('#w-form').onsubmit = function (e) {
@@ -232,7 +271,7 @@
       var Ps = [board(nb)]; if (!isNew && nb !== b) Ps.push(board(b));
       Promise.all(Ps).then(function (ds) {
         var d = ds[0];
-        if (!isNew && nb !== b) { ds[1].posts = ds[1].posts.filter(function (x) { return x.id !== nid; }); API.queue('data/posts/' + b + '/' + nid + '.json', 'delete', null, '옮기기 전 위치 삭제'); queueIndex(b, ds[1]); }
+        if (!isNew && nb !== b) { ds[1].posts = ds[1].posts.filter(function (x) { return x.id !== nid; }); API.queue('data/posts/' + b + '/' + nid + '.json', 'delete', null, '옮기기 전 위치 삭제'); }
         var row = { id: nid, t: p.title, d: p.date, c: p.cat };
         if (p.files.length) row.f = p.files.length;
         if (p.recruit) row.r = typeof p.recruit === 'string' ? p.recruit : { s: p.recruit.s, e: p.recruit.e };
@@ -244,8 +283,8 @@
         d.posts.sort(function (a, c) { return (c.d + c.id).localeCompare(a.d + a.id); });
         if (!isNew) { var old = cache.__old && cache.__old[nid]; }
         API.queue('data/posts/' + nb + '/' + nid + '.json', 'json', p, (isNew ? '새 글: ' : '고침: ') + p.title);
-        queueIndex(nb, d);
-        API.commit((isNew ? '새 글' : '글 수정') + ': ' + p.title);
+        var q2 = (!isNew && nb !== b) ? queueIndex(b, ds[1]) : Promise.resolve();
+        q2.then(function () { return queueIndex(nb, d); }).then(function () { API.commit((isNew ? '새 글' : '글 수정') + ': ' + p.title); });
         location.hash = '#board/' + nb;
       });
     };
@@ -254,7 +293,7 @@
     d.updated = TODAY;
     API.queue('data/' + b + '.json', 'json', d, BOARDS[b].name + ' 목록');
     /* 메인 최근 소식 */
-    Promise.all(Object.keys(BOARDS).map(board)).then(function (L) {
+    return Promise.all(Object.keys(BOARDS).map(board)).then(function (L) {
       var latest = {};
       Object.keys(BOARDS).forEach(function (k, i) {
         latest[k] = L[i].posts.filter(function (p) { return !p.at || p.at <= TODAY; }).slice(0, k === 'blog' ? 2 : 4);
@@ -364,7 +403,10 @@
     $('#v-cat').onchange = draw;
     $('#v-list').onchange = function (e) { var i = e.target.getAttribute('data-c'); if (i != null) { V[+i].c = e.target.value; save(); } };
     $('#v-list').onclick = function (e) { var i = e.target.getAttribute('data-h'); if (i != null) { V[+i].hide = !V[+i].hide; save(); draw(); } };
-    $('#v-now').onclick = function () { toast(API.mode === 'preview' ? '자동 확인은 4단계에서 연결됩니다.' : '확인을 시작했습니다. 1~3분 뒤 새로고침하세요.'); };
+    $('#v-now').onclick = function () {
+      if (API.mode === 'preview') { toast('미리보기 모드에서는 실행되지 않습니다.'); return; }
+      api('youtube', { method: 'POST' }).then(function () { toast('확인을 시작했습니다. 2~3분 뒤 새로고침하세요.'); }).catch(function (e) { toast('실행하지 못했습니다: ' + e.message); });
+    };
     draw();
   }
 
@@ -403,7 +445,9 @@
   /* ---------- 직원·권한 ---------- */
   function viewStaff() {
     if (USER.role !== 'super') { main('<h1>직원·권한</h1><p class="adm-empty">슈퍼관리자만 볼 수 있습니다.</p>'); return; }
-    var L = []; /* 4단계에서 비공개 저장소의 명단을 불러옵니다 */
+    var L = [];
+    if (API.mode === 'live' && !viewStaff.loaded) { viewStaff.loaded = true; api('staff').then(function (d) { L = d.staff || []; viewStaff.L = L; draw(); }).catch(function (e) { toast(e.message); }); }
+    if (viewStaff.L) L = viewStaff.L;
     var R = { super: '슈퍼관리자', approver: '글쓰기 + 챗봇 승인', writer: '글쓰기' };
     function draw() {
       main('<h1>직원·권한</h1><p class="lead">관리자 화면에 들어올 수 있는 직원입니다. 이 명단은 공개 저장소가 아니라 비공개 저장소에 둡니다. 휴대폰 번호는 받지 않습니다.</p>' +
@@ -421,8 +465,9 @@
   function viewPending() {
     var P = API.pending;
     main('<h1>저장 대기</h1><p class="lead">아직 GitHub에 저장되지 않은 변경입니다. 지금은 미리보기 모드라 여기에 쌓이고, 4단계에서 [저장] 한 번으로 홈페이지에 반영됩니다.</p>' +
-      (P.length ? '<div class="adm-bar"><button class="adm-btn" type="button" id="p-export">변경 내용 내려받기(JSON)</button><button class="adm-btn del" type="button" id="p-clear">모두 버리기</button></div><div class="adm-scroll"><table class="adm-table"><thead><tr><th>내용</th><th>파일</th><th>시각</th></tr></thead><tbody>' + P.map(function (x) { return '<tr><td class="t">' + esc(x.label) + (x.kind === 'delete' ? ' <span class="adm-chip off">삭제</span>' : '') + '</td><td class="n"><small>' + esc(x.path) + '</small></td><td class="n">' + esc(x.at) + '</td></tr>'; }).join('') + '</tbody></table></div>' : '<p class="adm-empty">저장 대기 중인 변경이 없습니다.</p>'));
+      (P.length ? '<div class="adm-bar">' + (API.mode === 'live' ? '<button class="adm-btn pri" type="button" id="p-save">지금 저장</button>' : '') + '<button class="adm-btn" type="button" id="p-export">변경 내용 내려받기(JSON)</button><button class="adm-btn del" type="button" id="p-clear">모두 버리기</button></div><div class="adm-scroll"><table class="adm-table"><thead><tr><th>내용</th><th>파일</th><th>시각</th></tr></thead><tbody>' + P.map(function (x) { return '<tr><td class="t">' + esc(x.label) + (x.kind === 'delete' ? ' <span class="adm-chip off">삭제</span>' : '') + '</td><td class="n"><small>' + esc(x.path) + '</small></td><td class="n">' + esc(x.at) + '</td></tr>'; }).join('') + '</tbody></table></div>' : '<p class="adm-empty">저장 대기 중인 변경이 없습니다.</p>'));
     if (!P.length) return;
+    if ($('#p-save')) $('#p-save').onclick = function () { API.commit('저장 대기 일괄 저장').then(viewPending); };
     $('#p-clear').onclick = function () { if (confirm('저장하지 않은 변경을 모두 버릴까요?')) { API.pending = []; cache = {}; $('#adm-pending-n').textContent = '0'; $('#adm-pending-n').classList.remove('on'); viewPending(); } };
     $('#p-export').onclick = function () {
       var out = P.filter(function (x) { return x.kind !== 'blob'; }).map(function (x) { return { path: x.path, kind: x.kind, data: x.data }; });
@@ -431,12 +476,20 @@
   }
 
   /* ---------- 시작 ---------- */
-  $('#adm-user').textContent = USER.email ? USER.name + ' (' + USER.email + ')' : '로그인 연결 전';
-  $('#adm-mode').textContent = API.mode === 'preview' ? '미리보기 모드 · 저장 연결 전' : '';
-  $('#adm-logout').onclick = function () { if (API.mode === 'preview') toast('로그아웃은 로그인 연결(4단계) 뒤에 작동합니다.'); else location.href = '/cdn-cgi/access/logout'; };
+  $('#adm-logout').onclick = function () { if (API.mode === 'preview') toast('미리보기 모드에서는 로그아웃할 것이 없습니다.'); else location.href = '/cdn-cgi/access/logout'; };
   $('#adm-menu-btn').onclick = function () { $('#adm-nav').classList.toggle('open'); };
   window.addEventListener('beforeunload', function (e) { if (API.pending.length) { e.preventDefault(); e.returnValue = ''; } });
   ['dragover', 'drop'].forEach(function (t) { window.addEventListener(t, function (e) { if (!e.target.closest || !e.target.closest('.adm-drop, #adm-editor')) e.preventDefault(); }); });
   window.addEventListener('hashchange', route);
-  route();
+  Promise.all([
+    api('me').then(function (d) { API.mode = 'live'; USER = d.user; if (d.media) MEDIA = d.media; }).catch(function (e) { if (/명단에 없는/.test(e.message)) toast(e.message); }),
+    getJSON(ROOT + 'data/banners.json').then(function (d) { window.BANNERS = d; }).catch(function () {}),
+    getJSON(ROOT + 'data/videos.json').then(function (d) { window.PNS_VIDEOS = d; }).catch(function () {})
+  ]).then(function () {
+    $('#adm-user').textContent = API.mode === 'live' ? USER.name + ' (' + USER.email + ')' : '로그인 전';
+    $('#adm-mode').textContent = API.mode === 'live' ? (USER.role === 'super' ? '슈퍼관리자' : USER.role === 'approver' ? '글쓰기·승인' : '글쓰기') : '미리보기 모드 · 저장 안 됨';
+    $('#adm-mode').classList.toggle('live', API.mode === 'live');
+    $$('#adm-nav a[data-r="staff"]').forEach(function (a) { a.hidden = API.mode === 'live' && USER.role !== 'super'; });
+    route();
+  });
 })();
