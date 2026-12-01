@@ -61,8 +61,8 @@
         box.className='bd-cards';
         box.innerHTML = rows.map(function(p){ return '<a class="bd-card" href="view.html?b='+b+'&id='+encodeURIComponent(p.id)+'"><span class="bd-thumb">'+(p.th?'<img src="'+esc(media(p.th))+'" alt="" loading="lazy" onerror="this.remove()">':'')+'</span><span class="tag">'+esc(p.c)+'</span><b>'+esc(p.t)+'</b><time>'+dateText(p)+'</time></a>'; }).join('');
       } else {
-        box.className='bd-list';
-        box.innerHTML = rows.map(function(p){ return '<a class="bd-row" href="view.html?b='+b+'&id='+encodeURIComponent(p.id)+'"><span class="tag">'+esc(p.c)+'</span><span class="bd-t">'+(p.pin?'<span class="st st-pin">고정</span>':'')+badge(p.r)+esc(p.t)+(p.f?' <i class="bd-clip" title="첨부 '+p.f+'개" aria-label="첨부 있음"></i>':'')+'</span><time>'+dateText(p)+'</time></a>'; }).join('');
+        box.className = b==='data' ? 'bd-list bd-thumbs' : 'bd-list';
+        box.innerHTML = rows.map(function(p){ return '<a class="bd-row" href="view.html?b='+b+'&id='+encodeURIComponent(p.id)+'">'+(b==='data'?'<span class="bd-thumb sm">'+(p.th?'<img src="'+esc(media(p.th))+'" alt="" loading="lazy" onerror="this.remove()">':'')+'</span>':'')+'<span class="tag">'+esc(p.c)+'</span><span class="bd-t">'+(p.pin?'<span class="st st-pin">고정</span>':'')+badge(p.r)+esc(p.t)+(p.f?' <i class="bd-clip" title="첨부 '+p.f+'개" aria-label="첨부 있음"></i>':'')+'</span><time>'+dateText(p)+'</time></a>'; }).join('');
       }
       var pg=''; var s=Math.max(1,page-4), e=Math.min(pages,s+9);
       if(pages>1){

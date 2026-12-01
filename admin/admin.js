@@ -134,20 +134,54 @@
       '<div class="adm-row"><label>모집 기간</label><div><div class="adm-inline"><label class="adm-inline"><input type="checkbox" id="w-rec"> 모집 글입니다</label><input class="adm-in" id="w-rs" type="date" aria-label="모집 시작일"> ~ <input class="adm-in" id="w-re" type="date" aria-label="모집 마감일"></div><div class="hint">마감일이 지나면 \'마감\'으로, 마감 3일 전부터 \'마감 임박\'으로 자동으로 바뀝니다.</div></div></div>' +
       '<div class="adm-row" id="w-link-row" hidden><label for="w-link">기사 원문 주소</label><div><input class="adm-in" id="w-link" type="url" style="width:100%" placeholder="https://"></div></div>' +
       '<div class="adm-row"><label>본문</label><div><div id="adm-editor"></div><div class="hint">사진은 끌어다 놓거나 붙여 넣으면 들어갑니다. 가로 1600px로 줄이고 위치정보는 지워서 올립니다.</div></div></div>' +
-      '<div class="adm-row"><label>첨부파일</label><div><ul class="adm-files" id="w-files"></ul><input type="file" id="w-file" multiple><div class="hint">첨부는 원드라이브에 올라가고 글에는 내려받기 링크가 붙습니다(4단계에서 연결).</div></div></div>' +
+      '<div class="adm-row" id="w-thumb-row" hidden><label>썸네일</label><div><div class="adm-thumb-box"><span class="adm-thumb-prev" id="w-thumb-prev"></span><div><label class="adm-drop sm" id="w-thumb-drop"><input type="file" id="w-thumb-file" accept="image/*" hidden><b>썸네일 사진을 끌어다 놓으세요</b><span>안 넣으면 본문 첫 사진을 자동으로 씁니다</span></label><button class="adm-btn sm" type="button" id="w-thumb-clear" hidden>자동으로 되돌리기</button></div></div></div></div>' +
+      '<div class="adm-row"><label>첨부파일</label><div><ul class="adm-files" id="w-files"></ul><label class="adm-drop" id="w-drop"><input type="file" id="w-file" multiple hidden><b>파일을 여기로 끌어다 놓으세요</b><span>여러 개를 한 번에 놓을 수 있습니다 · 또는 눌러서 고르기</span></label><div class="hint">첨부는 원드라이브에 올라가고 글에는 내려받기 링크가 붙습니다(4단계에서 연결).</div></div></div>' +
       '<div class="adm-inline" style="justify-content:flex-end"><a class="adm-btn" href="#board/' + b + '">취소</a>' + (isNew ? '' : '<button class="adm-btn del" type="button" id="w-del">삭제</button>') + '<button class="adm-btn" type="button" id="w-preview">미리보기</button><button class="adm-btn pri" type="submit">' + (isNew ? '게시' : '저장') + '</button></div>' +
       '</form>');
     var files = [];
     function fillCats(k, cur) { $('#w-cat').innerHTML = BOARDS[k].cats.map(function (c) { return '<option' + (c === cur ? ' selected' : '') + '>' + c + '</option>'; }).join('') + (cur && BOARDS[k].cats.indexOf(cur) < 0 ? '<option selected>' + esc(cur) + '</option>' : ''); }
     function linkRow() { $('#w-link-row').hidden = !($('#w-board').value === 'press' && $('#w-cat').value === '언론보도'); }
     function recState() { var on = $('#w-rec').checked; $('#w-rs').disabled = $('#w-re').disabled = !on; }
-    function drawFiles() { $('#w-files').innerHTML = files.map(function (f, i) { return '<li>📎 ' + esc(f.name) + (f.file ? ' <span class="adm-chip wait">새 파일</span>' : '') + ' <button class="adm-btn sm del" type="button" data-i="' + i + '">빼기</button></li>'; }).join(''); }
-    $('#w-board').onchange = function () { fillCats(this.value); linkRow(); };
+    function drawFiles() { $('#w-files').innerHTML = files.map(function (f, i) { return '<li>📎 ' + esc(f.name) + (f.bytes ? ' <small>' + (f.bytes > 1048576 ? (f.bytes / 1048576).toFixed(1) + 'MB' : Math.max(1, Math.round(f.bytes / 1024)) + 'KB') + '</small>' : '') + (f.file ? ' <span class="adm-chip wait">새 파일</span>' : '') + ' <button class="adm-btn sm del" type="button" data-i="' + i + '">빼기</button></li>'; }).join(''); }
+    $('#w-board').onchange = function () { fillCats(this.value); linkRow(); thumbRow(); };
     $('#w-cat').onchange = linkRow;
     $('#w-rec').onchange = recState;
     $('#w-files').onclick = function (e) { var i = e.target.getAttribute('data-i'); if (i != null) { files.splice(+i, 1); drawFiles(); } };
-    $('#w-file').onchange = function () { Array.prototype.forEach.call(this.files, function (f) { files.push({ name: f.name, bytes: f.size, file: f }); }); this.value = ''; drawFiles(); };
+    function addFiles(list) {
+      var added = 0;
+      Array.prototype.forEach.call(list, function (f) {
+        if (!f.size && !f.type) return; /* 폴더는 건너뜀 */
+        if (files.some(function (x) { return x.name === f.name && x.bytes === f.size; })) return;
+        files.push({ name: f.name, bytes: f.size, file: f }); added++;
+      });
+      if (added) toast('첨부 ' + added + '개를 넣었습니다.');
+      drawFiles();
+    }
+    $('#w-file').onchange = function () { addFiles(this.files); this.value = ''; };
+    var dz = $('#w-drop');
+    ['dragenter', 'dragover'].forEach(function (ev) { dz.addEventListener(ev, function (e) { e.preventDefault(); dz.classList.add('over'); }); });
+    ['dragleave', 'drop'].forEach(function (ev) { dz.addEventListener(ev, function (e) { e.preventDefault(); dz.classList.remove('over'); }); });
+    dz.addEventListener('drop', function (e) { if (e.dataTransfer && e.dataTransfer.files) addFiles(e.dataTransfer.files); });
 
+    var thumb = null; /* 직접 넣은 썸네일 경로 (media/...) */
+    function thumbRow() { var k = $('#w-board').value; $('#w-thumb-row').hidden = !(k === 'blog' || k === 'data'); }
+    function firstImg() { var m = bodyHTML(false).match(/src="(media\/[^"]+)"/); return m ? m[1] : null; }
+    function drawThumb() {
+      var src = thumb ? thumb.view : null, auto = !thumb;
+      if (auto) { var f = firstImg(); src = f ? MEDIA + f.replace(/^media\//, '') : null; Object.keys(blobs).forEach(function (u) { if (f && blobs[u].path === f) src = u; }); }
+      $('#w-thumb-prev').innerHTML = (src ? '<img src="' + esc(src) + '" alt="">' : '<em>사진 없음</em>') + '<small>' + (auto ? '자동(본문 첫 사진)' : '직접 넣은 썸네일') + '</small>';
+      $('#w-thumb-clear').hidden = auto;
+    }
+    function setThumb(file) {
+      if (!file || !/^image\//.test(file.type)) { toast('사진 파일만 넣을 수 있습니다.'); return; }
+      shrink(file, 800).then(function (r) { thumb = { path: blobs[r.url].path, view: r.url }; drawThumb(); toast('썸네일을 넣었습니다.'); });
+    }
+    $('#w-thumb-file').onchange = function () { setThumb(this.files[0]); this.value = ''; };
+    var tz = $('#w-thumb-drop');
+    ['dragenter', 'dragover'].forEach(function (t) { tz.addEventListener(t, function (e) { e.preventDefault(); tz.classList.add('on'); }); });
+    ['dragleave', 'drop'].forEach(function (t) { tz.addEventListener(t, function (e) { e.preventDefault(); tz.classList.remove('on'); }); });
+    tz.addEventListener('drop', function (e) { setThumb(e.dataTransfer.files[0]); });
+    $('#w-thumb-clear').onclick = function () { thumb = null; drawThumb(); };
     function start(p) {
       fillCats(b, p.cat); $('#w-title').value = p.title || ''; $('#w-date').value = p.date || TODAY;
       $('#w-pin').checked = !!p.pin; $('#w-link').value = p.link || '';
@@ -157,6 +191,10 @@
       recState(); linkRow();
       files = (p.files || []).slice(); drawFiles();
       makeEditor(p.body || '');
+      thumb = p.thumb ? { path: p.thumb, view: MEDIA + String(p.thumb).replace(/^media\//, '') } : null;
+      thumbRow(); drawThumb();
+      if (editor && editor.on) editor.on('change', function () { if (!thumb) drawThumb(); });
+      else if ($('#adm-fallback')) $('#adm-fallback').oninput = function () { if (!thumb) drawThumb(); };
       if (!isNew) $('#w-sub').textContent = (p.old ? '옛 홈페이지에서 옮긴 글입니다. ' : '') + '마지막 저장: ' + (p.updated || p.date);
     }
     if (isNew) start({}); else post(b, id).then(start).catch(function () { $('#w-sub').textContent = '글을 불러오지 못했습니다.'; });
@@ -182,6 +220,7 @@
       var nid = id || 'n' + stamp();
       var p = { id: nid, board: nb, cat: $('#w-cat').value, title: title, date: $('#w-date').value || TODAY, author: USER.name, updated: new Date().toISOString(), body: bodyHTML(false) };
       if ($('#w-pin').checked) p.pin = 1;
+      if (thumb) p.thumb = thumb.path;
       if ($('#w-rec').checked) p.recruit = $('#w-re').value ? { s: $('#w-rs').value || undefined, e: $('#w-re').value } : oldRec;
       if ($('#w-link').value && !$('#w-link-row').hidden) p.link = $('#w-link').value.trim();
       p.files = files.map(function (f) {
@@ -199,7 +238,8 @@
         if (p.recruit) row.r = typeof p.recruit === 'string' ? p.recruit : { s: p.recruit.s, e: p.recruit.e };
         if (p.pin) row.pin = 1;
         if (p.date > TODAY) row.at = p.date;
-        if (nb === 'blog' && imgs[0]) row.th = imgs[0].replace(/^media\//, '');
+        var th = thumb ? thumb.path : imgs[0];
+        if ((nb === 'blog' || nb === 'data') && th) row.th = th.replace(/^media\//, '');
         d.posts = d.posts.filter(function (x) { return x.id !== nid; }); d.posts.push(row);
         d.posts.sort(function (a, c) { return (c.d + c.id).localeCompare(a.d + a.id); });
         if (!isNew) { var old = cache.__old && cache.__old[nid]; }
@@ -245,8 +285,8 @@
     Object.keys(blobs).forEach(function (u) { h = h.split(u).join(forPreview ? u : blobs[u].path); });
     return h;
   }
-  function shrink(file) {
-    var max = 1600, n = Object.keys(blobs).length + 1, ym = TODAY.slice(0, 7).replace('-', '/');
+  function shrink(file, maxW) {
+    var max = maxW || 1600, n = Object.keys(blobs).length + 1, ym = TODAY.slice(0, 7).replace('-', '/');
     var mk = window.createImageBitmap ? createImageBitmap(file, { imageOrientation: 'from-image' }) : Promise.reject();
     return mk.then(function (bmp) {
       var w = bmp.width, h = bmp.height; if (w > max) { h = Math.round(h * max / w); w = max; }
@@ -396,6 +436,7 @@
   $('#adm-logout').onclick = function () { if (API.mode === 'preview') toast('로그아웃은 로그인 연결(4단계) 뒤에 작동합니다.'); else location.href = '/cdn-cgi/access/logout'; };
   $('#adm-menu-btn').onclick = function () { $('#adm-nav').classList.toggle('open'); };
   window.addEventListener('beforeunload', function (e) { if (API.pending.length) { e.preventDefault(); e.returnValue = ''; } });
+  ['dragover', 'drop'].forEach(function (t) { window.addEventListener(t, function (e) { if (!e.target.closest || !e.target.closest('.adm-drop, #adm-editor')) e.preventDefault(); }); });
   window.addEventListener('hashchange', route);
   route();
 })();
