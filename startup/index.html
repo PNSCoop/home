@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#15181b" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/site.css?v=20261202">
 <script>try{var t=localStorage.getItem("pns-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="sub-startup">
@@ -133,14 +133,8 @@
 </div></section>
 
 <section class="section" id="news"><div class="wrap">
-  <div class="sec-head"><div><span class="eyebrow">소식</span><h2>공지와 교육</h2></div><a class="btn btn-line" href="https://www.pns.or.kr/default/mp2/mp2_sub1.php?sub=01">전체 보기</a></div>
-  <div class="board"><ul>
-    <li><a href="#"><span class="tag">교육</span>A to Z까지 배우는 크라우드펀딩 교육·상담</a></li>
-    <li><a href="#"><span class="tag">모집</span>2026년 포천시 사회연대경제 창업지원사업 ‘포천 씨앗기업’</a></li>
-    <li><a href="#"><span class="tag">모집</span>2026년 경기권역 사회적기업 창업지원사업 추가모집</a></li>
-    <li><a href="#"><span class="tag">공모</span>2026 미래 청년 일자리사업 제로웨이스트 &amp; 소셜벤처</a></li>
-    <li><a href="#"><span class="tag">공모</span>2026-2027 혁신적 기술 프로그램(CTS) 신규사업 공모</a></li>
-  </ul></div>
+  <div class="sec-head"><div><span class="eyebrow">소식</span><h2>공지와 교육</h2></div><a class="btn btn-line" href="../board/?b=news&amp;c=%EC%B0%BD%EC%97%85">전체 보기</a></div>
+  <div class="board feed"><ul data-feed="news" data-cat="창업" data-limit="5"></ul></div>
 </div></section>
 
 <section class="section" style="padding-top:0"><div class="wrap">
@@ -166,6 +160,7 @@
 <div class="callbar"><a class="btn btn-main" href="tel:031-894-5122">창업 상담 전화</a><button class="btn btn-line js-chat" type="button">AI 상담</button><a class="btn btn-line" href="#apply">신청 방법</a></div>
 <script>(function(){var r=document.documentElement,b=document.querySelectorAll(".theme-toggle"),q=matchMedia("(prefers-color-scheme: dark)");function cur(){return r.dataset.theme||(q.matches?"dark":"light")}function sync(){var d=cur()==="dark";b.forEach(function(x){x.setAttribute("aria-pressed",d?"true":"false")})}b.forEach(function(x){x.addEventListener("click",function(){var n=cur()==="dark"?"light":"dark";var sys=q.matches?"dark":"light";try{if(n===sys){localStorage.removeItem("pns-theme");delete r.dataset.theme}else{localStorage.setItem("pns-theme",n);r.dataset.theme=n}}catch(e){r.dataset.theme=n}sync()})});q.addEventListener&&q.addEventListener("change",sync);sync()})();</script>
 <script src="../assets/videos.js" defer></script>
+<script src="../assets/board.js" data-root="../"></script>
 <script src="../assets/chatbot-data.js"></script>
 <script src="../assets/chatbot.js"></script>
 </body>

@@ -111,6 +111,19 @@
     }).catch(function(){});
   }
 
+
+  /* ---------- 다른 페이지의 소식 묶음: <ul data-feed="news" data-cat="창업" data-limit="5"> ---------- */
+  function kind(t){ return /결과/.test(t)?'결과':/교육|설명회|세미나|특강/.test(t)?'교육':/공모/.test(t)?'공모':/모집|공고|신청|접수/.test(t)?'모집':'안내'; }
+  function renderFeeds(){
+    document.querySelectorAll('[data-feed]').forEach(function(ul){
+      var b = ul.getAttribute('data-feed'), cat = ul.getAttribute('data-cat'), n = +(ul.getAttribute('data-limit')||5);
+      getJSON(root+'data/'+b+'.json').then(function(d){
+        var L = d.posts.filter(function(p){ return !cat || p.c===cat; }).slice(0,n);
+        ul.innerHTML = L.map(function(p){ return '<li><a href="'+root+'board/view.html?b='+b+'&id='+encodeURIComponent(p.id)+'"><span class="tag">'+kind(p.t)+'</span><span class="bd-t">'+badge(p.r)+esc(p.t)+'</span><time>'+dateText(p)+'</time></a></li>'; }).join('');
+      }).catch(function(){});
+    });
+  }
+
   window.PNSBoard = { list:renderList, view:renderView, home:renderHome, BOARDS:BOARDS };
-  document.addEventListener('DOMContentLoaded', function(){ renderList(); renderView(); renderHome(); });
+  document.addEventListener('DOMContentLoaded', function(){ renderList(); renderView(); renderHome(); renderFeeds(); });
 })();

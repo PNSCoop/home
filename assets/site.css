@@ -591,3 +591,6 @@ button.btn{font-family:inherit;cursor:pointer}
   .blog-txt .muted{-webkit-line-clamp:1}
   #home-boards{gap:28px}
 }
+.board.feed li a{align-items:center}
+.board.feed .bd-t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.board.feed time{flex:none;font-size:14px;color:var(--ink-3)}
