@@ -2,21 +2,24 @@
    - 배너를 추가/수정하려면 아래 BANNERS 목록만 고치면 됩니다.
    - title: 큰 제목, sub: 설명, tag: 작은 머리말, link: 누르면 가는 주소
    - start/end: 노출 기간(YYYY-MM-DD). 기간이 지나면 자동으로 숨겨집니다. 비워두면 항상 노출.
+   - basic: true 를 넣으면 '일반 배너'입니다. 모집공고 같은 특별 배너가 하나라도 걸려 있으면
+     일반 배너는 숨겨지고, 특별 배너가 없을 때만 일반 배너가 나옵니다.
    - theme: "main"(주황) 또는 "sub"(남색)
    - img: 포스터 이미지를 쓰고 싶을 때만 주소를 넣으세요(가로 1200×400 권장). 비우면 글자 배너. */
 window.BANNERS = [
-  { tag: "모집 중", title: "2026 사회적기업 창업지원 추가모집", sub: "아이디어 단계부터 법인 설립·인증까지 1:1 멘토링과 사업비를 지원합니다.", link: "aim/", theme: "main", start: "", end: "" },
-  { tag: "매월 첫째 목요일", title: "가치가SE+ 사회가치 월례 세미나", sub: "사회연대경제 현장의 고민을 함께 나누는 공개 세미나에 초대합니다.", link: "#news", theme: "main", start: "", end: "" },
-  { tag: "ESG센터", title: "기업 ESG·사회공헌(CSR) 연계 상담", sub: "지역 사회연대경제 기업과 함께하는 ESG 프로그램을 설계해 드립니다.", link: "partner/", theme: "sub", start: "", end: "" }
+  { tag: "매월 첫째 목요일", title: "가치가SE+ 사회가치 월례 세미나", sub: "사회연대경제 현장의 고민을 함께 나누는 공개 세미나에 초대합니다.", link: "#news", theme: "main", start: "", end: "", basic: true },
+  { tag: "ESG센터", title: "기업 ESG·사회공헌(CSR) 연계 상담", sub: "지역 사회연대경제 기업과 함께하는 ESG 프로그램을 설계해 드립니다.", link: "partner/", theme: "sub", start: "", end: "", basic: true }
 ];
 
 (function () {
   var box = document.getElementById("banner");
   if (!box) return;
   var today = new Date().toISOString().slice(0, 10);
-  var list = (window.BANNERS || []).filter(function (b) {
+  var live = (window.BANNERS || []).filter(function (b) {
     return (!b.start || b.start <= today) && (!b.end || b.end >= today);
   });
+  var special = live.filter(function (b) { return !b.basic; });
+  var list = special.length ? special : live.filter(function (b) { return b.basic; });
   if (!list.length) { box.hidden = true; return; }
   function esc(s) { return String(s || "").replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   var track = document.createElement("div");

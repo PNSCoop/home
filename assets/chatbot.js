@@ -31,7 +31,7 @@
   panel.className = 'chat-panel'; panel.hidden = true;
   panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', 'AI 상담');
   panel.innerHTML =
-    '<div class="chat-head"><b>지침 상담 도우미<small>사회적기업 인증·SVI·창업지원 회계 기초 안내</small></b>' +
+    '<div class="chat-head"><b>지침 상담 도우미<small>사회적기업 인증·지정, 창업지원사업·성장패키지 회계 기초 안내</small></b>' +
     '<button class="chat-x" type="button" aria-label="닫기">×</button></div>' +
     '<div class="chat-log" aria-live="polite"></div>' +
     '<form class="chat-form"><input type="text" placeholder="궁금한 점을 입력하세요" aria-label="질문" maxlength="200" autocomplete="off"><button type="submit">질문</button></form>' +
@@ -71,7 +71,7 @@
   function answer(it) {
     var m = say(it.a, 'bot');
     if (it.src) m.appendChild(el('span', 'chat-src', '근거: ' + it.src));
-    m.appendChild(el('span', 'chat-note', NOTE)); scroll();
+    m.appendChild(el('span', 'chat-note', NOTE + ' 담당자 상담: ' + CONTACT)); scroll();
     var rel = (it.rel || []).map(function (id) { return byId[id]; }).filter(Boolean);
     chips(rel.map(function (r) { return { label: r.q, run: function () { ask(r.q, r); } }; }));
   }
@@ -86,7 +86,8 @@
       return menu();
     }
     answer(res[0].it);
-    var more = res.slice(1, 4).map(function (r) { return { label: r.it.q, run: function () { ask(r.it.q, r.it); } }; });
+    var shown = (res[0].it.rel || []).concat(res[0].it.id);
+    var more = res.slice(1).filter(function (r) { return shown.indexOf(r.it.id) < 0; }).slice(0, 3).map(function (r) { return { label: r.it.q, run: function () { ask(r.it.q, r.it); } }; });
     if (more.length) { log.appendChild(el('div', 'chat-src', '이런 질문도 있어요')); chips(more); }
   }
 
@@ -108,7 +109,7 @@
     panel.hidden = false;
     if (!started) {
       started = true;
-      say('안녕하세요, 사람과세상 지침 상담 도우미입니다.\n사회적기업 인증·지정, SVI, 창업지원사업·성장패키지 회계 지침에서 답을 찾아 드려요. 궁금한 점을 입력하시거나 분야를 골라 주세요.', 'bot');
+      say('안녕하세요, 사람과세상 지침 상담 도우미입니다.\n사회적기업 인증·지정, 창업지원사업·성장패키지 회계 지침에서 답을 찾아 드려요(SVI는 준비 중). 궁금한 점을 입력하시거나 분야를 골라 주세요.', 'bot');
       menu();
     }
     input.focus();

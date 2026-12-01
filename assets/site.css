@@ -431,3 +431,61 @@ a.card{color:inherit;text-decoration:none}
 button.btn{font-family:inherit;cursor:pointer}
 .header .btn.js-chat{margin-right:-20px}
 .callbar .btn{padding:0 10px}
+
+/* 기관 표창 (월계관) */
+.aw-certs{margin-top:22px}
+.aw-certs h3{font-size:17px;margin:0 0 12px}
+.aw-certs ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px}
+@media (max-width:560px){.aw-certs li{padding:16px 10px 14px}.aw-emblem{width:92px}.aw-emblem span{font-size:19px}}
+.aw-certs li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:20px 14px 18px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.aw-emblem{position:relative;width:112px;aspect-ratio:1;color:var(--main);margin-bottom:6px}
+.aw-emblem svg{position:absolute;inset:0;width:100%;height:100%}
+.aw-emblem span{position:absolute;inset:0;display:grid;place-items:center;font-size:22px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.aw-certs b{font-size:15px;line-height:1.35;word-break:keep-all}
+.aw-certs .aw-meta{font-size:13px;color:var(--ink-3);line-height:1.45;word-break:keep-all}
+
+/* 하위 메뉴 칩이 모바일에서 눌려 겹치지 않고 옆으로 넘기게 */
+.subnav a{flex-shrink:0}
+
+/* 하는 일: 순환(∞) 다이어그램 */
+.cycle{margin-top:8px}
+.cycle-cap{display:none;margin:0 0 14px;font-size:16px;line-height:1.5}
+.cycle-cap .cl{color:var(--sub-ink)}
+.cycle-cap .cr{color:var(--main-ink)}
+.cycle-cap span{display:block;font-size:14px;color:var(--ink-3)}
+@media (max-width:959px){.cycle-cap{display:block}}
+.cycle-stage{position:relative}
+.cycle-rope{display:none}
+.cycle-label{display:none}
+.cycle-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.cs{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:16px 18px}
+.cs-badge{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.cs-badge small{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;background:var(--sub);color:var(--on-sub)}
+.cs-r .cs-badge small{background:var(--main);color:var(--on-main)}
+.cs-badge b{font-size:17px;line-height:1.3}
+.cs-badge b br{display:none}
+.cs-list{margin:0;padding-left:18px;font-size:14px;line-height:1.55;color:var(--ink-2);word-break:keep-all}
+.cs-list li::marker{color:var(--ink-3)}
+@media (min-width:960px){
+  .cycle-stage{aspect-ratio:1100/540;margin:6px auto 0;max-width:1100px}
+  .cycle-rope{display:block;position:absolute;inset:0;width:100%;height:100%}
+  .cycle-rope path{fill:none;stroke-width:30;stroke-linecap:round}
+  .rope-l{stroke:color-mix(in srgb,var(--sub) 26%,transparent)}
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .rope-l{stroke:color-mix(in srgb,var(--sub) 45%,transparent)}}
+  :root[data-theme="dark"] .rope-l{stroke:color-mix(in srgb,var(--sub) 45%,transparent)}
+  .rope-r{stroke:color-mix(in srgb,var(--main) 30%,transparent)}
+  .cycle-label{display:block;position:absolute;top:50%;transform:translate(-50%,-50%);text-align:center;font-size:clamp(16px,1.7vw,20px);font-weight:800;line-height:1.35;word-break:keep-all}
+  .cycle-l{left:26.4%;color:var(--sub-ink)}
+  .cycle-r{left:73.6%;color:var(--main-ink)}
+  .cycle-steps{display:block;position:absolute;inset:0}
+  .cs{position:absolute;left:var(--x);top:var(--y);width:0;height:0;padding:0;border:0;background:none}
+  .cs-badge{position:absolute;left:0;top:0;transform:translate(-50%,-50%);width:clamp(104px,11.6vw,128px);aspect-ratio:1;border-radius:50%;margin:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;text-align:center;background:var(--sub);color:var(--on-sub);box-shadow:0 6px 18px rgba(0,0,0,.12)}
+  .cs-r .cs-badge{background:var(--main);color:var(--on-main)}
+  .cs-badge small{width:auto;height:auto;background:none;color:inherit;opacity:.8;font-size:12px}
+  .cs-r .cs-badge small{background:none;color:inherit}
+  .cs-badge b{font-size:clamp(13px,1.3vw,15px);line-height:1.3}
+  .cs-badge b br{display:inline}
+  .cs-list{position:absolute;left:0;transform:translateX(-50%);width:clamp(190px,20.5vw,228px);font-size:13px;line-height:1.5;padding-left:16px}
+  .cs-top .cs-list{bottom:calc(clamp(104px,11.6vw,128px)/2 + 12px)}
+  .cs-bot .cs-list{top:calc(clamp(104px,11.6vw,128px)/2 + 12px)}
+}
