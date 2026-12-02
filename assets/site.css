@@ -672,3 +672,18 @@ button.btn{font-family:inherit;cursor:pointer}
   .aim-mark .brand-name b{font-size:21px}
   .aim-mark .brand-name small{display:block;font-size:10px;margin-top:2px}
 }
+/* ===== 배너 색 8가지 (--bc 하나로 배경·무늬·머리말 색을 함께 정함) ===== */
+.banner-slide.t-main{--bc:#e2a017}.banner-slide.t-sub{--bc:#2b3a67}.banner-slide.t-green{--bc:#2f8f4e}.banner-slide.t-teal{--bc:#13867f}
+.banner-slide.t-sky{--bc:#2f7fd8}.banner-slide.t-purple{--bc:#7a52c7}.banner-slide.t-rose{--bc:#d4507a}.banner-slide.t-gray{--bc:#6b7280}
+.banner-slide[class*=" t-"]{background:color-mix(in srgb,var(--bc) 13%,var(--bg))}
+.banner-slide[class*=" t-"] small{color:color-mix(in srgb,var(--bc) 78%,var(--ink))}
+.banner-slide[class*=" t-"] .bn-pat{--pc:color-mix(in srgb,var(--bc) 42%,transparent)}
+.banner-slide.t-sub .bn-pat,.banner-slide.t-gray .bn-pat{--pc:color-mix(in srgb,var(--bc) 32%,transparent)}
+:root[data-theme="dark"] .banner-slide[class*=" t-"]{background:color-mix(in srgb,var(--bc) 22%,var(--bg))}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .banner-slide[class*=" t-"]{background:color-mix(in srgb,var(--bc) 22%,var(--bg))}}
+/* 무늬 5가지 추가 */
+.bn-pat-grid{background:linear-gradient(var(--pc) 1.5px,transparent 1.5px) 0 0/26px 26px,linear-gradient(90deg,var(--pc) 1.5px,transparent 1.5px) 0 0/26px 26px}
+.bn-pat-stripes{background:repeating-linear-gradient(135deg,var(--pc) 0 3px,transparent 3px 16px)}
+.bn-pat-plus{background:var(--pc);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26'%3E%3Cpath d='M13 7v12M7 13h12' stroke='%23000' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") 0 0/26px 26px,linear-gradient(90deg,transparent 0,#000 55%);-webkit-mask-composite:source-in;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26'%3E%3Cpath d='M13 7v12M7 13h12' stroke='%23000' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") 0 0/26px 26px,linear-gradient(90deg,transparent 0,#000 55%);mask-composite:intersect}
+.bn-pat-zigzag{background:linear-gradient(135deg,var(--pc) 25%,transparent 25%) -12px 0/24px 24px,linear-gradient(225deg,var(--pc) 25%,transparent 25%) -12px 0/24px 24px,linear-gradient(315deg,var(--pc) 25%,transparent 25%) 0 0/24px 24px,linear-gradient(45deg,var(--pc) 25%,transparent 25%) 0 0/24px 24px;opacity:.55}
+.bn-pat-bubbles{background:radial-gradient(circle at 90% 25%,var(--pc) 0 34px,transparent 35px),radial-gradient(circle at 72% 85%,var(--pc) 0 52px,transparent 53px),radial-gradient(circle at 58% 20%,var(--pc) 0 14px,transparent 15px),radial-gradient(circle at 98% 90%,var(--pc) 0 22px,transparent 23px),radial-gradient(circle at 44% 70%,var(--pc) 0 9px,transparent 10px);opacity:.8}

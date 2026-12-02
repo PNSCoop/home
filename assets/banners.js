@@ -4,7 +4,7 @@
    - start/end: 노출 기간(YYYY-MM-DD). 기간이 지나면 자동으로 숨겨집니다. 비워두면 항상 노출.
    - basic: true 를 넣으면 '일반 배너'입니다. 모집공고 같은 특별 배너가 하나라도 걸려 있으면
      일반 배너는 숨겨지고, 특별 배너가 없을 때만 일반 배너가 나옵니다.
-   - theme: "main"(주황) 또는 "sub"(남색)
+   - theme: 색 — main(주황) sub(남색) green(초록) teal(청록) sky(하늘) purple(보라) rose(분홍) gray(회색)
    - bg: 배경 사진 주소(예: assets/photos/seminar.jpg). 비우면 기본 사진을 차례로 씀, "none"이면 색만.
    - img: 포스터 이미지를 쓰고 싶을 때만 주소를 넣으세요(가로 1200×400 권장). 비우면 글자 배너. */
 window.BANNERS = [
@@ -24,16 +24,27 @@ window.BANNERS = [
     { id: 'consult', name: '상담·컨설팅', photo: 'assets/photos/consult.jpg' },
     { id: 'startteam', name: '창업팀', photo: 'assets/photos/startteam.jpg' },
     { id: 'esgteam', name: 'ESG', photo: 'assets/photos/esgteam.jpg' },
-    { id: 'g-dots', name: '무늬: 점', pattern: 'dots' },
-    { id: 'g-waves', name: '무늬: 물결', pattern: 'waves' },
-    { id: 'g-rings', name: '무늬: 원', pattern: 'rings' }
+    { id: 'g-dots', name: '점', pattern: 'dots' },
+    { id: 'g-waves', name: '물결', pattern: 'waves' },
+    { id: 'g-rings', name: '원', pattern: 'rings' },
+    { id: 'g-grid', name: '격자', pattern: 'grid' },
+    { id: 'g-stripes', name: '사선', pattern: 'stripes' },
+    { id: 'g-plus', name: '십자', pattern: 'plus' },
+    { id: 'g-zigzag', name: '지그재그', pattern: 'zigzag' },
+    { id: 'g-bubbles', name: '방울', pattern: 'bubbles' }
+  ];
+  /* 배너 색 8가지. theme 값으로 id를 넣습니다(예전 값 main·sub도 그대로 됩니다) */
+  var THEMES = [
+    { id: 'main', name: '주황' }, { id: 'sub', name: '남색' }, { id: 'green', name: '초록' }, { id: 'teal', name: '청록' },
+    { id: 'sky', name: '하늘' }, { id: 'purple', name: '보라' }, { id: 'rose', name: '분홍' }, { id: 'gray', name: '회색' }
   ];
   var DEFAULT_BG = ['seminar', 'community', 'lecture', 'mentor'];
   function esc(s) { return String(s || "").replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   /* 배너 한 장의 모양을 만듭니다(관리자 화면 미리보기에서도 씀). root: 사이트 맨 위 주소 */
   function slide(b, i, root) {
     var a = document.createElement("a"), bgKey = b.bg === 'none' ? '' : (b.bg || DEFAULT_BG[i % DEFAULT_BG.length]);
-    a.className = "banner-slide t-" + (b.theme === "sub" ? "sub" : "main");
+    var th = THEMES.some(function (t) { return t.id === b.theme; }) ? b.theme : 'main';
+    a.className = "banner-slide t-" + th;
     a.href = b.link || "#";
     if (b.img) { var im = /^(https?:)?\/\/|^blob:|^data:/.test(b.img) ? b.img : root + b.img; a.className += " is-img"; a.innerHTML = '<img src="' + esc(im) + '" alt="' + esc(b.title) + '">'; return a; }
     var p = PRESETS.filter(function (x) { return x.id === bgKey; })[0], layer = '';
@@ -45,7 +56,7 @@ window.BANNERS = [
     a.innerHTML = layer + '<div class="bn-txt"><small>' + esc(b.tag) + '</small><b>' + esc(b.title) + '</b><span>' + esc(b.sub) + '</span></div><span class="go">자세히 보기 →</span>';
     return a;
   }
-  window.PNSBanner = { presets: PRESETS, slide: slide };
+  window.PNSBanner = { presets: PRESETS, themes: THEMES, slide: slide };
   function render() {
   var box = document.getElementById("banner");
   if (!box) return;

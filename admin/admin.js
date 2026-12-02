@@ -393,8 +393,8 @@
         row('설명', '<input class="adm-in" name="sub" style="width:100%" value="' + esc(b.sub) + '"><div class="hint">기간과 신청 방법을 적으면 좋습니다.</div>') +
         row('링크', '<input class="adm-in" name="link" style="width:100%" value="' + esc(b.link) + '" placeholder="board/view.html?b=notice&id=… 또는 https://…">') +
         row('배너 모양', '<div class="adm-inline"><label class="adm-inline"><input type="radio" name="kind" value="text"' + (b.img ? '' : ' checked') + '> 글자 배너</label><label class="adm-inline"><input type="radio" name="kind" value="img"' + (b.img ? ' checked' : '') + '> 이미지 배너(포스터)</label></div>') +
-        '<div class="adm-row" id="bf-color"><label>색</label><div><select class="adm-sel" name="theme"><option value="main"' + (b.theme !== 'sub' ? ' selected' : '') + '>주황</option><option value="sub"' + (b.theme === 'sub' ? ' selected' : '') + '>남색</option></select></div></div>' +
-        '<div class="adm-row" id="bf-bg"><label>배경</label><div><div class="adm-bgs" id="bf-bgs"></div><div class="hint">\'색만\'을 고르면 사진 없이 색 배경입니다. 직접 올린 사진은 가로로 줄여 저장합니다.</div></div></div>' +
+        '<div class="adm-row" id="bf-color"><label>색</label><div><input type="hidden" name="theme" value="' + esc(b.theme || 'main') + '"><div class="adm-sw" id="bf-sw"></div></div></div>' +
+        '<div class="adm-row" id="bf-bg"><label>배경·무늬</label><div><div class="adm-bgs" id="bf-bgs"></div><div class="hint">\'색만\'을 고르면 사진 없이 색 배경입니다. 직접 올린 사진은 가로로 줄여 저장합니다.</div></div></div>' +
         '<div class="adm-row" id="bf-img" hidden><label>배너 이미지</label><div><label class="adm-drop sm" id="bf-img-drop"><input type="file" accept="image/*" hidden id="bf-img-file"><b>배너 이미지를 끌어다 놓으세요</b><span>가로 3 : 세로 1 비율(예: 1500×500)이 가장 잘 맞습니다. 글자는 크게.</span></label></div></div>' +
         '<div class="adm-row"><label>미리보기</label><div><div class="banner adm-bprev" id="bf-prev"></div></div></div>' +
         row('기간', '<div class="adm-inline"><input class="adm-in" type="date" name="start" value="' + esc(b.start) + '"> ~ <input class="adm-in" type="date" name="end" value="' + esc(b.end) + '"></div><div class="hint">마감일이 지나면 자동으로 내려갑니다. 비우면 계속 보입니다.</div>') +
@@ -408,13 +408,18 @@
         var cur = st.bg;
         var tiles = [{ id: 'none', name: '색만' }].concat(PB.presets).map(function (p) {
           var look = p.photo ? 'background-image:url(&quot;' + esc(ROOT + p.photo) + '&quot;)' : '';
-          return '<button type="button" class="adm-bgt' + (p.pattern ? ' pat bn-pat-' + p.pattern : '') + (p.id === 'none' ? ' none' : '') + '" data-bg="' + p.id + '"' + (cur === p.id ? ' aria-pressed="true"' : '') + '><span style="' + look + '"></span><em>' + esc(p.name) + '</em></button>';
+          var inner = p.pattern ? '<span class="banner-slide t-' + esc(f0.theme.value) + '"><i class="bn-pat bn-pat-' + p.pattern + '"></i></span>' : p.id === 'none' ? '<span class="banner-slide t-' + esc(f0.theme.value) + '"></span>' : '<span style="' + look + '"></span>';
+          return '<button type="button" class="adm-bgt' + (p.pattern ? ' pat' : '') + (p.id === 'none' ? ' none' : '') + '" data-bg="' + p.id + '"' + (cur === p.id ? ' aria-pressed="true"' : '') + '>' + inner + '<em>' + esc(p.name) + '</em></button>';
         });
         var custom = cur && cur !== 'none' && !PB.presets.some(function (p) { return p.id === cur; });
         tiles.push('<label class="adm-bgt up"' + (custom ? ' aria-pressed="true"' : '') + '><input type="file" accept="image/*" hidden id="bf-bg-file"><span' + (custom ? ' style="background-image:url(&quot;' + esc(st.bgView || toView(cur)) + '&quot;)"' : '') + '>' + (custom ? '' : '+') + '</span><em>사진 올리기</em></label>');
         $('#bf-bgs').innerHTML = tiles.join('');
         $$('#bf-bgs [data-bg]').forEach(function (t) { t.onclick = function () { st.bg = t.getAttribute('data-bg'); st.bgView = ''; drawBgs(); prev(); }; });
         $('#bf-bg-file').onchange = function () { var fl = this.files[0]; if (!fl) return; shrink(fl, 1600).then(function (r) { st.bg = MEDIA + blobs[r.url].path.replace(/^media\//, ''); st.bgView = r.url; drawBgs(); prev(); }); };
+      }
+      function drawSw() {
+        $('#bf-sw').innerHTML = (PB.themes || []).map(function (t) { return '<button type="button" class="adm-swb t-' + t.id + '" data-th="' + t.id + '"' + (f0.theme.value === t.id ? ' aria-pressed="true"' : '') + ' title="' + t.name + '"><i></i><em>' + t.name + '</em></button>'; }).join('');
+        $$('#bf-sw [data-th]').forEach(function (x) { x.onclick = function () { f0.theme.value = x.getAttribute('data-th'); drawSw(); drawBgs(); prev(); }; });
       }
       function kind() { return f0.querySelector('[name=kind]:checked').value; }
       function prev() {
@@ -433,7 +438,7 @@
       iz.addEventListener('drop', function (e) { setImg(e.dataTransfer.files[0]); });
       f0.addEventListener('input', prev); f0.addEventListener('change', prev);
       if (!b.bg && i != null) st.bg = ''; if (i == null) st.bg = 'seminar';
-      drawBgs(); prev();
+      drawSw(); drawBgs(); prev();
       if ($('#bf-del')) $('#bf-del').onclick = function () { if (confirm('이 배너를 삭제할까요?')) { L.splice(i, 1); saveB(); } };
       $('#bf').onsubmit = function (e) {
         e.preventDefault(); var f = e.target;
