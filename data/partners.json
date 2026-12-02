@@ -16,17 +16,17 @@
  },
  {
   "n": "경기도학교밖청소년지원센터",
+  "logo": "assets/partners/gdream.png",
+  "url": ""
+ },
+ {
+  "n": "한국사회적기업중앙협의회 경기지부",
   "logo": "",
   "url": ""
  },
  {
-  "n": "경기도사회적기업협의회",
-  "logo": "",
-  "url": ""
- },
- {
-  "n": "고양시사회적경제협회",
-  "logo": "",
+  "n": "고양시사회적경제연합회",
+  "logo": "assets/partners/gyse.png",
   "url": ""
  },
  {
@@ -76,7 +76,7 @@
  },
  {
   "n": "남양주시",
-  "logo": "",
+  "logo": "assets/partners/nyj.png",
   "url": ""
  },
  {
@@ -101,7 +101,7 @@
  },
  {
   "n": "부천시",
-  "logo": "",
+  "logo": "assets/partners/bucheon.png",
   "url": ""
  },
  {
@@ -120,8 +120,8 @@
   "url": ""
  },
  {
-  "n": "고양지식정보산업진흥원",
-  "logo": "",
+  "n": "고양산업진흥원",
+  "logo": "assets/partners/gipa.png",
   "url": ""
  },
  {
@@ -145,8 +145,8 @@
   "url": ""
  },
  {
-  "n": "주식회사 큐네스티",
-  "logo": "",
+  "n": "큐네스티",
+  "logo": "assets/partners/cunaest.png",
   "url": ""
  }
 ]
