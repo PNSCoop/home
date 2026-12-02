@@ -44,7 +44,7 @@
  {
   "n": "고용노동부",
   "k": "biz",
-  "logo": "",
+  "logo": "assets/partners/moel.png",
   "url": ""
  },
  {
@@ -68,13 +68,13 @@
  {
   "n": "경기도",
   "k": "biz",
-  "logo": "",
+  "logo": "assets/partners/gyeonggi.svg",
   "url": ""
  },
  {
   "n": "경기도의회",
   "k": "biz",
-  "logo": "",
+  "logo": "assets/partners/ggc.png",
   "url": ""
  },
  {
@@ -86,7 +86,7 @@
  {
   "n": "한국지방재정공제회",
   "k": "biz",
-  "logo": "",
+  "logo": "assets/partners/lofa.jpg",
   "url": ""
  },
  {
@@ -98,25 +98,25 @@
  {
   "n": "고양시",
   "k": "biz",
-  "logo": "",
+  "logo": "assets/partners/goyang.png",
   "url": ""
  },
  {
   "n": "이천시",
   "k": "biz",
-  "logo": "",
+  "logo": "assets/partners/icheon.svg",
   "url": ""
  },
  {
   "n": "포천시",
   "k": "biz",
-  "logo": "",
+  "logo": "assets/partners/pocheon.svg",
   "url": ""
  },
  {
   "n": "평택시",
   "k": "biz",
-  "logo": "",
+  "logo": "assets/partners/pyeongtaek.svg",
   "url": ""
  },
  {
@@ -128,19 +128,19 @@
  {
   "n": "시흥시",
   "k": "biz",
-  "logo": "",
+  "logo": "assets/partners/siheung.svg",
   "url": ""
  },
  {
   "n": "김포시",
   "k": "biz",
-  "logo": "",
+  "logo": "assets/partners/gimpo.svg",
   "url": ""
  },
  {
   "n": "안성시",
   "k": "biz",
-  "logo": "",
+  "logo": "assets/partners/anseong.svg",
   "url": ""
  },
  {

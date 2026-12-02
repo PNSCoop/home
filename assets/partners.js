@@ -4,7 +4,7 @@
   var box = document.getElementById('partners'); if (!box) return;
   var root = box.getAttribute('data-root') || '../', MEDIA = 'https://pnscoop.github.io/home-media/';
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  function src(l) { return /^(https?:)?\/\//.test(l) ? l : MEDIA + String(l).replace(/^media\//, ''); }
+  function src(l) { return /^(https?:)?\/\//.test(l) ? l : /^assets\//.test(l) ? root + l : MEDIA + String(l).replace(/^media\//, ''); }
   function tile(p) {
     var inner = p.logo ? '<img src="' + esc(src(p.logo)) + '" alt="' + esc(p.n) + '" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement(\'b\'),{textContent:this.alt}))">' : '<b>' + esc(p.n) + '</b>';
     return p.url ? '<a class="pt-tile' + (p.logo ? ' has-logo' : '') + '" href="' + esc(p.url) + '" target="_blank" rel="noopener" title="' + esc(p.n) + '">' + inner + '</a>' : '<span class="pt-tile' + (p.logo ? ' has-logo' : '') + '" title="' + esc(p.n) + '">' + inner + '</span>';

@@ -497,7 +497,7 @@
   function viewPartners() {
     var KIND = { mou: '업무협약(MOU)', biz: '함께 사업한 기관' };
     var L = [], views = {};
-    function lsrc(p) { return views[p.logo] || (/^(https?:)?\/\//.test(p.logo) ? p.logo : MEDIA + String(p.logo).replace(/^media\//, '')); }
+    function lsrc(p) { return views[p.logo] || (/^(https?:)?\/\//.test(p.logo) ? p.logo : /^assets\//.test(p.logo) ? ROOT + p.logo : MEDIA + String(p.logo).replace(/^media\//, '')); }
     main('<h1>파트너 로고</h1><p class="lead">사업제휴 페이지의 \'함께한 파트너\'에 보이는 기관·기업입니다. 로고가 없으면 이름이 글자로 보입니다.</p>' +
       '<div class="adm-bar"><button class="adm-btn pri" type="button" id="pt-new">파트너 추가</button><span class="sp"></span><a class="adm-btn" href="../partner/#partners-sec" target="_blank" rel="noopener">페이지에서 보기 ↗</a></div>' +
       '<div id="pt-form"></div><div id="pt-list"><p class="adm-empty">불러오는 중…</p></div>');
