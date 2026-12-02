@@ -1,0 +1,29 @@
+name: 유튜브 새 영상 확인
+on:
+  schedule:
+    - cron: '0 21 * * *'   # 매일 한국시간 오전 6시
+  workflow_dispatch: {}     # 관리자 화면 [지금 확인] 버튼
+permissions:
+  contents: write
+concurrency: youtube-sync
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 새 영상 확인
+        run: python tools/youtube_sync.py
+      - name: 바뀐 내용 저장
+        run: |
+          if [ -n "$(git status --porcelain data/videos.json)" ]; then
+            git config user.name "유튜브 자동 확인"
+            git config user.email "pns@pns.or.kr"
+            git add data/videos.json
+            git commit -m "유튜브 새 영상 자동 추가"
+            git push
+          else
+            echo "새 영상 없음"
+          fi
