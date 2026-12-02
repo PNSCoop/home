@@ -68,7 +68,7 @@
  {
   "n": "경기도",
   "k": "biz",
-  "logo": "assets/partners/gyeonggi.svg",
+  "logo": "assets/partners/gyeonggi.png",
   "url": ""
  },
  {
@@ -86,7 +86,7 @@
  {
   "n": "한국지방재정공제회",
   "k": "biz",
-  "logo": "assets/partners/lofa.jpg",
+  "logo": "assets/partners/lofa.png",
   "url": ""
  },
  {
@@ -104,19 +104,19 @@
  {
   "n": "이천시",
   "k": "biz",
-  "logo": "assets/partners/icheon.svg",
+  "logo": "assets/partners/icheon.png",
   "url": ""
  },
  {
   "n": "포천시",
   "k": "biz",
-  "logo": "assets/partners/pocheon.svg",
+  "logo": "assets/partners/pocheon.png",
   "url": ""
  },
  {
   "n": "평택시",
   "k": "biz",
-  "logo": "assets/partners/pyeongtaek.svg",
+  "logo": "assets/partners/pyeongtaek.png",
   "url": ""
  },
  {
@@ -128,19 +128,19 @@
  {
   "n": "시흥시",
   "k": "biz",
-  "logo": "assets/partners/siheung.svg",
+  "logo": "assets/partners/siheung.png",
   "url": ""
  },
  {
   "n": "김포시",
   "k": "biz",
-  "logo": "assets/partners/gimpo.svg",
+  "logo": "assets/partners/gimpo.png",
   "url": ""
  },
  {
   "n": "안성시",
   "k": "biz",
-  "logo": "assets/partners/anseong.svg",
+  "logo": "assets/partners/anseong.png",
   "url": ""
  },
  {
