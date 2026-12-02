@@ -14,7 +14,7 @@
     blog:   { name: '블로그', cats: ['활동', '사회적기업', '협동조합', '사회적가치', '인터뷰', '카드뉴스'] },
     press:  { name: '보도자료·뉴스레터', cats: ['보도자료', '언론보도', '뉴스레터'] }
   };
-  var VCATS = { cert: '인증·지정 교육', startup: '창업 교육·안내', teams: '창업팀 소개', biz: '사업 안내', story: '현장 이야기', esg: 'ESG', esgc: 'ESG센터' };
+  var VCATS = { cert: '인증·지정 교육', startup: '창업 교육·안내', teams: '창업팀 소개', biz: '사업 안내', story: '현장 이야기', esg: 'ESG', esgc: 'SVI×ESG 강좌' };
   var USER = { email: '', name: '관리자', role: 'super' }; /* 연결되면 로그인한 직원 정보로 바뀝니다 */
 
   /* ---------- 공통 ---------- */

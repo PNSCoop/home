@@ -640,3 +640,19 @@ button.btn{font-family:inherit;cursor:pointer}
 .banner-slide.is-img img{display:block;width:100%;height:auto;aspect-ratio:3/1;object-fit:cover;border-radius:0}
 @media (max-width:640px){.bn-pat{width:100%;opacity:.35}}
 @media (max-width:640px){.banner-slide.has-bg .go,.banner-slide.has-pat .go{justify-self:start}}
+/* 조직 이름: AIM×Startup, SVI×ESG — 붙여 쓰되 × 기호만 색을 달리해 '곱하기(만남)'로 읽히게 */
+.nm{white-space:nowrap;font-weight:inherit}
+.nm .nx{font-style:normal;color:var(--main);font-weight:800;margin:0 .06em;font-size:1.05em;line-height:1;display:inline-block;transform:translateY(-.02em)}
+.family nav{gap:0;align-items:center}
+.family nav a+a::before{content:"·";color:var(--ink-3);opacity:.7;margin:0 10px;font-weight:400}
+.family nav a{font-weight:600}
+/* 센터 로고: 사람과세상 로고 | 센터 이름 (간격 통일) */
+.aim-mark{gap:0}
+.aim-mark .logo-img{height:40px;width:auto;display:block}
+.aim-mark .brand-sep{width:1px;height:30px;background:var(--line);margin:0 14px 0 12px;flex:none}
+.aim-mark .brand-name{display:flex;flex-direction:column;justify-content:center;gap:3px;line-height:1}
+.aim-mark .brand-name b{font-size:21px;font-weight:800;letter-spacing:0;line-height:1.05}
+.aim-mark .brand-name small{font-size:11px;line-height:1.1;letter-spacing:.02em}
+@media (max-width:520px){.aim-mark .logo-img{height:32px}.aim-mark .brand-sep{height:24px;margin:0 10px 0 8px}.aim-mark .brand-name b{font-size:17px}.aim-mark .brand-name small{display:none}}
+/* × 는 어느 사이트에서나 사람과세상 주황으로 (이름 색과 구분되게) */
+.nm .nx{color:#e2a017}
