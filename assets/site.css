@@ -705,3 +705,25 @@ button.btn{font-family:inherit;cursor:pointer}
 .pt-tile:hover{border-color:var(--main);box-shadow:0 4px 14px rgba(0,0,0,.06)}
 .pt-tile:hover img{filter:none;opacity:1}
 @media (max-width:560px){.pt-grid{grid-template-columns:repeat(2,1fr)}.pt-tile{min-height:64px}}
+/* 기관소개: CI */
+.ci-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.ci-grid .card h3{margin-bottom:8px}
+.ci-show{display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px}
+.ci-show img{max-width:100%;height:auto;max-height:150px;object-fit:contain}
+.ci-show.dark{background:#22262b;border-color:#22262b}
+.ci-sym,.ci-slogan{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:center}
+.ci-sym .ci-show img{max-height:110px}
+.ci-slogan .ci-show{padding:8px}.ci-slogan .ci-show img{max-height:130px}
+.ci-sigs{display:grid;grid-template-columns:1fr 1fr 110px;gap:10px;margin-bottom:10px}
+.ci-sigs .ci-show{padding:12px}.ci-sigs .ci-show img{max-height:70px}
+.ci-sigs .tall img{max-height:110px}
+.ci-chips,.card .ci-chips{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.card .ci-chips li{padding:0;margin:0}.card .ci-chips li::before{display:none}
+.ci-chips li{display:grid;grid-template-columns:44px 1fr;column-gap:12px;align-items:center}
+.ci-chips i{grid-row:span 2;width:44px;height:44px;border-radius:10px;border:1px solid rgba(0,0,0,.06)}
+.ci-chips span{color:var(--ink-3);font-size:14px;font-variant-numeric:tabular-nums}
+.ci-dl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:18px}
+.ci-dl b{margin-right:6px;font-size:15px}
+.ci-dl .btn{padding:8px 14px;font-size:14px}
+@media (max-width:860px){.ci-grid{grid-template-columns:1fr}.ci-sigs{grid-template-columns:1fr 1fr}.ci-sigs .tall{grid-column:span 2}}
+@media (max-width:480px){.ci-sym,.ci-slogan{grid-template-columns:1fr}}
