@@ -662,3 +662,13 @@ button.btn{font-family:inherit;cursor:pointer}
 .aim-mark .brand-name b{font-size:26px;font-weight:900;line-height:1}
 .aim-mark .brand-name small{font-size:11.5px}
 @media (max-width:520px){.aim-mark .pns-mark{height:34px;margin-right:8px}.aim-mark .brand-name b{font-size:21px}}
+/* 센터 로고 다듬기: 이름과 영문 부제 간격을 좁히고, 마크를 글자 묶음보다 조금 높게 */
+.aim-mark .brand-name{gap:0}
+.aim-mark .brand-name b{line-height:.98}
+.aim-mark .brand-name small{display:block;line-height:1;margin-top:2px}
+.aim-mark .pns-mark{height:46px;margin-right:9px}
+@media (max-width:520px){
+  .aim-mark .pns-mark{height:38px;margin-right:7px}
+  .aim-mark .brand-name b{font-size:21px}
+  .aim-mark .brand-name small{display:block;font-size:10px;margin-top:2px}
+}
