@@ -33,10 +33,21 @@ export async function accessEmail(request, env) {
     /* TEAM_DOMAIN에 https:// 나 / 를 붙였거나 앞부분만 넣어도 동작하게 정리 */
     let team = String(env.TEAM_DOMAIN).trim().replace(/^https?:\/\//i, '').replace(/\/.*$/, '');
     if (!team.includes('.')) team += '.cloudflareaccess.com';
-    const r = await fetch(`https://${team}/cdn-cgi/access/certs`);
-    let keys = null;
-    try { keys = JSON.parse(await r.text()).keys; } catch (e) { keys = null; }
-    if (!keys) throw new Error(`TEAM_DOMAIN 값(${team})이 맞지 않습니다. Zero Trust 팀 주소를 확인해 주세요.`);
+    /* 로그인 증명에 적힌 발급처(iss)도 후보로: 팀 이름이 같으면 그 주소를 씀 */
+    const iss = String(payload.iss || '').replace(/^https?:\/\//i, '').replace(/\/.*$/, '');
+    const cands = [team];
+    if (iss && iss.endsWith('.cloudflareaccess.com') && iss !== team) cands.push(iss);
+    let keys = null, why = '';
+    for (const host of cands) {
+      try {
+        const r = await fetch(`https://${host}/cdn-cgi/access/certs`, { headers: { accept: 'application/json' } });
+        const t = await r.text();
+        try { keys = JSON.parse(t).keys; } catch (e) { keys = null; }
+        if (keys) break;
+        why += ` [${host} → ${r.status} ${t.replace(/\s+/g, ' ').slice(0, 80)}]`;
+      } catch (e) { why += ` [${host} → ${e.message}]`; }
+    }
+    if (!keys) throw new Error(`로그인 확인 열쇠를 못 받았습니다. 설정값 ${team}, 증명 발급처 ${iss || '없음'}${why}`);
     certCache = { at: Date.now(), keys };
   }
   const jwk = certCache.keys.find(k => k.kid === header.kid);
