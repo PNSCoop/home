@@ -30,8 +30,14 @@ export async function accessEmail(request, env) {
   const header = JSON.parse(new TextDecoder().decode(b64urlToBytes(h)));
   const payload = JSON.parse(new TextDecoder().decode(b64urlToBytes(p)));
   if (Date.now() - certCache.at > 3600e3 || !certCache.keys.some(k => k.kid === header.kid)) {
-    const r = await fetch(`https://${env.TEAM_DOMAIN}/cdn-cgi/access/certs`);
-    certCache = { at: Date.now(), keys: (await r.json()).keys || [] };
+    /* TEAM_DOMAIN에 https:// 나 / 를 붙였거나 앞부분만 넣어도 동작하게 정리 */
+    let team = String(env.TEAM_DOMAIN).trim().replace(/^https?:\/\//i, '').replace(/\/.*$/, '');
+    if (!team.includes('.')) team += '.cloudflareaccess.com';
+    const r = await fetch(`https://${team}/cdn-cgi/access/certs`);
+    let keys = null;
+    try { keys = JSON.parse(await r.text()).keys; } catch (e) { keys = null; }
+    if (!keys) throw new Error(`TEAM_DOMAIN 값(${team})이 맞지 않습니다. Zero Trust 팀 주소를 확인해 주세요.`);
+    certCache = { at: Date.now(), keys };
   }
   const jwk = certCache.keys.find(k => k.kid === header.kid);
   if (!jwk) return null;
