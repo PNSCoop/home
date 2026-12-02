@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="96 140 356 340" role="img" aria-label="사람과세상">
+  <g fill="none" stroke="#e6b84d" stroke-width="11" stroke-linecap="round">
+    <path d="M110 465V367a66 66 0 0 1 132 0v83"/>
+    <path d="M207 450V318a66 66 0 0 1 132 0v132"/>
+    <path d="M306 450v-83a66 66 0 0 1 132 0v98"/>
+    <path d="M242 450a17.5 17.5 0 0 1-35 0"/>
+    <path d="M339 450a16.5 16.5 0 0 1-33 0"/>
+  </g>
+  <circle cx="176" cy="245" r="38" fill="#e6b84d"/>
+  <circle cx="370" cy="245" r="38" fill="#e6b84d"/>
+  <circle cx="273" cy="187" r="38" fill="#9cc145"/>
+</svg>
