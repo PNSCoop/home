@@ -495,7 +495,6 @@
 
   /* ---------- 파트너 로고(사업제휴 페이지) ---------- */
   function viewPartners() {
-    var KIND = { mou: '업무협약(MOU)', biz: '함께 사업한 기관' };
     var L = [], views = {};
     function lsrc(p) { return views[p.logo] || (/^(https?:)?\/\//.test(p.logo) ? p.logo : /^assets\//.test(p.logo) ? ROOT + p.logo : MEDIA + String(p.logo).replace(/^media\//, '')); }
     main('<h1>파트너 로고</h1><p class="lead">사업제휴 페이지의 \'함께한 파트너\'에 보이는 기관·기업입니다. 로고가 없으면 이름이 글자로 보입니다.</p>' +
@@ -503,15 +502,11 @@
       '<div id="pt-form"></div><div id="pt-list"><p class="adm-empty">불러오는 중…</p></div>');
     getJSON(ROOT + 'data/partners.json').catch(function () { return []; }).then(function (d) { L = d || []; draw(); });
     function draw() {
-      $('#pt-list').innerHTML = Object.keys(KIND).map(function (k) {
-        var G = L.map(function (p, i) { return [p, i]; }).filter(function (x) { return (x[0].k || 'biz') === k; });
-        return '<div class="adm-card"><h2>' + KIND[k] + ' <small>(' + G.length + ')</small></h2>' + (G.length ? '<div class="adm-scroll"><table class="adm-table"><tbody>' + G.map(function (x, j) {
-          var p = x[0], i = x[1];
-          return '<tr' + (p.hide ? ' style="opacity:.5"' : '') + '><td class="n"><span class="adm-ptlogo">' + (p.logo ? '<img src="' + esc(lsrc(p)) + '" alt="">' : '<em>로고 없음</em>') + '</span></td><td class="t"><b>' + esc(p.n) + '</b>' + (p.url ? '<br><small>' + esc(p.url) + '</small>' : '') + '</td><td class="n"><button class="adm-btn sm" type="button" data-up="' + i + '"' + (j ? '' : ' disabled') + ' title="위로">↑</button> <button class="adm-btn sm" type="button" data-dn="' + i + '"' + (j < G.length - 1 ? '' : ' disabled') + ' title="아래로">↓</button> <button class="adm-btn sm" type="button" data-e="' + i + '">고치기</button></td></tr>';
-        }).join('') + '</tbody></table></div>' : '<p class="adm-empty">없음</p>') + '</div>';
-      }).join('');
+      $('#pt-list').innerHTML = '<div class="adm-card"><h2>파트너 <small>(' + L.length + ')</small></h2><p class="hint">페이지에는 로고가 있는 곳이 먼저, 그 안에서는 이 순서대로 보입니다.</p>' + (L.length ? '<div class="adm-scroll"><table class="adm-table"><tbody>' + L.map(function (p, i) {
+        return '<tr' + (p.hide ? ' style="opacity:.5"' : '') + '><td class="n"><span class="adm-ptlogo">' + (p.logo ? '<img src="' + esc(lsrc(p)) + '" alt="">' : '<em>로고 없음</em>') + '</span></td><td class="t"><b>' + esc(p.n) + '</b>' + (p.url ? '<br><small>' + esc(p.url) + '</small>' : '') + '</td><td class="n"><button class="adm-btn sm" type="button" data-up="' + i + '"' + (i ? '' : ' disabled') + ' title="위로">↑</button> <button class="adm-btn sm" type="button" data-dn="' + i + '"' + (i < L.length - 1 ? '' : ' disabled') + ' title="아래로">↓</button> <button class="adm-btn sm" type="button" data-e="' + i + '">고치기</button></td></tr>';
+      }).join('') + '</tbody></table></div>' : '<p class="adm-empty">없음</p>') + '</div>';
     }
-    function same(i, dir) { var k = L[i].k || 'biz'; for (var j = i + dir; j >= 0 && j < L.length; j += dir) if ((L[j].k || 'biz') === k) return j; return -1; }
+    function same(i, dir) { var j = i + dir; return j >= 0 && j < L.length ? j : -1; }
     $('#pt-list').onclick = function (e) {
       var b = e.target.closest('button'); if (!b) return;
       if (b.dataset.e != null) return form(+b.dataset.e);
@@ -520,10 +515,9 @@
     };
     $('#pt-new').onclick = function () { form(null); };
     function form(i) {
-      var p = i == null ? { n: '', k: 'mou', logo: '', url: '' } : Object.assign({}, L[i]);
+      var p = i == null ? { n: '', logo: '', url: '' } : Object.assign({}, L[i]);
       $('#pt-form').innerHTML = '<form class="adm-card adm-form" id="ptf"><h2>' + (i == null ? '파트너 추가' : '파트너 고치기') + '</h2>' +
         row('이름', '<input class="adm-in" name="n" style="width:100%" required value="' + esc(p.n) + '">') +
-        row('구분', '<select class="adm-sel" name="k">' + Object.keys(KIND).map(function (k) { return '<option value="' + k + '"' + (p.k === k ? ' selected' : '') + '>' + KIND[k] + '</option>'; }).join('') + '</select>') +
         row('로고', '<div class="adm-inline"><span class="adm-ptlogo lg" id="ptf-prev"></span><label class="adm-drop sm" id="ptf-drop" style="flex:1"><input type="file" accept="image/*" hidden id="ptf-file"><b>로고 파일을 끌어다 놓으세요</b><span>배경이 투명한 PNG가 가장 좋습니다. 가로 400px로 줄여 저장합니다.</span></label></div><div class="adm-inline" style="margin-top:6px"><button class="adm-btn sm" type="button" id="ptf-rm">로고 빼기</button></div>') +
         row('링크', '<input class="adm-in" name="url" style="width:100%" value="' + esc(p.url) + '" placeholder="https://… (비우면 눌러도 이동 안 함)">') +
         row('보이기', '<label class="adm-inline"><input type="checkbox" name="hide"' + (p.hide ? ' checked' : '') + '> 잠시 숨기기</label>') +
@@ -548,7 +542,7 @@
       if ($('#ptf-del')) $('#ptf-del').onclick = function () { if (confirm('이 파트너를 삭제할까요?')) { L.splice(i, 1); $('#pt-form').innerHTML = ''; save('파트너 삭제'); } };
       $('#ptf').onsubmit = function (e) {
         e.preventDefault(); var f = e.target;
-        var np = { n: f.n.value.trim(), k: f.k.value, logo: p.logo || '', url: f.url.value.trim() };
+        var np = { n: f.n.value.trim(), logo: p.logo || '', url: f.url.value.trim() };
         if (f.hide.checked) np.hide = true;
         if (i == null) L.push(np); else L[i] = np;
         $('#pt-form').innerHTML = ''; save('파트너 ' + (i == null ? '추가' : '수정') + ': ' + np.n);

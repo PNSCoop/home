@@ -1,5 +1,5 @@
 /* 사업제휴 페이지: 함께한 파트너 로고 (data/partners.json, 관리자 > 파트너 로고에서 관리)
-   항목: n(이름), k(mou 업무협약 | biz 사업 협력), logo(사진 저장소 기준 경로 또는 https 주소), url(누르면 갈 곳) */
+   항목: n(이름), logo(사진 저장소 기준 경로 또는 https 주소), url(누르면 갈 곳) */
 (function () {
   var box = document.getElementById('partners'); if (!box) return;
   var root = box.getAttribute('data-root') || '../', MEDIA = 'https://pnscoop.github.io/home-media/';
@@ -18,11 +18,7 @@
   };
   fetch(root + 'data/partners.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (L) {
     L = (L || []).filter(function (p) { return p && p.n && !p.hide; });
-    var G = [['mou', '업무협약(MOU)'], ['biz', '함께 사업한 기관']];
-    box.innerHTML = G.map(function (g) {
-      var A = L.filter(function (p) { return (p.k || 'biz') === g[0]; });
-      A = A.filter(function (p) { return p.logo; }).concat(A.filter(function (p) { return !p.logo; })); /* 로고 있는 곳 먼저 */
-      return A.length ? '<h3 class="pt-h">' + g[1] + ' <small>' + A.length + '</small></h3><div class="pt-grid">' + A.map(tile).join('') + '</div>' : '';
-    }).join('');
+    L = L.filter(function (p) { return p.logo; }).concat(L.filter(function (p) { return !p.logo; })); /* 로고 있는 곳 먼저 */
+    box.innerHTML = '<div class="pt-grid">' + L.map(tile).join('') + '</div>';
   }).catch(function () { var s = box.closest('section'); if (s) s.hidden = true; });
 })();
