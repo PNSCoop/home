@@ -617,3 +617,26 @@ button.btn{font-family:inherit;cursor:pointer}
 @media (max-width:760px){.bd-thumbs .bd-row{grid-template-columns:72px 1fr auto}.bd-thumbs .bd-row .bd-thumb{grid-row:span 2;width:72px}.bd-thumbs .bd-row .tag{grid-column:2/-1}}
 .footer .adm-link{margin-left:10px;font-size:12px;color:var(--ink-3);text-decoration:none;opacity:.8}
 .footer .adm-link:hover{opacity:1;text-decoration:underline}
+/* 배너 배경 사진: 오른쪽에 사진을 두고 배너 색으로 자연스럽게 이어지게 */
+.banner-slide{position:relative;overflow:hidden;isolation:isolate}
+.banner-slide .bn-txt,.banner-slide .go{position:relative;z-index:1}
+.bn-bg{position:absolute;top:0;right:0;bottom:0;width:58%;background:center/cover no-repeat;z-index:0;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.55) 30%,#000 62%);mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.55) 30%,#000 62%)}
+.banner-slide.has-bg .go{background:var(--bg);color:var(--sub-ink);padding:8px 14px;border-radius:999px;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.banner-slide.has-bg .bn-txt{max-width:56%}
+@media (max-width:640px){
+  .bn-bg{width:100%;-webkit-mask-image:none;mask-image:none;opacity:.22}
+  .banner-slide.has-bg .bn-txt{max-width:none}
+}
+/* 배너 무늬 배경 */
+.bn-pat{position:absolute;inset:0 0 0 auto;width:62%;z-index:0;opacity:.9;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 55%);mask-image:linear-gradient(90deg,transparent 0,#000 55%)}
+.t-main .bn-pat{--pc:color-mix(in srgb,var(--main) 55%,transparent)}
+.t-sub .bn-pat{--pc:color-mix(in srgb,var(--sub) 45%,transparent)}
+.bn-pat-dots{background:radial-gradient(var(--pc) 2.2px,transparent 2.6px) 0 0/18px 18px}
+.bn-pat-waves{background:repeating-radial-gradient(circle at 100% 120%,transparent 0 14px,var(--pc) 14px 16px)}
+.bn-pat-rings{background:radial-gradient(circle at 82% 30%,transparent 0 38px,var(--pc) 38px 41px,transparent 41px 70px,var(--pc) 70px 73px,transparent 73px),radial-gradient(circle at 64% 110%,transparent 0 60px,var(--pc) 60px 63px,transparent 63px 98px,var(--pc) 98px 101px,transparent 101px)}
+.banner-slide.is-img{padding:0;display:block;min-height:0}
+.banner-slide.is-img img{display:block;width:100%;height:auto;aspect-ratio:3/1;object-fit:cover;border-radius:0}
+@media (max-width:640px){.bn-pat{width:100%;opacity:.35}}
+@media (max-width:640px){.banner-slide.has-bg .go,.banner-slide.has-pat .go{justify-self:start}}

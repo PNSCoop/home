@@ -109,3 +109,16 @@ body.adm{background:var(--bg-2);min-height:100vh}
 .adm-prog i{display:block;height:100%;background:var(--main);transition:width .2s}
 .adm-share details{font-size:13px;color:var(--ink-2)}
 .adm-share summary{cursor:pointer}
+.adm-bgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.adm-bgt{font:inherit;display:flex;flex-direction:column;gap:4px;padding:4px;border:2px solid var(--line);border-radius:10px;background:var(--bg);cursor:pointer;color:var(--ink-2)}
+.adm-bgt span{display:grid;place-items:center;height:48px;border-radius:6px;background:var(--bg-2) center/cover no-repeat;font-size:22px;color:var(--ink-3)}
+.adm-bgt.pat span{background-color:color-mix(in srgb,var(--main) 14%,var(--bg))}
+.adm-bgt.pat.bn-pat-dots span{background-image:radial-gradient(color-mix(in srgb,var(--main) 55%,transparent) 2px,transparent 2.4px);background-size:12px 12px}
+.adm-bgt.pat.bn-pat-waves span{background-image:repeating-radial-gradient(circle at 100% 120%,transparent 0 9px,color-mix(in srgb,var(--main) 55%,transparent) 9px 11px)}
+.adm-bgt.pat.bn-pat-rings span{background-image:radial-gradient(circle at 75% 30%,transparent 0 12px,color-mix(in srgb,var(--main) 55%,transparent) 12px 14px,transparent 14px 24px,color-mix(in srgb,var(--main) 55%,transparent) 24px 26px,transparent 26px)}
+.adm-bgt.none span{background:color-mix(in srgb,var(--main) 14%,var(--bg))}
+.adm-bgt em{font-style:normal;font-size:12px;text-align:center}
+.adm-bgt[aria-pressed="true"]{border-color:var(--main);color:var(--main-ink);font-weight:700}
+.adm-bprev{max-width:900px}
+.adm-bprev .banner-slide{cursor:default}
+.adm-bgt.pat span{background-repeat:repeat;background-position:0 0}

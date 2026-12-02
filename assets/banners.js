@@ -5,6 +5,7 @@
    - basic: true 를 넣으면 '일반 배너'입니다. 모집공고 같은 특별 배너가 하나라도 걸려 있으면
      일반 배너는 숨겨지고, 특별 배너가 없을 때만 일반 배너가 나옵니다.
    - theme: "main"(주황) 또는 "sub"(남색)
+   - bg: 배경 사진 주소(예: assets/photos/seminar.jpg). 비우면 기본 사진을 차례로 씀, "none"이면 색만.
    - img: 포스터 이미지를 쓰고 싶을 때만 주소를 넣으세요(가로 1200×400 권장). 비우면 글자 배너. */
 window.BANNERS = [
   { tag: "매월 첫째 목요일", title: "가치가SE+ 사회가치 월례 세미나", sub: "사회연대경제 현장의 고민을 함께 나누는 공개 세미나에 초대합니다.", link: "#news", theme: "main", start: "", end: "", basic: true },
@@ -13,6 +14,38 @@ window.BANNERS = [
 
 (function () {
   var me = document.currentScript, base = me && me.src ? me.src.replace(/assets\/banners\.js.*$/, '') : '';
+  /* 미리 준비한 배경 10가지. 사진 7 + 무늬 3. bg 값으로 이 이름(seminar 등)이나 사진 주소를 넣습니다.
+     bg: "none"이면 색만, 비우면 사진 배경을 차례로 씁니다. */
+  var PRESETS = [
+    { id: 'seminar', name: '세미나', photo: 'assets/photos/seminar.jpg' },
+    { id: 'lecture', name: '강의·교육', photo: 'assets/photos/lecture.jpg' },
+    { id: 'community', name: '지역·공동체', photo: 'assets/photos/community.jpg' },
+    { id: 'mentor', name: '멘토링', photo: 'assets/photos/mentor.jpg' },
+    { id: 'consult', name: '상담·컨설팅', photo: 'assets/photos/consult.jpg' },
+    { id: 'startteam', name: '창업팀', photo: 'assets/photos/startteam.jpg' },
+    { id: 'esgteam', name: 'ESG', photo: 'assets/photos/esgteam.jpg' },
+    { id: 'g-dots', name: '무늬: 점', pattern: 'dots' },
+    { id: 'g-waves', name: '무늬: 물결', pattern: 'waves' },
+    { id: 'g-rings', name: '무늬: 원', pattern: 'rings' }
+  ];
+  var DEFAULT_BG = ['seminar', 'community', 'lecture', 'mentor'];
+  function esc(s) { return String(s || "").replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  /* 배너 한 장의 모양을 만듭니다(관리자 화면 미리보기에서도 씀). root: 사이트 맨 위 주소 */
+  function slide(b, i, root) {
+    var a = document.createElement("a"), bgKey = b.bg === 'none' ? '' : (b.bg || DEFAULT_BG[i % DEFAULT_BG.length]);
+    a.className = "banner-slide t-" + (b.theme === "sub" ? "sub" : "main");
+    a.href = b.link || "#";
+    if (b.img) { var im = /^(https?:)?\/\/|^blob:|^data:/.test(b.img) ? b.img : root + b.img; a.className += " is-img"; a.innerHTML = '<img src="' + esc(im) + '" alt="' + esc(b.title) + '">'; return a; }
+    var p = PRESETS.filter(function (x) { return x.id === bgKey; })[0], layer = '';
+    if (p && p.pattern) { a.className += " has-pat"; layer = '<i class="bn-pat bn-pat-' + p.pattern + '" aria-hidden="true"></i>'; }
+    else if (bgKey) {
+      var src = p ? p.photo : bgKey; if (!/^(https?:)?\/\//.test(src) && !/^blob:/.test(src)) src = root + src;
+      a.className += " has-bg"; layer = '<i class="bn-bg" aria-hidden="true" style="background-image:url(&quot;' + esc(src) + '&quot;)"></i>';
+    }
+    a.innerHTML = layer + '<div class="bn-txt"><small>' + esc(b.tag) + '</small><b>' + esc(b.title) + '</b><span>' + esc(b.sub) + '</span></div><span class="go">자세히 보기 →</span>';
+    return a;
+  }
+  window.PNSBanner = { presets: PRESETS, slide: slide };
   function render() {
   var box = document.getElementById("banner");
   if (!box) return;
@@ -23,17 +56,11 @@ window.BANNERS = [
   var special = live.filter(function (b) { return !b.basic; });
   var list = special.length ? special : live.filter(function (b) { return b.basic; });
   if (!list.length) { box.hidden = true; return; }
-  function esc(s) { return String(s || "").replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   var track = document.createElement("div");
   track.className = "banner-track";
   list.forEach(function (b, i) {
-    var a = document.createElement("a");
-    a.className = "banner-slide t-" + (b.theme === "sub" ? "sub" : "main");
-    a.href = b.link || "#";
+    var a = slide(b, i, base);
     a.setAttribute("aria-label", (i + 1) + " / " + list.length + ": " + b.title);
-    a.innerHTML = b.img
-      ? '<img src="' + esc(b.img) + '" alt="' + esc(b.title) + '">'
-      : '<div><small>' + esc(b.tag) + '</small><b>' + esc(b.title) + '</b><span>' + esc(b.sub) + '</span></div><span class="go">자세히 보기 →</span>';
     track.appendChild(a);
   });
   box.appendChild(track);
