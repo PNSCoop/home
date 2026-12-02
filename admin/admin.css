@@ -126,3 +126,9 @@ body.adm{background:var(--bg-2);min-height:100vh}
 .adm-bgt > .banner-slide .bn-pat{width:100%;-webkit-mask-image:none;mask-image:none;opacity:1}
 .adm-bgt > .banner-slide .bn-pat.bn-pat-plus{-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26'%3E%3Cpath d='M13 7v12M7 13h12' stroke='%23000' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") 0 0/18px 18px;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26'%3E%3Cpath d='M13 7v12M7 13h12' stroke='%23000' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") 0 0/18px 18px}
 .adm-bgs .adm-bgt > span{flex:none;height:48px!important;min-height:0!important;max-height:48px;padding:0!important;box-sizing:border-box}
+/* 본문 사진 크기 막대 */
+.adm-imgsz{position:absolute;z-index:20;display:flex;align-items:center;gap:4px;flex-wrap:wrap;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:5px 6px;box-shadow:0 6px 20px rgba(0,0,0,.18);font-size:13px}
+.adm-imgsz[hidden]{display:none}
+.adm-imgsz span{color:var(--ink-3);padding:0 4px}
+.adm-imgsz button{font:inherit;border:1px solid var(--line);background:var(--bg);color:var(--ink-2);border-radius:7px;padding:4px 8px;cursor:pointer}
+.adm-imgsz button[aria-pressed="true"]{background:var(--main);border-color:var(--main);color:#fff;font-weight:700}

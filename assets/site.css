@@ -557,6 +557,13 @@ button.btn{font-family:inherit;cursor:pointer}
 .pv-body{padding:26px 0 34px;font-size:16px;line-height:1.8;overflow-wrap:anywhere}
 .pv-body p{margin:0 0 .6em}
 .pv-body img{max-width:100%;height:auto;border-radius:6px;margin:8px 0}
+/* 본문 사진 크기(관리자에서 고름): 사진 주소 끝 #w=숫자, 100% = 본문 폭 */
+.pv-body img[src*="#w="],.ProseMirror img[src*="#w="]{display:block;position:relative;left:50%;transform:translateX(-50%);max-width:none;height:auto;margin:12px 0}
+.pv-body img[src$="#w=50"],.ProseMirror img[src$="#w=50"]{width:50%}
+.pv-body img[src$="#w=75"],.ProseMirror img[src$="#w=75"]{width:75%}
+.pv-body img[src$="#w=100"],.ProseMirror img[src$="#w=100"]{width:100%}
+.pv-body img[src$="#w=125"],.ProseMirror img[src$="#w=125"]{width:min(125%,calc(100vw - 32px))}
+.pv-body img[src$="#w=150"],.ProseMirror img[src$="#w=150"]{width:min(150%,calc(100vw - 32px))}
 .pv-body table{border-collapse:collapse;display:block;overflow-x:auto;max-width:100%;margin:12px 0;font-size:14px}
 .pv-body td,.pv-body th{border:1px solid var(--line);padding:6px 10px}
 .pv-body iframe{width:100%;aspect-ratio:16/9;height:auto;border:0}

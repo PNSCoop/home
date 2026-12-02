@@ -338,10 +338,49 @@
         hooks: { addImageBlobHook: function (blob, cb) { shrink(blob).then(function (r) { cb(r.url, ''); }).catch(function () { toast('사진을 처리하지 못했습니다.'); }); } }
       });
       editor.setHTML(view);
+      imgSizer(box);
     } else {
       box.innerHTML = '<textarea class="adm-fallback" id="adm-fallback"></textarea><div class="hint">편집기를 불러오지 못해 HTML 입력칸으로 보여 줍니다.</div>';
       $('#adm-fallback').value = view;
     }
+  }
+  /* 본문 사진을 누르면 위에 크기 막대가 뜸. 크기는 사진 주소 끝 #w=숫자 로 저장 */
+  var SIZES = [50, 75, 100, 125, 150];
+  function imgSizer(box) {
+    var bar = document.createElement('div'); bar.className = 'adm-imgsz'; bar.hidden = true;
+    bar.innerHTML = '<span>사진 크기</span>' + SIZES.map(function (s) { return '<button type="button" data-s="' + s + '">' + s + '%</button>'; }).join('') + '<button type="button" data-s="0" title="처음 크기로">원래대로</button>';
+    box.style.position = 'relative'; box.appendChild(bar);
+    var cur = null;
+    function wwView() { try { return editor.wwEditor && editor.wwEditor.view; } catch (e) { return null; } }
+    function place() {
+      if (!cur || !cur.isConnected) { bar.hidden = true; cur = null; return; }
+      var b = box.getBoundingClientRect(), r = cur.getBoundingClientRect();
+      bar.hidden = false;
+      var top = r.top - b.top - bar.offsetHeight - 6; if (top < 4) top = r.top - b.top + 6;
+      var left = Math.max(4, Math.min(r.left - b.left + r.width / 2 - bar.offsetWidth / 2, b.width - bar.offsetWidth - 4));
+      bar.style.top = top + 'px'; bar.style.left = left + 'px';
+      var m = (cur.getAttribute('src') || '').match(/#w=(\d+)$/), now = m ? +m[1] : 0;
+      [].forEach.call(bar.querySelectorAll('button'), function (x) { x.setAttribute('aria-pressed', +x.dataset.s === now ? 'true' : 'false'); });
+    }
+    box.addEventListener('click', function (e) {
+      if (bar.contains(e.target)) return;
+      var img = e.target.closest && e.target.closest('.ProseMirror img:not(.ProseMirror-separator)');
+      if (img) { cur = img; place(); } else { cur = null; bar.hidden = true; }
+    });
+    bar.addEventListener('mousedown', function (e) { e.preventDefault(); });
+    bar.addEventListener('click', function (e) {
+      var btn = e.target.closest('button'); if (!btn || !cur) return;
+      var v = wwView(); if (!v) { toast('편집기 화면(위지윅)에서만 크기를 바꿀 수 있습니다.'); return; }
+      var pos; try { pos = v.posAtDOM(cur, 0); } catch (er) { return; }
+      var node = v.state.doc.nodeAt(pos);
+      if (!node || node.type.name !== 'image') { pos = pos - 1; node = v.state.doc.nodeAt(pos); }
+      if (!node || node.type.name !== 'image') return;
+      var s = +btn.dataset.s, url = String(node.attrs.imageUrl).replace(/#w=\d+$/, '') + (s ? '#w=' + s : '');
+      v.dispatch(v.state.tr.setNodeMarkup(pos, null, Object.assign({}, node.attrs, { imageUrl: url })));
+      var dom = v.nodeDOM(pos); cur = dom && dom.tagName === 'IMG' ? dom : (dom && dom.querySelector ? dom.querySelector('img') : null);
+      setTimeout(place, 30);
+    });
+    window.addEventListener('scroll', function () { if (cur) place(); }, true);
   }
   function bodyHTML(forPreview) {
     var h = editor ? editor.getHTML() : ($('#adm-fallback') ? $('#adm-fallback').value : '');
