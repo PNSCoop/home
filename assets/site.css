@@ -694,3 +694,14 @@ button.btn{font-family:inherit;cursor:pointer}
 .bn-pat-plus{background:var(--pc);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26'%3E%3Cpath d='M13 7v12M7 13h12' stroke='%23000' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") 0 0/26px 26px,linear-gradient(90deg,transparent 0,#000 55%);-webkit-mask-composite:source-in;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26'%3E%3Cpath d='M13 7v12M7 13h12' stroke='%23000' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") 0 0/26px 26px,linear-gradient(90deg,transparent 0,#000 55%);mask-composite:intersect}
 .bn-pat-zigzag{background:linear-gradient(135deg,var(--pc) 25%,transparent 25%) -12px 0/24px 24px,linear-gradient(225deg,var(--pc) 25%,transparent 25%) -12px 0/24px 24px,linear-gradient(315deg,var(--pc) 25%,transparent 25%) 0 0/24px 24px,linear-gradient(45deg,var(--pc) 25%,transparent 25%) 0 0/24px 24px;opacity:.55}
 .bn-pat-bubbles{background:radial-gradient(circle at 90% 25%,var(--pc) 0 34px,transparent 35px),radial-gradient(circle at 72% 85%,var(--pc) 0 52px,transparent 53px),radial-gradient(circle at 58% 20%,var(--pc) 0 14px,transparent 15px),radial-gradient(circle at 98% 90%,var(--pc) 0 22px,transparent 23px),radial-gradient(circle at 44% 70%,var(--pc) 0 9px,transparent 10px);opacity:.8}
+/* 사업제휴: 함께한 파트너 */
+.pt-h{font-size:17px;margin:26px 0 12px;display:flex;align-items:baseline;gap:8px}
+.pt-h:first-child{margin-top:0}
+.pt-h small{color:var(--ink-3);font-weight:500;font-size:14px}
+.pt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.pt-tile{display:flex;align-items:center;justify-content:center;min-height:76px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;text-decoration:none;text-align:center;transition:border-color .15s,box-shadow .15s}
+.pt-tile b{font-size:14px;font-weight:600;line-height:1.4;color:#3a3f45;word-break:keep-all;overflow-wrap:anywhere;min-width:0}
+.pt-tile img{max-width:100%;max-height:44px;object-fit:contain;filter:grayscale(1);opacity:.8;transition:filter .2s,opacity .2s}
+.pt-tile:hover{border-color:var(--main);box-shadow:0 4px 14px rgba(0,0,0,.06)}
+.pt-tile:hover img{filter:none;opacity:1}
+@media (max-width:560px){.pt-grid{grid-template-columns:repeat(2,1fr)}.pt-tile{min-height:64px}}

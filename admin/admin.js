@@ -132,6 +132,7 @@
     if (v === 'write' && BOARDS[parts[1]]) return viewWrite(parts[1], parts[2]);
     if (v === 'banners') return viewBanners();
     if (v === 'videos') return viewVideos();
+    if (v === 'partners') return viewPartners();
     if (v === 'chatbot') return viewChatbot();
     if (v === 'settings') return viewSettings();
     if (v === 'share') return viewShare();
@@ -491,6 +492,79 @@
     draw();
   }
   function row(l, h) { return '<div class="adm-row"><label>' + l + '</label><div>' + h + '</div></div>'; }
+
+  /* ---------- 파트너 로고(사업제휴 페이지) ---------- */
+  function viewPartners() {
+    var KIND = { mou: '업무협약(MOU)', biz: '함께 사업한 기관' };
+    var L = [], views = {};
+    function lsrc(p) { return views[p.logo] || (/^(https?:)?\/\//.test(p.logo) ? p.logo : MEDIA + String(p.logo).replace(/^media\//, '')); }
+    main('<h1>파트너 로고</h1><p class="lead">사업제휴 페이지의 \'함께한 파트너\'에 보이는 기관·기업입니다. 로고가 없으면 이름이 글자로 보입니다.</p>' +
+      '<div class="adm-bar"><button class="adm-btn pri" type="button" id="pt-new">파트너 추가</button><span class="sp"></span><a class="adm-btn" href="../partner/#partners-sec" target="_blank" rel="noopener">페이지에서 보기 ↗</a></div>' +
+      '<div id="pt-form"></div><div id="pt-list"><p class="adm-empty">불러오는 중…</p></div>');
+    getJSON(ROOT + 'data/partners.json').catch(function () { return []; }).then(function (d) { L = d || []; draw(); });
+    function draw() {
+      $('#pt-list').innerHTML = Object.keys(KIND).map(function (k) {
+        var G = L.map(function (p, i) { return [p, i]; }).filter(function (x) { return (x[0].k || 'biz') === k; });
+        return '<div class="adm-card"><h2>' + KIND[k] + ' <small>(' + G.length + ')</small></h2>' + (G.length ? '<div class="adm-scroll"><table class="adm-table"><tbody>' + G.map(function (x, j) {
+          var p = x[0], i = x[1];
+          return '<tr' + (p.hide ? ' style="opacity:.5"' : '') + '><td class="n"><span class="adm-ptlogo">' + (p.logo ? '<img src="' + esc(lsrc(p)) + '" alt="">' : '<em>로고 없음</em>') + '</span></td><td class="t"><b>' + esc(p.n) + '</b>' + (p.url ? '<br><small>' + esc(p.url) + '</small>' : '') + '</td><td class="n"><button class="adm-btn sm" type="button" data-up="' + i + '"' + (j ? '' : ' disabled') + ' title="위로">↑</button> <button class="adm-btn sm" type="button" data-dn="' + i + '"' + (j < G.length - 1 ? '' : ' disabled') + ' title="아래로">↓</button> <button class="adm-btn sm" type="button" data-e="' + i + '">고치기</button></td></tr>';
+        }).join('') + '</tbody></table></div>' : '<p class="adm-empty">없음</p>') + '</div>';
+      }).join('');
+    }
+    function same(i, dir) { var k = L[i].k || 'biz'; for (var j = i + dir; j >= 0 && j < L.length; j += dir) if ((L[j].k || 'biz') === k) return j; return -1; }
+    $('#pt-list').onclick = function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      if (b.dataset.e != null) return form(+b.dataset.e);
+      var i = +(b.dataset.up != null ? b.dataset.up : b.dataset.dn), j = same(i, b.dataset.up != null ? -1 : 1);
+      if (j < 0) return; var t = L[i]; L[i] = L[j]; L[j] = t; save('파트너 순서');
+    };
+    $('#pt-new').onclick = function () { form(null); };
+    function form(i) {
+      var p = i == null ? { n: '', k: 'mou', logo: '', url: '' } : Object.assign({}, L[i]);
+      $('#pt-form').innerHTML = '<form class="adm-card adm-form" id="ptf"><h2>' + (i == null ? '파트너 추가' : '파트너 고치기') + '</h2>' +
+        row('이름', '<input class="adm-in" name="n" style="width:100%" required value="' + esc(p.n) + '">') +
+        row('구분', '<select class="adm-sel" name="k">' + Object.keys(KIND).map(function (k) { return '<option value="' + k + '"' + (p.k === k ? ' selected' : '') + '>' + KIND[k] + '</option>'; }).join('') + '</select>') +
+        row('로고', '<div class="adm-inline"><span class="adm-ptlogo lg" id="ptf-prev"></span><label class="adm-drop sm" id="ptf-drop" style="flex:1"><input type="file" accept="image/*" hidden id="ptf-file"><b>로고 파일을 끌어다 놓으세요</b><span>배경이 투명한 PNG가 가장 좋습니다. 가로 400px로 줄여 저장합니다.</span></label></div><div class="adm-inline" style="margin-top:6px"><button class="adm-btn sm" type="button" id="ptf-rm">로고 빼기</button></div>') +
+        row('링크', '<input class="adm-in" name="url" style="width:100%" value="' + esc(p.url) + '" placeholder="https://… (비우면 눌러도 이동 안 함)">') +
+        row('보이기', '<label class="adm-inline"><input type="checkbox" name="hide"' + (p.hide ? ' checked' : '') + '> 잠시 숨기기</label>') +
+        '<div class="adm-inline" style="justify-content:flex-end">' + (i == null ? '' : '<button class="adm-btn del" type="button" id="ptf-del">삭제</button>') + '<button class="adm-btn" type="button" id="ptf-x">닫기</button><button class="adm-btn pri" type="submit">저장</button></div></form>';
+      $('#pt-form').scrollIntoView({ behavior: 'smooth' });
+      function prev() { $('#ptf-prev').innerHTML = p.logo ? '<img src="' + esc(lsrc(p)) + '" alt="">' : '<em>로고 없음</em>'; }
+      function setLogo(fl) {
+        if (!fl || !/^image\//.test(fl.type)) { toast('사진 파일만 넣을 수 있습니다.'); return; }
+        logoPng(fl).then(function (b) {
+          var path = 'partners/' + stamp() + '.png', u = URL.createObjectURL(b);
+          API.queue('home-media:' + path, 'blob', b, '파트너 로고 ' + Math.round(b.size / 1024) + 'KB');
+          p.logo = path; views[path] = u; prev();
+        }).catch(function () { toast('로고를 처리하지 못했습니다.'); });
+      }
+      $('#ptf-file').onchange = function () { setLogo(this.files[0]); this.value = ''; };
+      var dz = $('#ptf-drop');
+      ['dragenter', 'dragover'].forEach(function (t) { dz.addEventListener(t, function (e) { e.preventDefault(); dz.classList.add('on'); }); });
+      ['dragleave', 'drop'].forEach(function (t) { dz.addEventListener(t, function (e) { e.preventDefault(); dz.classList.remove('on'); }); });
+      dz.addEventListener('drop', function (e) { setLogo(e.dataTransfer.files[0]); });
+      $('#ptf-rm').onclick = function () { p.logo = ''; prev(); };
+      $('#ptf-x').onclick = function () { $('#pt-form').innerHTML = ''; };
+      if ($('#ptf-del')) $('#ptf-del').onclick = function () { if (confirm('이 파트너를 삭제할까요?')) { L.splice(i, 1); $('#pt-form').innerHTML = ''; save('파트너 삭제'); } };
+      $('#ptf').onsubmit = function (e) {
+        e.preventDefault(); var f = e.target;
+        var np = { n: f.n.value.trim(), k: f.k.value, logo: p.logo || '', url: f.url.value.trim() };
+        if (f.hide.checked) np.hide = true;
+        if (i == null) L.push(np); else L[i] = np;
+        $('#pt-form').innerHTML = ''; save('파트너 ' + (i == null ? '추가' : '수정') + ': ' + np.n);
+      };
+      prev();
+    }
+    function save(msg) { API.queue('data/partners.json', 'json', L, '파트너 목록'); API.commit(msg); draw(); }
+  }
+  /* 로고: 투명 배경 유지, 가로 최대 400px PNG */
+  function logoPng(file) {
+    return createImageBitmap(file).then(function (bmp) {
+      var w = bmp.width, h = bmp.height, max = 400; if (w > max) { h = Math.round(h * max / w); w = max; }
+      var c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(bmp, 0, 0, w, h);
+      return new Promise(function (res, rej) { c.toBlob(function (b) { b ? res(b) : rej(); }, 'image/png'); });
+    });
+  }
 
   /* ---------- 유튜브 영상 ---------- */
   function viewVideos() {
