@@ -1,17 +1,17 @@
 [
  {
   "n": "양주도시공사",
-  "logo": "",
+  "logo": "assets/partners/yjuc.png",
   "url": ""
  },
  {
   "n": "동덕여자대학교 지식재산교육센터",
-  "logo": "",
+  "logo": "assets/partners/dongduk.png",
   "url": ""
  },
  {
   "n": "삼육대학교",
-  "logo": "",
+  "logo": "assets/partners/syu.png",
   "url": ""
  },
  {
@@ -31,7 +31,7 @@
  },
  {
   "n": "한국폐기물협회",
-  "logo": "",
+  "logo": "assets/partners/kwaste.png",
   "url": ""
  },
  {
@@ -46,12 +46,12 @@
  },
  {
   "n": "행정안전부",
-  "logo": "",
+  "logo": "assets/partners/mois.png",
   "url": ""
  },
  {
   "n": "한국사회적기업진흥원",
-  "logo": "",
+  "logo": "assets/partners/kosea.png",
   "url": ""
  },
  {
@@ -126,17 +126,17 @@
  },
  {
   "n": "강남대학교 산학협력단",
-  "logo": "",
+  "logo": "assets/partners/kangnam.png",
   "url": ""
  },
  {
   "n": "서정대학교",
-  "logo": "",
+  "logo": "assets/partners/seojeong.png",
   "url": ""
  },
  {
   "n": "한국중부발전",
-  "logo": "",
+  "logo": "assets/partners/komipo.png",
   "url": ""
  }
 ]
