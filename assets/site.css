@@ -728,7 +728,7 @@ button.btn{font-family:inherit;cursor:pointer}
 @media (max-width:860px){.ci-grid{grid-template-columns:1fr}.ci-sigs{grid-template-columns:1fr 1fr}.ci-sigs .tall{grid-column:span 2}}
 @media (max-width:480px){.ci-sym,.ci-slogan{grid-template-columns:1fr}}
 
-/* ===== 임팩트 페이지 (about/impact) ===== */
+/* ===== 임팩트 페이지 (impact/) ===== */
 .imp .mn{background:#fff7e0;border:1px dashed #e2a017;color:#7a5600;border-radius:10px;padding:7px 12px;font-size:12.5px;display:inline-block;margin-top:10px}
 .imp .ih{background:linear-gradient(135deg,#1f2a44 0%,#2b3a67 60%,#3a4d86 100%);color:#fff;padding:64px 0 56px;position:relative;overflow:hidden}
 .imp .ih:after{content:"";position:absolute;right:-120px;top:-120px;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,rgba(226,160,23,.35),transparent 65%)}
