@@ -831,3 +831,8 @@ button.btn{font-family:inherit;cursor:pointer}
 .usm-tl{display:grid;gap:8px;margin-top:18px;border-left:3px solid var(--main);padding-left:14px}
 .usm-tl div{display:grid;grid-template-columns:72px 1fr;gap:8px;font-size:15px}.usm-tl b{color:var(--main-ink)}.usm-tl span{color:var(--ink-2)}
 .usm-ph{display:grid;gap:12px}.usm-ph .photo{aspect-ratio:4/3}
+/* 성장지원: 2026 성과 */
+.g26{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.g26-t{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.g26-t b{display:block;font-size:26px;font-weight:800;color:var(--main-ink);line-height:1.2}.g26-t span{display:block;font-size:14px;color:var(--ink-2)}.g26-t small{font-size:12px;color:var(--ink-3)}
+@media (max-width:860px){.g26{grid-template-columns:1fr 1fr}.g26-t b{font-size:21px}}

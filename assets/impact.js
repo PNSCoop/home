@@ -8,7 +8,7 @@
     var M = D.metrics || [], Y = D.years || {};
     var years = Object.keys(Y).sort().reverse();
     var tabs = document.getElementById('imp-tabs');
-    tabs.innerHTML = '<button type="button" data-y="all" aria-pressed="true">누적</button>' + years.map(function (y) { return '<button type="button" data-y="' + y + '" aria-pressed="false">' + y + '</button>'; }).join('');
+    tabs.innerHTML = '<button type="button" data-y="all" aria-pressed="true">누적</button>' + years.map(function (y) { return '<button type="button" data-y="' + y + '" aria-pressed="false">' + esc(Y[y].tab || y) + '</button>'; }).join('');
     function tile(m, sel) {
       var val = null, used = [];
       if (sel === 'all') { years.forEach(function (y) { var v = Y[y][m.k]; if (typeof v === 'number') { val = (val || 0) + v; used.push(y); } }); }
