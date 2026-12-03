@@ -1,0 +1,21 @@
+{
+ "note": "임팩트 페이지 숫자. 출처는 각 연도 최종보고서·연차보고서. 멘토링 시간은 회당 2시간 환산. 값이 없는 연도는 비워 두면 '자료 없음'으로 표시되고 누적에서 빠집니다.",
+ "metrics": [
+  {"k": "mentor_h", "g": "out", "label": "멘토링", "unit": "시간", "note": "회당 2시간 환산"},
+  {"k": "teams", "g": "out", "label": "창업 지원 팀", "unit": "팀"},
+  {"k": "edu_people", "g": "out", "label": "교육 참여", "unit": "명"},
+  {"k": "se_support", "g": "out", "label": "사회적기업 인증·지정 지원", "unit": "곳"},
+  {"k": "review", "g": "out", "label": "심사·사업보고서 지원", "unit": "건"},
+  {"k": "revenue", "g": "res", "label": "창업기업 매출", "unit": "억 원", "dec": 1},
+  {"k": "jobs", "g": "res", "label": "창업기업 고용", "unit": "명"},
+  {"k": "self_invest", "g": "res", "label": "자기투자", "unit": "억 원", "dec": 1},
+  {"k": "ip", "g": "res", "label": "지식재산권 출원", "unit": "건"},
+  {"k": "resource", "g": "res", "label": "자원 연계", "unit": "억 원", "dec": 2},
+  {"k": "top_teams", "g": "res", "label": "우수 이상 창업팀", "unit": "팀"}
+ ],
+ "years": {
+  "2025": {"src": "2025 사회적경제 성장패키지 최종평가·밀착멘토링 보고서", "mentor_h": 418, "teams": 19, "top_teams": 16},
+  "2024": {"src": "2024 사회적경제 성장패키지 운영기관 최종실적보고서", "mentor_h": 120, "teams": 20, "revenue": 11.25, "jobs": 108, "self_invest": 8.8, "ip": 22, "top_teams": 20},
+  "2022": {"src": "2022 사람과세상 연차보고서", "mentor_h": 1094, "teams": 40, "edu_people": 2120, "se_support": 218, "review": 1667, "resource": 4.57, "top_teams": 26}
+ }
+}
