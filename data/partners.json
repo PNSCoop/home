@@ -40,8 +40,8 @@
   "url": ""
  },
  {
-  "n": "기획재정부",
-  "logo": "",
+  "n": "재정경제부",
+  "logo": "assets/partners/mofe.png",
   "url": ""
  },
  {
@@ -177,11 +177,6 @@
  {
   "n": "시흥여성인력개발센터",
   "logo": "assets/partners/shwomen.png",
-  "url": ""
- },
- {
-  "n": "삼성전자 경력컨설팅센터",
-  "logo": "assets/partners/samsung.png",
   "url": ""
  },
  {
