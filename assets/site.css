@@ -841,3 +841,21 @@ button.btn{font-family:inherit;cursor:pointer}
 .imp .bars26 div{display:grid;grid-template-columns:32px 1fr 34px;gap:8px;align-items:center;margin:4px 0}
 .imp .bars26 i{display:block;height:10px;border-radius:5px;background:#c7cbd4}.imp .bars26 i.on{background:linear-gradient(90deg,#7fc795,#2f8f4e)}
 .imp .bars26 b{font-weight:800;color:var(--ink)}.imp .bars26 span,.imp .bars26 small{color:var(--ink-3)}
+/* 임팩트 8단계 인터랙션 */
+.imp .cyc .nd{cursor:pointer;outline:none}
+.imp .cyc .nd circle{fill:#fff;stroke:#e2a017;stroke-width:2.5;transform-box:fill-box;transform-origin:center;transition:transform .35s cubic-bezier(.3,1.5,.5,1),fill .25s,opacity .3s}
+.imp .cyc .nd .nn{font-size:13px;font-weight:800;fill:#c98a0c;transition:fill .25s}
+.imp .cyc .nd .nl{font-size:12.5px;font-weight:700;fill:#374151;transition:fill .25s}
+.imp .cyc .nd:hover circle,.imp .cyc .nd:focus-visible circle{transform:scale(1.08);fill:#fff8e6}
+.imp .cyc .nd.on circle{fill:#e2a017;transform:scale(1.2)}
+.imp .cyc .nd.on .nn,.imp .cyc .nd.on .nl{fill:#fff}
+.imp .cyc.focus .nd:not(.on) circle{opacity:.55}
+.imp .cyc .nd{opacity:0;transition:opacity .4s}
+.imp .cyc.in .nd{opacity:1}
+.imp .cyc-hint{text-align:center;font-size:13px;color:var(--ink-3);margin:6px 0 0}
+.imp .cyc-all{border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:3px 10px;font-size:12.5px;cursor:pointer;color:var(--ink-2)}
+.imp .stg .card{cursor:pointer;transition:opacity .3s,filter .3s,transform .3s,box-shadow .3s}
+.imp .stg .card:hover{box-shadow:0 4px 14px rgba(0,0,0,.06)}
+.imp .cyc.focus .stg .card:not(.on){opacity:.28;filter:grayscale(1)}
+.imp .stg .card.on{outline:2px solid var(--main);transform:translateY(-2px);box-shadow:0 8px 22px rgba(226,160,23,.18)}
+@media (prefers-reduced-motion:reduce){.imp .cyc .nd,.imp .cyc .nd circle,.imp .stg .card{transition:none}}
