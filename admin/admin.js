@@ -81,6 +81,12 @@
     });
   }
   function safeName(n) { return String(n).replace(/[\\/:*?"<>|#%]/g, '_').replace(/^\.+/, '_').slice(-150); }
+  /* json 안의 모든 files 배열을 돌며 첨부 항목에 fn 적용 (글 첨부, 임팩트 보고서 등) */
+  function eachFile(o, fn, d) {
+    if (!o || typeof o !== 'object' || (d || 0) > 6) return;
+    if (Array.isArray(o)) { o.forEach(function (x) { eachFile(x, fn, (d || 0) + 1); }); return; }
+    Object.keys(o).forEach(function (k) { if (k === 'files' && Array.isArray(o[k])) o[k].forEach(function (f) { if (f && typeof f === 'object') fn(f); }); else if (o[k] && typeof o[k] === 'object') eachFile(o[k], fn, (d || 0) + 1); });
+  }
   function flush(message) {
     var P = API.pending.slice();
     /* 1) 첨부파일을 먼저 나스(첨부파일/new/글번호/)에 올리고 주소를 글에 넣음 */
@@ -92,7 +98,7 @@
           toast('첨부 올리는 중 ' + (i + 1) + '/' + ups.length + ': ' + x.data.name);
           return nasPut(x.data, sg.items[i], sg.endpoint).then(function () {
             var url = nasUrl(sg.base, paths[i]);
-            P.forEach(function (y) { if (y.kind === 'json' && y.data && y.data.files) y.data.files.forEach(function (f) { if (f.pendingUpload === x.path) { f.url = url; delete f.pendingUpload; } }); });
+            P.forEach(function (y) { if (y.kind === 'json' && y.data) eachFile(y.data, function (f) { if (f.pendingUpload === x.path) { f.url = url; delete f.pendingUpload; } }); });
           });
         });
     }, Promise.resolve()).then(function () {
@@ -559,8 +565,8 @@
     var D = null, M = [], ML = {};
     main('<h1>임팩트 출처</h1><p class="lead">임팩트 페이지 숫자에 어떤 사업의 어떤 보고서가 들어갔는지 정리한 목록입니다. 새 보고서를 넣기 전에 같은 사업·같은 연도가 이미 있는지 확인하세요.</p>' +
       '<div class="adm-bar"><button class="adm-btn pri" type="button" id="im-new">보고서 추가</button><span class="sp"></span><a class="adm-btn" href="../impact/#numbers" target="_blank" rel="noopener">페이지에서 보기 ↗</a></div>' +
-      '<div id="im-form"></div><div id="im-warn"></div><div id="im-list"><p class="adm-empty">불러오는 중…</p></div>');
-    getJSON(ROOT + 'data/impact.json').then(function (d) { D = d; D.reports = D.reports || []; M = D.metrics || []; M.forEach(function (m) { ML[m.k] = m; }); draw(); }).catch(function () { $('#im-list').innerHTML = '<p class="adm-empty">data/impact.json을 불러오지 못했습니다.</p>'; });
+      '<div id="im-form"></div><div id="im-inbox"></div><div id="im-warn"></div><div id="im-list"><p class="adm-empty">불러오는 중…</p></div>');
+    getJSON(ROOT + 'data/impact.json').then(function (d) { D = d; D.reports = D.reports || []; D.inbox = D.inbox || []; M = D.metrics || []; M.forEach(function (m) { ML[m.k] = m; }); draw(); }).catch(function () { $('#im-list').innerHTML = '<p class="adm-empty">data/impact.json을 불러오지 못했습니다.</p>'; });
     function fv(k, v) { var m = ML[k] || { label: k, unit: '' }; return esc(m.label) + ' ' + Number(v).toLocaleString('ko-KR', { maximumFractionDigits: m.dec || 0 }) + esc(m.unit); }
     function checks() {
       var W = [], seen = {}, cnt = {};
@@ -572,7 +578,48 @@
       Object.keys(cnt).forEach(function (c) { if (cnt[c].length > 1) multi[c] = cnt[c]; });
       return { warn: W, multi: multi };
     }
+    function inbox() {
+      var W = D.inbox.filter(function (b) { return b.status !== 'done'; }), Dn = D.inbox.filter(function (b) { return b.status === 'done'; });
+      $('#im-inbox').innerHTML = '<div class="adm-card"><h2>반영 대기 보고서 <small>(' + W.length + ')</small></h2>' +
+        '<p class="hint">새 사업 결과보고서를 올려 두세요. 파일은 나스 첨부파일 폴더에 저장됩니다. 모아 두었다가 Claude에게 <b>"임팩트 보고서 업데이트해줘"</b>라고 요청하면 한꺼번에 읽어서 숫자와 출처를 넣고, 여기서 \'반영 완료\'로 바뀝니다.</p>' +
+        '<form class="adm-form" id="ib-f" style="margin:10px 0 14px">' +
+        row('연도', '<input class="adm-in" name="y" required pattern="\\d{4}" style="width:100px" value="' + new Date().getFullYear() + '">') +
+        row('사업명', '<input class="adm-in" name="biz" required style="width:100%" placeholder="예: 2026 ○○시 사회적경제기업 컨설팅">') +
+        row('메모', '<input class="adm-in" name="note" style="width:100%" placeholder="예: 12월 말 기준 최종본, 2026 창업지원 부문만 반영 등">') +
+        row('보고서 파일', '<ul class="adm-files" id="ib-list"></ul><label class="adm-drop" id="ib-drop"><input type="file" id="ib-file" multiple hidden><b>결과보고서를 끌어다 놓으세요</b><span>PDF·한글·엑셀·PPT 모두 됩니다 · 여러 개 가능</span></label>') +
+        '<div class="adm-inline" style="justify-content:flex-end"><button class="adm-btn pri" type="submit">올리기</button></div></form>' +
+        (W.length ? '<div class="adm-scroll"><table class="adm-table"><tbody>' + W.map(function (b) {
+          return '<tr><td class="n"><span class="adm-chip wait">대기</span></td><td class="n">' + esc(b.y) + '</td><td class="t"><b>' + esc(b.biz) + '</b>' + (b.note ? '<br><small>' + esc(b.note) + '</small>' : '') + '<br><small>' + (b.files || []).map(function (f) { return f.url ? '<a href="' + esc(f.url) + '" target="_blank" rel="noopener">' + esc(f.name) + '</a>' : esc(f.name) + ' (올리는 중)'; }).join(' · ') + '</small></td><td class="n"><small>' + esc(b.at || '') + (b.by ? '<br>' + esc(b.by) : '') + '</small></td><td class="n"><button class="adm-btn sm del" type="button" data-ib="' + esc(b.id) + '">빼기</button></td></tr>';
+        }).join('') + '</tbody></table></div>' : '<p class="adm-empty">대기 중인 보고서가 없습니다.</p>') +
+        (Dn.length ? '<details style="margin-top:10px"><summary>반영 완료 ' + Dn.length + '건</summary><ul>' + Dn.map(function (b) { return '<li><span class="adm-chip live">반영 완료</span> ' + esc(b.y) + ' ' + esc(b.biz) + (b.done ? ' <small>(' + esc(b.done) + ')</small>' : '') + (b.result ? ' <small>— ' + esc(b.result) + '</small>' : '') + '</li>'; }).join('') + '</ul></details>' : '') + '</div>';
+      var picked = [];
+      function list() { $('#ib-list').innerHTML = picked.map(function (f, i) { return '<li>' + esc(f.name) + ' <small>' + Math.round(f.size / 1024).toLocaleString() + 'KB</small> <button type="button" class="adm-btn sm" data-rm="' + i + '">빼기</button></li>'; }).join(''); }
+      function add(fl) { [].forEach.call(fl || [], function (f) { picked.push(f); }); list(); }
+      $('#ib-file').onchange = function () { add(this.files); this.value = ''; };
+      $('#ib-list').onclick = function (e) { var b = e.target.closest('[data-rm]'); if (b) { picked.splice(+b.dataset.rm, 1); list(); } };
+      var dz = $('#ib-drop');
+      ['dragenter', 'dragover'].forEach(function (t) { dz.addEventListener(t, function (e) { e.preventDefault(); dz.classList.add('on'); }); });
+      ['dragleave', 'drop'].forEach(function (t) { dz.addEventListener(t, function (e) { e.preventDefault(); dz.classList.remove('on'); }); });
+      dz.addEventListener('drop', function (e) { add(e.dataTransfer.files); });
+      $('#ib-f').onsubmit = function (e) {
+        e.preventDefault(); var f = e.target;
+        if (!picked.length) { toast('보고서 파일을 넣어 주세요.'); return; }
+        var id = 'impact-' + stamp(), item = { id: id, y: f.y.value.trim(), biz: f.biz.value.trim(), at: new Date().toLocaleString('ko-KR'), by: USER.name || USER.email || '', status: 'wait', files: [] };
+        if (f.note.value.trim()) item.note = f.note.value.trim();
+        picked.forEach(function (fl) { var path = 'files/' + id + '/' + fl.name; API.queue(path, 'blob', fl, '임팩트 보고서 ' + fl.name); item.files.push({ name: fl.name, size: fl.size, pendingUpload: path }); });
+        D.inbox.push(item);
+        API.queue('data/impact.json', 'json', D, '임팩트 보고서 대기 목록');
+        API.commit('임팩트 보고서 올림: ' + item.y + ' ' + item.biz); inbox();
+      };
+      $('#im-inbox').onclick = function (e) {
+        var b = e.target.closest('[data-ib]'); if (!b) return;
+        if (!confirm('대기 목록에서 뺄까요? (나스에 올라간 파일은 남습니다)')) return;
+        D.inbox = D.inbox.filter(function (x) { return x.id !== b.dataset.ib; });
+        API.queue('data/impact.json', 'json', D, '임팩트 보고서 대기 목록'); API.commit('임팩트 보고서 대기 빼기'); inbox();
+      };
+    }
     function draw() {
+      inbox();
       var C = checks(), years = {};
       D.reports.forEach(function (r, i) { (years[r.y] = years[r.y] || []).push([r, i]); });
       var ys = Object.keys(years).sort().reverse();
