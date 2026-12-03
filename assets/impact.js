@@ -37,8 +37,29 @@
 (function () {
   var cyc = document.querySelector('.imp .cyc'); if (!cyc) return;
   var nodes = [].slice.call(cyc.querySelectorAll('.nd')), cards = [].slice.call(cyc.querySelectorAll('.stg .card')), all = cyc.querySelector('.cyc-all'), cur = null;
+  var det = cyc.querySelector('#stg-detail'), REP = null;
+  var root = (document.getElementById('imp-kpi') || {}).getAttribute ? document.getElementById('imp-kpi').getAttribute('data-root') || '../' : '../';
+  fetch(root + 'data/impact.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) { REP = d.reports || []; if (cur) detail(cur); }).catch(function () {});
+  function e2(x) { return String(x == null ? '' : x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function detail(i) {
+    if (!det) return;
+    if (!i || !REP) { det.hidden = true; det.innerHTML = ''; return; }
+    var G = {}, L = [];
+    REP.forEach(function (r) {
+      if (!r.st || !r.st[i]) return;
+      var b = String(r.biz).replace(/\s*\((멘토링|기관)[^)]*\)\s*$/, ''), k = r.y + '|' + b; /* 같은 해 같은 사업은 한 줄로 */
+      if (!G[k]) { G[k] = { y: r.y, biz: b, t: [] }; L.push(G[k]); }
+      if (G[k].t.indexOf(r.st[i]) < 0) G[k].t.push(r.st[i]);
+    });
+    L.sort(function (a, b) { return b.y - a.y; });
+    var card = cyc.querySelector('.stg .card[data-i="' + i + '"] h4');
+    det.innerHTML = '<h3><b>' + i + '</b> ' + e2(card ? card.textContent : '') + ' <small>관련 사업 ' + L.length + '건</small></h3>' +
+      (L.length ? '<ul>' + L.map(function (r) { return '<li><span class="y">' + e2(r.y) + '</span><span class="b">' + e2(r.biz) + '</span><span class="t">' + e2(r.t.join(' · ')) + '</span></li>'; }).join('') + '</ul>' : '<p>아직 정리된 사업이 없습니다.</p>');
+    det.hidden = false;
+  }
   function pick(i) {
     cur = (i === cur) ? null : i;
+    detail(cur);
     cyc.classList.toggle('focus', !!cur);
     nodes.forEach(function (n) { n.classList.toggle('on', n.getAttribute('data-i') === cur); n.setAttribute('aria-pressed', n.getAttribute('data-i') === cur); });
     cards.forEach(function (c) { c.classList.toggle('on', c.getAttribute('data-i') === cur); });

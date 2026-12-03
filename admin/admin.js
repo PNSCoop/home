@@ -561,6 +561,7 @@
 
   /* ---------- 임팩트 출처 ---------- */
   /* data/impact.json의 reports: 어떤 사업·보고서 값이 어느 연도·항목에 들어갔는지. 저장하면 연도별 숫자(years)를 reports 합계로 다시 계산합니다. */
+  var STG = { '01': '조직 발굴', '02': '인큐베이팅', '03': '액셀러레이팅', '04': '제도 진입', '05': '운영 지원', '06': '네트워크·자원', '07': '정책 제안', '08': '지역문제 발굴' };
   function viewImpact() {
     var D = null, M = [], ML = {};
     main('<h1>임팩트 출처</h1><p class="lead">임팩트 페이지 숫자에 어떤 사업의 어떤 보고서가 들어갔는지 정리한 목록입니다. 새 보고서를 넣기 전에 같은 사업·같은 연도가 이미 있는지 확인하세요.</p>' +
@@ -631,7 +632,7 @@
         ys.map(function (y) { return years[y].map(function (x, j) {
           var r = x[0];
           return '<tr>' + (j ? '' : '<td class="n" rowspan="' + years[y].length + '" style="vertical-align:top"><b>' + esc(y) + '</b></td>') +
-            '<td class="t"><b>' + esc(r.biz) + '</b>' + (r.org ? ' <small>· ' + esc(r.org) + '</small>' : '') + '<br><small>' + esc(r.doc) + (r.basis ? ' (' + esc(r.basis) + ' 기준)' : '') + '</small>' + (r.memo ? '<br><small style="color:var(--ink-3)">' + esc(r.memo) + '</small>' : '') + '</td>' +
+            '<td class="t"><b>' + esc(r.biz) + '</b>' + (r.org ? ' <small>· ' + esc(r.org) + '</small>' : '') + '<br><small>' + esc(r.doc) + (r.basis ? ' (' + esc(r.basis) + ' 기준)' : '') + '</small>' + (r.memo ? '<br><small style="color:var(--ink-3)">' + esc(r.memo) + '</small>' : '') + (r.st && Object.keys(r.st).length ? '<br>' + Object.keys(r.st).sort().map(function (k) { return '<small class="adm-chip" style="margin:2px 2px 0 0" title="' + esc(r.st[k]) + '">' + k + ' ' + esc(STG[k] || '') + '</small>'; }).join('') : '') + '</td>' +
             '<td>' + Object.keys(r.v || {}).map(function (k) { return '<span class="adm-chip' + (C.multi[r.y + '|' + k] ? ' wait' : '') + '" style="margin:2px">' + fv(k, r.v[k]) + '</span>'; }).join(' ') + '</td>' +
             '<td class="n"><button class="adm-btn sm" type="button" data-e="' + x[1] + '">고치기</button></td></tr>';
         }).join(''); }).join('') + '</tbody></table></div>' : '<p class="adm-empty">없음</p>') + '</div>';
@@ -648,6 +649,7 @@
         row('기준일', '<input class="adm-in" name="basis" style="width:180px" value="' + esc(r.basis || '') + '" placeholder="예: 2026.11.30">') +
         row('메모', '<input class="adm-in" name="memo" style="width:100%" value="' + esc(r.memo || '') + '">') +
         row('반영 숫자', '<p class="hint">이 보고서에서 가져온 값만 넣으세요. 비운 칸은 반영하지 않습니다. 멘토링은 회당 2시간으로 환산한 시간입니다.</p><div class="adm-imv">' + M.map(function (m) { return '<label><span>' + esc(m.label) + ' <small>(' + esc(m.unit) + ')</small></span><input class="adm-in" type="number" step="any" name="v_' + m.k + '" value="' + (r.v[m.k] != null ? r.v[m.k] : '') + '"></label>'; }).join('') + '</div>') +
+        row('8단계 세부 과업', '<p class="hint">이 사업에서 한 일 중 임팩트 8단계에 해당하는 것을 한 줄씩 적으세요. 임팩트 페이지에서 단계를 누르면 보입니다.</p><div class="adm-imv">' + Object.keys(STG).map(function (k) { return '<label><span>' + k + ' ' + STG[k] + '</span><input class="adm-in" name="st_' + k + '" value="' + esc((r.st || {})[k] || '') + '"></label>'; }).join('') + '</div>') +
         '<div class="adm-inline" style="justify-content:flex-end">' + (i == null ? '' : '<button class="adm-btn del" type="button" id="imf-del">삭제</button>') + '<button class="adm-btn" type="button" id="imf-x">닫기</button><button class="adm-btn pri" type="submit">저장</button></div></form>';
       $('#im-form').scrollIntoView({ behavior: 'smooth' });
       $('#imf-x').onclick = function () { $('#im-form').innerHTML = ''; };
@@ -655,7 +657,7 @@
       $('#imf').onsubmit = function (e) {
         e.preventDefault(); var f = e.target, nr = { y: f.y.value.trim(), biz: f.biz.value.trim(), org: f.org.value.trim(), doc: f.doc.value.trim(), v: {} };
         if (f.basis.value.trim()) nr.basis = f.basis.value.trim(); if (f.memo.value.trim()) nr.memo = f.memo.value.trim();
-        M.forEach(function (m) { var x = f['v_' + m.k].value.trim(); if (x !== '') nr.v[m.k] = Number(x); });
+        M.forEach(function (m) { var x = f['v_' + m.k].value.trim(); if (x !== '') nr.v[m.k] = Number(x); }); nr.st = {}; Object.keys(STG).forEach(function (k) { var x = f['st_' + k].value.trim(); if (x) nr.st[k] = x; });
         if (!Object.keys(nr.v).length) { toast('반영 숫자를 하나 이상 넣어 주세요.'); return; }
         var dup = D.reports.some(function (o, j) { return j !== i && o.y === nr.y && o.biz === nr.biz && o.doc === nr.doc; });
         if (dup && !confirm('같은 연도에 같은 사업·보고서가 이미 있습니다. 그래도 저장할까요?')) return;
