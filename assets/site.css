@@ -161,7 +161,7 @@ p{margin:0}
 
 /* 인사말 */
 .greet{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:32px 56px;align-items:center}
-.greet .photo{aspect-ratio:1;background:#f6e7bf}
+.greet .photo{aspect-ratio:1;background:#fff}
 .greet .photo img{object-fit:contain}
 .greet blockquote{margin:0;font-size:clamp(17px,1.8vw,20px);line-height:1.8}
 .greet cite{display:block;margin-top:16px;font-style:normal;color:var(--ink-3);font-size:15px}
