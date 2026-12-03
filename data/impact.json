@@ -5,8 +5,7 @@
    "k": "mentor_h",
    "g": "out",
    "label": "멘토링",
-   "unit": "시간",
-   "note": "회당 2시간 환산"
+   "unit": "시간"
   },
   {
    "k": "teams",
