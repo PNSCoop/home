@@ -685,7 +685,7 @@
       Object.keys(NY).forEach(function (y) {
         var old = Y[y] || {};
         if (old.tab) NY[y].tab = old.tab;
-        NY[y].src = D.reports.filter(function (r) { return r.y === y; }).map(function (r) { return r.doc + (r.basis ? '(' + r.basis + ' 기준)' : ''); }).filter(function (x, i, a) { return a.indexOf(x) === i; }).join(' · ');
+        NY[y].src = D.reports.filter(function (r) { return r.y === y && Object.keys(r.v || {}).length; }).map(function (r) { return r.doc + (r.basis ? '(' + r.basis + ' 기준)' : ''); }).filter(function (x, i, a) { return a.indexOf(x) === i; }).join(' · ');
       });
       var o = {}; Object.keys(NY).sort().reverse().forEach(function (y) { o[y] = NY[y]; }); D.years = o;
     }
