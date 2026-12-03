@@ -827,3 +827,7 @@ button.btn{font-family:inherit;cursor:pointer}
 .res-box .rb b{display:block;font-size:26px;font-weight:800;line-height:1.2}.res-box .out b{color:#2b3a67}.res-box .res b{color:#9a6a00}.res-box .rb span{font-size:13px;color:#4b5563}
 .res-box .rb-a{display:flex;align-items:center;justify-content:center;font-size:28px;color:var(--main);font-weight:800}
 @media (max-width:860px){.res-box .rb-g{grid-template-columns:1fr}.res-box .rb-a{transform:rotate(90deg)}.res-box .rb b{font-size:21px}}
+/* 성장지원: 우사만 */
+.usm-tl{display:grid;gap:8px;margin-top:18px;border-left:3px solid var(--main);padding-left:14px}
+.usm-tl div{display:grid;grid-template-columns:72px 1fr;gap:8px;font-size:15px}.usm-tl b{color:var(--main-ink)}.usm-tl span{color:var(--ink-2)}
+.usm-ph{display:grid;gap:12px}.usm-ph .photo{aspect-ratio:4/3}
