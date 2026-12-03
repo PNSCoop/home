@@ -609,7 +609,7 @@
         picked.forEach(function (fl) { var path = 'files/' + id + '/' + fl.name; API.queue(path, 'blob', fl, '임팩트 보고서 ' + fl.name); item.files.push({ name: fl.name, size: fl.size, pendingUpload: path }); });
         D.inbox.push(item);
         API.queue('data/impact.json', 'json', D, '임팩트 보고서 대기 목록');
-        API.commit('임팩트 보고서 올림: ' + item.y + ' ' + item.biz); inbox();
+        inbox(); API.commit('임팩트 보고서 올림: ' + item.y + ' ' + item.biz).then(function () { inbox(); });
       };
       $('#im-inbox').onclick = function (e) {
         var b = e.target.closest('[data-ib]'); if (!b) return;
