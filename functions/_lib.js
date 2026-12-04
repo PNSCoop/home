@@ -58,7 +58,8 @@ export async function accessEmail(request, env) {
   const aud = [].concat(payload.aud || []);
   if (env.ACCESS_AUD && !aud.includes(env.ACCESS_AUD)) return null;
   if (payload.exp && payload.exp * 1000 < Date.now()) return null;
-  return String(payload.email || '').toLowerCase() || null;
+  /* 이메일이 없는 로그인(예: 이메일 동의 안 한 카카오 계정)은 Cloudflare 사용자 번호로 알아봄 */
+  return String(payload.email || '').toLowerCase() || (payload.sub ? 'id:' + payload.sub : null);
 }
 
 /* ---------- GitHub ---------- */
@@ -115,7 +116,7 @@ export async function whoIs(env, email) {
   if (!email) return null;
   const supers = String(env.SUPER_ADMINS || '').toLowerCase().split(',').map(s => s.trim()).filter(Boolean);
   const list = await staffList(env);
-  const s = list.find(x => x.email === email || (x.kakao && x.kakao === email));
+  const s = list.find(x => x.email === email || (x.kakao && x.kakao === email) || (x.ids || []).includes(email));
   if (s) return { name: s.name, email: s.email, role: supers.includes(s.email) ? 'super' : s.role };
   if (supers.includes(email)) return { name: email.split('@')[0], email, role: 'super' };
   return null;
