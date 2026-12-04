@@ -854,7 +854,7 @@
     var BASE = 'https://pns-home.pages.dev/admin/';
     function token() { var a = new Uint8Array(24); crypto.getRandomValues(a); return Array.prototype.map.call(a, function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }
     function mail(s) {
-      var link = BASE + '#join/' + s.invite;
+      var link = BASE + '?join=' + s.invite;
       var body = s.name + '님, 사람과세상 홈페이지 관리자 화면에 초대합니다.\n\n아래 링크를 눌러 로그인하면 계정이 연결됩니다 (7일 안에 눌러 주세요).\n' + link + '\n\n로그인 방법은 편한 것을 고르세요.\n- 카카오 로그인 (카카오 계정에 이메일이 없어도 됩니다)\n- 법인 이메일로 받는 인증번호\n\n한 번 연결하면 다음부터는 같은 방법으로 로그인하면 됩니다.\n이 링크는 본인만 사용해 주세요.';
       var sub = '[사람과세상] 관리자 화면 초대';
       var box = document.createElement('div'); box.className = 'adm-modal';
@@ -957,7 +957,7 @@
   window.addEventListener('beforeunload', function (e) { if (API.pending.length) { e.preventDefault(); e.returnValue = ''; } });
   ['dragover', 'drop'].forEach(function (t) { window.addEventListener(t, function (e) { if (!e.target.closest || !e.target.closest('.adm-drop, #adm-editor')) e.preventDefault(); }); });
   window.addEventListener('hashchange', route);
-  var JOIN = (location.hash.match(/^#join\/([0-9a-f]{20,})$/) || [])[1];
+  var JOIN = (location.search.match(/[?&]join=([0-9a-f]{20,})/) || location.hash.match(/^#join\/([0-9a-f]{20,})$/) || [])[1];
   if (JOIN) { history.replaceState(null, '', location.pathname); joinFlow(JOIN); return; }
   Promise.all([
     api('me').then(function (d) { API.mode = 'live'; USER = d.user; if (d.media) MEDIA = d.media; }).catch(function (e) { if (/명단에 없는/.test(e.message)) toast(e.message); }),
