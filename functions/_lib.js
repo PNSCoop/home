@@ -127,3 +127,46 @@ export const CAN = {
   approve: u => u && (u.role === 'super' || u.role === 'admin' || u.role === 'approver'),
   staff: u => u && (u.role === 'super' || u.role === 'admin') /* 관리자: 슈퍼관리자와 같은 모든 기능 */
 };
+
+/* ---------- 이메일 + 비밀번호 로그인 (직원 명단의 비밀번호, 서명한 쿠키) ---------- */
+const enc = new TextEncoder();
+const hex = b => Array.from(new Uint8Array(b), x => x.toString(16).padStart(2, '0')).join('');
+const b64u = s => btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const unb64u = s => { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; return decodeURIComponent(escape(atob(s))); };
+async function sessKey(env) {
+  const seed = await crypto.subtle.digest('SHA-256', enc.encode('pns-session:' + (env.SESSION_SECRET || env.GH_TOKEN || '')));
+  return crypto.subtle.importKey('raw', seed, { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+}
+async function sig(env, data) { return hex(await crypto.subtle.sign('HMAC', await sessKey(env), enc.encode(data))); }
+export const SESSION_HOURS = 12;
+export async function makeSession(env, email) {
+  const body = b64u(JSON.stringify({ e: email, x: Date.now() + SESSION_HOURS * 3600e3 }));
+  return body + '.' + await sig(env, body);
+}
+export function sessionCookie(value, maxAge) {
+  return `pns_s=${value}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${maxAge == null ? SESSION_HOURS * 3600 : maxAge}`;
+}
+export async function sessionEmail(request, env) {
+  const m = (request.headers.get('Cookie') || '').match(/(?:^|;\s*)pns_s=([^;]+)/);
+  if (!m) return null;
+  const [body, s] = m[1].split('.');
+  if (!body || !s || s !== await sig(env, body)) return null;
+  try { const p = JSON.parse(unb64u(body)); return p.x > Date.now() ? String(p.e || '').toLowerCase() : null; } catch (e) { return null; }
+}
+export async function hashPw(pw, saltHex) {
+  const salt = saltHex || hex(crypto.getRandomValues(new Uint8Array(16)));
+  const key = await crypto.subtle.importKey('raw', enc.encode(pw), 'PBKDF2', false, ['deriveBits']);
+  const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: enc.encode(salt), iterations: 100000 }, key, 256);
+  return { s: salt, h: hex(bits) };
+}
+export function pwRule(pw) {
+  pw = String(pw || '');
+  if (pw.length < 8) return '비밀번호는 8자 이상으로 만들어 주세요.';
+  if (!/[A-Za-z]/.test(pw) || !/\d/.test(pw)) return '비밀번호에 영문과 숫자를 함께 넣어 주세요.';
+  return null;
+}
+export function authJson(data, status, cookie) {
+  const h = { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' };
+  if (cookie) h['Set-Cookie'] = cookie;
+  return new Response(JSON.stringify(data), { status: status || 200, headers: h });
+}
