@@ -1,6 +1,6 @@
 /* 홈페이지 신청서 전송 (입사 지원·후원 신청) → Cloudflare 중계(/form/*) → 비공개 저장소 */
 (function () {
-  var BASE = /pns-home\.pages\.dev$/.test(location.hostname) || location.hostname === 'localhost' ? '/form/' : 'https://pns-home.pages.dev/form/';
+  var BASE = /pns-home\.pages\.dev$|^www\.pns\.or\.kr$/.test(location.hostname) || location.hostname === 'localhost' ? '/form/' : 'https://pns-home.pages.dev/form/';
   document.querySelectorAll('form.pf[data-form]').forEach(function (f) {
     var t0 = f.querySelector('[name=t0]'); if (t0) t0.value = Date.now();
     f.querySelectorAll('[data-toggle]').forEach(function (inp) {

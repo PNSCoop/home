@@ -3,7 +3,7 @@
    - 개인정보는 공개 저장소·나스가 아니라 비공개 저장소(home-archive)의 inbox/ 에만 둡니다. */
 import { gh, REPOS } from '../_lib.js';
 
-const ALLOW = ['https://pnscoop.github.io', 'https://pns-home.pages.dev', 'http://localhost:8811'];
+const ALLOW = ['https://www.pns.or.kr', 'https://pnscoop.github.io', 'https://pns-home.pages.dev', 'http://localhost:8811'];
 export function cors(request) {
   const o = request.headers.get('Origin') || '';
   const ok = ALLOW.includes(o) || /^https:\/\/[a-z0-9-]+\.pns-home\.pages\.dev$/.test(o);

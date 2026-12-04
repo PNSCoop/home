@@ -980,7 +980,7 @@
   if (JOIN) { history.replaceState(null, '', location.pathname); joinFlow(JOIN); return; }
   var NEEDLOGIN = false;
   Promise.all([
-    api('me').then(function (d) { API.mode = 'live'; USER = d.user; if (d.media) MEDIA = d.media; }).catch(function (e) { if (/명단에 없는|로그인이 필요/.test(e.message)) { NEEDLOGIN = /pages\.dev$/.test(location.hostname); if (/명단에 없는/.test(e.message)) toast(e.message); } }),
+    api('me').then(function (d) { API.mode = 'live'; USER = d.user; if (d.media) MEDIA = d.media; }).catch(function (e) { if (/명단에 없는|로그인이 필요/.test(e.message)) { NEEDLOGIN = /pages\.dev$|pns\.or\.kr$/.test(location.hostname); if (/명단에 없는/.test(e.message)) toast(e.message); } }),
     getJSON(ROOT + 'data/banners.json').then(function (d) { window.BANNERS = d; }).catch(function () {}),
     getJSON(ROOT + 'data/videos.json').then(function (d) { window.PNS_VIDEOS = d; }).catch(function () {})
   ]).then(function () {
