@@ -856,7 +856,18 @@
     function mail(s) {
       var link = BASE + '#join/' + s.invite;
       var body = s.name + '님, 사람과세상 홈페이지 관리자 화면에 초대합니다.\n\n아래 링크를 눌러 로그인하면 계정이 연결됩니다 (7일 안에 눌러 주세요).\n' + link + '\n\n로그인 방법은 편한 것을 고르세요.\n- 카카오 로그인 (카카오 계정에 이메일이 없어도 됩니다)\n- 법인 이메일로 받는 인증번호\n\n한 번 연결하면 다음부터는 같은 방법으로 로그인하면 됩니다.\n이 링크는 본인만 사용해 주세요.';
-      location.href = 'mailto:' + encodeURIComponent(s.email) + '?subject=' + encodeURIComponent('[사람과세상] 관리자 화면 초대') + '&body=' + encodeURIComponent(body);
+      var sub = '[사람과세상] 관리자 화면 초대';
+      var box = document.createElement('div'); box.className = 'adm-modal';
+      box.innerHTML = '<div class="adm-card" role="dialog" aria-label="초대 메일"><h2>' + esc(s.name) + '님께 보낼 초대 메일</h2><p style="margin:0 0 10px">평소 쓰는 메일에서 아래 내용을 붙여 넣어 보내세요.</p>' +
+        row('받는 사람', '<div class="adm-inline"><input class="adm-in" readonly value="' + esc(s.email) + '"><button class="adm-btn sm" type="button" data-cp="0">복사</button></div>') +
+        row('제목', '<div class="adm-inline"><input class="adm-in" readonly value="' + esc(sub) + '"><button class="adm-btn sm" type="button" data-cp="1">복사</button></div>') +
+        row('본문', '<textarea class="adm-in" readonly rows="9" style="width:100%">' + esc(body) + '</textarea><button class="adm-btn sm" type="button" data-cp="2">본문 복사</button>') +
+        '<div class="adm-inline" style="justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:10px"><a class="adm-btn" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&to=' + encodeURIComponent(s.email) + '&su=' + encodeURIComponent(sub) + '&body=' + encodeURIComponent(body) + '">Gmail로 쓰기</a><a class="adm-btn" href="mailto:' + encodeURIComponent(s.email) + '?subject=' + encodeURIComponent(sub) + '&body=' + encodeURIComponent(body) + '">기본 메일 프로그램</a><button class="adm-btn pri" type="button" data-x>닫기</button></div></div>';
+      document.body.appendChild(box);
+      var V = [s.email, sub, body];
+      box.querySelectorAll('[data-cp]').forEach(function (b) { b.onclick = function () { copyText(V[+b.getAttribute('data-cp')]); }; });
+      box.querySelector('[data-x]').onclick = function () { box.remove(); };
+      box.onclick = function (e) { if (e.target === box) box.remove(); };
     }
     function state(s) {
       if (s.role === 'super') return '<span class="adm-chip live">슈퍼관리자</span>';
@@ -881,7 +892,7 @@
         L.push(s); save('직원 초대').then(function () { mail(s); });
       };
     }
-    function save(msg) { API.queue('private:staff.json', 'json', L, '직원 명단'); draw(); return API.commit(msg).then(function () { toast('저장했습니다. 메일 쓰기 창이 열립니다.'); }); }
+    function save(msg) { API.queue('private:staff.json', 'json', L, '직원 명단'); draw(); return API.commit(msg).then(function () { toast('저장했습니다.'); }); }
     draw();
   }
 
