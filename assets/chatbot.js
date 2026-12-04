@@ -31,7 +31,7 @@
   panel.className = 'chat-panel'; panel.hidden = true;
   panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', '챗봇 상담');
   panel.innerHTML =
-    '<div class="chat-head"><b>지침 상담 도우미<small>사회적기업 인증·지정, 창업지원사업·성장패키지 회계 기초 안내</small></b>' +
+    '<div class="chat-head"><b>상담 도우미<small>인증·지정, SVI, 창업지원·성장패키지 회계, 기관·후원·채용 안내</small></b>' +
     '<button class="chat-x" type="button" aria-label="닫기">×</button></div>' +
     '<div class="chat-log" aria-live="polite"></div>' +
     '<form class="chat-form"><input type="text" placeholder="궁금한 점을 입력하세요" aria-label="질문" maxlength="200" autocomplete="off"><button type="submit">질문</button></form>' +
@@ -109,7 +109,7 @@
     panel.hidden = false;
     if (!started) {
       started = true;
-      say('안녕하세요, 사람과세상 지침 상담 도우미입니다.\n사회적기업 인증·지정, SVI, 창업지원사업·성장패키지 회계 지침에서 답을 찾아 드려요. 궁금한 점을 입력하시거나 분야를 골라 주세요.', 'bot');
+      say('안녕하세요, 사람과세상 상담 도우미입니다.\n사회적기업 인증·지정, SVI, 창업지원사업·성장패키지 회계, 기관 이용·후원·채용까지 궁금한 점을 입력하시거나 분야를 골라 주세요.', 'bot');
       menu();
     }
     input.focus();
