@@ -877,10 +877,10 @@
     }
     function draw() {
       main('<h1>직원·권한</h1><p class="lead">관리자 화면에 들어올 수 있는 직원입니다. 명단은 비공개 저장소에 둡니다.</p>' +
-        '<div class="adm-card" style="margin-bottom:16px"><h2>직원 추가는 초대 메일로</h2><p style="margin:0">이름과 법인 이메일(@pns.or.kr)을 넣고 <b>초대 메일 보내기</b>를 누르면 메일 쓰기 창이 열립니다. 직원이 메일 속 링크를 누르고 로그인하면 계정이 연결됩니다. 카카오 계정에 이메일이 없어도 연결할 수 있습니다. 링크는 7일 동안 쓸 수 있습니다.</p></div>' +
+        '<div class="adm-card" style="margin-bottom:16px"><h2>직원 추가 방법</h2><p style="margin:0"><b>바로 등록</b>: 이메일만 적으면 끝입니다. 직원이 그 이메일로 로그인하면(법인 이메일 인증번호, 또는 그 이메일이 들어 있는 카카오 계정) 바로 들어옵니다.<br><b>초대 메일 보내기</b>: 카카오 계정에 이메일이 없는 직원용입니다. 메일 속 링크를 누르고 카카오로 로그인하면 연결됩니다(7일 안).</p></div>' +
         '<div class="adm-scroll"><table class="adm-table"><thead><tr><th>이름</th><th>법인 이메일</th><th>권한</th><th>로그인 연결</th><th></th></tr></thead><tbody>' +
         (L.length ? '' : '<tr><td colspan="5" class="adm-empty">명단을 불러오는 중이거나 비어 있습니다.</td></tr>') + L.map(function (s, i) { return '<tr><td class="n">' + esc(s.name) + '</td><td class="n">' + esc(s.email) + '</td><td class="n">' + (s.role === 'super' ? R.super : '<select class="adm-sel" data-role="' + i + '">' + ['writer', 'approver', 'admin'].map(function (k) { return '<option value="' + k + '"' + (k === s.role ? ' selected' : '') + '>' + R[k] + '</option>'; }).join('') + '</select>') + '</td><td class="t">' + state(s) + '</td><td class="n">' + (s.role === 'super' ? '' : '<button class="adm-btn sm" type="button" data-inv="' + i + '">' + (s.invite ? '초대 다시 보내기' : '새 기기 연결 메일') + '</button> <button class="adm-btn sm del" type="button" data-d="' + i + '">빼기</button>') + '</td></tr>'; }).join('') + '</tbody></table></div>' +
-        '<form class="adm-card adm-form" id="stf" style="margin-top:16px"><h2>직원 초대</h2>' + row('이름', '<input class="adm-in" name="name" required>') + row('법인 이메일', '<input class="adm-in" name="email" type="email" required placeholder="이름@pns.or.kr">') + row('권한', '<select class="adm-sel" name="role"><option value="writer">글쓰기</option><option value="approver">글쓰기 + 승인 (챗봇 답변·지원서·후원 신청 보기)</option><option value="admin">관리자 (모든 기능, 직원 관리 포함)</option></select>') + '<div class="adm-inline" style="justify-content:flex-end"><button class="adm-btn pri" type="submit">초대 메일 보내기</button></div></form>');
+        '<form class="adm-card adm-form" id="stf" style="margin-top:16px"><h2>직원 추가</h2>' + row('이름', '<input class="adm-in" name="name" required>') + row('법인 이메일', '<input class="adm-in" name="email" type="email" required placeholder="이름@pns.or.kr">') + row('카카오 계정 이메일', '<input class="adm-in" name="kakao" type="email" placeholder="카카오 계정에 다른 이메일이 있을 때만">') + row('권한', '<select class="adm-sel" name="role"><option value="writer">글쓰기</option><option value="approver">글쓰기 + 승인 (챗봇 답변·지원서·후원 신청 보기)</option><option value="admin">관리자 (모든 기능, 직원 관리 포함)</option></select>') + '<div class="adm-inline" style="justify-content:flex-end"><button class="adm-btn pri" type="submit" data-mode="direct">바로 등록</button><button class="adm-btn" type="submit" data-mode="invite">초대 메일 보내기</button></div></form>');
       $$('[data-d]').forEach(function (b) { b.onclick = function () { var s = L[+b.getAttribute('data-d')]; if (!confirm(s.name + '님을 명단에서 뺄까요? 더 이상 관리자 화면에 들어올 수 없습니다.')) return; L.splice(+b.getAttribute('data-d'), 1); save('직원 빼기'); }; });
       $$('[data-role]').forEach(function (sel) { sel.onchange = function () { var s = L[+sel.getAttribute('data-role')]; s.role = sel.value; API.queue('private:staff.json', 'json', L, '직원 명단'); API.commit('직원 권한 변경').then(function () { toast(s.name + '님 권한을 바꿨습니다.'); }); }; });
       $$('[data-inv]').forEach(function (b) { b.onclick = function () { var s = L[+b.getAttribute('data-inv')]; s.invite = token(); s.inviteExp = Date.now() + 7 * 864e5; save('초대 링크 발급').then(function () { mail(s); }); }; });
@@ -888,8 +888,11 @@
         e.preventDefault(); var f = e.target, em = f.email.value.trim().toLowerCase();
         if (!/@pns\.or\.kr$/i.test(em)) { toast('법인 이메일(@pns.or.kr)을 넣어 주세요.'); return; }
         if (L.some(function (x) { return x.email === em; })) { toast('이미 명단에 있는 이메일입니다. 표에서 [새 기기 연결 메일]을 누르세요.'); return; }
-        var s = { name: f.name.value.trim(), email: em, role: f.role.value, invite: token(), inviteExp: Date.now() + 7 * 864e5 };
-        L.push(s); save('직원 초대').then(function () { mail(s); });
+        var mode = (e.submitter && e.submitter.getAttribute('data-mode')) || 'direct', kk = (f.kakao.value || '').trim().toLowerCase();
+        var s = { name: f.name.value.trim(), email: em, role: f.role.value };
+        if (kk) s.kakao = kk;
+        if (mode === 'invite') { s.invite = token(); s.inviteExp = Date.now() + 7 * 864e5; L.push(s); save('직원 초대').then(function () { mail(s); }); }
+        else { L.push(s); save('직원 등록').then(function () { toast(s.name + '님을 등록했습니다. 법인 이메일(또는 적은 카카오 이메일)로 로그인하면 바로 들어올 수 있습니다.'); }); }
       };
     }
     function save(msg) { API.queue('private:staff.json', 'json', L, '직원 명단'); draw(); return API.commit(msg).then(function () { toast('저장했습니다.'); }); }
