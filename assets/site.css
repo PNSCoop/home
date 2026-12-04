@@ -883,7 +883,7 @@ button.btn{font-family:inherit;cursor:pointer}
 /* 8가지 역할: 도식을 위에 고정 */
 .imp .cyc{grid-template-columns:440px 1fr;align-items:start}
 .imp .cyc-l{position:sticky;top:150px}
-@media (max-width:860px){.imp .cyc-l{position:static;max-width:420px;margin:0 auto}}
+@media (max-width:960px){.imp .cyc{grid-template-columns:minmax(0,1fr)}.imp .cyc-l{position:static;width:100%;max-width:420px;margin:0 auto}.imp .cyc-l svg{width:100%;height:auto}.imp .stg{grid-template-columns:minmax(0,1fr)}}
 /* 홈페이지 신청서 (입사 지원·후원 신청) */
 .pf{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:28px;display:grid;gap:22px}
 .pf fieldset{border:0;margin:0;padding:0;display:grid;gap:14px}
