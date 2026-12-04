@@ -441,6 +441,7 @@
         row('제목', '<input class="adm-in" name="title" style="width:100%" required value="' + esc(b.title) + '">') +
         row('설명', '<input class="adm-in" name="sub" style="width:100%" value="' + esc(b.sub) + '"><div class="hint">기간과 신청 방법을 적으면 좋습니다.</div>') +
         row('링크', '<input class="adm-in" name="link" style="width:100%" value="' + esc(b.link) + '" placeholder="board/view.html?b=notice&id=… 또는 https://…">') +
+        row('버튼 글자', '<input class="adm-in" name="btn" value="' + esc(b.btn || '') + '" placeholder="비우면 자세히 보기">') +
         row('배너 모양', '<div class="adm-inline"><label class="adm-inline"><input type="radio" name="kind" value="text"' + (b.img ? '' : ' checked') + '> 글자 배너</label><label class="adm-inline"><input type="radio" name="kind" value="img"' + (b.img ? ' checked' : '') + '> 이미지 배너(포스터)</label></div>') +
         '<div class="adm-row" id="bf-color"><label>색</label><div><input type="hidden" name="theme" value="' + esc(b.theme || 'main') + '"><div class="adm-sw" id="bf-sw"></div></div></div>' +
         '<div class="adm-row" id="bf-bg"><label>배경·무늬</label><div><div class="adm-bgs" id="bf-bgs"></div><div class="hint">\'색만\'을 고르면 사진 없이 색 배경입니다. 직접 올린 사진은 가로로 줄여 저장합니다.</div></div></div>' +
@@ -491,7 +492,7 @@
       if ($('#bf-del')) $('#bf-del').onclick = function () { if (confirm('이 배너를 삭제할까요?')) { L.splice(i, 1); saveB(); } };
       $('#bf').onsubmit = function (e) {
         e.preventDefault(); var f = e.target;
-        var nb = { tag: f.tag.value.trim(), title: f.title.value.trim(), sub: f.sub.value.trim(), link: f.link.value.trim(), theme: f.theme.value, start: f.start.value, end: f.end.value };
+        var nb = { tag: f.tag.value.trim(), title: f.title.value.trim(), sub: f.sub.value.trim(), link: f.link.value.trim(), btn: (f.btn && f.btn.value.trim()) || '', theme: f.theme.value, start: f.start.value, end: f.end.value };
         if (kind() === 'img') { if (!st.img) { toast('배너 이미지를 넣어 주세요.'); return; } nb.img = st.img; } else if (st.bg) nb.bg = st.bg;
         if (f.basic.checked) nb.basic = true;
         if (i == null) L.unshift(nb); else L[i] = nb; saveB();

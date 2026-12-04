@@ -46,6 +46,7 @@ window.BANNERS = [
     var th = THEMES.some(function (t) { return t.id === b.theme; }) ? b.theme : 'main';
     a.className = "banner-slide t-" + th;
     a.href = b.link || "#";
+    if (/^https?:\/\//.test(b.link || '') && b.link.indexOf(location.host) < 0) { a.target = '_blank'; a.rel = 'noopener'; }
     if (b.img) { var im = /^(https?:)?\/\/|^blob:|^data:/.test(b.img) ? b.img : root + b.img; a.className += " is-img"; a.innerHTML = '<img src="' + esc(im) + '" alt="' + esc(b.title) + '">'; return a; }
     var p = PRESETS.filter(function (x) { return x.id === bgKey; })[0], layer = '';
     if (p && p.pattern) { a.className += " has-pat"; layer = '<i class="bn-pat bn-pat-' + p.pattern + '" aria-hidden="true"></i>'; }
@@ -53,7 +54,7 @@ window.BANNERS = [
       var src = p ? p.photo : bgKey; if (!/^(https?:)?\/\//.test(src) && !/^blob:/.test(src)) src = root + src;
       a.className += " has-bg"; layer = '<i class="bn-bg" aria-hidden="true" style="background-image:url(&quot;' + esc(src) + '&quot;)"></i>';
     }
-    a.innerHTML = layer + '<div class="bn-txt"><small>' + esc(b.tag) + '</small><b>' + esc(b.title) + '</b><span>' + esc(b.sub) + '</span></div><span class="go">자세히 보기 →</span>';
+    a.innerHTML = layer + '<div class="bn-txt"><small>' + esc(b.tag) + '</small><b>' + esc(b.title) + '</b><span>' + esc(b.sub) + '</span></div><span class="go">' + esc(b.btn || '자세히 보기') + ' →</span>';
     return a;
   }
   window.PNSBanner = { presets: PRESETS, themes: THEMES, slide: slide };
