@@ -141,3 +141,6 @@ body.adm{background:var(--bg-2);min-height:100vh}
 .adm-imv label{display:flex;flex-direction:column;gap:3px;font-size:13px}
 .adm-imv label small{color:var(--ink-3)}
 .adm-imv .adm-in{width:100%}
+.adm-dl{display:grid;grid-template-columns:110px 1fr;gap:6px 12px;margin:12px 0 0;font-size:14px}
+.adm-dl dt{color:#6b7280;font-weight:600}.adm-dl dd{margin:0}
+@media (max-width:600px){.adm-dl{grid-template-columns:1fr}.adm-dl dt{margin-top:6px}}

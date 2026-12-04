@@ -882,5 +882,52 @@ button.btn{font-family:inherit;cursor:pointer}
 @media (max-width:640px){.imp .ai-note{flex-wrap:wrap}}
 /* 8가지 역할: 도식을 위에 고정 */
 .imp .cyc{grid-template-columns:440px 1fr;align-items:start}
-.imp .cyc-l{position:sticky;top:96px}
+.imp .cyc-l{position:sticky;top:150px}
 @media (max-width:860px){.imp .cyc-l{position:static;max-width:420px;margin:0 auto}}
+/* 홈페이지 신청서 (입사 지원·후원 신청) */
+.pf{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:28px;display:grid;gap:22px}
+.pf fieldset{border:0;margin:0;padding:0;display:grid;gap:14px}
+.pf legend{font-weight:800;font-size:17px;margin-bottom:6px;padding:0}
+.pf .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.pf label{display:grid;gap:6px;font-size:14px;font-weight:600;color:var(--ink-2)}
+.pf label .req{color:#d14343;margin-left:2px}
+.pf input[type=text],.pf input[type=email],.pf input[type=tel],.pf input[type=number],.pf input[type=file],.pf select,.pf textarea{font:inherit;font-size:15px;font-weight:400;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%;box-sizing:border-box}
+.pf textarea{min-height:84px;resize:vertical}
+.pf input:focus,.pf select:focus,.pf textarea:focus{outline:2px solid var(--main);outline-offset:1px;border-color:transparent}
+.pf .opts{display:flex;flex-wrap:wrap;gap:8px}
+.pf .opts label{display:inline-flex;align-items:center;gap:6px;font-weight:500;padding:8px 14px;border:1px solid var(--line);border-radius:99px;cursor:pointer}
+.pf .opts input{accent-color:var(--main)}
+.pf .opts label:has(input:checked){border-color:var(--main);background:var(--tint,#fff8e6)}
+.pf .car{display:grid;grid-template-columns:1.2fr .8fr 2fr;gap:10px}
+.pf .car+.car{margin-top:-4px}
+.pf .hint{font-size:13px;color:var(--ink-3);margin:0}
+.pf .agree{background:var(--tint,#f7f8fa);border-radius:10px;padding:14px 16px;font-size:13.5px;color:var(--ink-2)}
+.pf .agree ul{margin:6px 0 10px;padding-left:18px}
+.pf .agree label{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--ink)}
+.pf .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.pf .msg{margin:0;font-weight:700}.pf .msg.err{color:#c43c3c}.pf .msg.ok{color:#1d7a46}
+.pf .done{text-align:center;padding:30px 10px}.pf .done b{display:block;font-size:20px;margin-bottom:8px}
+.pf [data-show]{display:none}.pf [data-show].on{display:grid}
+@media (max-width:640px){.pf{padding:20px}.pf .car{grid-template-columns:1fr}}
+.welfare{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.welfare .card h3{font-size:17px;margin:0}.welfare .card ul{margin:0;padding-left:16px;display:grid;gap:4px;font-size:14.5px;color:var(--ink-2)}
+.welfare .card ul b{color:var(--ink)}
+@media (max-width:860px){.welfare{grid-template-columns:1fr 1fr}}@media (max-width:560px){.welfare{grid-template-columns:1fr}}
+.tier{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.tier .card{padding:18px}.tier b{font-size:20px;color:var(--main-ink)}.tier span{font-size:13px;color:var(--ink-3)}
+@media (max-width:760px){.tier{grid-template-columns:1fr 1fr}}
+/* 임팩트 페이지 색감을 다른 페이지(밝은 머리글 + 노랑 포인트)와 맞춤 */
+.imp .ih{background:var(--bg-2);color:var(--ink);border-bottom:1px solid var(--line)}
+.imp .ih:after{background:radial-gradient(circle,color-mix(in srgb,var(--main) 22%,transparent),transparent 65%)}
+.imp .ih .crumb{color:var(--ink-3)}.imp .ih .crumb a{color:inherit}
+.imp .ih h1{color:var(--ink)}.imp .ih h1 em{color:var(--main-ink)}
+.imp .ih p{color:var(--ink-2)}
+.imp .big div{background:var(--bg);border:1px solid var(--line);backdrop-filter:none}
+.imp .big b{color:var(--ink)}.imp .big b small{color:var(--ink-2)}
+.imp .big span{color:var(--ink-3)}
+.imp .f2{background:#5b6472}
+.imp .io .o,.imp .chips span{background:var(--bg-2);color:var(--ink)}
+.imp .lad .top:before{background:var(--ink-2);box-shadow:0 0 0 1px var(--ink-2)}
+.imp .oo .out h3 i{background:var(--bg-2);color:var(--ink)}
+.imp .out .kp-t b,.res-box .out b,.res-box .out i{color:var(--ink)}
+.imp .cyc-core{fill:#2a2f36}
