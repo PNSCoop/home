@@ -755,8 +755,8 @@
   /* ---------- 파일 공유 (나스에 올리고 링크·QR 받기) ---------- */
   function fsize(b) { return b > 1048576 ? (b / 1048576).toFixed(1) + 'MB' : Math.max(1, Math.round(b / 1024)) + 'KB'; }
   function copyText(t) {
-    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t).then(function () { toast('링크를 복사했습니다.'); });
-    var ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); toast('링크를 복사했습니다.'); return Promise.resolve();
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t).then(function () { toast('복사했습니다.'); });
+    var ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); toast('복사했습니다.'); return Promise.resolve();
   }
   function randCode() { var c = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789', a = new Uint32Array(8), o = ''; crypto.getRandomValues(a); for (var i = 0; i < 8; i++) o += c[a[i] % c.length]; return o; }
   /* 공유 묶음 페이지(나스에 저장되는 index.html): 파일마다 내려받기 버튼 */
@@ -858,11 +858,11 @@
       var body = s.name + '님, 사람과세상 홈페이지 관리자 화면에 초대합니다.\n\n아래 링크를 눌러 로그인하면 계정이 연결됩니다 (7일 안에 눌러 주세요).\n' + link + '\n\n로그인 방법은 편한 것을 고르세요.\n- 카카오 로그인 (카카오 계정에 이메일이 없어도 됩니다)\n- 법인 이메일로 받는 인증번호\n\n한 번 연결하면 다음부터는 같은 방법으로 로그인하면 됩니다.\n이 링크는 본인만 사용해 주세요.';
       var sub = '[사람과세상] 관리자 화면 초대';
       var box = document.createElement('div'); box.className = 'adm-modal';
-      box.innerHTML = '<div class="adm-card" role="dialog" aria-label="초대 메일"><h2>' + esc(s.name) + '님께 보낼 초대 메일</h2><p style="margin:0 0 10px">평소 쓰는 메일에서 아래 내용을 붙여 넣어 보내세요.</p>' +
+      box.innerHTML = '<div class="adm-card" role="dialog" aria-label="초대 메일"><h2>' + esc(s.name) + '님께 보낼 초대 메일</h2><p style="margin:0 0 10px"><b>다음 메일 쓰기 열기</b>를 누른 뒤, 받는 사람·제목·본문이 비어 있으면 아래 [복사] 버튼으로 붙여 넣어 보내세요.</p>' +
         row('받는 사람', '<div class="adm-inline"><input class="adm-in" readonly value="' + esc(s.email) + '"><button class="adm-btn sm" type="button" data-cp="0">복사</button></div>') +
         row('제목', '<div class="adm-inline"><input class="adm-in" readonly value="' + esc(sub) + '"><button class="adm-btn sm" type="button" data-cp="1">복사</button></div>') +
         row('본문', '<textarea class="adm-in" readonly rows="9" style="width:100%">' + esc(body) + '</textarea><button class="adm-btn sm" type="button" data-cp="2">본문 복사</button>') +
-        '<div class="adm-inline" style="justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:10px"><a class="adm-btn" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&to=' + encodeURIComponent(s.email) + '&su=' + encodeURIComponent(sub) + '&body=' + encodeURIComponent(body) + '">Gmail로 쓰기</a><a class="adm-btn" href="mailto:' + encodeURIComponent(s.email) + '?subject=' + encodeURIComponent(sub) + '&body=' + encodeURIComponent(body) + '">기본 메일 프로그램</a><button class="adm-btn pri" type="button" data-x>닫기</button></div></div>';
+        '<div class="adm-inline" style="justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:10px"><a class="adm-btn pri" target="_blank" rel="noopener" href="https://mail.daum.net/compose?to=' + encodeURIComponent(s.email) + '&subject=' + encodeURIComponent(sub) + '&body=' + encodeURIComponent(body) + '">다음 메일 쓰기 열기</a><a class="adm-btn" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&to=' + encodeURIComponent(s.email) + '&su=' + encodeURIComponent(sub) + '&body=' + encodeURIComponent(body) + '">Gmail로 쓰기</a><a class="adm-btn" href="mailto:' + encodeURIComponent(s.email) + '?subject=' + encodeURIComponent(sub) + '&body=' + encodeURIComponent(body) + '">기본 메일 프로그램</a><button class="adm-btn" type="button" data-x>닫기</button></div></div>';
       document.body.appendChild(box);
       var V = [s.email, sub, body];
       box.querySelectorAll('[data-cp]').forEach(function (b) { b.onclick = function () { copyText(V[+b.getAttribute('data-cp')]); }; });
