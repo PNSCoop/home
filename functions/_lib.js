@@ -117,7 +117,8 @@ export async function whoIs(env, email) {
   const supers = String(env.SUPER_ADMINS || '').toLowerCase().split(',').map(s => s.trim()).filter(Boolean);
   const list = await staffList(env);
   const s = list.find(x => x.email === email || (x.kakao && x.kakao === email) || (x.ids || []).includes(email));
-  if (s) return { name: s.name, email: s.email, role: supers.includes(s.email) ? 'super' : s.role };
+  /* 직원 명단에 적힌 권한이 우선. 명단에 없을 때만 환경 변수 SUPER_ADMINS를 슈퍼관리자로 봄 */
+  if (s) return { name: s.name, email: s.email, role: s.role || (supers.includes(s.email) ? 'super' : 'writer') };
   if (supers.includes(email)) return { name: email.split('@')[0], email, role: 'super' };
   return null;
 }
