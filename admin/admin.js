@@ -848,7 +848,7 @@
   function viewStaff() {
     if (!isAdmin()) { main('<h1>직원·권한</h1><p class="adm-empty">슈퍼관리자·관리자만 볼 수 있습니다.</p>'); return; }
     var L = [];
-    if (API.mode === 'live' && !viewStaff.loaded) { viewStaff.loaded = true; api('staff').then(function (d) { L = d.staff || []; viewStaff.L = L; draw(); }).catch(function (e) { toast(e.message); }); }
+    if (API.mode === 'live') { viewStaff.L = null; api('staff').then(function (d) { L = d.staff || []; viewStaff.L = L; draw(); }).catch(function (e) { toast(e.message); }); }
     if (viewStaff.L) L = viewStaff.L;
     var R = { super: '슈퍼관리자', admin: '관리자 (모든 기능)', approver: '글쓰기 + 승인', writer: '글쓰기' };
     var BASE = 'https://pns-home.pages.dev/admin/';
