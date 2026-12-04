@@ -38,6 +38,7 @@
   var cyc = document.querySelector('.imp .cyc'); if (!cyc) return;
   var nodes = [].slice.call(cyc.querySelectorAll('.nd')), cards = [].slice.call(cyc.querySelectorAll('.stg .card')), all = cyc.querySelector('.cyc-all'), cur = null;
   var det = cyc.querySelector('#stg-detail'), REP = null;
+  if (det && cyc.querySelector('.stg')) cyc.querySelector('.stg').appendChild(det); /* 고른 단계 바로 아래에 관련 사업 */
   var root = (document.getElementById('imp-kpi') || {}).getAttribute ? document.getElementById('imp-kpi').getAttribute('data-root') || '../' : '../';
   fetch(root + 'data/impact.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) { REP = d.reports || []; if (cur) detail(cur); }).catch(function () {});
   function e2(x) { return String(x == null ? '' : x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }

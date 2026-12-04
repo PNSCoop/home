@@ -933,3 +933,13 @@ button.btn{font-family:inherit;cursor:pointer}
 .imp .cyc-core{fill:#2a2f36}
 .footer .old-site{display:inline-block;margin:0 10px 0 6px;padding:3px 10px;border:1px solid var(--line);border-radius:99px;font-size:12.5px;color:inherit;text-decoration:none}
 .footer .old-site:hover{border-color:var(--main);color:var(--main-ink)}
+/* 8가지 역할: 기본은 줄여 보이고, 도형·카드를 누르면 그 단계만 자세히 */
+.imp .stg .card .ql{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--ink-3);margin-bottom:0}
+.imp .stg .card:not(.on)::after{content:"자세히 +";font-size:12px;font-weight:700;color:var(--main-ink);margin-top:4px}
+.imp .cyc.focus .stg .card:not(.on){opacity:.55;filter:none}
+.imp .cyc.focus .stg .card:not(.on) .ql{display:none}
+.imp .cyc.focus .stg .card:not(.on)::after{content:none}
+.imp .stg .card.on{grid-column:1/-1;order:-1}
+.imp .stg .card.on .ql{display:block;-webkit-line-clamp:unset;overflow:visible;color:var(--ink-2);font-size:15px;line-height:1.75}
+.imp .stg .stg-detail{order:-1;margin:0}
+.imp .stg{align-content:start}
