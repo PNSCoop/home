@@ -931,3 +931,5 @@ button.btn{font-family:inherit;cursor:pointer}
 .imp .oo .out h3 i{background:var(--bg-2);color:var(--ink)}
 .imp .out .kp-t b,.res-box .out b,.res-box .out i{color:var(--ink)}
 .imp .cyc-core{fill:#2a2f36}
+.footer .old-site{display:inline-block;margin:0 10px 0 6px;padding:3px 10px;border:1px solid var(--line);border-radius:99px;font-size:12.5px;color:inherit;text-decoration:none}
+.footer .old-site:hover{border-color:var(--main);color:var(--main-ink)}
