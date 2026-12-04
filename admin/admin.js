@@ -55,6 +55,7 @@
     }
   };
 
+  function isAdmin() { return USER && (USER.role === 'super' || USER.role === 'admin'); }
   function api(path, opt) {
     return fetch('../api/' + path, Object.assign({ credentials: 'same-origin' }, opt || {})).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok) throw new Error(d.error || ('오류 ' + r.status)); return d; });
@@ -844,11 +845,11 @@
 
   /* ---------- 직원·권한 ---------- */
   function viewStaff() {
-    if (USER.role !== 'super') { main('<h1>직원·권한</h1><p class="adm-empty">슈퍼관리자만 볼 수 있습니다.</p>'); return; }
+    if (!isAdmin()) { main('<h1>직원·권한</h1><p class="adm-empty">슈퍼관리자·관리자만 볼 수 있습니다.</p>'); return; }
     var L = [];
     if (API.mode === 'live' && !viewStaff.loaded) { viewStaff.loaded = true; api('staff').then(function (d) { L = d.staff || []; viewStaff.L = L; draw(); }).catch(function (e) { toast(e.message); }); }
     if (viewStaff.L) L = viewStaff.L;
-    var R = { super: '슈퍼관리자', approver: '글쓰기 + 승인', writer: '글쓰기' };
+    var R = { super: '슈퍼관리자', admin: '관리자 (모든 기능)', approver: '글쓰기 + 승인', writer: '글쓰기' };
     var BASE = 'https://pns-home.pages.dev/admin/';
     function token() { var a = new Uint8Array(24); crypto.getRandomValues(a); return Array.prototype.map.call(a, function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }
     function mail(s) {
@@ -866,9 +867,10 @@
       main('<h1>직원·권한</h1><p class="lead">관리자 화면에 들어올 수 있는 직원입니다. 명단은 비공개 저장소에 둡니다.</p>' +
         '<div class="adm-card" style="margin-bottom:16px"><h2>직원 추가는 초대 메일로</h2><p style="margin:0">이름과 법인 이메일(@pns.or.kr)을 넣고 <b>초대 메일 보내기</b>를 누르면 메일 쓰기 창이 열립니다. 직원이 메일 속 링크를 누르고 로그인하면 계정이 연결됩니다. 카카오 계정에 이메일이 없어도 연결할 수 있습니다. 링크는 7일 동안 쓸 수 있습니다.</p></div>' +
         '<div class="adm-scroll"><table class="adm-table"><thead><tr><th>이름</th><th>법인 이메일</th><th>권한</th><th>로그인 연결</th><th></th></tr></thead><tbody>' +
-        (L.length ? '' : '<tr><td colspan="5" class="adm-empty">명단을 불러오는 중이거나 비어 있습니다.</td></tr>') + L.map(function (s, i) { return '<tr><td class="n">' + esc(s.name) + '</td><td class="n">' + esc(s.email) + '</td><td class="n">' + (R[s.role] || esc(s.role)) + '</td><td class="t">' + state(s) + '</td><td class="n">' + (s.role === 'super' ? '' : '<button class="adm-btn sm" type="button" data-inv="' + i + '">' + (s.invite ? '초대 다시 보내기' : '새 기기 연결 메일') + '</button> <button class="adm-btn sm del" type="button" data-d="' + i + '">빼기</button>') + '</td></tr>'; }).join('') + '</tbody></table></div>' +
-        '<form class="adm-card adm-form" id="stf" style="margin-top:16px"><h2>직원 초대</h2>' + row('이름', '<input class="adm-in" name="name" required>') + row('법인 이메일', '<input class="adm-in" name="email" type="email" required placeholder="이름@pns.or.kr">') + row('권한', '<select class="adm-sel" name="role"><option value="writer">글쓰기</option><option value="approver">글쓰기 + 승인 (챗봇 답변·지원서·후원 신청 보기)</option></select>') + '<div class="adm-inline" style="justify-content:flex-end"><button class="adm-btn pri" type="submit">초대 메일 보내기</button></div></form>');
+        (L.length ? '' : '<tr><td colspan="5" class="adm-empty">명단을 불러오는 중이거나 비어 있습니다.</td></tr>') + L.map(function (s, i) { return '<tr><td class="n">' + esc(s.name) + '</td><td class="n">' + esc(s.email) + '</td><td class="n">' + (s.role === 'super' ? R.super : '<select class="adm-sel" data-role="' + i + '">' + ['writer', 'approver', 'admin'].map(function (k) { return '<option value="' + k + '"' + (k === s.role ? ' selected' : '') + '>' + R[k] + '</option>'; }).join('') + '</select>') + '</td><td class="t">' + state(s) + '</td><td class="n">' + (s.role === 'super' ? '' : '<button class="adm-btn sm" type="button" data-inv="' + i + '">' + (s.invite ? '초대 다시 보내기' : '새 기기 연결 메일') + '</button> <button class="adm-btn sm del" type="button" data-d="' + i + '">빼기</button>') + '</td></tr>'; }).join('') + '</tbody></table></div>' +
+        '<form class="adm-card adm-form" id="stf" style="margin-top:16px"><h2>직원 초대</h2>' + row('이름', '<input class="adm-in" name="name" required>') + row('법인 이메일', '<input class="adm-in" name="email" type="email" required placeholder="이름@pns.or.kr">') + row('권한', '<select class="adm-sel" name="role"><option value="writer">글쓰기</option><option value="approver">글쓰기 + 승인 (챗봇 답변·지원서·후원 신청 보기)</option><option value="admin">관리자 (모든 기능, 직원 관리 포함)</option></select>') + '<div class="adm-inline" style="justify-content:flex-end"><button class="adm-btn pri" type="submit">초대 메일 보내기</button></div></form>');
       $$('[data-d]').forEach(function (b) { b.onclick = function () { var s = L[+b.getAttribute('data-d')]; if (!confirm(s.name + '님을 명단에서 뺄까요? 더 이상 관리자 화면에 들어올 수 없습니다.')) return; L.splice(+b.getAttribute('data-d'), 1); save('직원 빼기'); }; });
+      $$('[data-role]').forEach(function (sel) { sel.onchange = function () { var s = L[+sel.getAttribute('data-role')]; s.role = sel.value; API.queue('private:staff.json', 'json', L, '직원 명단'); API.commit('직원 권한 변경').then(function () { toast(s.name + '님 권한을 바꿨습니다.'); }); }; });
       $$('[data-inv]').forEach(function (b) { b.onclick = function () { var s = L[+b.getAttribute('data-inv')]; s.invite = token(); s.inviteExp = Date.now() + 7 * 864e5; save('초대 링크 발급').then(function () { mail(s); }); }; });
       $('#stf').onsubmit = function (e) {
         e.preventDefault(); var f = e.target, em = f.email.value.trim().toLowerCase();
@@ -897,7 +899,7 @@
     var STS = kind === 'apply' ? { new: '새 접수', review: '검토 중', interview: '면접', pass: '합격', fail: '불합격', done: '종료' } : { new: '새 접수', contact: '연락함', accept: '채납 결정', paid: '납부 확인', receipt: '영수증 발급', done: '종료', reject: '반려' };
     var lead = kind === 'apply' ? '홈페이지 인재모집 화면에서 받은 지원서입니다. 비공개 저장소에만 저장되며, 채용 절차가 끝나고 180일이 지나면 지워 주세요.' : '홈페이지 후원하기 화면에서 받은 기부 신청입니다. 운영규정에 따라 신청일부터 2주 안에 채납 여부를 정해 알려 주세요. 주민등록번호는 온라인으로 받지 않으니 영수증 발급 때 따로 확인합니다.';
     main('<h1>' + T + '</h1><p class="lead">' + lead + '</p><div class="adm-bar"><select class="adm-sel" id="ib-f"><option value="">전체 상태</option>' + Object.keys(STS).map(function (k) { return '<option value="' + k + '">' + STS[k] + '</option>'; }).join('') + '</select><button class="adm-btn" type="button" id="ib-r">새로고침</button></div><div id="ib-l"><p class="adm-empty">불러오는 중…</p></div>');
-    if (!(USER && (USER.role === 'super' || USER.role === 'approver')) || API.mode !== 'live') { $('#ib-l').innerHTML = '<p class="adm-empty">' + (API.mode !== 'live' ? '로그인한 뒤에 볼 수 있습니다.' : '슈퍼관리자·승인 권한자만 볼 수 있습니다.') + '</p>'; return; }
+    if (!(USER && (isAdmin() || USER.role === 'approver')) || API.mode !== 'live') { $('#ib-l').innerHTML = '<p class="adm-empty">' + (API.mode !== 'live' ? '로그인한 뒤에 볼 수 있습니다.' : '슈퍼관리자·승인 권한자만 볼 수 있습니다.') + '</p>'; return; }
     var L = [];
     function load() { api('inbox?kind=' + kind).then(function (d) { L = d.items || []; draw(); }).catch(function (e) { $('#ib-l').innerHTML = '<p class="adm-empty">' + esc(e.message) + '</p>'; }); }
     function won(n) { return n ? Number(n).toLocaleString() + '원' : ''; }
@@ -948,9 +950,9 @@
     getJSON(ROOT + 'data/videos.json').then(function (d) { window.PNS_VIDEOS = d; }).catch(function () {})
   ]).then(function () {
     $('#adm-user').textContent = API.mode === 'live' ? USER.name + ' (' + USER.email + ')' : '로그인 전';
-    $('#adm-mode').textContent = API.mode === 'live' ? (USER.role === 'super' ? '슈퍼관리자' : USER.role === 'approver' ? '글쓰기·승인' : '글쓰기') : '미리보기 모드 · 저장 안 됨';
+    $('#adm-mode').textContent = API.mode === 'live' ? (USER.role === 'super' ? '슈퍼관리자' : USER.role === 'admin' ? '관리자' : USER.role === 'approver' ? '글쓰기·승인' : '글쓰기') : '미리보기 모드 · 저장 안 됨';
     $('#adm-mode').classList.toggle('live', API.mode === 'live');
-    $$('#adm-nav a[data-r="staff"]').forEach(function (a) { a.hidden = API.mode === 'live' && USER.role !== 'super'; });
+    $$('#adm-nav a[data-r="staff"]').forEach(function (a) { a.hidden = API.mode === 'live' && !isAdmin(); });
     route();
   });
 })();

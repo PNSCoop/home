@@ -123,6 +123,6 @@ export async function whoIs(env, email) {
 }
 export const CAN = {
   write: u => !!u,
-  approve: u => u && (u.role === 'super' || u.role === 'approver'),
-  staff: u => u && u.role === 'super'
+  approve: u => u && (u.role === 'super' || u.role === 'admin' || u.role === 'approver'),
+  staff: u => u && (u.role === 'super' || u.role === 'admin') /* 관리자: 슈퍼관리자와 같은 모든 기능 */
 };
