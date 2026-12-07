@@ -943,3 +943,11 @@ button.btn{font-family:inherit;cursor:pointer}
 .imp .stg .card.on .ql{display:block;-webkit-line-clamp:unset;overflow:visible;color:var(--ink-2);font-size:15px;line-height:1.75}
 .imp .stg .stg-detail{order:-1;margin:0}
 .imp .stg{align-content:start}
+/* 메인 8단계 아래 순환 흐름 띠 */
+.cycle-flow{list-style:none;margin:26px auto 0;padding:14px 18px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 6px;background:var(--bg-2);border-radius:14px;max-width:1100px;counter-reset:cf}
+.cycle-flow li{counter-increment:cf;display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:var(--ink-2)}
+.cycle-flow li::before{content:counter(cf,decimal-leading-zero);font-size:11px;font-weight:800;color:var(--on-main,#fff);background:var(--main);border-radius:99px;padding:2px 6px}
+.cycle-flow li:nth-child(-n+2)::before,.cycle-flow li:nth-child(n+7)::before{background:#2b3a67;color:#fff}
+.cycle-flow li:not(:last-child)::after{content:"→";color:var(--ink-3);font-weight:400;margin-left:4px}
+.cycle-flow li.again{color:var(--main-ink)}
+.cycle-flow li.again::before{content:"↺";background:transparent;color:var(--main-ink);font-size:16px;padding:0}
