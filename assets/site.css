@@ -943,17 +943,33 @@ button.btn{font-family:inherit;cursor:pointer}
 .imp .stg .card.on .ql{display:block;-webkit-line-clamp:unset;overflow:visible;color:var(--ink-2);font-size:15px;line-height:1.75}
 .imp .stg .stg-detail{order:-1;margin:0}
 .imp .stg{align-content:start}
-/* 메인 8단계 아래 순환 흐름 띠 */
-.cycle-flow{list-style:none;margin:26px auto 0;padding:14px 18px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 6px;background:var(--bg-2);border-radius:14px;max-width:1100px;counter-reset:cf}
-.cycle-flow li{counter-increment:cf;display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:var(--ink-2)}
-.cycle-flow li::before{content:counter(cf,decimal-leading-zero);font-size:11px;font-weight:800;color:var(--on-main,#fff);background:var(--main);border-radius:99px;padding:2px 6px}
-.cycle-flow li:nth-child(-n+2)::before,.cycle-flow li:nth-child(n+7)::before{background:#2b3a67;color:#fff}
-.cycle-flow li:not(:last-child)::after{content:"→";color:var(--ink-3);font-weight:400;margin-left:4px}
-.cycle-flow li.again{color:var(--main-ink)}
-.cycle-flow li.again::before{content:"↺";background:transparent;color:var(--main-ink);font-size:16px;padding:0}
-/* 메인 8단계: 도식 안에서 흐름 방향 보이기 */
-.cycle-rope .rope-arr{fill:none;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
-.cycle-rope .rope-arr.al{stroke:#2b3a67}
-.cycle-rope .rope-arr.ar{stroke:#c98a06}
-.cycle-rope .rope-again rect{fill:var(--bg);stroke:#2b3a67;stroke-width:1.5}
-.cycle-rope .rope-again text{font-size:14px;font-weight:800;fill:#2b3a67}
+/* 메인 8단계 도식 (다시 그림): 하나로 이어진 순환 띠 + 흐르는 점 + 흰 카드형 단계 */
+.cs-ic{display:none}
+@media (min-width:960px){
+  .cycle-rope path{stroke-width:initial}
+  .cycle-rope .cy-lobe{stroke:none}
+  .cycle-rope .cy-lobe-l{fill:color-mix(in srgb,#1f3b5c 5%,transparent)}
+  .cycle-rope .cy-lobe-r{fill:color-mix(in srgb,#d99a12 8%,transparent)}
+  .cycle-rope .cy-band{fill:none;stroke:url(#cyG);stroke-width:30;stroke-opacity:.16;stroke-linejoin:round}
+  .cycle-rope .cy-line{fill:none;stroke:url(#cyG);stroke-width:2.5;stroke-opacity:.55}
+  .cycle-rope .cy-dots{fill:none;stroke:url(#cyG);stroke-width:7;stroke-linecap:round;stroke-dasharray:0 38;animation:cyFlow 3.2s linear infinite}
+  .cycle-rope .cy-chev{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+  .cycle-rope .cy-hub{fill:var(--bg);stroke:url(#cyG);stroke-width:4}
+  .cycle-rope .cy-again rect{fill:var(--bg);stroke:#1f3b5c;stroke-opacity:.35;stroke-width:1.2}
+  .cycle-rope .cy-again text{font-size:13px;font-weight:800;fill:#1f3b5c}
+  @keyframes cyFlow{to{stroke-dashoffset:-38}}
+  @media (prefers-reduced-motion:reduce){.cycle-rope .cy-dots{animation:none}}
+  .cycle-label em{display:block;font-style:normal;font-size:12px;font-weight:700;letter-spacing:.02em;opacity:.7;margin-bottom:4px}
+  .cs-badge{background:var(--bg);color:var(--ink);border:3px solid var(--sub);box-shadow:0 10px 26px color-mix(in srgb,var(--sub) 22%,transparent);width:clamp(112px,12vw,136px);gap:3px;transition:transform .2s}
+  .cs-r .cs-badge{background:var(--bg);color:var(--ink);border-color:var(--main);box-shadow:0 10px 26px color-mix(in srgb,var(--main) 30%,transparent)}
+  .cs-badge:hover{transform:translate(-50%,-50%) scale(1.05)}
+  .cs-badge small{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--sub);color:#fff;opacity:1;border-radius:99px;padding:2px 9px;font-size:11.5px;letter-spacing:.04em}
+  .cs-r .cs-badge small{background:var(--main);color:#fff}
+  .cs-ic{display:block;width:22px;height:22px;color:var(--sub);margin-bottom:1px}
+  .cs-r .cs-ic{color:var(--main-ink)}
+  .cs-badge b{color:var(--ink);font-size:clamp(12.5px,1.25vw,14.5px)}
+  .cs-top .cs-list{bottom:calc(clamp(112px,12vw,136px)/2 + 14px)}
+  .cs-bot .cs-list{top:calc(clamp(112px,12vw,136px)/2 + 14px)}
+  .cs-list li::marker{color:var(--sub)}
+  .cs-r .cs-list li::marker{color:var(--main)}
+}
