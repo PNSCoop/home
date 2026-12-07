@@ -947,16 +947,19 @@ button.btn{font-family:inherit;cursor:pointer}
 .cs-ic{display:none}
 @media (min-width:960px){
   .cycle-rope path{stroke-width:initial}
-  .cycle-rope .cy-lobe{stroke:none}
-  .cycle-rope .cy-lobe-l{fill:color-mix(in srgb,#1f3b5c 5%,transparent)}
-  .cycle-rope .cy-lobe-r{fill:color-mix(in srgb,#d99a12 8%,transparent)}
   .cycle-rope .cy-band{fill:none;stroke:url(#cyG);stroke-width:30;stroke-opacity:.16;stroke-linejoin:round}
   .cycle-rope .cy-line{fill:none;stroke:url(#cyG);stroke-width:2.5;stroke-opacity:.55}
   .cycle-rope .cy-dots{fill:none;stroke:url(#cyG);stroke-width:7;stroke-linecap:round;stroke-dasharray:0 38;animation:cyFlow 3.2s linear infinite}
   .cycle-rope .cy-chev{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-  .cycle-rope .cy-hub{fill:var(--bg);stroke:url(#cyG);stroke-width:4}
-  .cycle-rope .cy-again rect{fill:var(--bg);stroke:#1f3b5c;stroke-opacity:.35;stroke-width:1.2}
-  .cycle-rope .cy-again text{font-size:13px;font-weight:800;fill:#1f3b5c}
+  .cycle-rope .cy-half{stroke:none}
+  .cycle-rope .cy-half-l{fill:color-mix(in srgb,#1f3b5c 6%,transparent)}
+  .cycle-rope .cy-half-r{fill:color-mix(in srgb,#d99a12 9%,transparent)}
+  .cycle-rope .cy-div{stroke:var(--line);stroke-width:1.5;stroke-dasharray:4 6}
+  .cycle-rope .cy-pill rect{fill:var(--bg);stroke-width:1.4}
+  .cycle-rope .cy-pill text{font-size:13px;font-weight:800}
+  .cycle-rope .cy-pt rect,.cycle-rope .cy-pb rect{stroke:url(#cyG)}
+  .cycle-rope .cy-pt text{fill:#8a5f00}.cycle-rope .cy-pb text{fill:#1f3b5c}
+  .cycle-rope .cy-pl rect{stroke:#1f3b5c;stroke-opacity:.4}.cycle-rope .cy-pl text{fill:#1f3b5c}
   @keyframes cyFlow{to{stroke-dashoffset:-38}}
   @media (prefers-reduced-motion:reduce){.cycle-rope .cy-dots{animation:none}}
   .cycle-label em{display:block;font-style:normal;font-size:12px;font-weight:700;letter-spacing:.02em;opacity:.7;margin-bottom:4px}
