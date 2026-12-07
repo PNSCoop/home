@@ -977,3 +977,5 @@ button.btn{font-family:inherit;cursor:pointer}
   .cs-r .cs-list li::marker{color:var(--main)}
 }
 @media (min-width:960px){.cs-badge{padding:0 8px;justify-content:center;align-items:center}.cs-badge b{display:block;margin:0;text-align:center}}
+.cs-sub{font-size:.82em;font-weight:600;opacity:.8}
+@media (max-width:959px){.cs-sub{margin-left:4px}}
