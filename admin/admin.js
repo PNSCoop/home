@@ -166,7 +166,7 @@
   var METRO = { 'Seoul': '서울', 'Busan': '부산', 'Daegu': '대구', 'Incheon': '인천', 'Gwangju': '광주', 'Daejeon': '대전', 'Ulsan': '울산', 'Sejong': '세종', 'Sejong-si': '세종' };
   var PARENT = { Bundang: '성남시', Sujeong: '성남시', Jungwon: '성남시', Paldal: '수원시', Yeongtong: '수원시', Gwonseon: '수원시', Jangan: '수원시', Ilsandong: '고양시', Ilsanseo: '고양시', Deogyang: '고양시', Ilsan: '고양시', Giheung: '용인시', Suji: '용인시', Cheoin: '용인시', Danwon: '안산시', Sangnok: '안산시', Manan: '안양시', Dongan: '안양시', Wonmi: '부천시', Sosa: '부천시', Ojeong: '부천시', Heungdeok: '청주시', Seowon: '청주시', Sangdang: '청주시', Cheongwon: '청주시', Dongnam: '천안시', Seobuk: '천안시', Wansan: '전주시', Deokjin: '전주시', Uichang: '창원시', Seongsan: '창원시', Masanhappo: '창원시', Masanhoewon: '창원시', Jinhae: '창원시', Tongjin: '김포시', Bongdam: '화성시', Hyangnam: '화성시', Namyang: '화성시', Jinjeop: '남양주시', Hwado: '남양주시', Opo: '광주시', Gwangtan: '파주시', Munsan: '파주시' };
   function sigun(r) {
-    if (METRO[r.r]) return METRO[r.r];
+    if (METRO[r.r]) { var g = String(r.k || ''), gb = g.replace(/[- ](gu|gun)$/i, '').replace(/[- ]/g, ''), gk = CITY[gb]; if (gk && gk !== METRO[r.r] && !METRO[g]) return METRO[r.r] + ' ' + gk.replace(/[구군]$/, '') + (/gun$/i.test(g) ? '군' : '구'); return METRO[r.r]; }
     var k = String(r.k || ''), base = k.replace(/[- ](si|gun|gu|eup|myeon|City)$/i, '').replace(/[- ]/g, '');
     var reg = REG[r.r] || r.r;
     if (PARENT[base]) return reg + ' ' + PARENT[base];
@@ -184,14 +184,14 @@
     if (!kreg.some(function (r) { return r.k === REGSEL; }) && kreg.length) REGSEL = kreg[0].k;
     var mx = Math.max.apply(null, kreg.map(function (r) { return r.v; }).concat([1]));
     var col2 = kreg.length ? '<div class="st-bars st-pick">' + kreg.map(function (r) { var on = r.k === REGSEL; return '<div class="st-bar can' + (on ? ' on' : '') + '" role="button" tabindex="0" aria-pressed="' + on + '" data-reg="' + esc(r.k) + '" title="' + esc(r.k) + ': ' + n0(r.v) + '"><span class="l">' + esc(r.k) + (C[r.k] ? ' <small>' + C[r.k].length + '곳 ›</small>' : '') + '</span><span class="t"><i style="width:' + Math.max(2, r.v / mx * 100) + '%"></i></span><span class="v">' + n0(r.v) + '</span></div>'; }).join('') + '</div>' : '<p class="adm-empty">아직 기록이 없습니다.</p>';
-    return '<div class="st-reg3"><div><h3 class="st-h3">나라별</h3>%NATION%</div><div><h3 class="st-h3">광역 <small>누르면 오른쪽에 기초가 나옵니다</small></h3>' + col2 + '</div><div><h3 class="st-h3" id="st-kid-h">기초 (시·군)</h3><div id="st-kid">' + kidHTML() + '</div></div></div>';
+    return '<div class="st-reg3"><div><h3 class="st-h3">나라별</h3>%NATION%</div><div><h3 class="st-h3">광역 <small>누르면 오른쪽에 기초가 나옵니다</small></h3>' + col2 + '</div><div><h3 class="st-h3" id="st-kid-h">기초 (시·군·구)</h3><div id="st-kid">' + kidHTML() + '</div></div></div>';
   }
   function n0(x) { return Number(x || 0).toLocaleString(); }
   function kidHTML() {
     var ch = (regCols.C || {})[REGSEL] || [], tot = ((regCols.K || []).filter(function (r) { return r.k === REGSEL; })[0] || {}).v || 0;
     var rest = tot - ch.reduce(function (a, x) { return a + x.v; }, 0), L = ch.slice();
-    if (!L.length) return '<p class="adm-empty">' + esc(REGSEL) + (/^(서울|부산|대구|인천|광주|대전|울산|세종)$/.test(REGSEL) ? '은(는) 광역시라 시·군으로 나누지 않습니다.' : '의 시·군 정보가 아직 없습니다.') + '</p>';
-    if (rest > 0) L.push({ k: '시·군 모름', v: rest });
+    if (!L.length) return '<p class="adm-empty">' + esc(REGSEL) + '의 시·군·구 정보가 아직 없습니다.' + '</p>';
+    if (rest > 0) L.push({ k: '세부 지역 모름', v: rest });
     var mx = Math.max.apply(null, L.map(function (x) { return x.v; })) || 1;
     return '<p class="st-kid-t">' + esc(REGSEL) + ' · ' + n0(tot) + '</p><div class="st-bars">' + L.map(function (x) { return '<div class="st-bar sub" title="' + esc(x.k) + ': ' + n0(x.v) + '"><span class="l">' + esc(x.k) + '</span><span class="t"><i style="width:' + Math.max(2, x.v / mx * 100) + '%"></i></span><span class="v">' + n0(x.v) + ' <small>' + (tot ? Math.round(x.v / tot * 100) : 0) + '%</small></span></div>'; }).join('') + '</div>';
   }
