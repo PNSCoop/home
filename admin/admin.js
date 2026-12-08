@@ -177,22 +177,27 @@
     return reg + ' ' + ko + suf;
   }
   function sigunList(list) { var M = {}; (list || []).forEach(function (r) { if (r.k === '알 수 없음') return; var k = sigun(r); M[k] = (M[k] || 0) + r.v; }); return Object.keys(M).map(function (k) { return { k: k, v: M[k] }; }).sort(function (a, b) { return b.v - a.v; }); }
-  var REGOPEN = { '경기': true };
-  function regTree(kreg, cities) {
-    if (!kreg.length) return '<p class="adm-empty">아직 기록이 없습니다.</p>';
+  var REGSEL = '경기';
+  function regCols(kreg, cities) {
     var C = {}; sigunList(cities).forEach(function (r) { var sp = r.k.indexOf(' '), g = sp > 0 ? r.k.slice(0, sp) : r.k, c = sp > 0 ? r.k.slice(sp + 1) : ''; if (c) (C[g] = C[g] || []).push({ k: c, v: r.v }); });
-    var mx = Math.max.apply(null, kreg.map(function (r) { return r.v; })) || 1;
-    function bar(l, v, cls, attr) { return '<div class="st-bar' + (cls ? ' ' + cls : '') + '"' + (attr || '') + ' title="' + esc(l) + ': ' + Number(v).toLocaleString() + '"><span class="l">' + l + '</span><span class="t"><i style="width:' + Math.max(2, v / mx * 100) + '%"></i></span><span class="v">' + Number(v).toLocaleString() + '</span></div>'; }
-    return '<div class="st-bars st-tree">' + kreg.map(function (r) {
-      var ch = C[r.k] || [], rest = r.v - ch.reduce(function (a, x) { return a + x.v; }, 0), open = !!REGOPEN[r.k];
-      if (!ch.length) return bar('<span class="tw"></span>' + esc(r.k), r.v, 'top');
-      return bar('<span class="tw">' + (open ? '▾' : '▸') + '</span>' + esc(r.k) + ' <small>' + ch.length + '곳</small>', r.v, 'top can', ' role="button" tabindex="0" aria-expanded="' + open + '" data-reg="' + esc(r.k) + '"') +
-        '<div class="st-kids"' + (open ? '' : ' hidden') + '>' + ch.map(function (x) { return bar(esc(x.k), x.v, 'sub'); }).join('') + (rest > 0 ? bar('시·군 모름', rest, 'sub') : '') + '</div>';
-    }).join('') + '</div>';
+    regCols.C = C; regCols.K = kreg;
+    if (!kreg.some(function (r) { return r.k === REGSEL; }) && kreg.length) REGSEL = kreg[0].k;
+    var mx = Math.max.apply(null, kreg.map(function (r) { return r.v; }).concat([1]));
+    var col2 = kreg.length ? '<div class="st-bars st-pick">' + kreg.map(function (r) { var on = r.k === REGSEL; return '<div class="st-bar can' + (on ? ' on' : '') + '" role="button" tabindex="0" aria-pressed="' + on + '" data-reg="' + esc(r.k) + '" title="' + esc(r.k) + ': ' + n0(r.v) + '"><span class="l">' + esc(r.k) + (C[r.k] ? ' <small>' + C[r.k].length + '곳 ›</small>' : '') + '</span><span class="t"><i style="width:' + Math.max(2, r.v / mx * 100) + '%"></i></span><span class="v">' + n0(r.v) + '</span></div>'; }).join('') + '</div>' : '<p class="adm-empty">아직 기록이 없습니다.</p>';
+    return '<div class="st-reg3"><div><h3 class="st-h3">나라별</h3>%NATION%</div><div><h3 class="st-h3">광역 <small>누르면 오른쪽에 기초가 나옵니다</small></h3>' + col2 + '</div><div><h3 class="st-h3" id="st-kid-h">기초 (시·군)</h3><div id="st-kid">' + kidHTML() + '</div></div></div>';
+  }
+  function n0(x) { return Number(x || 0).toLocaleString(); }
+  function kidHTML() {
+    var ch = (regCols.C || {})[REGSEL] || [], tot = ((regCols.K || []).filter(function (r) { return r.k === REGSEL; })[0] || {}).v || 0;
+    var rest = tot - ch.reduce(function (a, x) { return a + x.v; }, 0), L = ch.slice();
+    if (!L.length) return '<p class="adm-empty">' + esc(REGSEL) + (/^(서울|부산|대구|인천|광주|대전|울산|세종)$/.test(REGSEL) ? '은(는) 광역시라 시·군으로 나누지 않습니다.' : '의 시·군 정보가 아직 없습니다.') + '</p>';
+    if (rest > 0) L.push({ k: '시·군 모름', v: rest });
+    var mx = Math.max.apply(null, L.map(function (x) { return x.v; })) || 1;
+    return '<p class="st-kid-t">' + esc(REGSEL) + ' · ' + n0(tot) + '</p><div class="st-bars">' + L.map(function (x) { return '<div class="st-bar sub" title="' + esc(x.k) + ': ' + n0(x.v) + '"><span class="l">' + esc(x.k) + '</span><span class="t"><i style="width:' + Math.max(2, x.v / mx * 100) + '%"></i></span><span class="v">' + n0(x.v) + ' <small>' + (tot ? Math.round(x.v / tot * 100) : 0) + '%</small></span></div>'; }).join('') + '</div>';
   }
   function bindTree() {
-    $$('.st-tree [data-reg]').forEach(function (el) {
-      function t() { var k = el.getAttribute('data-reg'), o = !REGOPEN[k]; REGOPEN[k] = o; el.setAttribute('aria-expanded', o); el.querySelector('.tw').textContent = o ? '▾' : '▸'; el.nextElementSibling.hidden = !o; }
+    $$('.st-pick [data-reg]').forEach(function (el) {
+      function t() { REGSEL = el.getAttribute('data-reg'); $$('.st-pick [data-reg]').forEach(function (x) { var on = x === el; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); }); $('#st-kid').innerHTML = kidHTML(); }
       el.onclick = t; el.onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); t(); } };
     });
   }
@@ -305,7 +310,7 @@
         '<div class="st-grid">' +
         card('페이지뷰·방문 추이 <span class="st-seg">' + ['day:일', 'week:주', 'month:월'].map(function (x) { x = x.split(':'); return '<button type="button" data-g="' + x[0] + '"' + (st.g === x[0] ? ' class="on"' : '') + '>' + x[1] + '</button>'; }).join('') + '</span>', line(pts), true) +
         card('요일·시간대별 방문', heat(d.heat || []), true) +
-        card('지역별 방문', '<div class="st-reg"><div><h3 class="st-h3">나라별</h3>' + bars(d.countries || [], function (r) { return CN[r.k] || r.k; }, function (r) { return r.v; }) + '</div><div><h3 class="st-h3">국내 광역 · 시·군 <small>광역을 누르면 시·군이 펼쳐집니다</small></h3>' + regTree(kreg, d.cities) + '</div></div>', true) +
+        card('지역별 방문', regCols(kreg, d.cities).replace('%NATION%', bars(d.countries || [], function (r) { return CN[r.k] || r.k; }, function (r) { return r.v; })), true) +
         card('어디서 들어왔나 <small>검색으로 온 비율 ' + pct(search, srcTot) + '%</small>', bars((d.sources || []).slice(0, 12), function (r) { return SRC[r.k] || r.k; }, function (r) { return r.c; }, 0, function (r) { return n(r.c) + ' · ' + pct(r.c, srcTot) + '%'; })) +
         card('많이 본 페이지', d.pages && d.pages.length ? '<div class="adm-scroll"><table class="adm-table st-tb"><thead><tr><th>페이지</th><th>페이지뷰</th><th>방문</th></tr></thead><tbody>' + d.pages.map(function (r) { return '<tr><td class="t"><b>' + esc(r.t || r.k) + '</b><br><small>' + esc(r.k) + '</small></td><td class="n">' + n(r.pv) + '</td><td class="n">' + n(r.v) + '</td></tr>'; }).join('') + '</tbody></table></div>' : '<p class="adm-empty">아직 기록이 없습니다.</p>', true) +
         card('신청 전환 <small>페이지 방문 → 작성 시작 → 제출</small>', fun(f.recruit, '입사 지원서') + fun(f.give, '후원 신청')) +
