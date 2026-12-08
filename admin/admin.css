@@ -203,3 +203,6 @@ body.adm{background:var(--bg-2);min-height:100vh}
   .st-tb tbody tr:nth-child(n+16){display:none}
   .st-tb td,.st-tb th{padding:1.2mm 2mm!important}.st-tb td.t br{display:none}.st-tb td.t small{margin-left:2mm}
 }
+.st-custom{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;margin-left:8px;font-size:13px}
+.st-custom input[type=date]{height:32px;padding:0 8px;border:1px solid var(--line,#d1d5db);border-radius:8px;font:inherit;background:var(--card,#fff);color:inherit}
+@media print{.st-custom{display:none!important}}

@@ -94,7 +94,7 @@ export async function onRequestPost({ request, env }) {
       clip(cf.country, 4), clip(cf.region, 60), clip(cf.city, 60),
       device(ua, sw), browser(ua), vid, b.n ? 1 : 0, Math.min(+b.d || 0, 3600), clip(host, 40)
     ).run();
-    if (Math.random() < 0.002) await db.prepare('DELETE FROM hits WHERE ts < ?').bind(now - 800 * 864e5).run(); /* 약 2년 지난 기록 정리 */
+    /* 기록은 지우지 않고 계속 보관합니다 */
     return done();
   } catch (e) {
     return done();

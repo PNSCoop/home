@@ -165,7 +165,7 @@
     function n(x) { return Number(x || 0).toLocaleString(); }
     function pct(a, b) { return b ? Math.round(a / b * 100) : 0; }
     function dur(s) { s = Math.round(s || 0); return s >= 60 ? Math.floor(s / 60) + '분 ' + (s % 60) + '초' : s + '초'; }
-    function delta(a, b, inv) { if (!b) return '<span class="st-d">이전 기간 기록 없음</span>'; var d = Math.round((a - b) / b * 100); var up = d >= 0; return '<span class="st-d ' + ((up !== !!inv) ? 'up' : 'down') + '">' + (up ? '▲ ' : '▼ ') + Math.abs(d) + '% <small>이전 ' + st.days + '일 대비</small></span>'; }
+    function delta(a, b, inv) { if (!b) return '<span class="st-d">이전 기간 기록 없음</span>'; var d = Math.round((a - b) / b * 100); var up = d >= 0; return '<span class="st-d ' + ((up !== !!inv) ? 'up' : 'down') + '">' + (up ? '▲ ' : '▼ ') + Math.abs(d) + '% <small>이전 ' + st.n + '일 대비</small></span>'; }
     function bars(list, lab, val, max, fmt) {
       if (!list.length) return '<p class="adm-empty">아직 기록이 없습니다.</p>';
       var m = max || Math.max.apply(null, list.map(val)) || 1;
@@ -224,7 +224,7 @@
       var c = d.cur, p = d.prevTotals, L = [];
       if (!c.pv) return '';
       if (c.pv < 30) L.push('아직 기록이 적어(페이지뷰 ' + n(c.pv) + ') 아래 숫자는 참고용입니다. 2~4주 쌓이면 흐름이 보입니다.');
-      if (p.pv >= 30) { var dd = Math.round((c.pv - p.pv) / p.pv * 100); L.push('페이지뷰가 이전 ' + st.days + '일보다 <b>' + Math.abs(dd) + '% ' + (dd >= 0 ? '늘었습니다' : '줄었습니다') + '</b> (' + n(p.pv) + ' → ' + n(c.pv) + ').'); }
+      if (p.pv >= 30) { var dd = Math.round((c.pv - p.pv) / p.pv * 100); L.push('페이지뷰가 이전 ' + st.n + '일보다 <b>' + Math.abs(dd) + '% ' + (dd >= 0 ? '늘었습니다' : '줄었습니다') + '</b> (' + n(p.pv) + ' → ' + n(c.pv) + ').'); }
       var dn = ['일', '월', '화', '수', '목', '금', '토'], byD = {}, byH = {};
       (d.heat || []).forEach(function (r) { byD[r.dow] = (byD[r.dow] || 0) + r.c; byH[r.hour] = (byH[r.hour] || 0) + r.c; });
       var topD = Object.keys(byD).sort(function (a, b) { return byD[b] - byD[a]; })[0], topH = Object.keys(byH).sort(function (a, b) { return byH[b] - byH[a]; })[0];
@@ -284,10 +284,14 @@
       bindLine(pts);
     }
     main('<h1>방문 통계</h1><p class="lead">홈페이지 방문 흐름을 봅니다. 언제·어디서·무엇을 보러 오는지, 신청까지 이어지는지 확인하세요.</p>' +
-      '<div class="adm-bar st-range">' + [[7, '7일'], [30, '30일'], [90, '90일'], [365, '1년']].map(function (x) { return '<button class="adm-btn sm' + (st.days === x[0] ? ' pri' : '') + '" type="button" data-days="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '<button class="adm-btn sm st-print" type="button" onclick="window.print()">A4로 인쇄 · PDF 저장</button></div><div class="st-ptitle">사회적협동조합 사람과세상 · 홈페이지 방문 통계</div><div id="st-body"><p class="adm-empty">불러오는 중…</p></div>');
-    $$('[data-days]').forEach(function (b) { b.onclick = function () { st.days = +b.getAttribute('data-days'); if (st.days >= 180 && st.g === 'day') st.g = 'week'; viewStats(); }; });
+      '<div class="adm-bar st-range">' + [[7, '7일'], [30, '30일'], [90, '90일'], [365, '1년']].map(function (x) { return '<button class="adm-btn sm' + (st.days === x[0] ? ' pri' : '') + '" type="button" data-days="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '<span class="st-custom"><input type="date" id="st-from" value="' + (st.from || kday(-(st.days - 1))) + '"> ~ <input type="date" id="st-to" value="' + (st.to || kday(0)) + '"><button class="adm-btn sm' + (st.days === 0 ? ' pri' : '') + '" type="button" id="st-go">기간 조회</button><button class="adm-btn sm" type="button" id="st-all">전체</button></span>' + '<button class="adm-btn sm st-print" type="button" onclick="window.print()">A4로 인쇄 · PDF 저장</button></div><div class="st-ptitle">사회적협동조합 사람과세상 · 홈페이지 방문 통계</div><div id="st-body"><p class="adm-empty">불러오는 중…</p></div>');
+    $$('[data-days]').forEach(function (b) { b.onclick = function () { st.days = +b.getAttribute('data-days'); st.from = st.to = null; st.g = st.days >= 180 ? 'week' : 'day'; viewStats(); }; });
+    function custom(f, t) { if (!f || !t) return toast('시작일과 끝일을 고르세요.'); if (f > t) { var x = f; f = t; t = x; } st.days = 0; st.from = f; st.to = t; var len = Math.round((new Date(t) - new Date(f)) / 864e5) + 1; st.g = len > 730 ? 'month' : len >= 180 ? 'week' : 'day'; viewStats(); }
+    $('#st-go').onclick = function () { custom($('#st-from').value, $('#st-to').value); };
+    $('#st-all').onclick = function () { custom('2026-12-01', kday(0)); };
     if (API.mode !== 'live') { $('#st-body').innerHTML = '<p class="adm-empty">로그인한 뒤에 볼 수 있습니다.</p>'; return; }
-    api('stats?from=' + kday(-(st.days - 1)) + '&to=' + kday(0)).then(function (d) {
+    var F = st.days ? kday(-(st.days - 1)) : st.from, T = st.days ? kday(0) : st.to; st.n = Math.round((new Date(T) - new Date(F)) / 864e5) + 1;
+    api('stats?from=' + F + '&to=' + T).then(function (d) {
       if (d.setup) { $('#st-body').innerHTML = '<div class="adm-card"><h2>통계 저장소 연결이 필요합니다</h2><p>Cloudflare에서 D1 데이터베이스를 만들고 pns-home 프로젝트에 <b>STATS</b> 이름으로 연결하면 그날부터 기록이 쌓입니다.</p></div>'; return; }
       draw(d);
     }).catch(function (e) { $('#st-body').innerHTML = '<p class="adm-empty">' + esc(e.message) + '</p>'; });
