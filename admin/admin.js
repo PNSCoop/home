@@ -423,6 +423,7 @@
       '<div class="adm-row"><label>본문</label><div><div id="adm-editor"></div><div class="hint">사진은 끌어다 놓거나 붙여 넣으면 들어갑니다. 가로 1600px로 줄이고 위치정보는 지워서 올립니다.</div></div></div>' +
       '<div class="adm-row" id="w-thumb-row" hidden><label>썸네일</label><div><div class="adm-thumb-box"><span class="adm-thumb-prev" id="w-thumb-prev"></span><div><label class="adm-drop sm" id="w-thumb-drop"><input type="file" id="w-thumb-file" accept="image/*" hidden><b>썸네일 사진을 끌어다 놓으세요</b><span>안 넣으면 본문 첫 사진을 자동으로 씁니다</span></label><button class="adm-btn sm" type="button" id="w-thumb-clear" hidden>자동으로 되돌리기</button></div></div></div></div>' +
       '<div class="adm-row"><label>첨부파일</label><div><ul class="adm-files" id="w-files"></ul><label class="adm-drop" id="w-drop"><input type="file" id="w-file" multiple hidden><b>파일을 여기로 끌어다 놓으세요</b><span>여러 개를 한 번에 놓을 수 있습니다 · 또는 눌러서 고르기</span></label><div class="hint">첨부는 나스에 올라가고 글에는 내려받기 링크가 붙습니다.</div></div></div>' +
+      '<div class="adm-row"><label>페이스북</label><div><label class="adm-inline"><input type="checkbox" id="w-fb"' + (isNew && /notice|blog|press/.test(b) ? ' checked' : '') + '> 저장할 때 법인 페이스북에도 올리기</label><div class="hint" id="w-fb-hint">제목·본문 앞부분·글 주소가 올라갑니다. 예약 게시 글은 올리지 않습니다.</div></div></div>' +
       '<div class="adm-inline" style="justify-content:flex-end"><a class="adm-btn" href="#board/' + b + '">취소</a>' + (isNew ? '' : '<button class="adm-btn del" type="button" id="w-del">삭제</button>') + '<button class="adm-btn" type="button" id="w-preview">미리보기</button><button class="adm-btn pri" type="submit">' + (isNew ? '게시' : '저장') + '</button></div>' +
       '</form>');
     var files = [];
@@ -484,6 +485,7 @@
       else if ($('#adm-fallback')) $('#adm-fallback').oninput = function () { if (!thumb) drawThumb(); };
       if (!isNew) $('#w-sub').textContent = (p.old ? '옛 홈페이지에서 옮긴 글입니다. ' : '') + '마지막 저장: ' + (p.updated || p.date);
     }
+    if (API.mode === 'live') api('fb-post').then(function (d) { if (!d.ready) { $('#w-fb').checked = false; $('#w-fb').disabled = true; $('#w-fb-hint').textContent = '아직 페이스북이 연결되지 않았습니다. 연결하면 이 칸을 쓸 수 있습니다.'; } else $('#w-fb-hint').textContent = '"' + d.page + '" 페이지에 올라갑니다. 제목·본문 앞부분·글 주소가 올라가고, 예약 게시 글은 올리지 않습니다.'; }).catch(function () {});
     if (isNew) start({}); else post(b, id).then(start).catch(function () { $('#w-sub').textContent = '글을 불러오지 못했습니다.'; });
 
     $('#w-preview').onclick = function () {
@@ -505,6 +507,7 @@
       var oldRec = window.__pnsOldRec;
       if ($('#w-rec').checked && !$('#w-re').value && !(typeof oldRec === 'string')) { toast('모집 마감일을 넣어 주세요.'); return; }
       var nid = id || 'n' + stamp();
+      var fb = $('#w-fb') && $('#w-fb').checked && !$('#w-fb').disabled;
       var p = { id: nid, board: nb, cat: $('#w-cat').value, title: title, date: $('#w-date').value || TODAY, author: USER.name, updated: new Date().toISOString(), body: bodyHTML(false) };
       if ($('#w-pin').checked) p.pin = 1;
       if (thumb) p.thumb = thumb.path;
@@ -532,7 +535,12 @@
         if (!isNew) { var old = cache.__old && cache.__old[nid]; }
         API.queue('data/posts/' + nb + '/' + nid + '.json', 'json', p, (isNew ? '새 글: ' : '고침: ') + p.title);
         var q2 = (!isNew && nb !== b) ? queueIndex(b, ds[1]) : Promise.resolve();
-        q2.then(function () { return queueIndex(nb, d); }).then(function () { API.commit((isNew ? '새 글' : '글 수정') + ': ' + p.title); });
+        q2.then(function () { return queueIndex(nb, d); }).then(function () { return API.commit((isNew ? '새 글' : '글 수정') + ': ' + p.title); }).then(function (ok) {
+          if (!ok || !fb) return;
+          if (p.date > TODAY) return toast('예약 게시 글이라 페이스북에는 올리지 않았습니다.');
+          var tx = document.createElement('div'); tx.innerHTML = p.body;
+          api('fb-post', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ board: nb, id: nid, title: p.title, text: (tx.textContent || '').trim() }) }).then(function () { toast('페이스북에도 올렸습니다.'); }).catch(function (e) { toast('홈페이지에는 저장했지만 페이스북에 올리지 못했습니다: ' + e.message); });
+        });
         location.hash = '#board/' + nb;
       });
     };
