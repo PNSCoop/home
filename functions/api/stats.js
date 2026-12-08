@@ -25,7 +25,8 @@ export async function onRequestGet({ request, env }) {
   }
   const [cur, prev] = await Promise.all([totals(from, to), totals(pfrom, pto)]);
   const W = `day BETWEEN ? AND ?`;
-  const [series, heat, regions, countries, sources, campaigns, pages, events, chat, miss, devices, browsers, funnel] = await Promise.all([
+  const [cities, series, heat, regions, countries, sources, campaigns, pages, events, chat, miss, devices, browsers, funnel] = await Promise.all([
+    all(`SELECT COALESCE(NULLIF(region,''),'?') r, COALESCE(NULLIF(city,''),'알 수 없음') k, COUNT(DISTINCT day||vid) v FROM hits WHERE kind='pv' AND country='KR' AND ${W} GROUP BY r, k ORDER BY v DESC LIMIT 60`, from, to),
     all(`SELECT day, COUNT(*) pv, COUNT(DISTINCT vid) v FROM hits WHERE kind='pv' AND ${W} GROUP BY day ORDER BY day`, from, to),
     all(`SELECT dow, hour, COUNT(*) c FROM hits WHERE kind='pv' AND ${W} GROUP BY dow, hour`, from, to),
     all(`SELECT COALESCE(NULLIF(region,''),'알 수 없음') k, COUNT(DISTINCT day||vid) v, COUNT(*) pv FROM hits WHERE kind='pv' AND country='KR' AND ${W} GROUP BY k ORDER BY v DESC`, from, to),
@@ -46,5 +47,5 @@ export async function onRequestGet({ request, env }) {
            (SELECT COUNT(*) FROM hits WHERE kind='ev' AND ev='form-ok' AND label='donate' AND ${W})`, from, to, from, to, from, to, from, to, from, to, from, to)
   ]);
   const first = await one(`SELECT MIN(day) d FROM hits`);
-  return json({ from, to, prev: { from: pfrom, to: pto }, since: first && first.d, cur, prevTotals: prev, series, heat, regions, countries, sources, campaigns, pages, events, chat, miss, devices, browsers, funnel });
+  return json({ from, to, prev: { from: pfrom, to: pto }, since: first && first.d, cur, prevTotals: prev, cities, series, heat, regions, countries, sources, campaigns, pages, events, chat, miss, devices, browsers, funnel });
 }
