@@ -162,6 +162,21 @@
   function cityKo(k) { if (!k) return k; if (CITY[k]) return CITY[k]; var m = k.match(/^(.*?)[- ](si|gun|gu|City)$/i), b = m ? m[1] : k, suf = m ? ({ si: '시', gun: '군', gu: '구', city: '시' })[m[2].toLowerCase()] : ''; b = b.replace(/[- ]/g, ''); var hit = CITY[b] || CITY[b.charAt(0).toUpperCase() + b.slice(1).toLowerCase()]; return hit ? hit + suf : k; }
   var DEV = { pc: 'PC', mobile: '휴대폰', tablet: '태블릿' };
   var CN = { KR: '한국', US: '미국', JP: '일본', CN: '중국', VN: '베트남', DE: '독일', GB: '영국', CA: '캐나다', AU: '호주', SG: '싱가포르', TW: '대만', HK: '홍콩', FR: '프랑스', PH: '필리핀', TH: '태국', ID: '인도네시아', IN: '인도' };
+  /* 시·군 단위로 묶기: 광역시·특별시는 시 이름 하나로, 일반 시의 구·읍·면은 그 시로 */
+  var METRO = { 'Seoul': '서울', 'Busan': '부산', 'Daegu': '대구', 'Incheon': '인천', 'Gwangju': '광주', 'Daejeon': '대전', 'Ulsan': '울산', 'Sejong': '세종', 'Sejong-si': '세종' };
+  var PARENT = { Bundang: '성남시', Sujeong: '성남시', Jungwon: '성남시', Paldal: '수원시', Yeongtong: '수원시', Gwonseon: '수원시', Jangan: '수원시', Ilsandong: '고양시', Ilsanseo: '고양시', Deogyang: '고양시', Ilsan: '고양시', Giheung: '용인시', Suji: '용인시', Cheoin: '용인시', Danwon: '안산시', Sangnok: '안산시', Manan: '안양시', Dongan: '안양시', Wonmi: '부천시', Sosa: '부천시', Ojeong: '부천시', Heungdeok: '청주시', Seowon: '청주시', Sangdang: '청주시', Cheongwon: '청주시', Dongnam: '천안시', Seobuk: '천안시', Wansan: '전주시', Deokjin: '전주시', Uichang: '창원시', Seongsan: '창원시', Masanhappo: '창원시', Masanhoewon: '창원시', Jinhae: '창원시', Tongjin: '김포시', Bongdam: '화성시', Hyangnam: '화성시', Namyang: '화성시', Jinjeop: '남양주시', Hwado: '남양주시', Opo: '광주시', Gwangtan: '파주시', Munsan: '파주시' };
+  function sigun(r) {
+    if (METRO[r.r]) return METRO[r.r];
+    var k = String(r.k || ''), base = k.replace(/[- ](si|gun|gu|eup|myeon|City)$/i, '').replace(/[- ]/g, '');
+    var reg = REG[r.r] || r.r;
+    if (PARENT[base]) return reg + ' ' + PARENT[base];
+    if (/(-|\s)gu$/i.test(k) && r.r === 'Gyeongsangbuk-do') return reg + ' 포항시';
+    var ko = cityKo(k), suf = /gun$/i.test(k) ? '군' : '시';
+    if (ko === k) return reg + ' ' + k;
+    ko = ko.replace(/[시군구]$/, '');
+    return reg + ' ' + ko + suf;
+  }
+  function sigunList(list) { var M = {}; (list || []).forEach(function (r) { if (r.k === '알 수 없음') return; var k = sigun(r); M[k] = (M[k] || 0) + r.v; }); return Object.keys(M).map(function (k) { return { k: k, v: M[k] }; }).sort(function (a, b) { return b.v - a.v; }); }
   function viewStats() {
     var st = viewStats.st || (viewStats.st = { days: 30, g: 'day' });
     function kday(off) { var d = new Date(Date.now() + 9 * 3600e3); d.setUTCDate(d.getUTCDate() + off); return d.toISOString().slice(0, 10); }
@@ -234,8 +249,8 @@
       if (topD != null) L.push('가장 많이 보는 때는 <b>' + dn[topD] + '요일 · ' + topH + '시대</b>입니다. 공지·모집 글은 이 시간 전에 올리면 좋습니다.');
       var kt = kreg.reduce(function (a, r) { return a + r.v; }, 0);
       if (kreg.length && kt) { var top2 = kreg.slice(0, 2); L.push('국내 방문은 <b>' + top2.map(function (r) { return r.k + ' ' + pct(r.v, kt) + '%'; }).join(', ') + '</b> 순입니다.'); }
-      var ci = (d.cities || []).filter(function (r) { return r.k !== '알 수 없음'; })[0];
-      if (ci) L.push('시·군·구 중에서는 <b>' + (REG[ci.r] || ci.r) + ' ' + cityKo(ci.k) + '</b>에서 가장 많이 왔습니다.');
+      var ci = sigunList(d.cities)[0];
+      if (ci) L.push('시·군 중에서는 <b>' + ci.k + '</b>에서 가장 많이 왔습니다.');
       var src = (d.sources || []), stot = src.reduce(function (a, r) { return a + r.c; }, 0);
       if (src.length && stot) { var s0 = src[0], se = src.filter(function (r) { return /search|google|daum|bing/.test(r.k); }).reduce(function (a, r) { return a + r.c; }, 0); L.push('가장 많이 들어온 길은 <b>' + (SRC[s0.k] || s0.k) + '(' + pct(s0.c, stot) + '%)</b>이고, 검색으로 들어온 방문은 ' + pct(se, stot) + '%입니다.'); }
       var pg = (d.pages || []).filter(function (r) { return !/^\/(home\/)?(index\.html)?$/.test(r.k); })[0];
@@ -271,8 +286,7 @@
         '<div class="st-grid">' +
         card('페이지뷰·방문 추이 <span class="st-seg">' + ['day:일', 'week:주', 'month:월'].map(function (x) { x = x.split(':'); return '<button type="button" data-g="' + x[0] + '"' + (st.g === x[0] ? ' class="on"' : '') + '>' + x[1] + '</button>'; }).join('') + '</span>', line(pts), true) +
         card('요일·시간대별 방문', heat(d.heat || []), true) +
-        card('지역별 방문 <small>국내 시·도</small>', bars(kreg.slice(0, 17), function (r) { return r.k; }, function (r) { return r.v; })) +
-        card('시·군·구별 방문 <small>국내</small>', bars((d.cities || []).slice(0, 20), function (r) { return (REG[r.r] || r.r) + ' ' + cityKo(r.k); }, function (r) { return r.v; })) +
+        card('지역별 방문', '<div class="st-reg"><div><h3 class="st-h3">국내 시·도</h3>' + bars(kreg.slice(0, 17), function (r) { return r.k; }, function (r) { return r.v; }) + '</div><div><h3 class="st-h3">국내 시·군</h3>' + bars(sigunList(d.cities).slice(0, 15), function (r) { return r.k; }, function (r) { return r.v; }) + '</div><div><h3 class="st-h3">나라별</h3>' + bars(d.countries || [], function (r) { return CN[r.k] || r.k; }, function (r) { return r.v; }) + '</div></div>', true) +
         card('어디서 들어왔나 <small>검색으로 온 비율 ' + pct(search, srcTot) + '%</small>', bars((d.sources || []).slice(0, 12), function (r) { return SRC[r.k] || r.k; }, function (r) { return r.c; }, 0, function (r) { return n(r.c) + ' · ' + pct(r.c, srcTot) + '%'; })) +
         card('많이 본 페이지', d.pages && d.pages.length ? '<div class="adm-scroll"><table class="adm-table st-tb"><thead><tr><th>페이지</th><th>페이지뷰</th><th>방문</th></tr></thead><tbody>' + d.pages.map(function (r) { return '<tr><td class="t"><b>' + esc(r.t || r.k) + '</b><br><small>' + esc(r.k) + '</small></td><td class="n">' + n(r.pv) + '</td><td class="n">' + n(r.v) + '</td></tr>'; }).join('') + '</tbody></table></div>' : '<p class="adm-empty">아직 기록이 없습니다.</p>', true) +
         card('신청 전환 <small>페이지 방문 → 작성 시작 → 제출</small>', fun(f.recruit, '입사 지원서') + fun(f.give, '후원 신청')) +
@@ -280,7 +294,6 @@
         card('챗봇에 많이 물은 질문', bars(d.chat || [], function (r) { return r.k; }, function (r) { return r.c; })) +
         card('챗봇이 답을 못 찾은 질문 <small>챗봇 답변 보강에 쓰세요</small>', bars(d.miss || [], function (r) { return r.k; }, function (r) { return r.c; })) +
         card('기기·브라우저', '<h3 class="st-h3">기기</h3>' + bars(d.devices || [], function (r) { return DEV[r.k] || r.k; }, function (r) { return r.v; }) + '<h3 class="st-h3">브라우저·앱</h3>' + bars((d.browsers || []).slice(0, 6), function (r) { return r.k; }, function (r) { return r.v; })) +
-        card('나라별 방문', bars(d.countries || [], function (r) { return CN[r.k] || r.k; }, function (r) { return r.v; })) +
         (d.campaigns && d.campaigns.length ? card('캠페인 링크(utm)로 온 방문', bars(d.campaigns, function (r) { return r.k; }, function (r) { return r.c; })) : '') +
         '</div><p class="st-note">기록 시작: ' + esc(d.since || '-') + ' · 기간 ' + esc(d.from) + ' ~ ' + esc(d.to) + ' · 이름·IP·쿠키는 남기지 않으며, 같은 기기는 하루 단위로만 한 명으로 셉니다. 검색로봇은 빼고 셉니다.</p>';
       $$('[data-g]').forEach(function (b) { b.onclick = function () { st.g = b.getAttribute('data-g'); draw(d); }; });
