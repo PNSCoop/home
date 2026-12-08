@@ -284,7 +284,7 @@
       bindLine(pts);
     }
     main('<h1>방문 통계</h1><p class="lead">홈페이지 방문 흐름을 봅니다. 언제·어디서·무엇을 보러 오는지, 신청까지 이어지는지 확인하세요.</p>' +
-      '<div class="adm-bar st-range">' + [[7, '7일'], [30, '30일'], [90, '90일'], [365, '1년']].map(function (x) { return '<button class="adm-btn sm' + (st.days === x[0] ? ' pri' : '') + '" type="button" data-days="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div><div id="st-body"><p class="adm-empty">불러오는 중…</p></div>');
+      '<div class="adm-bar st-range">' + [[7, '7일'], [30, '30일'], [90, '90일'], [365, '1년']].map(function (x) { return '<button class="adm-btn sm' + (st.days === x[0] ? ' pri' : '') + '" type="button" data-days="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '<button class="adm-btn sm st-print" type="button" onclick="window.print()">A4로 인쇄 · PDF 저장</button></div><div class="st-ptitle">사회적협동조합 사람과세상 · 홈페이지 방문 통계</div><div id="st-body"><p class="adm-empty">불러오는 중…</p></div>');
     $$('[data-days]').forEach(function (b) { b.onclick = function () { st.days = +b.getAttribute('data-days'); if (st.days >= 180 && st.g === 'day') st.g = 'week'; viewStats(); }; });
     if (API.mode !== 'live') { $('#st-body').innerHTML = '<p class="adm-empty">로그인한 뒤에 볼 수 있습니다.</p>'; return; }
     api('stats?from=' + kday(-(st.days - 1)) + '&to=' + kday(0)).then(function (d) {
