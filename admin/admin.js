@@ -177,6 +177,13 @@
     return reg + ' ' + ko + suf;
   }
   function sigunList(list) { var M = {}; (list || []).forEach(function (r) { if (r.k === '알 수 없음') return; var k = sigun(r); M[k] = (M[k] || 0) + r.v; }); return Object.keys(M).map(function (k) { return { k: k, v: M[k] }; }).sort(function (a, b) { return b.v - a.v; }); }
+  function regTree(kreg, cities) {
+    if (!kreg.length) return '<p class="adm-empty">아직 기록이 없습니다.</p>';
+    var C = {}; sigunList(cities).forEach(function (r) { var sp = r.k.indexOf(' '), g = sp > 0 ? r.k.slice(0, sp) : r.k, c = sp > 0 ? r.k.slice(sp + 1) : ''; if (c) (C[g] = C[g] || []).push({ k: c, v: r.v }); });
+    var mx = Math.max.apply(null, kreg.map(function (r) { return r.v; })) || 1;
+    function bar(l, v, sub) { return '<div class="st-bar' + (sub ? ' sub' : '') + '" title="' + esc(l) + ': ' + Number(v).toLocaleString() + '"><span class="l">' + (sub ? '└ ' : '') + esc(l) + '</span><span class="t"><i style="width:' + Math.max(2, v / mx * 100) + '%"></i></span><span class="v">' + Number(v).toLocaleString() + '</span></div>'; }
+    return '<div class="st-bars">' + kreg.map(function (r) { var ch = C[r.k] || [], rest = r.v - ch.reduce(function (a, x) { return a + x.v; }, 0); return bar(r.k, r.v) + ch.map(function (x) { return bar(x.k, x.v, 1); }).join('') + (ch.length && rest > 0 ? bar('시·군 모름', rest, 1) : ''); }).join('') + '</div>';
+  }
   function viewStats() {
     var st = viewStats.st || (viewStats.st = { days: 30, g: 'day' });
     function kday(off) { var d = new Date(Date.now() + 9 * 3600e3); d.setUTCDate(d.getUTCDate() + off); return d.toISOString().slice(0, 10); }
@@ -286,7 +293,7 @@
         '<div class="st-grid">' +
         card('페이지뷰·방문 추이 <span class="st-seg">' + ['day:일', 'week:주', 'month:월'].map(function (x) { x = x.split(':'); return '<button type="button" data-g="' + x[0] + '"' + (st.g === x[0] ? ' class="on"' : '') + '>' + x[1] + '</button>'; }).join('') + '</span>', line(pts), true) +
         card('요일·시간대별 방문', heat(d.heat || []), true) +
-        card('지역별 방문', '<div class="st-reg"><div><h3 class="st-h3">나라별</h3>' + bars(d.countries || [], function (r) { return CN[r.k] || r.k; }, function (r) { return r.v; }) + '</div><div><h3 class="st-h3">광역 (시·도)</h3>' + bars(kreg.slice(0, 17), function (r) { return r.k; }, function (r) { return r.v; }) + '</div><div><h3 class="st-h3">시·군</h3>' + bars(sigunList(d.cities).slice(0, 15), function (r) { return r.k; }, function (r) { return r.v; }) + '</div></div>', true) +
+        card('지역별 방문', '<div class="st-reg"><div><h3 class="st-h3">나라별</h3>' + bars(d.countries || [], function (r) { return CN[r.k] || r.k; }, function (r) { return r.v; }) + '</div><div><h3 class="st-h3">국내 광역 · 시·군</h3>' + regTree(kreg, d.cities) + '</div></div>', true) +
         card('어디서 들어왔나 <small>검색으로 온 비율 ' + pct(search, srcTot) + '%</small>', bars((d.sources || []).slice(0, 12), function (r) { return SRC[r.k] || r.k; }, function (r) { return r.c; }, 0, function (r) { return n(r.c) + ' · ' + pct(r.c, srcTot) + '%'; })) +
         card('많이 본 페이지', d.pages && d.pages.length ? '<div class="adm-scroll"><table class="adm-table st-tb"><thead><tr><th>페이지</th><th>페이지뷰</th><th>방문</th></tr></thead><tbody>' + d.pages.map(function (r) { return '<tr><td class="t"><b>' + esc(r.t || r.k) + '</b><br><small>' + esc(r.k) + '</small></td><td class="n">' + n(r.pv) + '</td><td class="n">' + n(r.v) + '</td></tr>'; }).join('') + '</tbody></table></div>' : '<p class="adm-empty">아직 기록이 없습니다.</p>', true) +
         card('신청 전환 <small>페이지 방문 → 작성 시작 → 제출</small>', fun(f.recruit, '입사 지원서') + fun(f.give, '후원 신청')) +
