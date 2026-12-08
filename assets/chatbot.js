@@ -79,8 +79,9 @@
 
   function ask(q, pick) {
     say(q, 'me');
-    if (pick) return answer(pick);
+    if (pick) { try { if (window.pnsTrack) window.pnsTrack('chat', pick.q); } catch (e) {} return answer(pick); }
     var res = search(q);
+    try { if (window.pnsTrack) window.pnsTrack(res.length ? 'chat' : 'chat-miss', res.length ? res[0].it.q : q); } catch (e) {}
     if (!res.length) {
       say('찾는 내용과 맞는 안내를 아직 찾지 못했어요. 다른 낱말로 다시 물어보시거나, 아래 분야를 골라 보세요.\n담당자와 직접 상담: ' + CONTACT, 'bot');
       return menu();

@@ -20,6 +20,7 @@
         .then(function (r) { return r.json().catch(function () { return { error: '서버 응답 오류 (' + r.status + ')' }; }); })
         .then(function (d) {
           if (d.error) throw new Error(d.error);
+          try { if (window.pnsTrack) window.pnsTrack('form-ok', f.getAttribute('data-form')); } catch (e) {}
           f.innerHTML = '<div class="done"><b>' + f.getAttribute('data-done') + '</b><p>' + f.getAttribute('data-done-sub') + '</p></div>';
           f.scrollIntoView({ behavior: 'smooth', block: 'center' });
         })

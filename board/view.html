@@ -55,6 +55,6 @@
 <script>(function(){var r=document.documentElement,b=document.querySelectorAll(".theme-toggle"),q={matches:false};function cur(){return r.dataset.theme||(q.matches?"dark":"light")}function sync(){var d=cur()==="dark";b.forEach(function(x){x.setAttribute("aria-pressed",d?"true":"false")})}b.forEach(function(x){x.addEventListener("click",function(){var n=cur()==="dark"?"light":"dark";var sys=q.matches?"dark":"light";try{if(n===sys){localStorage.removeItem("pns-theme");delete r.dataset.theme}else{localStorage.setItem("pns-theme",n);r.dataset.theme=n}}catch(e){r.dataset.theme=n}sync()})});q.addEventListener&&q.addEventListener("change",sync);sync()})();</script>
 <script src="../assets/board.js" data-root="../"></script>
 <script src="../assets/chatbot-data.js?v=2"></script>
-<script src="../assets/chatbot.js?v=2"></script>
+<script src="../assets/chatbot.js?v=3"></script>
 </body>
 </html>

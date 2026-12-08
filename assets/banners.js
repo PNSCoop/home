@@ -45,6 +45,7 @@ window.BANNERS = [
     var th = THEMES.some(function (t) { return t.id === b.theme; }) ? b.theme : 'main';
     a.className = "banner-slide t-" + th;
     a.href = b.link || "#";
+    a.setAttribute('data-track', '배너: ' + (b.title || b.tag || ''));
     if (/^https?:\/\//.test(b.link || '') && b.link.indexOf(location.host) < 0) { a.target = '_blank'; a.rel = 'noopener'; }
     if (b.img) { var im = /^(https?:)?\/\/|^blob:|^data:/.test(b.img) ? b.img : root + b.img; a.className += " is-img"; a.innerHTML = '<img src="' + esc(im) + '" alt="' + esc(b.title) + '">'; return a; }
     var p = PRESETS.filter(function (x) { return x.id === bgKey; })[0], layer = '';
