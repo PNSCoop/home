@@ -241,3 +241,11 @@ body.adm{background:var(--bg-2);min-height:100vh}
 .st-bar.sub .l{padding-left:0}
 @media (max-width:900px){.st-reg3{grid-template-columns:1fr}}
 @media print{.st-reg3{grid-template-columns:repeat(3,1fr)!important;gap:4mm!important}}
+/* 월간 리포트 편집 */
+.rr .rr-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.rr .adm-in{width:100%;box-sizing:border-box}
+.rr-en{background:#f7f9fc}
+.rr-item{display:grid;grid-template-columns:24px 110px 1fr auto;gap:10px;align-items:start;padding:8px 0;border-bottom:1px solid var(--line,#eee)}
+.rr-item.off{opacity:.45}.rr-meta{display:flex;flex-direction:column;gap:4px}.rr-meta small{color:#9ca3af;font-size:11px}
+.rr-txt{display:grid;grid-template-columns:1fr 1fr;gap:6px}.rr-txt .adm-in:nth-child(3){grid-column:1/-1}
+.rr h2 small{font-size:12px;font-weight:400;color:#9ca3af}
+@media (max-width:800px){.rr .rr-2,.rr-txt{grid-template-columns:1fr}.rr-item{grid-template-columns:24px 1fr}}

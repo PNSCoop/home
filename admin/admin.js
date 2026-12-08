@@ -148,6 +148,7 @@
     if (v === 'pending') return viewPending();
     if (v === 'stats') return viewStats();
     if (v === 'report') return viewReport();
+    if (v === 'reports') return viewReports(parts[1]);
     if (v === 'inbox' && (parts[1] === 'apply' || parts[1] === 'donate')) return viewInbox(parts[1]);
     if (v === 'inbox' && parts[1] === 'subscribe') return viewSubs();
     return viewHome();
@@ -380,6 +381,85 @@
         ((st.chat || []).length || (st.miss || []).length ? '<section class="rp-s"><h3>4. 챗봇 상담</h3><div class="rp-2"><div><h4>많이 물은 질문</h4>' + tbl(['질문', '횟수'], (st.chat || []).slice(0, 5).map(function (x) { return [esc(x.k), n(x.c)]; })) + '</div><div><h4>답을 못 찾은 질문</h4>' + tbl(['질문', '횟수'], (st.miss || []).slice(0, 5).map(function (x) { return [esc(x.k), n(x.c)]; })) + '</div></div></section>' : '') +
         '<p class="rp-foot">방문 수는 같은 기기를 하루 단위로 한 번 센 값이며, 이름·IP·쿠키는 남기지 않습니다. 방문 통계는 ' + esc(st.since || '2026-12-08') + '부터 기록했습니다.</p>';
     });
+  }
+
+  /* ---------- 월간 리포트 (공개용, 한글·영문) ---------- */
+  function viewReports(m) {
+    var now = new Date(Date.now() + 9 * 3600e3), cur = now.toISOString().slice(0, 7), prev = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 1, 1)).toISOString().slice(0, 7);
+    var KIND = { activity: '교육·행사', call: '모집', press: '언론 보도', newsletter: '뉴스레터', plan: '계획' };
+    if (!m) {
+      main('<h1>월간 리포트</h1><p class="lead">한 달 활동과 다음 달 계획을 한글·영문으로 홈페이지(<a href="../report/" target="_blank">한글</a> · <a href="../en/report/" target="_blank">영문</a>)에 공개합니다. 매달 1일 아침 지난달 초안이 자동으로 만들어지고, 여기서 고친 뒤 [공개]를 눌러야 홈페이지에 나옵니다.</p>' +
+        '<div class="adm-bar"><select class="adm-sel" id="rr-m"><option>' + prev + '</option><option>' + cur + '</option></select><button class="adm-btn pri" type="button" id="rr-new">초안 만들기</button></div><div id="rr-l"><p class="adm-empty">불러오는 중…</p></div>');
+      if (API.mode !== 'live') { $('#rr-l').innerHTML = '<p class="adm-empty">로그인한 뒤에 볼 수 있습니다.</p>'; return; }
+      api('reports').then(function (d) {
+        var L = d.items || [];
+        $('#rr-l').innerHTML = L.length ? '<table class="adm-table"><thead><tr><th>달</th><th>상태</th><th>영문</th><th>마지막 저장</th><th></th></tr></thead><tbody>' + L.map(function (x) { return '<tr><td class="t"><a href="#reports/' + x.m + '">' + x.m + '</a></td><td><span class="adm-chip ' + (x.status === 'published' ? 'live' : 'off') + '">' + (x.status === 'published' ? '공개 중' : '초안') + '</span></td><td>' + (x.en ? '있음' : '<small>비어 있음</small>') + '</td><td class="n"><small>' + esc((x.updated || x.made || '').slice(0, 16).replace('T', ' ')) + (x.by ? ' · ' + esc(x.by) : '') + '</small></td><td class="n"><a class="adm-btn sm" href="#reports/' + x.m + '">열기</a></td></tr>'; }).join('') + '</tbody></table>' : '<p class="adm-empty">아직 초안이 없습니다. 위에서 달을 고르고 [초안 만들기]를 누르세요.</p>';
+      }).catch(function (e) { $('#rr-l').innerHTML = '<p class="adm-empty">' + esc(e.message) + '</p>'; });
+      $('#rr-new').onclick = function () { location.hash = '#reports/' + $('#rr-m').value; };
+      return;
+    }
+    main('<h1>월간 리포트 · ' + esc(m) + '</h1><p class="lead" id="rr-sub">불러오는 중…</p><div id="rr-ed"></div>');
+    var keys = ['notice', 'blog', 'press'];
+    Promise.all([api('reports?m=' + m), Promise.all(keys.map(board))]).then(function (r) {
+      var R = r[0].item, fresh = !R;
+      if (!R) { var B = {}; keys.forEach(function (k, i) { B[k] = r[1][i].posts; }); R = window.PNSReport.build(B, m); }
+      $('#rr-sub').innerHTML = fresh ? '홈페이지 글로 새 초안을 만들었습니다. 고친 뒤 [초안 저장] 또는 [공개]를 누르세요.' : (R.status === 'published' ? '<span class="adm-chip live">공개 중</span> 고친 뒤 [공개]를 다시 누르면 홈페이지에 반영됩니다.' : '<span class="adm-chip off">초안</span> 아직 홈페이지에 나오지 않습니다.');
+      draw(R);
+    }).catch(function (e) { $('#rr-sub').textContent = e.message; });
+    function inp(id, v, ph, en) { return '<input class="adm-in' + (en ? ' rr-en' : '') + '" data-k="' + id + '" value="' + esc(v || '') + '" placeholder="' + esc(ph || '') + '">'; }
+    function ta(id, v, ph, en) { return '<textarea class="adm-in' + (en ? ' rr-en' : '') + '" rows="3" data-k="' + id + '" placeholder="' + esc(ph || '') + '">' + esc(v || '') + '</textarea>'; }
+    function draw(R) {
+      R.en = R.en || {}; ['done', 'next', 'plan'].forEach(function (k) { R.ko[k] = R.ko[k] || []; R.en[k] = R.en[k] || []; });
+      var row = function (sec, x, i) { var e = R.en[sec][i] || {}; return '<div class="rr-item' + (x.on === false ? ' off' : '') + '"><label class="rr-on"><input type="checkbox" data-on="' + sec + '.' + i + '"' + (x.on === false ? '' : ' checked') + '></label><div class="rr-meta"><span class="adm-chip off">' + (KIND[x.kind] || '항목') + '</span><small>' + esc(x.d || x.when || '') + '</small></div><div class="rr-txt">' + inp(sec + '.' + i + '.ko', x.t, '한글') + inp(sec + '.' + i + '.en', e.t, 'English', true) + (sec === 'plan' ? inp(sec + '.' + i + '.when', x.when, '시기 (예: 1월 셋째 주)') : '') + '</div>' + (sec === 'plan' ? '<button class="adm-btn sm del" type="button" data-rm="' + i + '">빼기</button>' : '') + '</div>'; };
+      $('#rr-ed').innerHTML =
+        '<div class="adm-card rr"><h2>제목·요약</h2><div class="rr-2">' + inp('title.ko', R.ko.title, '제목') + inp('title.en', R.en.title, 'Title (English)', true) + ta('summary.ko', R.ko.summary, '요약') + ta('summary.en', R.en.summary, 'Summary (English)', true) + '</div></div>' +
+        '<div class="adm-card rr"><h2>' + esc(m.slice(5).replace(/^0/, '')) + '월 활동 <small>체크를 끄면 공개 리포트에서 빠집니다</small></h2>' + (R.ko.done.length ? R.ko.done.map(function (x, i) { return row('done', x, i); }).join('') : '<p class="adm-empty">이 달에 올라온 활동 글이 없습니다.</p>') + '</div>' +
+        '<div class="adm-card rr"><h2>다음 달 계획</h2><h3 class="st-h3">공지사항에서 가져온 모집 일정</h3>' + (R.ko.next.length ? R.ko.next.map(function (x, i) { return row('next', x, i); }).join('') : '<p class="adm-empty">다음 달 모집 기간이 있는 공지가 없습니다.</p>') +
+        '<h3 class="st-h3">직접 적는 계획</h3>' + R.ko.plan.map(function (x, i) { return row('plan', x, i); }).join('') + '<button class="adm-btn sm" type="button" id="rr-add">+ 계획 한 줄 더하기</button></div>' +
+        '<div class="adm-card rr"><h2>남기는 말 <small>선택</small></h2><div class="rr-2">' + ta('note.ko', R.ko.note, '예: 새해에도 함께해 주세요') + ta('note.en', R.en.note, 'Note (English)', true) + '</div></div>' +
+        '<div class="adm-inline" style="justify-content:flex-end;gap:8px"><a class="adm-btn" href="#reports">목록</a>' + (R.status === 'published' ? '<button class="adm-btn del" type="button" id="rr-unpub">공개 내리기</button>' : '') + '<button class="adm-btn" type="button" id="rr-save">초안 저장</button><button class="adm-btn pri" type="button" id="rr-pub">공개</button></div>';
+      function read() {
+        $$('#rr-ed [data-k]').forEach(function (el) {
+          var k = el.getAttribute('data-k').split('.'), v = el.value.trim();
+          if (k.length === 2) (k[1] === 'en' ? R.en : R.ko)[k[0]] = v;
+          else { var sec = k[0], i = +k[1], f = k[2]; if (f === 'ko') R.ko[sec][i].t = v; else if (f === 'en') { R.en[sec][i] = R.en[sec][i] || {}; R.en[sec][i].t = v; } else R.ko[sec][i][f] = v; }
+        });
+        $$('#rr-ed [data-on]').forEach(function (el) { var k = el.getAttribute('data-on').split('.'); R.ko[k[0]][+k[1]].on = el.checked; });
+        R.ko.plan = R.ko.plan.filter(function (x, i) { var keep = x.t || (R.en.plan[i] || {}).t; if (!keep) R.en.plan[i] = null; return keep; }); R.en.plan = R.en.plan.filter(function (x) { return x !== null; });
+        R.updated = new Date().toISOString(); R.by = USER.name;
+      }
+      $$('#rr-ed [data-on]').forEach(function (el) { el.onchange = function () { el.closest('.rr-item').classList.toggle('off', !el.checked); }; });
+      $('#rr-add').onclick = function () { read(); R.ko.plan.push({ kind: 'plan', t: ' ', when: '', on: true }); R.en.plan.push({ t: '' }); draw(R); R.ko.plan[R.ko.plan.length - 1].t = ''; var ins = $$('#rr-ed [data-k="plan.' + (R.ko.plan.length - 1) + '.ko"]')[0]; if (ins) { ins.value = ''; ins.focus(); } };
+      $$('#rr-ed [data-rm]').forEach(function (b) { b.onclick = function () { read(); var i = +b.getAttribute('data-rm'); R.ko.plan.splice(i, 1); R.en.plan.splice(i, 1); draw(R); }; });
+      function saveDraft(msg) { API.queue('private:reports/' + m + '.json', 'json', R, '월간 리포트 초안 ' + m); return API.commit(msg); }
+      $('#rr-save').onclick = function () { read(); saveDraft('월간 리포트 초안 저장 ' + m).then(function (ok) { if (ok) toast('초안을 저장했습니다. 홈페이지에는 아직 나오지 않습니다.'); }); };
+      $('#rr-pub').onclick = function () {
+        read();
+        var noEn = !R.en.summary || R.ko.done.some(function (x, i) { return x.on !== false && !(R.en.done[i] || {}).t; });
+        if (noEn && !confirm('영문이 비어 있는 칸이 있습니다. 비어 있는 영문은 한글 그대로 나옵니다. 그래도 공개할까요?')) return;
+        if (!confirm(m + ' 리포트를 홈페이지(한글·영문)에 공개할까요?')) return;
+        R.status = 'published'; R.published = R.published || new Date().toISOString();
+        var pub = function (lang) {
+          var L = R[lang] || {}, K = R.ko, pick = function (sec) { return K[sec].map(function (x, i) { if (x.on === false) return null; var t = lang === 'en' ? ((R.en[sec][i] || {}).t || x.t) : x.t; return { kind: x.kind, d: x.d, when: x.when, t: t, b: x.b, id: x.id, th: x.th }; }).filter(Boolean); };
+          return { title: L.title || K.title, summary: L.summary || K.summary, done: pick('done'), next: pick('next').concat(pick('plan')), note: L.note || '' };
+        };
+        API.queue('data/reports/' + m + '.json', 'json', { m: m, published: R.published, ko: pub('ko'), en: pub('en') }, '월간 리포트 공개 ' + m);
+        getJSON(ROOT + 'data/reports/index.json').catch(function () { return []; }).then(function (idx) {
+          idx = (idx || []).filter(function (x) { return x.m !== m; }); idx.push({ m: m, ko: R.ko.title, en: R.en.title || R.ko.title }); idx.sort(function (a, b) { return a.m < b.m ? 1 : -1; });
+          API.queue('data/reports/index.json', 'json', idx, '월간 리포트 목록');
+          return saveDraft('월간 리포트 공개 ' + m);
+        }).then(function (ok) { if (ok) { toast('공개했습니다. 1~2분 뒤 홈페이지에 나옵니다.'); viewReports(m); } });
+      };
+      if ($('#rr-unpub')) $('#rr-unpub').onclick = function () {
+        if (!confirm('홈페이지에서 이 리포트를 내릴까요? 초안은 남습니다.')) return;
+        R.status = 'draft';
+        API.queue('data/reports/' + m + '.json', 'delete', null, '월간 리포트 내림 ' + m);
+        getJSON(ROOT + 'data/reports/index.json').catch(function () { return []; }).then(function (idx) {
+          API.queue('data/reports/index.json', 'json', (idx || []).filter(function (x) { return x.m !== m; }), '월간 리포트 목록');
+          return saveDraft('월간 리포트 내림 ' + m);
+        }).then(function (ok) { if (ok) { toast('홈페이지에서 내렸습니다.'); viewReports(m); } });
+      };
+    }
   }
 
   /* ---------- 대시보드 ---------- */
