@@ -206,3 +206,18 @@ body.adm{background:var(--bg-2);min-height:100vh}
 .st-custom{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;margin-left:8px;font-size:13px}
 .st-custom input[type=date]{height:32px;padding:0 8px;border:1px solid var(--line,#d1d5db);border-radius:8px;font:inherit;background:var(--card,#fff);color:inherit}
 @media print{.st-custom{display:none!important}}
+.h-now{margin-bottom:16px}.adm-stat small{display:block;font-size:12px;color:var(--ink-3);margin-top:2px}
+.adm-stat.hot{border-color:#c98a06;background:#fff8e8}.adm-stat.hot b{color:#9a6400}
+/* 월간 보고서 */
+.rp{background:#fff;color:#111;border:1px solid var(--line,#e5e7eb);border-radius:12px;padding:28px 32px;max-width:860px}
+.rp-h{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #1f3b5c;padding-bottom:10px;margin-bottom:14px}
+.rp-h b{font-size:13px;color:#1f3b5c}.rp-h h2{font-size:22px;margin:2px 0 0}.rp-h small{font-size:12px;color:#6b7280;text-align:right;line-height:1.5}
+.rp-s{margin:0 0 16px}.rp-s h3{font-size:15px;margin:0 0 8px;color:#1f3b5c}.rp-s h4{font-size:13px;margin:10px 0 4px;color:#374151}
+.rp-s ul{margin:0;padding-left:18px;font-size:14px;line-height:1.7}
+.rp-kpi{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.rp-kpi div{border:1px solid #e5e7eb;border-radius:8px;padding:8px 10px}.rp-kpi span{font-size:12px;color:#6b7280;display:block}.rp-kpi b{font-size:18px}
+.rp-chg{font-size:11px;font-weight:600}.rp-chg.up{color:#15803d}.rp-chg.down{color:#b91c1c}
+.rp-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.rp-t{width:100%;border-collapse:collapse;font-size:13px}.rp-t th{text-align:left;font-weight:600;color:#6b7280;border-bottom:1px solid #d1d5db;padding:4px 6px}.rp-t th:not(:first-child){text-align:right}.rp-t td{border-bottom:1px solid #f0f1f3;padding:4px 6px}.rp-t td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rp-none{font-size:13px;color:#9ca3af;margin:4px 0}.rp-foot{font-size:11px;color:#9ca3af;margin:12px 0 0}
+@media print{.rp{border:0!important;padding:0!important;max-width:none}.rp-s{break-inside:avoid}.rp-t tr{break-inside:avoid}}
+@media (max-width:700px){.rp{padding:16px}.rp-kpi{grid-template-columns:repeat(2,1fr)}.rp-2{grid-template-columns:1fr}}

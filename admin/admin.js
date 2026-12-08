@@ -147,20 +147,22 @@
     if (v === 'staff') return viewStaff();
     if (v === 'pending') return viewPending();
     if (v === 'stats') return viewStats();
+    if (v === 'report') return viewReport();
     if (v === 'inbox' && (parts[1] === 'apply' || parts[1] === 'donate')) return viewInbox(parts[1]);
+    if (v === 'inbox' && parts[1] === 'subscribe') return viewSubs();
     return viewHome();
   }
 
   /* ---------- 방문 통계 ---------- */
+  var C1 = '#2f5f9e', C2 = '#c98a06';
+  var REG = { 'Seoul': '서울', 'Gyeonggi-do': '경기', 'Incheon': '인천', 'Busan': '부산', 'Daegu': '대구', 'Gwangju': '광주', 'Daejeon': '대전', 'Ulsan': '울산', 'Sejong': '세종', 'Sejong-si': '세종', 'Gangwon-do': '강원', 'Gangwon': '강원', 'Chungcheongbuk-do': '충북', 'North Chungcheong': '충북', 'Chungcheongnam-do': '충남', 'South Chungcheong': '충남', 'Jeollabuk-do': '전북', 'Jeonbuk State': '전북', 'North Jeolla': '전북', 'Jeollanam-do': '전남', 'South Jeolla': '전남', 'Gyeongsangbuk-do': '경북', 'North Gyeongsang': '경북', 'Gyeongsangnam-do': '경남', 'South Gyeongsang': '경남', 'Jeju-do': '제주', 'Jeju': '제주' };
+  var SRC = { direct: '직접 방문·즐겨찾기', 'naver-search': '네이버 검색', naver: '네이버(블로그·카페 등)', google: '구글', daum: '다음', kakao: '카카오톡·카카오', bing: '빙', facebook: '페이스북', instagram: '인스타그램', youtube: '유튜브', newsletter: '뉴스레터(스티비)', blog: '블로그', other: '그 밖의 사이트' };
+  var EVN = { download: '첨부파일 내려받기', outbound: '바깥 사이트로 이동', banner: '배너 누름', click: '버튼 누름', tel: '전화 걸기', mail: '메일 보내기', 'form-start': '신청서 작성 시작', 'form-ok': '신청서 제출' };
+  var CITY = {"Tongjin": "김포 통진읍", "Gimpo-si": "김포시", "Bongdam": "화성 봉담읍", "Hyangnam": "화성 향남읍", "Namyang": "화성 남양읍", "Jinjeop": "남양주 진접읍", "Hwado": "남양주 화도읍", "Opo": "광주 오포읍", "Gwangtan": "파주 광탄면", "Munsan": "파주 문산읍", "Suwon": "수원", "Seongnam": "성남", "Goyang": "고양", "Yongin": "용인", "Bucheon": "부천", "Ansan": "안산", "Anyang": "안양", "Hwaseong": "화성", "Namyangju": "남양주", "Uijeongbu": "의정부", "Siheung": "시흥", "Pyeongtaek": "평택", "Gimpo": "김포", "Gwangmyeong": "광명", "Paju": "파주", "Gunpo": "군포", "Gwangju-si": "광주", "Hanam": "하남", "Osan": "오산", "Icheon": "이천", "Anseong": "안성", "Uiwang": "의왕", "Yangju": "양주", "Guri": "구리", "Pocheon": "포천", "Dongducheon": "동두천", "Gwacheon": "과천", "Yeoju": "여주", "Yangpyeong": "양평", "Gapyeong": "가평", "Yeoncheon": "연천", "Chuncheon": "춘천", "Wonju": "원주", "Gangneung": "강릉", "Donghae": "동해", "Taebaek": "태백", "Sokcho": "속초", "Samcheok": "삼척", "Hongcheon": "홍천", "Hoengseong": "횡성", "Yeongwol": "영월", "Pyeongchang": "평창", "Jeongseon": "정선", "Cheorwon": "철원", "Hwacheon": "화천", "Yanggu": "양구", "Inje": "인제", "Goseong": "고성", "Yangyang": "양양", "Cheongju": "청주", "Chungju": "충주", "Jecheon": "제천", "Boeun": "보은", "Okcheon": "옥천", "Yeongdong": "영동", "Jeungpyeong": "증평", "Jincheon": "진천", "Goesan": "괴산", "Eumseong": "음성", "Danyang": "단양", "Cheonan": "천안", "Gongju": "공주", "Boryeong": "보령", "Asan": "아산", "Seosan": "서산", "Nonsan": "논산", "Gyeryong": "계룡", "Dangjin": "당진", "Geumsan": "금산", "Buyeo": "부여", "Seocheon": "서천", "Cheongyang": "청양", "Hongseong": "홍성", "Yesan": "예산", "Taean": "태안", "Jeonju": "전주", "Gunsan": "군산", "Iksan": "익산", "Jeongeup": "정읍", "Namwon": "남원", "Gimje": "김제", "Wanju": "완주", "Jinan": "진안", "Muju": "무주", "Jangsu": "장수", "Imsil": "임실", "Sunchang": "순창", "Gochang": "고창", "Buan": "부안", "Mokpo": "목포", "Yeosu": "여수", "Suncheon": "순천", "Naju": "나주", "Gwangyang": "광양", "Damyang": "담양", "Gokseong": "곡성", "Gurye": "구례", "Goheung": "고흥", "Boseong": "보성", "Hwasun": "화순", "Jangheung": "장흥", "Gangjin": "강진", "Haenam": "해남", "Yeongam": "영암", "Muan": "무안", "Hampyeong": "함평", "Yeonggwang": "영광", "Jangseong": "장성", "Wando": "완도", "Jindo": "진도", "Sinan": "신안", "Pohang": "포항", "Gyeongju": "경주", "Gimcheon": "김천", "Andong": "안동", "Gumi": "구미", "Yeongju": "영주", "Yeongcheon": "영천", "Sangju": "상주", "Mungyeong": "문경", "Gyeongsan": "경산", "Gunwi": "군위", "Uiseong": "의성", "Cheongsong": "청송", "Yeongyang": "영양", "Yeongdeok": "영덕", "Cheongdo": "청도", "Goryeong": "고령", "Seongju": "성주", "Chilgok": "칠곡", "Yecheon": "예천", "Bonghwa": "봉화", "Uljin": "울진", "Ulleung": "울릉", "Changwon": "창원", "Jinju": "진주", "Tongyeong": "통영", "Sacheon": "사천", "Gimhae": "김해", "Miryang": "밀양", "Geoje": "거제", "Yangsan": "양산", "Uiryeong": "의령", "Haman": "함안", "Changnyeong": "창녕", "Namhae": "남해", "Hadong": "하동", "Sancheong": "산청", "Hamyang": "함양", "Geochang": "거창", "Hapcheon": "합천", "Seoul": "서울", "Busan": "부산", "Daegu": "대구", "Incheon": "인천", "Gwangju": "광주", "Daejeon": "대전", "Ulsan": "울산", "Sejong": "세종", "Jeju": "제주", "Jeju City": "제주시", "Seogwipo": "서귀포", "Gangnam": "강남", "Gangdong": "강동", "Gangbuk": "강북", "Gangseo": "강서", "Gwanak": "관악", "Gwangjin": "광진", "Guro": "구로", "Geumcheon": "금천", "Nowon": "노원", "Dobong": "도봉", "Dongdaemun": "동대문", "Dongjak": "동작", "Mapo": "마포", "Seodaemun": "서대문", "Seocho": "서초", "Seongdong": "성동", "Seongbuk": "성북", "Songpa": "송파", "Yangcheon": "양천", "Yeongdeungpo": "영등포", "Yongsan": "용산", "Eunpyeong": "은평", "Jongno": "종로", "Jung": "중", "Jungnang": "중랑", "Dong": "동", "Seo": "서", "Nam": "남", "Buk": "북", "Suseong": "수성", "Dalseo": "달서", "Dalseong": "달성", "Haeundae": "해운대", "Busanjin": "부산진", "Dongnae": "동래", "Saha": "사하", "Geumjeong": "금정", "Yeonje": "연제", "Suyeong": "수영", "Sasang": "사상", "Gijang": "기장", "Yeongdo": "영도", "Michuhol": "미추홀", "Yeonsu": "연수", "Namdong": "남동", "Bupyeong": "부평", "Gyeyang": "계양", "Ganghwa": "강화", "Ongjin": "옹진", "Gwangsan": "광산", "Yuseong": "유성", "Daedeok": "대덕", "Ulju": "울주", "Bundang": "분당", "Sujeong": "수정", "Jungwon": "중원", "Ilsan": "일산", "Ilsandong": "일산동", "Ilsanseo": "일산서", "Deogyang": "덕양", "Giheung": "기흥", "Suji": "수지", "Cheoin": "처인", "Paldal": "팔달", "Yeongtong": "영통", "Gwonseon": "권선", "Jangan": "장안", "Danwon": "단원", "Sangnok": "상록", "Manan": "만안", "Dongan": "동안", "Wonmi": "원미", "Sosa": "소사", "Ojeong": "오정", "Heungdeok": "흥덕", "Seowon": "서원", "Sangdang": "상당", "Cheongwon": "청원", "Dongnam": "동남", "Seobuk": "서북", "Wansan": "완산", "Deokjin": "덕진", "Uichang": "의창", "Seongsan": "성산", "Masanhappo": "마산합포", "Masanhoewon": "마산회원", "Jinhae": "진해", "Nam-gu": "남구", "Buk-gu": "북구"};
+  function cityKo(k) { if (!k) return k; if (CITY[k]) return CITY[k]; var m = k.match(/^(.*?)[- ](si|gun|gu|City)$/i), b = m ? m[1] : k, suf = m ? ({ si: '시', gun: '군', gu: '구', city: '시' })[m[2].toLowerCase()] : ''; b = b.replace(/[- ]/g, ''); var hit = CITY[b] || CITY[b.charAt(0).toUpperCase() + b.slice(1).toLowerCase()]; return hit ? hit + suf : k; }
+  var DEV = { pc: 'PC', mobile: '휴대폰', tablet: '태블릿' };
+  var CN = { KR: '한국', US: '미국', JP: '일본', CN: '중국', VN: '베트남', DE: '독일', GB: '영국', CA: '캐나다', AU: '호주', SG: '싱가포르', TW: '대만', HK: '홍콩', FR: '프랑스', PH: '필리핀', TH: '태국', ID: '인도네시아', IN: '인도' };
   function viewStats() {
-    var C1 = '#2f5f9e', C2 = '#c98a06';
-    var REG = { 'Seoul': '서울', 'Gyeonggi-do': '경기', 'Incheon': '인천', 'Busan': '부산', 'Daegu': '대구', 'Gwangju': '광주', 'Daejeon': '대전', 'Ulsan': '울산', 'Sejong': '세종', 'Sejong-si': '세종', 'Gangwon-do': '강원', 'Gangwon': '강원', 'Chungcheongbuk-do': '충북', 'North Chungcheong': '충북', 'Chungcheongnam-do': '충남', 'South Chungcheong': '충남', 'Jeollabuk-do': '전북', 'Jeonbuk State': '전북', 'North Jeolla': '전북', 'Jeollanam-do': '전남', 'South Jeolla': '전남', 'Gyeongsangbuk-do': '경북', 'North Gyeongsang': '경북', 'Gyeongsangnam-do': '경남', 'South Gyeongsang': '경남', 'Jeju-do': '제주', 'Jeju': '제주' };
-    var SRC = { direct: '직접 방문·즐겨찾기', 'naver-search': '네이버 검색', naver: '네이버(블로그·카페 등)', google: '구글', daum: '다음', kakao: '카카오톡·카카오', bing: '빙', facebook: '페이스북', instagram: '인스타그램', youtube: '유튜브', newsletter: '뉴스레터(스티비)', blog: '블로그', other: '그 밖의 사이트' };
-    var EVN = { download: '첨부파일 내려받기', outbound: '바깥 사이트로 이동', banner: '배너 누름', click: '버튼 누름', tel: '전화 걸기', mail: '메일 보내기', 'form-start': '신청서 작성 시작', 'form-ok': '신청서 제출' };
-    var CITY = {"Suwon": "수원", "Seongnam": "성남", "Goyang": "고양", "Yongin": "용인", "Bucheon": "부천", "Ansan": "안산", "Anyang": "안양", "Hwaseong": "화성", "Namyangju": "남양주", "Uijeongbu": "의정부", "Siheung": "시흥", "Pyeongtaek": "평택", "Gimpo": "김포", "Gwangmyeong": "광명", "Paju": "파주", "Gunpo": "군포", "Gwangju-si": "광주", "Hanam": "하남", "Osan": "오산", "Icheon": "이천", "Anseong": "안성", "Uiwang": "의왕", "Yangju": "양주", "Guri": "구리", "Pocheon": "포천", "Dongducheon": "동두천", "Gwacheon": "과천", "Yeoju": "여주", "Yangpyeong": "양평", "Gapyeong": "가평", "Yeoncheon": "연천", "Chuncheon": "춘천", "Wonju": "원주", "Gangneung": "강릉", "Donghae": "동해", "Taebaek": "태백", "Sokcho": "속초", "Samcheok": "삼척", "Hongcheon": "홍천", "Hoengseong": "횡성", "Yeongwol": "영월", "Pyeongchang": "평창", "Jeongseon": "정선", "Cheorwon": "철원", "Hwacheon": "화천", "Yanggu": "양구", "Inje": "인제", "Goseong": "고성", "Yangyang": "양양", "Cheongju": "청주", "Chungju": "충주", "Jecheon": "제천", "Boeun": "보은", "Okcheon": "옥천", "Yeongdong": "영동", "Jeungpyeong": "증평", "Jincheon": "진천", "Goesan": "괴산", "Eumseong": "음성", "Danyang": "단양", "Cheonan": "천안", "Gongju": "공주", "Boryeong": "보령", "Asan": "아산", "Seosan": "서산", "Nonsan": "논산", "Gyeryong": "계룡", "Dangjin": "당진", "Geumsan": "금산", "Buyeo": "부여", "Seocheon": "서천", "Cheongyang": "청양", "Hongseong": "홍성", "Yesan": "예산", "Taean": "태안", "Jeonju": "전주", "Gunsan": "군산", "Iksan": "익산", "Jeongeup": "정읍", "Namwon": "남원", "Gimje": "김제", "Wanju": "완주", "Jinan": "진안", "Muju": "무주", "Jangsu": "장수", "Imsil": "임실", "Sunchang": "순창", "Gochang": "고창", "Buan": "부안", "Mokpo": "목포", "Yeosu": "여수", "Suncheon": "순천", "Naju": "나주", "Gwangyang": "광양", "Damyang": "담양", "Gokseong": "곡성", "Gurye": "구례", "Goheung": "고흥", "Boseong": "보성", "Hwasun": "화순", "Jangheung": "장흥", "Gangjin": "강진", "Haenam": "해남", "Yeongam": "영암", "Muan": "무안", "Hampyeong": "함평", "Yeonggwang": "영광", "Jangseong": "장성", "Wando": "완도", "Jindo": "진도", "Sinan": "신안", "Pohang": "포항", "Gyeongju": "경주", "Gimcheon": "김천", "Andong": "안동", "Gumi": "구미", "Yeongju": "영주", "Yeongcheon": "영천", "Sangju": "상주", "Mungyeong": "문경", "Gyeongsan": "경산", "Gunwi": "군위", "Uiseong": "의성", "Cheongsong": "청송", "Yeongyang": "영양", "Yeongdeok": "영덕", "Cheongdo": "청도", "Goryeong": "고령", "Seongju": "성주", "Chilgok": "칠곡", "Yecheon": "예천", "Bonghwa": "봉화", "Uljin": "울진", "Ulleung": "울릉", "Changwon": "창원", "Jinju": "진주", "Tongyeong": "통영", "Sacheon": "사천", "Gimhae": "김해", "Miryang": "밀양", "Geoje": "거제", "Yangsan": "양산", "Uiryeong": "의령", "Haman": "함안", "Changnyeong": "창녕", "Namhae": "남해", "Hadong": "하동", "Sancheong": "산청", "Hamyang": "함양", "Geochang": "거창", "Hapcheon": "합천", "Seoul": "서울", "Busan": "부산", "Daegu": "대구", "Incheon": "인천", "Gwangju": "광주", "Daejeon": "대전", "Ulsan": "울산", "Sejong": "세종", "Jeju": "제주", "Jeju City": "제주시", "Seogwipo": "서귀포", "Gangnam": "강남", "Gangdong": "강동", "Gangbuk": "강북", "Gangseo": "강서", "Gwanak": "관악", "Gwangjin": "광진", "Guro": "구로", "Geumcheon": "금천", "Nowon": "노원", "Dobong": "도봉", "Dongdaemun": "동대문", "Dongjak": "동작", "Mapo": "마포", "Seodaemun": "서대문", "Seocho": "서초", "Seongdong": "성동", "Seongbuk": "성북", "Songpa": "송파", "Yangcheon": "양천", "Yeongdeungpo": "영등포", "Yongsan": "용산", "Eunpyeong": "은평", "Jongno": "종로", "Jung": "중", "Jungnang": "중랑", "Dong": "동", "Seo": "서", "Nam": "남", "Buk": "북", "Suseong": "수성", "Dalseo": "달서", "Dalseong": "달성", "Haeundae": "해운대", "Busanjin": "부산진", "Dongnae": "동래", "Saha": "사하", "Geumjeong": "금정", "Yeonje": "연제", "Suyeong": "수영", "Sasang": "사상", "Gijang": "기장", "Yeongdo": "영도", "Michuhol": "미추홀", "Yeonsu": "연수", "Namdong": "남동", "Bupyeong": "부평", "Gyeyang": "계양", "Ganghwa": "강화", "Ongjin": "옹진", "Gwangsan": "광산", "Yuseong": "유성", "Daedeok": "대덕", "Ulju": "울주", "Bundang": "분당", "Sujeong": "수정", "Jungwon": "중원", "Ilsan": "일산", "Ilsandong": "일산동", "Ilsanseo": "일산서", "Deogyang": "덕양", "Giheung": "기흥", "Suji": "수지", "Cheoin": "처인", "Paldal": "팔달", "Yeongtong": "영통", "Gwonseon": "권선", "Jangan": "장안", "Danwon": "단원", "Sangnok": "상록", "Manan": "만안", "Dongan": "동안", "Wonmi": "원미", "Sosa": "소사", "Ojeong": "오정", "Heungdeok": "흥덕", "Seowon": "서원", "Sangdang": "상당", "Cheongwon": "청원", "Dongnam": "동남", "Seobuk": "서북", "Wansan": "완산", "Deokjin": "덕진", "Uichang": "의창", "Seongsan": "성산", "Masanhappo": "마산합포", "Masanhoewon": "마산회원", "Jinhae": "진해", "Nam-gu": "남구", "Buk-gu": "북구"};
-    function cityKo(k) { if (!k) return k; if (CITY[k]) return CITY[k]; var m = k.match(/^(.*?)[- ](si|gun|gu|City)$/i), b = m ? m[1] : k, suf = m ? ({ si: '시', gun: '군', gu: '구', city: '시' })[m[2].toLowerCase()] : ''; b = b.replace(/[- ]/g, ''); var hit = CITY[b] || CITY[b.charAt(0).toUpperCase() + b.slice(1).toLowerCase()]; return hit ? hit + suf : k; }
-    var DEV = { pc: 'PC', mobile: '휴대폰', tablet: '태블릿' };
-    var CN = { KR: '한국', US: '미국', JP: '일본', CN: '중국', VN: '베트남', DE: '독일', GB: '영국', CA: '캐나다', AU: '호주', SG: '싱가포르', TW: '대만', HK: '홍콩', FR: '프랑스', PH: '필리핀', TH: '태국', ID: '인도네시아', IN: '인도' };
     var st = viewStats.st || (viewStats.st = { days: 30, g: 'day' });
     function kday(off) { var d = new Date(Date.now() + 9 * 3600e3); d.setUTCDate(d.getUTCDate() + off); return d.toISOString().slice(0, 10); }
     function n(x) { return Number(x || 0).toLocaleString(); }
@@ -298,10 +300,56 @@
     }).catch(function (e) { $('#st-body').innerHTML = '<p class="adm-empty">' + esc(e.message) + '</p>'; });
   }
 
+  /* ---------- 월간 보고서 ---------- */
+  function viewReport() {
+    var now = new Date(Date.now() + 9 * 3600e3), months = [];
+    for (var i = 0; i < 24; i++) { var d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - i, 1)); months.push(d.toISOString().slice(0, 7)); }
+    var M = viewReport.m || months[now.getUTCDate() <= 7 ? 1 : 0];
+    function last(m) { var d = new Date(m + '-01T00:00:00Z'); d.setUTCMonth(d.getUTCMonth() + 1); d.setUTCDate(0); return d.toISOString().slice(0, 10); }
+    function n(x) { return Number(x || 0).toLocaleString(); }
+    function pct(a, b) { return b ? Math.round(a / b * 100) : 0; }
+    function chg(a, b) { if (!b) return ''; var d = Math.round((a - b) / b * 100); return ' <small class="rp-chg ' + (d >= 0 ? 'up' : 'down') + '">' + (d >= 0 ? '▲' : '▼') + Math.abs(d) + '%</small>'; }
+    main('<h1>월간 보고서</h1><p class="lead">한 달의 방문·게시글·접수를 A4 한두 장으로 정리합니다. 이사회·운영위원회 보고에 쓰세요.</p><div class="adm-bar st-range"><select class="adm-sel" id="rp-m">' + months.map(function (m) { return '<option' + (m === M ? ' selected' : '') + '>' + m + '</option>'; }).join('') + '</select><button class="adm-btn sm st-print" type="button" onclick="window.print()">A4로 인쇄 · PDF 저장</button></div><div id="rp-body" class="rp"><p class="adm-empty">불러오는 중…</p></div>');
+    $('#rp-m').onchange = function () { viewReport.m = this.value; viewReport(); };
+    var F = M + '-01', T = last(M), y = +M.slice(0, 4), mo = +M.slice(5);
+    var keys = Object.keys(BOARDS);
+    Promise.all([
+      API.mode === 'live' ? api('stats?from=' + F + '&to=' + T).catch(function () { return {}; }) : Promise.resolve({}),
+      API.mode === 'live' ? api('summary?month=' + M).catch(function () { return {}; }) : Promise.resolve({}),
+      Promise.all(keys.map(board))
+    ]).then(function (r) {
+      var st = r[0] || {}, sm = r[1] || {}, B = r[2], c = st.cur || {}, p = st.prevTotals || {};
+      var posts = keys.map(function (k, i) { return { k: k, name: BOARDS[k].name, L: B[i].posts.filter(function (x) { return String(x.d || '').slice(0, 7) === M; }) }; });
+      var totalPosts = posts.reduce(function (a, b) { return a + b.L.length; }, 0);
+      var kreg = {}; (st.regions || []).forEach(function (x) { var k = REG[x.k] || x.k; kreg[k] = (kreg[k] || 0) + x.v; });
+      var regs = Object.keys(kreg).map(function (k) { return [k, kreg[k]]; }).sort(function (a, b) { return b[1] - a[1]; });
+      var rt = regs.reduce(function (a, x) { return a + x[1]; }, 0), stot = (st.sources || []).reduce(function (a, x) { return a + x.c; }, 0);
+      var S = [];
+      if (c.pv) S.push('홈페이지 방문 ' + n(c.visits) + '회, 페이지뷰 ' + n(c.pv) + '회' + (p.pv ? '로 지난달보다 ' + Math.abs(Math.round((c.pv - p.pv) / p.pv * 100)) + '% ' + (c.pv >= p.pv ? '늘었습니다.' : '줄었습니다.') : '였습니다.'));
+      if (totalPosts) S.push('새 글 ' + totalPosts + '건을 올렸습니다 (' + posts.filter(function (x) { return x.L.length; }).map(function (x) { return x.name + ' ' + x.L.length; }).join(', ') + ').');
+      if (sm.can) S.push('입사 지원 ' + sm.apply.month + '건, 후원 신청 ' + sm.donate.month + '건' + (sm.donate.amount ? '(신청 금액 ' + n(sm.donate.amount) + '원)' : '') + ', 모집 알림 신청 ' + sm.subscribe.month + '명을 받았습니다.');
+      if (regs.length) S.push('방문 지역은 ' + regs.slice(0, 3).map(function (x) { return x[0] + ' ' + pct(x[1], rt) + '%'; }).join(', ') + ' 순입니다.');
+      function tbl(head, rows) { return rows.length ? '<table class="rp-t"><thead><tr>' + head.map(function (h) { return '<th>' + h + '</th>'; }).join('') + '</tr></thead><tbody>' + rows.map(function (r) { return '<tr>' + r.map(function (x, i) { return '<td' + (i ? ' class="n"' : '') + '>' + x + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>' : '<p class="rp-none">기록 없음</p>'; }
+      var notable = posts.filter(function (x) { return x.k === 'notice' || x.k === 'blog' || x.k === 'press'; }).map(function (x) { return x.L.slice(0, 6).map(function (q) { return [esc(x.name), esc(q.d.slice(5)), esc(q.t)]; }); }).reduce(function (a, b) { return a.concat(b); }, []);
+      $('#rp-body').innerHTML =
+        '<div class="rp-h"><div><b>사회적협동조합 사람과세상</b><h2>' + y + '년 ' + mo + '월 홈페이지 운영 보고</h2></div><small>기간 ' + F + ' ~ ' + T + '<br>작성 ' + new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10) + '</small></div>' +
+        '<section class="rp-s"><h3>요약</h3>' + (S.length ? '<ul>' + S.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' : '<p class="rp-none">이 달의 기록이 없습니다.</p>') + '</section>' +
+        '<section class="rp-s"><h3>1. 방문</h3><div class="rp-kpi"><div><span>방문</span><b>' + n(c.visits) + chg(c.visits, p.visits) + '</b></div><div><span>페이지뷰</span><b>' + n(c.pv) + chg(c.pv, p.pv) + '</b></div><div><span>방문당 페이지</span><b>' + (c.visits ? (c.pv / c.visits).toFixed(1) : '0') + '</b></div><div><span>평균 머문 시간</span><b>' + (c.dur >= 60 ? Math.floor(c.dur / 60) + '분 ' + (c.dur % 60) + '초' : n(c.dur) + '초') + '</b></div><div><span>휴대폰 비율</span><b>' + pct((st.devices || []).filter(function (x) { return x.k !== 'pc'; }).reduce(function (a, x) { return a + x.v; }, 0), (st.devices || []).reduce(function (a, x) { return a + x.v; }, 0)) + '%</b></div></div>' +
+        '<div class="rp-2">' + '<div><h4>지역 (시·도)</h4>' + tbl(['지역', '방문', '비율'], regs.slice(0, 6).map(function (x) { return [x[0], n(x[1]), pct(x[1], rt) + '%']; })) + '</div>' +
+        '<div><h4>들어온 경로</h4>' + tbl(['경로', '방문', '비율'], (st.sources || []).slice(0, 6).map(function (x) { return [SRC[x.k] || x.k, n(x.c), pct(x.c, stot) + '%']; })) + '</div></div>' +
+        '<h4>많이 본 페이지</h4>' + tbl(['페이지', '페이지뷰', '방문'], (st.pages || []).slice(0, 8).map(function (x) { return [esc(x.t || x.k), n(x.pv), n(x.v)]; })) + '</section>' +
+        '<section class="rp-s"><h3>2. 게시글</h3>' + tbl(['게시판', '새 글'], posts.map(function (x) { return [x.name, n(x.L.length)]; }).concat([['<b>합계</b>', '<b>' + n(totalPosts) + '</b>']])) + (notable.length ? '<h4>주요 글</h4>' + tbl(['게시판', '날짜', '제목'], notable).replace(/<td class="n">([^<]{12,})<\/td><\/tr>/g, '<td>$1</td></tr>') : '') + '</section>' +
+        (sm.can ? '<section class="rp-s"><h3>3. 접수</h3>' + tbl(['구분', '이 달 접수', '처리 대기(현재)'], [['입사 지원서', n(sm.apply.month), n(sm.apply.new)], ['후원 신청', n(sm.donate.month) + (sm.donate.amount ? ' (' + n(sm.donate.amount) + '원)' : ''), n(sm.donate.new)], ['모집 알림 신청', n(sm.subscribe.month), '받는 중 ' + n(sm.subscribe.on) + '명']]) + '</section>' : '') +
+        ((st.chat || []).length || (st.miss || []).length ? '<section class="rp-s"><h3>4. 챗봇 상담</h3><div class="rp-2"><div><h4>많이 물은 질문</h4>' + tbl(['질문', '횟수'], (st.chat || []).slice(0, 5).map(function (x) { return [esc(x.k), n(x.c)]; })) + '</div><div><h4>답을 못 찾은 질문</h4>' + tbl(['질문', '횟수'], (st.miss || []).slice(0, 5).map(function (x) { return [esc(x.k), n(x.c)]; })) + '</div></div></section>' : '') +
+        '<p class="rp-foot">방문 수는 같은 기기를 하루 단위로 한 번 센 값이며, 이름·IP·쿠키는 남기지 않습니다. 방문 통계는 ' + esc(st.since || '2026-12-08') + '부터 기록했습니다.</p>';
+    });
+  }
+
   /* ---------- 대시보드 ---------- */
   function viewHome() {
     main('<h1>대시보드</h1><p class="lead">' + esc(USER.name) + '님, 안녕하세요. 자주 하는 일을 바로 시작할 수 있습니다.</p>' +
       '<div class="adm-bar"><a class="adm-btn pri" href="#write/notice">공지 쓰기</a><a class="adm-btn" href="#write/news">소식 쓰기</a><a class="adm-btn" href="#write/blog">블로그 쓰기</a><a class="adm-btn" href="#banners">배너 걸기</a></div>' +
+      '<div class="adm-card h-now" id="h-now" hidden><h2>오늘의 현황</h2><div class="adm-grid" id="h-nowg"></div><div id="h-recent"></div></div>' +
       '<div class="adm-grid" id="h-stats"></div>' +
       '<div class="adm-card" style="margin-top:16px"><h2>지금 모집 중인 글</h2><div id="h-open"><p class="adm-empty">불러오는 중…</p></div></div>' +
       '<div class="adm-card"><h2>노출 중인 배너</h2><div id="h-ban"></div></div>');
@@ -312,6 +360,23 @@
       L.forEach(function (d, i) { d.posts.forEach(function (p) { var s = status(p.r); if (s === 'open' || s === 'urgent' || s === 'soon') open.push([keys[i], p, s]); }); });
       $('#h-open').innerHTML = open.length ? '<table class="adm-table"><tbody>' + open.map(function (x) { return '<tr><td class="n"><span class="adm-chip live">' + ST[x[2]] + '</span></td><td class="t"><a href="#write/' + x[0] + '/' + encodeURIComponent(x[1].id) + '">' + esc(x[1].t) + '</a></td><td class="n">~' + esc(x[1].r.e || '') + '</td></tr>'; }).join('') + '</tbody></table>' : '<p class="adm-empty">지금 모집 중인 글이 없습니다. 모집 글을 쓸 때 모집 기간을 넣으면 여기에 나옵니다.</p>';
     });
+    if (API.mode === 'live') {
+      var k0 = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10), k7 = new Date(Date.now() + 9 * 3600e3 - 6 * 864e5).toISOString().slice(0, 10);
+      Promise.all([api('summary').catch(function () { return {}; }), api('stats?from=' + k7 + '&to=' + k0).catch(function () { return {}; })]).then(function (r) {
+        var sm = r[0] || {}, st = r[1] || {}, today = (st.series || []).filter(function (x) { return x.day === k0; })[0] || { pv: 0, v: 0 }, T = [];
+        if (st.cur) { T.push(['#stats', today.v, '오늘 방문', '페이지뷰 ' + Number(today.pv).toLocaleString()]); T.push(['#stats', st.cur.visits, '최근 7일 방문', '페이지뷰 ' + Number(st.cur.pv).toLocaleString()]); }
+        if (sm.can) {
+          T.push(['#inbox/apply', sm.apply.new, '새 입사 지원서', '전체 ' + sm.apply.total + '건', sm.apply.new]);
+          T.push(['#inbox/donate', sm.donate.new, '새 후원 신청', '전체 ' + sm.donate.total + '건', sm.donate.new]);
+          T.push(['#inbox/subscribe', sm.subscribe.on, '모집 알림 신청자', '그만 받음 ' + sm.subscribe.off + '명']);
+        }
+        if (!T.length) return;
+        $('#h-now').hidden = false;
+        $('#h-nowg').innerHTML = T.map(function (t) { return '<a class="adm-stat' + (t[4] ? ' hot' : '') + '" href="' + t[0] + '"><b>' + Number(t[1] || 0).toLocaleString() + '</b><span>' + t[2] + '</span><small>' + t[3] + '</small></a>'; }).join('');
+        var rc = sm.can ? sm.apply.recent.filter(function (x) { return x.status === 'new'; }).map(function (x) { return ['#inbox/apply', '입사 지원', x.name + ' · ' + (x.field || ''), x.at]; }).concat(sm.donate.recent.filter(function (x) { return x.status === 'new'; }).map(function (x) { return ['#inbox/donate', '후원 신청', x.name + ' · ' + (x.kind || ''), x.at]; })) : [];
+        $('#h-recent').innerHTML = rc.length ? '<h3 class="st-h3">처리를 기다리는 접수</h3><table class="adm-table"><tbody>' + rc.map(function (x) { return '<tr><td class="n"><span class="adm-chip live">' + x[1] + '</span></td><td class="t"><a href="' + x[0] + '">' + esc(x[2]) + '</a></td><td class="n"><small>' + esc(x[3]) + '</small></td></tr>'; }).join('') + '</tbody></table>' : '';
+      });
+    }
     var live = (window.BANNERS || []).filter(function (b) { return bannerState(b) === 'live'; });
     $('#h-ban').innerHTML = live.length ? live.map(function (b) { return '<p>• ' + esc(b.title) + (b.basic ? ' <span class="adm-chip off">일반</span>' : '') + '</p>'; }).join('') : '<p class="adm-empty">노출 중인 배너가 없습니다.</p>';
   }
@@ -1101,6 +1166,29 @@
       $$('[data-dl]').forEach(function (b) { b.onclick = function () { fetch('../api/inbox?file=' + encodeURIComponent(b.getAttribute('data-dl')), { credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw new Error('내려받기 실패 (' + r.status + ')'); return r.blob(); }).then(function (bl) { var a = document.createElement('a'); a.href = URL.createObjectURL(bl); a.download = b.getAttribute('data-nm'); a.click(); }).catch(function (e) { toast(e.message); }); }; });
     }
     $('#ib-f').onchange = draw; $('#ib-r').onclick = load;
+    load();
+  }
+
+  /* ---------- 모집 알림 신청자 ---------- */
+  function viewSubs() {
+    var TOP = ['창업지원 모집', '성장지원 모집', '교육·행사', '채용', '소식지(뉴스레터)'];
+    main('<h1>모집 알림 신청자</h1><p class="lead">홈페이지 <a href="../notify/" target="_blank">모집 알림 받기</a>에서 신청한 분들입니다. 공고를 올린 뒤 아래에서 주제를 골라 <b>받는 사람 주소를 복사</b>하고, 메일의 <b>숨은참조(BCC)</b>에 붙여 보내세요. 메일 끝에 "그만 받기: www.pns.or.kr/notify/#unsub"를 꼭 넣어 주세요.</p>' +
+      '<div class="adm-bar"><select class="adm-sel" id="sb-t"><option value="">모든 주제</option>' + TOP.map(function (t) { return '<option>' + t + '</option>'; }).join('') + '</select><button class="adm-btn pri" type="button" id="sb-copy">받는 사람 주소 복사 (BCC용)</button><button class="adm-btn" type="button" id="sb-mail">메일 쓰기 열기</button><label class="adm-inline" style="gap:6px;font-size:14px"><input type="checkbox" id="sb-off"> 그만 받은 분도 보기</label></div><div id="sb-l"><p class="adm-empty">불러오는 중…</p></div>');
+    if (API.mode !== 'live' || !(isAdmin() || USER.role === 'approver')) { $('#sb-l').innerHTML = '<p class="adm-empty">' + (API.mode !== 'live' ? '로그인한 뒤에 볼 수 있습니다.' : '슈퍼관리자·관리자·승인 권한자만 볼 수 있습니다.') + '</p>'; return; }
+    var L = [];
+    function pick() { var t = $('#sb-t').value; return L.filter(function (x) { return x.status !== 'off' && (!t || (x.topics || []).indexOf(t) >= 0); }); }
+    function draw() {
+      var t = $('#sb-t').value, off = $('#sb-off').checked, R = L.filter(function (x) { return (off || x.status !== 'off') && (!t || (x.topics || []).indexOf(t) >= 0); });
+      var on = L.filter(function (x) { return x.status !== 'off'; }).length;
+      $('#sb-l').innerHTML = '<p class="adm-empty" style="margin:0 0 10px">받는 중 ' + on + '명 · 지금 고른 주제 ' + pick().length + '명</p>' + (R.length ? '<div class="adm-scroll"><table class="adm-table"><thead><tr><th>이메일</th><th>이름·소속</th><th>받는 알림</th><th>신청일</th><th></th></tr></thead><tbody>' + R.map(function (x) {
+        return '<tr' + (x.status === 'off' ? ' style="opacity:.5"' : '') + '><td class="t">' + esc(x.email) + (x.status === 'off' ? ' <span class="adm-chip off">그만 받음</span>' : '') + '</td><td>' + esc([x.name, x.org].filter(Boolean).join(' · ') || '—') + '</td><td><small>' + esc((x.topics || []).join(', ')) + '</small></td><td class="n"><small>' + esc(x.at) + '</small></td><td class="n"><button class="adm-btn sm del" type="button" data-del="' + x.id + '">지우기</button></td></tr>';
+      }).join('') + '</tbody></table></div>' : '<p class="adm-empty">아직 신청한 분이 없습니다.</p>');
+      $$('[data-del]').forEach(function (b) { b.onclick = function () { if (!confirm('이 신청자를 명단에서 지울까요?')) return; api('inbox', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ kind: 'subscribe', id: b.getAttribute('data-del'), del: true }) }).then(function () { toast('지웠습니다.'); load(); }).catch(function (e) { toast(e.message); }); }; });
+    }
+    function load() { api('inbox?kind=subscribe').then(function (d) { L = d.items || []; draw(); }).catch(function (e) { $('#sb-l').innerHTML = '<p class="adm-empty">' + esc(e.message) + '</p>'; }); }
+    $('#sb-t').onchange = draw; $('#sb-off').onchange = draw;
+    $('#sb-copy').onclick = function () { var a = pick().map(function (x) { return x.email; }); if (!a.length) return toast('보낼 사람이 없습니다.'); (navigator.clipboard ? navigator.clipboard.writeText(a.join(', ')) : Promise.reject()).then(function () { toast(a.length + '명의 주소를 복사했습니다. 메일의 숨은참조(BCC)에 붙여 넣으세요.'); }).catch(function () { prompt('아래 주소를 복사하세요', a.join(', ')); }); };
+    $('#sb-mail').onclick = function () { window.open('https://mail.daum.net/', '_blank', 'noopener'); };
     load();
   }
 
