@@ -220,6 +220,33 @@
       order.forEach(function (d) { h += '<div class="hy">' + dn[d] + '</div>'; for (var x = 0; x < 24; x++) { var c = M[d + '-' + x] || 0; h += '<div class="hc" title="' + dn[d] + '요일 ' + x + '시: ' + n(c) + '뷰" style="background:' + (c ? 'color-mix(in srgb,' + C1 + ' ' + Math.round(12 + c / mx * 88) + '%,#fff)' : 'var(--st-empty,#f3f4f6)') + '"></div>'; } });
       return h + '</div><p class="st-note">진할수록 많이 본 시간입니다. 공지·모집 글을 올릴 때 참고하세요.</p>';
     }
+    function insights(d, kreg) {
+      var c = d.cur, p = d.prevTotals, L = [];
+      if (!c.pv) return '';
+      if (c.pv < 30) L.push('아직 기록이 적어(페이지뷰 ' + n(c.pv) + ') 아래 숫자는 참고용입니다. 2~4주 쌓이면 흐름이 보입니다.');
+      if (p.pv >= 30) { var dd = Math.round((c.pv - p.pv) / p.pv * 100); L.push('페이지뷰가 이전 ' + st.days + '일보다 <b>' + Math.abs(dd) + '% ' + (dd >= 0 ? '늘었습니다' : '줄었습니다') + '</b> (' + n(p.pv) + ' → ' + n(c.pv) + ').'); }
+      var dn = ['일', '월', '화', '수', '목', '금', '토'], byD = {}, byH = {};
+      (d.heat || []).forEach(function (r) { byD[r.dow] = (byD[r.dow] || 0) + r.c; byH[r.hour] = (byH[r.hour] || 0) + r.c; });
+      var topD = Object.keys(byD).sort(function (a, b) { return byD[b] - byD[a]; })[0], topH = Object.keys(byH).sort(function (a, b) { return byH[b] - byH[a]; })[0];
+      if (topD != null) L.push('가장 많이 보는 때는 <b>' + dn[topD] + '요일 · ' + topH + '시대</b>입니다. 공지·모집 글은 이 시간 전에 올리면 좋습니다.');
+      var kt = kreg.reduce(function (a, r) { return a + r.v; }, 0);
+      if (kreg.length && kt) { var top2 = kreg.slice(0, 2); L.push('국내 방문은 <b>' + top2.map(function (r) { return r.k + ' ' + pct(r.v, kt) + '%'; }).join(', ') + '</b> 순입니다.'); }
+      var ci = (d.cities || []).filter(function (r) { return r.k !== '알 수 없음'; })[0];
+      if (ci) L.push('시·군·구 중에서는 <b>' + (REG[ci.r] || ci.r) + ' ' + (CITY[ci.k] || ci.k) + '</b>에서 가장 많이 왔습니다.');
+      var src = (d.sources || []), stot = src.reduce(function (a, r) { return a + r.c; }, 0);
+      if (src.length && stot) { var s0 = src[0], se = src.filter(function (r) { return /search|google|daum|bing/.test(r.k); }).reduce(function (a, r) { return a + r.c; }, 0); L.push('가장 많이 들어온 길은 <b>' + (SRC[s0.k] || s0.k) + '(' + pct(s0.c, stot) + '%)</b>이고, 검색으로 들어온 방문은 ' + pct(se, stot) + '%입니다.'); }
+      var pg = (d.pages || []).filter(function (r) { return !/^\/(home\/)?(index\.html)?$/.test(r.k); })[0];
+      if (pg) L.push('첫 화면 다음으로 많이 본 페이지는 <b>' + esc(pg.t || pg.k) + '</b>(페이지뷰 ' + n(pg.pv) + ')입니다.');
+      var dv = d.devices || [], dvt = dv.reduce(function (a, r) { return a + r.v; }, 0), mob = dv.filter(function (r) { return r.k !== 'pc'; }).reduce(function (a, r) { return a + r.v; }, 0);
+      if (dvt) L.push('방문의 <b>' + pct(mob, dvt) + '%가 휴대폰·태블릿</b>입니다.' + (pct(mob, dvt) >= 60 ? ' 글과 배너는 휴대폰 화면에서 먼저 확인하세요.' : ''));
+      var kk = (d.browsers || []).filter(function (r) { return r.k === '카카오톡'; })[0];
+      if (kk && dvt && pct(kk.v, dvt) >= 10) L.push('카카오톡 안에서 연 방문이 ' + pct(kk.v, dvt) + '%입니다. 단톡방 공유가 주요 통로입니다.');
+      if (c.visits >= 20) { var sp = pct(c.single, c.visits); if (sp >= 60) L.push('한 페이지만 보고 나간 방문이 ' + sp + '%로 높습니다. 첫 화면에서 다음 페이지로 이어지는 링크를 점검해 보세요.'); }
+      (d.funnel || []).forEach(function (r) { if (r.a >= 10) L.push((r.f === 'recruit' ? '채용' : '후원') + ' 페이지 방문 ' + n(r.a) + '회 중 <b>' + n(r.c) + '건 제출</b>(' + pct(r.c, r.a) + '%)' + (r.b && r.c < r.b / 2 ? ', 작성을 시작하고 그만둔 경우가 많습니다.' : '.')); });
+      var ms = (d.miss || []).reduce(function (a, r) { return a + r.c; }, 0);
+      if (ms) L.push('챗봇이 답을 못 찾은 질문이 <b>' + n(ms) + '회</b> 있습니다. 아래 목록을 챗봇 답변에 추가하면 좋습니다.');
+      return '<section class="adm-card st-ins"><h2>한눈에 보기 <small>' + esc(d.from) + ' ~ ' + esc(d.to) + '</small></h2><ul>' + L.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></section>';
+    }
     function card(t, body, wide) { return '<section class="adm-card st-card' + (wide ? ' wide' : '') + '"><h2>' + t + '</h2>' + body + '</section>'; }
     function draw(d) {
       var c = d.cur, p = d.prevTotals, pts = group(d.series || [], st.g);
@@ -230,7 +257,7 @@
       var search = (d.sources || []).filter(function (r) { return /search|google|daum|bing/.test(r.k); }).reduce(function (a, r) { return a + r.c; }, 0);
       var f = {}; (d.funnel || []).forEach(function (r) { f[r.f] = r; });
       var fun = function (r, t) { r = r || { a: 0, b: 0, c: 0 }; return '<div class="st-fun"><b>' + t + '</b><div><span>페이지 방문</span><em>' + n(r.a) + '</em></div><div><span>작성 시작</span><em>' + n(r.b) + ' <small>' + pct(r.b, r.a) + '%</small></em></div><div><span>제출</span><em>' + n(r.c) + ' <small>' + pct(r.c, r.a) + '%</small></em></div></div>'; };
-      $('#st-body').innerHTML =
+      $('#st-body').innerHTML = insights(d, kreg) +
         '<div class="st-kpi">' +
         '<div><span>페이지뷰</span><b>' + n(c.pv) + '</b>' + delta(c.pv, p.pv) + '</div>' +
         '<div><span>방문 <small>(하루 기준 고유 방문)</small></span><b>' + n(c.visits) + '</b>' + delta(c.visits, p.visits) + '</div>' +

@@ -180,3 +180,6 @@ body.adm{background:var(--bg-2);min-height:100vh}
 .st-fun b{display:block;margin-bottom:6px}.st-fun div{display:flex;justify-content:space-between;font-size:13px;padding:3px 0}.st-fun em{font-style:normal;font-variant-numeric:tabular-nums}.st-fun small{color:var(--muted,#6b7280);margin-left:4px}
 .st-tb td.n{text-align:right;font-variant-numeric:tabular-nums}.st-tb td.t small{color:var(--muted,#6b7280)}
 @media (max-width:820px){.st-grid{grid-template-columns:1fr}}
+.st-ins{margin-bottom:14px!important;border-left:4px solid #2f5f9e}
+.st-ins ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.6}
+.st-ins h2 small{font-size:12px;font-weight:400;color:var(--muted,#6b7280);margin-left:6px}
