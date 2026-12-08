@@ -177,12 +177,24 @@
     return reg + ' ' + ko + suf;
   }
   function sigunList(list) { var M = {}; (list || []).forEach(function (r) { if (r.k === '알 수 없음') return; var k = sigun(r); M[k] = (M[k] || 0) + r.v; }); return Object.keys(M).map(function (k) { return { k: k, v: M[k] }; }).sort(function (a, b) { return b.v - a.v; }); }
+  var REGOPEN = { '경기': true };
   function regTree(kreg, cities) {
     if (!kreg.length) return '<p class="adm-empty">아직 기록이 없습니다.</p>';
     var C = {}; sigunList(cities).forEach(function (r) { var sp = r.k.indexOf(' '), g = sp > 0 ? r.k.slice(0, sp) : r.k, c = sp > 0 ? r.k.slice(sp + 1) : ''; if (c) (C[g] = C[g] || []).push({ k: c, v: r.v }); });
     var mx = Math.max.apply(null, kreg.map(function (r) { return r.v; })) || 1;
-    function bar(l, v, sub) { return '<div class="st-bar' + (sub ? ' sub' : '') + '" title="' + esc(l) + ': ' + Number(v).toLocaleString() + '"><span class="l">' + (sub ? '└ ' : '') + esc(l) + '</span><span class="t"><i style="width:' + Math.max(2, v / mx * 100) + '%"></i></span><span class="v">' + Number(v).toLocaleString() + '</span></div>'; }
-    return '<div class="st-bars">' + kreg.map(function (r) { var ch = C[r.k] || [], rest = r.v - ch.reduce(function (a, x) { return a + x.v; }, 0); return bar(r.k, r.v) + ch.map(function (x) { return bar(x.k, x.v, 1); }).join('') + (ch.length && rest > 0 ? bar('시·군 모름', rest, 1) : ''); }).join('') + '</div>';
+    function bar(l, v, cls, attr) { return '<div class="st-bar' + (cls ? ' ' + cls : '') + '"' + (attr || '') + ' title="' + esc(l) + ': ' + Number(v).toLocaleString() + '"><span class="l">' + l + '</span><span class="t"><i style="width:' + Math.max(2, v / mx * 100) + '%"></i></span><span class="v">' + Number(v).toLocaleString() + '</span></div>'; }
+    return '<div class="st-bars st-tree">' + kreg.map(function (r) {
+      var ch = C[r.k] || [], rest = r.v - ch.reduce(function (a, x) { return a + x.v; }, 0), open = !!REGOPEN[r.k];
+      if (!ch.length) return bar('<span class="tw"></span>' + esc(r.k), r.v, 'top');
+      return bar('<span class="tw">' + (open ? '▾' : '▸') + '</span>' + esc(r.k) + ' <small>' + ch.length + '곳</small>', r.v, 'top can', ' role="button" tabindex="0" aria-expanded="' + open + '" data-reg="' + esc(r.k) + '"') +
+        '<div class="st-kids"' + (open ? '' : ' hidden') + '>' + ch.map(function (x) { return bar(esc(x.k), x.v, 'sub'); }).join('') + (rest > 0 ? bar('시·군 모름', rest, 'sub') : '') + '</div>';
+    }).join('') + '</div>';
+  }
+  function bindTree() {
+    $$('.st-tree [data-reg]').forEach(function (el) {
+      function t() { var k = el.getAttribute('data-reg'), o = !REGOPEN[k]; REGOPEN[k] = o; el.setAttribute('aria-expanded', o); el.querySelector('.tw').textContent = o ? '▾' : '▸'; el.nextElementSibling.hidden = !o; }
+      el.onclick = t; el.onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); t(); } };
+    });
   }
   function viewStats() {
     var st = viewStats.st || (viewStats.st = { days: 30, g: 'day' });
@@ -293,7 +305,7 @@
         '<div class="st-grid">' +
         card('페이지뷰·방문 추이 <span class="st-seg">' + ['day:일', 'week:주', 'month:월'].map(function (x) { x = x.split(':'); return '<button type="button" data-g="' + x[0] + '"' + (st.g === x[0] ? ' class="on"' : '') + '>' + x[1] + '</button>'; }).join('') + '</span>', line(pts), true) +
         card('요일·시간대별 방문', heat(d.heat || []), true) +
-        card('지역별 방문', '<div class="st-reg"><div><h3 class="st-h3">나라별</h3>' + bars(d.countries || [], function (r) { return CN[r.k] || r.k; }, function (r) { return r.v; }) + '</div><div><h3 class="st-h3">국내 광역 · 시·군</h3>' + regTree(kreg, d.cities) + '</div></div>', true) +
+        card('지역별 방문', '<div class="st-reg"><div><h3 class="st-h3">나라별</h3>' + bars(d.countries || [], function (r) { return CN[r.k] || r.k; }, function (r) { return r.v; }) + '</div><div><h3 class="st-h3">국내 광역 · 시·군 <small>광역을 누르면 시·군이 펼쳐집니다</small></h3>' + regTree(kreg, d.cities) + '</div></div>', true) +
         card('어디서 들어왔나 <small>검색으로 온 비율 ' + pct(search, srcTot) + '%</small>', bars((d.sources || []).slice(0, 12), function (r) { return SRC[r.k] || r.k; }, function (r) { return r.c; }, 0, function (r) { return n(r.c) + ' · ' + pct(r.c, srcTot) + '%'; })) +
         card('많이 본 페이지', d.pages && d.pages.length ? '<div class="adm-scroll"><table class="adm-table st-tb"><thead><tr><th>페이지</th><th>페이지뷰</th><th>방문</th></tr></thead><tbody>' + d.pages.map(function (r) { return '<tr><td class="t"><b>' + esc(r.t || r.k) + '</b><br><small>' + esc(r.k) + '</small></td><td class="n">' + n(r.pv) + '</td><td class="n">' + n(r.v) + '</td></tr>'; }).join('') + '</tbody></table></div>' : '<p class="adm-empty">아직 기록이 없습니다.</p>', true) +
         card('신청 전환 <small>페이지 방문 → 작성 시작 → 제출</small>', fun(f.recruit, '입사 지원서') + fun(f.give, '후원 신청')) +
@@ -304,7 +316,7 @@
         (d.campaigns && d.campaigns.length ? card('캠페인 링크(utm)로 온 방문', bars(d.campaigns, function (r) { return r.k; }, function (r) { return r.c; })) : '') +
         '</div><p class="st-note">기록 시작: ' + esc(d.since || '-') + ' · 기간 ' + esc(d.from) + ' ~ ' + esc(d.to) + ' · 이름·IP·쿠키는 남기지 않으며, 같은 기기는 하루 단위로만 한 명으로 셉니다. 검색로봇은 빼고 셉니다.</p>';
       $$('[data-g]').forEach(function (b) { b.onclick = function () { st.g = b.getAttribute('data-g'); draw(d); }; });
-      bindLine(pts);
+      bindLine(pts); bindTree();
     }
     main('<h1>방문 통계</h1><p class="lead">홈페이지 방문 흐름을 봅니다. 언제·어디서·무엇을 보러 오는지, 신청까지 이어지는지 확인하세요.</p>' +
       '<div class="adm-bar st-range">' + [[7, '7일'], [30, '30일'], [90, '90일'], [365, '1년']].map(function (x) { return '<button class="adm-btn sm' + (st.days === x[0] ? ' pri' : '') + '" type="button" data-days="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '<span class="st-custom"><input type="date" id="st-from" value="' + (st.from || kday(-(st.days - 1))) + '"> ~ <input type="date" id="st-to" value="' + (st.to || kday(0)) + '"><button class="adm-btn sm' + (st.days === 0 ? ' pri' : '') + '" type="button" id="st-go">기간 조회</button><button class="adm-btn sm" type="button" id="st-all">전체</button></span>' + '<button class="adm-btn sm st-print" type="button" onclick="window.print()">A4로 인쇄 · PDF 저장</button></div><div class="st-ptitle">사회적협동조합 사람과세상 · 홈페이지 방문 통계</div><div id="st-body"><p class="adm-empty">불러오는 중…</p></div>');
