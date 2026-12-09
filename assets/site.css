@@ -1072,3 +1072,4 @@ form.pf[hidden]{display:none!important}
 .mh-past{display:flex;gap:6px}.mh-past a{font-size:13px;padding:5px 11px;border:1px solid var(--line);border-radius:99px;color:var(--ink-2);text-decoration:none}.mh-past a:hover{border-color:var(--main);color:var(--main)}
 @media (max-width:860px){.mh-list a{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.mh-list li{grid-template-columns:52px 1fr}.mh{grid-template-columns:1fr}.mh-cover{min-height:200px}.mh-cover span{font-size:36px}.mh-body{padding:22px 20px}.mh-stats div{padding:0 10px}.mh-stats b{font-size:26px}}
 #monthly[hidden]{display:none}
+.pv-apply{display:flex;align-items:center;gap:12px;margin:0 0 20px}.pv-apply small{color:var(--ink-3)}

@@ -89,6 +89,7 @@
       box.innerHTML =
         '<header class="pv-head"><span class="tag">'+esc(p.cat)+'</span> '+badge(p.recruit)+
         '<h1>'+esc(p.title)+'</h1><p class="pv-meta"><time>'+(p.approx?p.date.slice(0,4)+'년 (옛 블로그에서 옮긴 글)':p.date.replace(/-/g,'.'))+'</time>'+(p.author?' · '+esc(p.author):'')+'</p></header>'+
+        (p.apply && status(p.recruit)!=='closed' ? '<p class="pv-apply"><a class="btn btn-main" href="'+esc(p.apply)+'" target="_blank" rel="noopener">'+(status(p.recruit)==='soon'?'신청 페이지 미리 보기':'신청하기')+' ↗</a>'+(p.recruit&&p.recruit.e?'<small>'+esc(p.recruit.e.replace(/-/g,'.'))+'까지</small>':'')+'</p>' : '')+
         (files?'<ul class="pv-files" aria-label="첨부파일">'+files+'</ul>':'')+
         '<div class="pv-body">'+body+'</div>'+
         (p.link?'<p><a class="btn btn-line" href="'+esc(p.link)+'" target="_blank" rel="noopener">기사 원문 보기</a></p>':'');

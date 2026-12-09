@@ -475,7 +475,8 @@
       $('#h-stats').innerHTML = L.map(function (d, i) { return '<a class="adm-stat" href="#board/' + keys[i] + '"><b>' + d.posts.length.toLocaleString() + '</b><span>' + BOARDS[keys[i]].name + '</span></a>'; }).join('');
       var open = [];
       L.forEach(function (d, i) { d.posts.forEach(function (p) { var s = status(p.r); if (s === 'open' || s === 'urgent' || s === 'soon') open.push([keys[i], p, s]); }); });
-      $('#h-open').innerHTML = open.length ? '<table class="adm-table"><tbody>' + open.map(function (x) { return '<tr><td class="n"><span class="adm-chip live">' + ST[x[2]] + '</span></td><td class="t"><a href="#write/' + x[0] + '/' + encodeURIComponent(x[1].id) + '">' + esc(x[1].t) + '</a></td><td class="n">~' + esc(x[1].r.e || '') + '</td></tr>'; }).join('') + '</tbody></table>' : '<p class="adm-empty">지금 모집 중인 글이 없습니다. 모집 글을 쓸 때 모집 기간을 넣으면 여기에 나옵니다.</p>';
+      $('#h-open').innerHTML = open.length ? '<table class="adm-table"><tbody>' + open.map(function (x) { return '<tr><td class="n"><span class="adm-chip live">' + ST[x[2]] + '</span></td><td class="t"><a href="#write/' + x[0] + '/' + encodeURIComponent(x[1].id) + '">' + esc(x[1].t) + '</a></td><td class="n" data-rl="' + esc(x[1].id) + '"></td><td class="n">~' + esc(x[1].r.e || '') + '</td></tr>'; }).join('') + '</tbody></table>' : '<p class="adm-empty">지금 모집 중인 글이 없습니다. 모집 글을 쓸 때 모집 기간을 넣으면 여기에 나옵니다.</p>';
+      if (open.length && API.mode === 'live') api('recruit-links').then(function (d) { var L = d.links || {}; $$('#h-open [data-rl]').forEach(function (td) { var x = L[td.getAttribute('data-rl')]; td.innerHTML = x && x.url ? '<a class="adm-btn sm pri" href="' + esc(x.url) + '" target="_blank" rel="noopener">신청 결과 보기</a>' : '<a class="adm-btn sm" href="#write/notice/' + encodeURIComponent(td.getAttribute('data-rl')) + '">결과 링크 넣기</a>'; }); }).catch(function () {});
     });
     if (API.mode === 'live') {
       var k0 = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10), k7 = new Date(Date.now() + 9 * 3600e3 - 6 * 864e5).toISOString().slice(0, 10);
@@ -537,6 +538,7 @@
       '<div class="adm-row"><label for="w-title">제목</label><div><input class="adm-in" id="w-title" style="width:100%" required maxlength="150"></div></div>' +
       '<div class="adm-row"><label for="w-date">게시일</label><div><div class="adm-inline"><input class="adm-in" id="w-date" type="date" required><label class="adm-inline"><input type="checkbox" id="w-pin"> 목록 맨 위에 고정</label></div><div class="hint">오늘 이후 날짜를 넣으면 그날부터 보입니다(예약 게시).</div></div></div>' +
       '<div class="adm-row"><label>모집 기간</label><div><div class="adm-inline"><label class="adm-inline"><input type="checkbox" id="w-rec"> 모집 글입니다</label><input class="adm-in" id="w-rs" type="date" aria-label="모집 시작일"> ~ <input class="adm-in" id="w-re" type="date" aria-label="모집 마감일"></div><div class="hint">마감일이 지나면 \'마감\'으로, 마감 3일 전부터 \'마감 임박\'으로 자동으로 바뀝니다.</div></div></div>' +
+      '<div class="adm-row" id="w-ap-row"><label>신청 링크</label><div><input class="adm-in" id="w-apply" type="url" style="width:100%" placeholder="신청서 주소 (예: 구글폼·네이버폼) — 글에 [신청하기] 버튼으로 나옵니다"><input class="adm-in" id="w-result" type="url" style="width:100%;margin-top:6px" placeholder="신청 결과 보기 주소 (예: 응답 시트) — 관리자만 봅니다"><div class="hint">신청 결과 주소는 홈페이지에 공개되지 않고 비공개 저장소에만 저장됩니다. 관리자 대시보드 \'지금 모집 중인 글\'에서 [신청 결과 보기]로 열 수 있습니다.</div></div></div>' +
       '<div class="adm-row" id="w-link-row" hidden><label for="w-link">기사 원문 주소</label><div><input class="adm-in" id="w-link" type="url" style="width:100%" placeholder="https://"></div></div>' +
       '<div class="adm-row"><label>본문</label><div><div id="adm-editor"></div><div class="hint">사진은 끌어다 놓거나 붙여 넣으면 들어갑니다. 가로 1600px로 줄이고 위치정보는 지워서 올립니다.</div></div></div>' +
       '<div class="adm-row" id="w-thumb-row" hidden><label>썸네일</label><div><div class="adm-thumb-box"><span class="adm-thumb-prev" id="w-thumb-prev"></span><div><label class="adm-drop sm" id="w-thumb-drop"><input type="file" id="w-thumb-file" accept="image/*" hidden><b>썸네일 사진을 끌어다 놓으세요</b><span>안 넣으면 본문 첫 사진을 자동으로 씁니다</span></label><button class="adm-btn sm" type="button" id="w-thumb-clear" hidden>자동으로 되돌리기</button></div></div></div></div>' +
@@ -547,7 +549,7 @@
     var files = [];
     function fillCats(k, cur) { $('#w-cat').innerHTML = BOARDS[k].cats.map(function (c) { return '<option' + (c === cur ? ' selected' : '') + '>' + c + '</option>'; }).join('') + (cur && BOARDS[k].cats.indexOf(cur) < 0 ? '<option selected>' + esc(cur) + '</option>' : ''); }
     function linkRow() { $('#w-link-row').hidden = !($('#w-board').value === 'press' && $('#w-cat').value === '언론보도'); }
-    function recState() { var on = $('#w-rec').checked; $('#w-rs').disabled = $('#w-re').disabled = !on; }
+    function recState() { var on = $('#w-rec').checked; $('#w-rs').disabled = $('#w-re').disabled = !on; $('#w-ap-row').hidden = !on; }
     function drawFiles() { $('#w-files').innerHTML = files.map(function (f, i) { return '<li>📎 ' + esc(f.name) + (f.bytes ? ' <small>' + (f.bytes > 1048576 ? (f.bytes / 1048576).toFixed(1) + 'MB' : Math.max(1, Math.round(f.bytes / 1024)) + 'KB') + '</small>' : '') + (f.file ? ' <span class="adm-chip wait">새 파일</span>' : '') + ' <button class="adm-btn sm del" type="button" data-i="' + i + '">빼기</button></li>'; }).join(''); }
     $('#w-board').onchange = function () { fillCats(this.value); linkRow(); thumbRow(); };
     $('#w-cat').onchange = linkRow;
@@ -594,6 +596,8 @@
       window.__pnsOldRec = p.recruit && p.recruit.status ? p.recruit.status : p.recruit;
       var r = p.recruit && typeof p.recruit === 'object' && !p.recruit.status ? p.recruit : null;
       $('#w-rec').checked = !!(r || (p.recruit && p.recruit.status)); $('#w-rs').value = (r && (r.s || r.start)) || ''; $('#w-re').value = (r && (r.e || r.end)) || '';
+      $('#w-apply').value = p.apply || ''; $('#w-result').value = '';
+      if (p.id && API.mode === 'live') api('recruit-links').then(function (d) { var x = (d.links || {})[p.id]; if (x) $('#w-result').value = x.url || ''; window.__pnsRL = d.links || {}; }).catch(function () {}); else if (API.mode === 'live') api('recruit-links').then(function (d) { window.__pnsRL = d.links || {}; }).catch(function () {});
       recState(); linkRow();
       files = (p.files || []).slice(); drawFiles();
       makeEditor(p.body || '');
@@ -630,6 +634,10 @@
       if ($('#w-pin').checked) p.pin = 1;
       if (thumb) p.thumb = thumb.path;
       if ($('#w-rec').checked) p.recruit = $('#w-re').value ? { s: $('#w-rs').value || undefined, e: $('#w-re').value } : oldRec;
+      if ($('#w-rec').checked && $('#w-apply').value.trim()) p.apply = $('#w-apply').value.trim();
+      var resU = $('#w-rec').checked ? $('#w-result').value.trim() : '', RL = window.__pnsRL;
+      if (resU && !RL) toast('신청 결과 링크는 저장하지 못했습니다. 글을 다시 열어 저장해 주세요.');
+      if (RL && (resU || RL[nid])) { if (resU) RL[nid] = { url: resU, t: title, e: $('#w-re').value || '' }; else delete RL[nid]; API.queue('private:recruit-links.json', 'json', RL, '모집 신청 결과 링크'); }
       if ($('#w-link').value && !$('#w-link-row').hidden) p.link = $('#w-link').value.trim();
       p.files = files.map(function (f) {
         if (!f.file) return { name: f.name, url: f.url, bytes: f.bytes };
