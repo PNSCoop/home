@@ -1,0 +1,268 @@
+{
+ "m": "2026-11",
+ "published": "2026-12-09T06:49:03.137Z",
+ "ko": {
+  "title": "2026년 11월 사람과세상 리포트",
+  "summary": "2026년 11월 사람과세상은 교육·행사 4건을 진행했습니다. 언론 보도는 12건이었습니다.",
+  "done": [
+   {
+    "kind": "activity",
+    "d": "2026-11-04",
+    "t": "2026년「우리동네 사회연대경제 만나는 날 #수원」개최 성료",
+    "b": "blog",
+    "id": "28-564",
+    "th": "old/blog/564_b01.png"
+   },
+   {
+    "kind": "activity",
+    "d": "2026-11-19",
+    "t": "제19회 (사협)사람과세상 가치가SE+ [(예비) 사회적기업 경영성과 관리 및 성장전략 실무] 성료",
+    "b": "blog",
+    "id": "28-568",
+    "th": "old/blog/568_b01.png"
+   },
+   {
+    "kind": "press",
+    "d": "2026-11-19",
+    "t": "(매일경제)[뉴스보도]사람과세상, 경기권역 사회연대경제기업 대상 역량강화 교육 24회 운영",
+    "b": "press",
+    "id": "28-567"
+   },
+   {
+    "kind": "press",
+    "d": "2026-11-19",
+    "t": "(데일리경제)[뉴스보도]사람과세상, 경기권역 사회연대경제기업 대상 역량강화 교육 24회 운영",
+    "b": "press",
+    "id": "28-566"
+   },
+   {
+    "kind": "press",
+    "d": "2026-11-19",
+    "t": "(경제뉴스 TV)[뉴스보도]사람과세상, 경기권역 사회연대경제기업 대상 역량강화 교육 24회 운영",
+    "b": "press",
+    "id": "28-565"
+   },
+   {
+    "kind": "activity",
+    "d": "2026-11-23",
+    "t": "2026년 전문 컨설턴트 간담회 및 네트워킹 성료",
+    "b": "blog",
+    "id": "28-569",
+    "th": "old/blog/569_b01.png"
+   },
+   {
+    "kind": "activity",
+    "d": "2026-11-24",
+    "t": "2026년 수진기업 성과공유회 성료",
+    "b": "blog",
+    "id": "28-573",
+    "th": "old/blog/573_b01.png"
+   },
+   {
+    "kind": "press",
+    "d": "2026-11-24",
+    "t": "(중앙일보)[뉴스보도]사람과세상, ‘SOS 인증지킴이’ 사회적기업 62개사 지원",
+    "b": "press",
+    "id": "28-572"
+   },
+   {
+    "kind": "press",
+    "d": "2026-11-24",
+    "t": "(경제뉴스 TV)[뉴스보도]사람과세상, ‘SOS 인증지킴이’ 사업 통해 사회적기업 62개사 지원",
+    "b": "press",
+    "id": "28-571"
+   },
+   {
+    "kind": "press",
+    "d": "2026-11-24",
+    "t": "(시선뉴스)[뉴스보도]사회적협동조합 사람과세상 ‘사회적기업 SOS 인증지킴이’사업 통해 사회적기업 62개사 지원 전문 컨설턴트 간담회 개최",
+    "b": "press",
+    "id": "28-570"
+   },
+   {
+    "kind": "press",
+    "d": "2026-11-25",
+    "t": "(공감신문)[뉴스보도] 사회적협동조합 사람과세상, 경기권역 47개사에 기초경영멘토링 120회 지원",
+    "b": "press",
+    "id": "28-576"
+   },
+   {
+    "kind": "press",
+    "d": "2026-11-25",
+    "t": "(경제뉴스 TV)[뉴스보도] 사람과세상, 기초경영멘토링 사업 통해 경기권역 47개사에 120회 지원",
+    "b": "press",
+    "id": "28-575"
+   },
+   {
+    "kind": "press",
+    "d": "2026-11-25",
+    "t": "(국민일보)[뉴스보도] 사람과세상, 경기권역 사회적기업에 경영멘토링 지원",
+    "b": "press",
+    "id": "28-574"
+   },
+   {
+    "kind": "press",
+    "d": "2026-11-27",
+    "t": "(피앤피뉴스)[뉴스보도] 사회적협동조합 사람과세상, 「2026 사회적기업 창업지원사업」 하반기 2차 워크숍 성료",
+    "b": "press",
+    "id": "28-579"
+   },
+   {
+    "kind": "press",
+    "d": "2026-11-27",
+    "t": "(헤럴드경제)[뉴스보도] 사람과세상, ‘2026 사회적기업 창업지원사업’ 하반기 2차 워크숍 마무리",
+    "b": "press",
+    "id": "28-578"
+   },
+   {
+    "kind": "press",
+    "d": "2026-11-27",
+    "t": "(경제뉴스 TV)[뉴스보도] 사람과세상, 사회적기업 창업지원사업 하반기 2차 워크숍 개최",
+    "b": "press",
+    "id": "28-577"
+   }
+  ],
+  "next": [
+   {
+    "kind": "call",
+    "when": "2026-12-07~2026-12-23",
+    "t": "[교육 모집] 사회적기업 진입 사업계획서 캠프 — 사회적 가치로 설계하는 비즈니스 모델",
+    "b": "notice",
+    "id": "n20261207-1700"
+   }
+  ],
+  "note": ""
+ },
+ "en": {
+  "title": "People & Society Monthly Report — November 2026",
+  "summary": "In November 2026, People & Society held 4 education and networking events. We were featured in the news 12 times.",
+  "done": [
+   {
+    "kind": "activity",
+    "d": "2026-11-04",
+    "t": "“Meet the Social and Solidarity Economy in Your Neighborhood #Suwon” held successfully",
+    "b": "blog",
+    "id": "28-564",
+    "th": "old/blog/564_b01.png"
+   },
+   {
+    "kind": "activity",
+    "d": "2026-11-19",
+    "t": "19th Gachiga SE+ seminar on performance management and growth strategy for (pre-)social enterprises completed",
+    "b": "blog",
+    "id": "28-568",
+    "th": "old/blog/568_b01.png"
+   },
+   {
+    "kind": "press",
+    "d": "2026-11-19",
+    "t": "(Maeil Business) People & Society runs 24 capacity-building sessions for social and solidarity economy enterprises in Gyeonggi",
+    "b": "press",
+    "id": "28-567"
+   },
+   {
+    "kind": "press",
+    "d": "2026-11-19",
+    "t": "(Daily Economy) People & Society runs 24 capacity-building sessions for social and solidarity economy enterprises in Gyeonggi",
+    "b": "press",
+    "id": "28-566"
+   },
+   {
+    "kind": "press",
+    "d": "2026-11-19",
+    "t": "(Economy News TV) People & Society runs 24 capacity-building sessions for social and solidarity economy enterprises in Gyeonggi",
+    "b": "press",
+    "id": "28-565"
+   },
+   {
+    "kind": "activity",
+    "d": "2026-11-23",
+    "t": "2026 expert consultants’ meeting and networking event held",
+    "b": "blog",
+    "id": "28-569",
+    "th": "old/blog/569_b01.png"
+   },
+   {
+    "kind": "activity",
+    "d": "2026-11-24",
+    "t": "2026 performance-sharing session with supported enterprises held",
+    "b": "blog",
+    "id": "28-573",
+    "th": "old/blog/573_b01.png"
+   },
+   {
+    "kind": "press",
+    "d": "2026-11-24",
+    "t": "(JoongAng Ilbo) People & Society supports 62 social enterprises through the “SOS Certification Keeper” program",
+    "b": "press",
+    "id": "28-572"
+   },
+   {
+    "kind": "press",
+    "d": "2026-11-24",
+    "t": "(Economy News TV) People & Society supports 62 social enterprises through the “SOS Certification Keeper” program",
+    "b": "press",
+    "id": "28-571"
+   },
+   {
+    "kind": "press",
+    "d": "2026-11-24",
+    "t": "(Siseon News) People & Society supports 62 social enterprises through “SOS Certification Keeper” and holds expert consultants’ meeting",
+    "b": "press",
+    "id": "28-570"
+   },
+   {
+    "kind": "press",
+    "d": "2026-11-25",
+    "t": "(Gonggam Shinmun) People & Society provides 120 basic management mentoring sessions to 47 companies in Gyeonggi",
+    "b": "press",
+    "id": "28-576"
+   },
+   {
+    "kind": "press",
+    "d": "2026-11-25",
+    "t": "(Economy News TV) People & Society provides 120 basic management mentoring sessions to 47 companies in Gyeonggi",
+    "b": "press",
+    "id": "28-575"
+   },
+   {
+    "kind": "press",
+    "d": "2026-11-25",
+    "t": "(Kukmin Ilbo) People & Society provides management mentoring to social enterprises in Gyeonggi",
+    "b": "press",
+    "id": "28-574"
+   },
+   {
+    "kind": "press",
+    "d": "2026-11-27",
+    "t": "(PnP News) People & Society completes second workshop of the 2026 Social Enterprise Start-up Support Program (second half)",
+    "b": "press",
+    "id": "28-579"
+   },
+   {
+    "kind": "press",
+    "d": "2026-11-27",
+    "t": "(Herald Economy) People & Society wraps up second workshop of the 2026 Social Enterprise Start-up Support Program",
+    "b": "press",
+    "id": "28-578"
+   },
+   {
+    "kind": "press",
+    "d": "2026-11-27",
+    "t": "(Economy News TV) People & Society holds second workshop of the Social Enterprise Start-up Support Program",
+    "b": "press",
+    "id": "28-577"
+   }
+  ],
+  "next": [
+   {
+    "kind": "call",
+    "when": "2026-12-07~2026-12-23",
+    "t": "[Open call] Social enterprise business plan camp — designing business models around social value",
+    "b": "notice",
+    "id": "n20261207-1700"
+   }
+  ],
+  "note": ""
+ }
+}
