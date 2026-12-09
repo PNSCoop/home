@@ -12,7 +12,8 @@
   get(ROOT + 'data/reports/index.json').catch(function () { return []; }).then(function (idx) {
     if (!idx.length) { main.innerHTML = '<p class="ev-empty">' + T.none + '</p>'; return; }
     var q = new URLSearchParams(location.search).get('m'), m = idx.some(function (x) { return x.m === q; }) ? q : idx[0].m;
-    document.getElementById('rp-months').innerHTML = idx.slice(0, 12).map(function (x) { return '<a href="?m=' + x.m + '"' + (x.m === m ? ' aria-current="page"' : '') + '>' + T.mon(x.m) + '</a>'; }).join('');
+    var others = idx.filter(function (x) { return x.m !== m; });
+    document.getElementById('rp-months').innerHTML = m !== idx[0].m ? '<a href="./">' + (EN ? '← Latest report' : '← 최신 리포트') + '</a>' : '';
     return get(ROOT + 'data/reports/' + m + '.json').then(function (R) {
       var L = EN ? R.en : R.ko;
       document.getElementById('rp-title').textContent = L.title;
@@ -26,7 +27,8 @@
         (rest.length ? '<ul class="rp-list">' + rest.map(item).join('') + '</ul>' : (acts.length ? '' : '<p class="ev-empty">' + T.empty + '</p>')) +
         '<div class="sec-head" style="margin-top:48px"><div><span class="eyebrow">' + T.mon(new Date(Date.UTC(+m.slice(0, 4), +m.slice(5), 1)).toISOString().slice(0, 7)) + '</span><h2>' + T.next + '</h2></div></div>' +
         (L.next.length ? '<ul class="rp-list rp-next">' + L.next.map(item).join('') + '</ul>' : '<p class="ev-empty">' + T.empty + '</p>') +
-        (L.note ? '<div class="rp-note"><b>' + T.note + '</b><p>' + esc(L.note).replace(/\n/g, '<br>') + '</p></div>' : '');
+        (L.note ? '<div class="rp-note"><b>' + T.note + '</b><p>' + esc(L.note).replace(/\n/g, '<br>') + '</p></div>' : '') +
+        (others.length ? '<div class="sec-head rp-past-h"><div><span class="eyebrow">' + (EN ? 'Archive' : '지난 리포트') + '</span><h2>' + T.past + '</h2></div></div><div class="rp-past">' + others.map(function (x) { var n = x.n || {}, chips = []; if (n.activity) chips.push((EN ? 'Events ' : '교육·행사 ') + n.activity); if (n.call) chips.push((EN ? 'Calls ' : '모집 ') + n.call); if (n.press) chips.push((EN ? 'News ' : '보도 ') + n.press); return '<a class="rp-card" href="?m=' + x.m + '"><span class="rp-cov">' + (x.th ? '<img src="' + esc(MEDIA + String(x.th).replace(/^media\//, '')) + '" alt="" loading="lazy" onerror="this.remove()">' : '') + '<em>' + T.mon(x.m) + '</em></span><b>' + esc(EN ? x.en : x.ko) + '</b>' + (chips.length ? '<span class="rp-chips">' + chips.map(function (c) { return '<i>' + esc(c) + '</i>'; }).join('') + '</span>' : '') + '</a>'; }).join('') + '</div>' : '');
     });
   }).catch(function () { main.innerHTML = '<p class="ev-empty">' + T.none + '</p>'; });
 })();

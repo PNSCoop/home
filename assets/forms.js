@@ -27,4 +27,17 @@
         .catch(function (err) { msg.className = 'msg err'; msg.textContent = err.message === 'Failed to fetch' ? '연결이 안 됩니다. 잠시 뒤 다시 시도해 주세요.' : err.message; btn.disabled = false; });
     });
   });
+  /* 접힌 신청서: data-fold 가 있는 신청서는 버튼을 눌러야 펼쳐집니다. 그 신청서로 가는 링크(#apply 등)를 눌러도 펼칩니다. */
+  var folds = [];
+  document.querySelectorAll('form.pf[data-fold]').forEach(function (f) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'btn btn-main pf-open'; b.innerHTML = f.getAttribute('data-fold') + ' <span aria-hidden="true">▾</span>';
+    b.setAttribute('aria-expanded', 'false'); f.hidden = true; f.parentNode.insertBefore(b, f);
+    function open(focus) { if (!f.hidden) return; f.hidden = false; b.hidden = true; b.setAttribute('aria-expanded', 'true'); if (focus) { var x = f.querySelector('input:not([type=hidden]):not([tabindex="-1"]),select,textarea'); if (x) setTimeout(function () { x.focus({ preventScroll: true }); }, 50); } }
+    b.addEventListener('click', function () { open(true); b.scrollIntoView ? f.scrollIntoView({ behavior: 'smooth', block: 'start' }) : 0; });
+    folds.push({ f: f, open: open });
+  });
+  function openFor(id) { if (!id) return; var t = document.getElementById(id); if (!t) return; folds.forEach(function (x) { if (t === x.f || t.contains(x.f) || (x.f.closest('section') === t)) x.open(false); }); }
+  document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href^="#"]'); if (a) openFor(decodeURIComponent(a.getAttribute('href').slice(1))); });
+  addEventListener('hashchange', function () { openFor(decodeURIComponent(location.hash.slice(1))); });
+  openFor(decodeURIComponent(location.hash.slice(1)));
 })();

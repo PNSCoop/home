@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#15181b" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="../assets/site.css?v=20261209a">
+<link rel="stylesheet" href="../assets/site.css?v=20261209b">
 <script>try{var t=localStorage.getItem("pns-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
@@ -90,7 +90,7 @@
 
 <section class="section" id="form"><div class="wrap">
   <div class="sec-head"><div><span class="eyebrow">기부 신청</span><h2>기부 신청서</h2><p>운영규정의 기부신청서(별지 제1호) 항목입니다. 신청서를 받으면 담당자가 연락드려 납부 방법을 안내합니다. 종이 신청서가 편하시면 <a href="../assets/docs/pns-donation-form.pdf" download>PDF 신청서</a>를 내려받아 이메일로 보내 주세요.</p></div></div>
-  <form class="pf" data-form="donate" data-done="기부 신청서를 받았습니다. 고맙습니다." data-done-sub="담당자가 2주 안에 적어 주신 연락처로 연락드립니다." novalidate>
+  <form class="pf" data-fold="기부 신청서 쓰기" data-form="donate" data-done="기부 신청서를 받았습니다. 고맙습니다." data-done-sub="담당자가 2주 안에 적어 주신 연락처로 연락드립니다." novalidate>
     <fieldset><legend>기부 구분</legend>
       <div class="opts"><label><input type="radio" name="kind" value="순수기부금" data-toggle checked>순수기부금</label><label><input type="radio" name="kind" value="지정기부금" data-toggle>지정기부금</label><label><input type="radio" name="kind" value="실명제기부금" data-toggle>실명제기부금</label></div>
       <div class="row"><label><span>후원 형태</span><select name="plan"><option>한 번 기부</option><option>일반회원 (매월 1만원 이상)</option><option>연간회원 (매년 20~50만원 이상)</option><option>평생회원 (500만원 이상)</option><option>단체회원 (1,000만원 이상)</option></select></label>
@@ -132,7 +132,7 @@
 <div class="callbar"><a class="btn btn-main" href="#form">후원 신청</a><a class="btn btn-line" href="tel:010-8120-5880">전화 문의</a></div>
 <script>(function(){var r=document.documentElement,b=document.querySelectorAll(".theme-toggle"),q={matches:false};function cur(){return r.dataset.theme||(q.matches?"dark":"light")}function sync(){var d=cur()==="dark";b.forEach(function(x){x.setAttribute("aria-pressed",d?"true":"false")})}b.forEach(function(x){x.addEventListener("click",function(){var n=cur()==="dark"?"light":"dark";var sys=q.matches?"dark":"light";try{if(n===sys){localStorage.removeItem("pns-theme");delete r.dataset.theme}else{localStorage.setItem("pns-theme",n);r.dataset.theme=n}}catch(e){r.dataset.theme=n}sync()})});q.addEventListener&&q.addEventListener("change",sync);sync()})();</script>
 
-<script src="../assets/forms.js?v=3"></script>
+<script src="../assets/forms.js?v=4"></script>
 <script src="../assets/chatbot-data.js?v=3"></script>
 <script src="../assets/chatbot.js?v=3"></script>
 <script src="../assets/stats.js?v=1" defer></script>
