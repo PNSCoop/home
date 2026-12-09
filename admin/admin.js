@@ -149,7 +149,7 @@
     if (v === 'stats') return viewStats();
     if (v === 'report') return viewReport();
     if (v === 'reports') return viewReports(parts[1]);
-    if (v === 'inbox' && (parts[1] === 'apply' || parts[1] === 'donate')) return viewInbox(parts[1]);
+    if (v === 'inbox' && (parts[1] === 'apply' || parts[1] === 'donate' || parts[1] === 'pool')) return viewInbox(parts[1]);
     if (v === 'inbox' && parts[1] === 'subscribe') return viewSubs();
     return viewHome();
   }
@@ -485,12 +485,13 @@
         if (sm.can) {
           T.push(['#inbox/apply', sm.apply.new, '새 입사 지원서', '전체 ' + sm.apply.total + '건', sm.apply.new]);
           T.push(['#inbox/donate', sm.donate.new, '새 후원 신청', '전체 ' + sm.donate.total + '건', sm.donate.new]);
+          if (sm.pool) T.push(['#inbox/pool', sm.pool.new, '새 전문가 풀 등록', '전체 ' + sm.pool.total + '명', sm.pool.new]);
           T.push(['#inbox/subscribe', sm.subscribe.on, '모집 알림 신청자', '그만 받음 ' + sm.subscribe.off + '명']);
         }
         if (!T.length) return;
         $('#h-now').hidden = false;
         $('#h-nowg').innerHTML = T.map(function (t) { return '<a class="adm-stat' + (t[4] ? ' hot' : '') + '" href="' + t[0] + '"><b>' + Number(t[1] || 0).toLocaleString() + '</b><span>' + t[2] + '</span><small>' + t[3] + '</small></a>'; }).join('');
-        var rc = sm.can ? sm.apply.recent.filter(function (x) { return x.status === 'new'; }).map(function (x) { return ['#inbox/apply', '입사 지원', x.name + ' · ' + (x.field || ''), x.at]; }).concat(sm.donate.recent.filter(function (x) { return x.status === 'new'; }).map(function (x) { return ['#inbox/donate', '후원 신청', x.name + ' · ' + (x.kind || ''), x.at]; })) : [];
+        var rc = sm.can ? sm.apply.recent.filter(function (x) { return x.status === 'new'; }).map(function (x) { return ['#inbox/apply', '입사 지원', x.name + ' · ' + (x.field || ''), x.at]; }).concat((sm.pool ? sm.pool.recent : []).filter(function (x) { return x.status === 'new'; }).map(function (x) { return ['#inbox/pool', '전문가 풀', x.name + ' · ' + (x.top || ''), x.at]; })).concat(sm.donate.recent.filter(function (x) { return x.status === 'new'; }).map(function (x) { return ['#inbox/donate', '후원 신청', x.name + ' · ' + (x.kind || ''), x.at]; })) : [];
         $('#h-recent').innerHTML = rc.length ? '<h3 class="st-h3">처리를 기다리는 접수</h3><table class="adm-table"><tbody>' + rc.map(function (x) { return '<tr><td class="n"><span class="adm-chip live">' + x[1] + '</span></td><td class="t"><a href="' + x[0] + '">' + esc(x[2]) + '</a></td><td class="n"><small>' + esc(x[3]) + '</small></td></tr>'; }).join('') + '</tbody></table>' : '';
       });
     }
@@ -1267,22 +1268,23 @@
 
   /* ---------- 접수함: 입사 지원서·후원 신청 (비공개 저장소) ---------- */
   function viewInbox(kind) {
-    var T = kind === 'apply' ? '입사 지원서' : '후원 신청';
-    var STS = kind === 'apply' ? { new: '새 접수', review: '검토 중', interview: '면접', pass: '합격', fail: '불합격', done: '종료' } : { new: '새 접수', contact: '연락함', accept: '채납 결정', paid: '납부 확인', receipt: '영수증 발급', done: '종료', reject: '반려' };
-    var lead = kind === 'apply' ? '홈페이지 인재모집 화면에서 받은 지원서입니다. 비공개 저장소에만 저장되며, 채용 절차가 끝나고 180일이 지나면 지워 주세요.' : '홈페이지 후원하기 화면에서 받은 기부 신청입니다. 운영규정에 따라 신청일부터 2주 안에 채납 여부를 정해 알려 주세요. 주민등록번호는 온라인으로 받지 않으니 영수증 발급 때 따로 확인합니다.';
-    main('<h1>' + T + '</h1><p class="lead">' + lead + '</p><div class="adm-bar"><select class="adm-sel" id="ib-f"><option value="">전체 상태</option>' + Object.keys(STS).map(function (k) { return '<option value="' + k + '">' + STS[k] + '</option>'; }).join('') + '</select><button class="adm-btn" type="button" id="ib-r">새로고침</button></div><div id="ib-l"><p class="adm-empty">불러오는 중…</p></div>');
+    var T = kind === 'apply' ? '입사 지원서' : kind === 'pool' ? '전문가 풀 등록' : '후원 신청';
+    var STS = kind === 'pool' ? { new: '새 접수', review: '검토 중', ok: '풀 등록', contact: '연계 중', hold: '보류', done: '종료' } : kind === 'apply' ? { new: '새 접수', review: '검토 중', interview: '면접', pass: '합격', fail: '불합격', done: '종료' } : { new: '새 접수', contact: '연락함', accept: '채납 결정', paid: '납부 확인', receipt: '영수증 발급', done: '종료', reject: '반려' };
+    var lead = kind === 'pool' ? '홈페이지 인재모집 화면에서 받은 전문가 풀 등록 신청입니다. 비공개 저장소에만 저장되며, 보유 기간은 등록일부터 3년입니다. 전문분야로 골라 볼 수 있습니다.' : kind === 'apply' ? '홈페이지 인재모집 화면에서 받은 지원서입니다. 비공개 저장소에만 저장되며, 채용 절차가 끝나고 180일이 지나면 지워 주세요.' : '홈페이지 후원하기 화면에서 받은 기부 신청입니다. 운영규정에 따라 신청일부터 2주 안에 채납 여부를 정해 알려 주세요. 주민등록번호는 온라인으로 받지 않으니 영수증 발급 때 따로 확인합니다.';
+    main('<h1>' + T + '</h1><p class="lead">' + lead + '</p><div class="adm-bar"><select class="adm-sel" id="ib-f"><option value="">전체 상태</option>' + Object.keys(STS).map(function (k) { return '<option value="' + k + '">' + STS[k] + '</option>'; }).join('') + '</select>' + (kind === 'pool' ? '<select class="adm-sel" id="ib-fd"><option value="">모든 전문분야</option>' + (window.PNS_POOL_FIELDS || []).map(function (f) { return '<option>' + esc(f[0]) + '</option>'; }).join('') + '</select><input class="adm-in" id="ib-q" type="search" placeholder="이름·세부분야·지역 찾기">' : '') + '<button class="adm-btn" type="button" id="ib-r">새로고침</button></div><div id="ib-l"><p class="adm-empty">불러오는 중…</p></div>');
     if (!(USER && (isAdmin() || USER.role === 'approver')) || API.mode !== 'live') { $('#ib-l').innerHTML = '<p class="adm-empty">' + (API.mode !== 'live' ? '로그인한 뒤에 볼 수 있습니다.' : '슈퍼관리자·승인 권한자만 볼 수 있습니다.') + '</p>'; return; }
     var L = [];
     function load() { api('inbox?kind=' + kind).then(function (d) { L = d.items || []; draw(); }).catch(function (e) { $('#ib-l').innerHTML = '<p class="adm-empty">' + esc(e.message) + '</p>'; }); }
     function won(n) { return n ? Number(n).toLocaleString() + '원' : ''; }
     function detail(x) {
+      if (kind === 'pool') return '<dl class="adm-dl"><dt>소속·직함</dt><dd>' + esc(x.org || '—') + '</dd><dt>연락처</dt><dd>' + esc(x.phone) + ' · <a href="mailto:' + esc(x.email) + '">' + esc(x.email) + '</a></dd><dt>전문분야</dt><dd>' + (x.fields || []).map(function (f) { return '<b>' + esc(f.top) + '</b> — ' + f.subs.map(esc).join(', '); }).join('<br>') + '</dd><dt>활동 지역</dt><dd>' + esc((x.area || []).join(', ')) + '</dd><dt>경력·자격</dt><dd>' + esc(x.years) + (x.cert ? ' · ' + esc(x.cert) : '') + '</dd>' + ((x.exp || []).length ? '<dt>멘토링 경험</dt><dd>' + esc(x.exp.join(', ')) + '</dd>' : '') + (x.career ? '<dt>경력 요약</dt><dd>' + esc(x.career).replace(/\n/g, '<br>') + '</dd>' : '') + (x.msg ? '<dt>하고 싶은 말</dt><dd>' + esc(x.msg).replace(/\n/g, '<br>') + '</dd>' : '') + '<dt>이력서</dt><dd>' + (x.file ? '<button class="adm-btn sm" type="button" data-dl="' + esc(x.file.path) + '" data-nm="' + esc(x.file.name) + '">' + esc(x.file.name) + ' 내려받기</button>' : '—') + '</dd></dl>';
       if (kind === 'apply') return '<dl class="adm-dl"><dt>성별·출생</dt><dd>' + esc(x.gender) + ' · ' + esc(x.birth) + '년</dd><dt>연락처</dt><dd>' + esc(x.phone) + ' · <a href="mailto:' + esc(x.email) + '">' + esc(x.email) + '</a></dd><dt>주소</dt><dd>' + esc(x.addr) + '</dd><dt>학력</dt><dd>' + esc(x.edu) + (x.major ? ' (' + esc(x.major) + ')' : '') + '</dd><dt>주요 경력</dt><dd>' + ((x.careers || []).map(function (c) { return esc(c.org) + (c.term ? ' · ' + esc(c.term) : '') + (c.role ? ' — ' + esc(c.role) : ''); }).join('<br>') || '—') + '</dd>' + (x.msg ? '<dt>하고 싶은 말</dt><dd>' + esc(x.msg).replace(/\n/g, '<br>') + '</dd>' : '') + '<dt>이력서</dt><dd>' + (x.file ? '<button class="adm-btn sm" type="button" data-dl="' + esc(x.file.path) + '" data-nm="' + esc(x.file.name) + '">' + esc(x.file.name) + ' 내려받기</button>' : '—') + '</dd></dl>';
       return '<dl class="adm-dl"><dt>구분</dt><dd>' + esc(x.kind) + ' · ' + esc(x.plan || '') + ' · ' + esc(x.who || '') + '</dd>' + (x.rep ? '<dt>대표자</dt><dd>' + esc(x.rep) + '</dd>' : '') + '<dt>연락처</dt><dd>' + esc(x.phone) + ' · <a href="mailto:' + esc(x.email) + '">' + esc(x.email) + '</a></dd><dt>주소</dt><dd>' + esc(x.addr) + '</dd><dt>기부</dt><dd>' + (won(x.amount) || '') + (x.goods ? ' 물품: ' + esc(x.goods) : '') + '</dd>' + (x.cond ? '<dt>지정조건</dt><dd>' + esc(x.cond) + '</dd><dt>잔액처리</dt><dd>' + esc(x.rest || '—') + '</dd>' : '') + '<dt>영수증</dt><dd>' + (x.receipt ? '필요' : '불필요') + '</dd>' + (x.msg ? '<dt>남긴 말</dt><dd>' + esc(x.msg) + '</dd>' : '') + '</dl>';
     }
     function draw() {
-      var f = $('#ib-f').value, R = L.filter(function (x) { return !f || x.status === f; });
+      var f = $('#ib-f').value, fd = kind === 'pool' ? $('#ib-fd').value : '', qq = kind === 'pool' ? $('#ib-q').value.trim() : '', R = L.filter(function (x) { return (!f || x.status === f) && (!fd || (x.fields || []).some(function (y) { return y.top === fd; })) && (!qq || JSON.stringify([x.name, x.org, x.fields, x.area, x.cert]).indexOf(qq) >= 0); });
       $('#ib-l').innerHTML = R.length ? R.map(function (x) {
-        var sum = kind === 'apply' ? esc(x.field) + ' · ' + esc(x.edu) : esc(x.kind) + ' · ' + (won(x.amount) || esc(x.goods || ''));
+        var sum = kind === 'pool' ? esc((x.fields || []).map(function (y) { return y.top; }).join(' · ')) + ' · ' + esc(x.years || '') : kind === 'apply' ? esc(x.field) + ' · ' + esc(x.edu) : esc(x.kind) + ' · ' + (won(x.amount) || esc(x.goods || ''));
         return '<details class="adm-card" style="margin:0 0 10px"><summary style="cursor:pointer;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="adm-chip ' + (x.status === 'new' ? 'live' : 'off') + '">' + (STS[x.status] || esc(x.status)) + '</span><b>' + esc(x.name) + '</b><span>' + sum + '</span><small style="margin-left:auto">' + esc(x.at) + '</small></summary>' + detail(x) +
           '<div class="adm-inline" style="gap:8px;flex-wrap:wrap;margin-top:10px"><select class="adm-sel" data-st="' + x.id + '">' + Object.keys(STS).map(function (k) { return '<option value="' + k + '"' + (k === x.status ? ' selected' : '') + '>' + STS[k] + '</option>'; }).join('') + '</select><input class="adm-in" style="flex:1;min-width:200px" data-memo="' + x.id + '" value="' + esc(x.memo || '') + '" placeholder="담당자 메모"><button class="adm-btn pri sm" type="button" data-sv="' + x.id + '">저장</button><button class="adm-btn sm del" type="button" data-del="' + x.id + '">지우기</button></div>' + (x.by ? '<p class="adm-empty" style="margin:6px 0 0">마지막 처리: ' + esc(x.by) + '</p>' : '') + '</details>';
       }).join('') : '<p class="adm-empty">접수된 ' + T + '이 없습니다.</p>';
@@ -1290,7 +1292,7 @@
       $$('[data-del]').forEach(function (b) { b.onclick = function () { if (!confirm('이 접수 건과 첨부파일을 지울까요? 되돌릴 수 없습니다.')) return; api('inbox', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ kind: kind, id: b.getAttribute('data-del'), del: true }) }).then(function () { toast('지웠습니다.'); load(); }).catch(function (e) { toast(e.message); }); }; });
       $$('[data-dl]').forEach(function (b) { b.onclick = function () { fetch('../api/inbox?file=' + encodeURIComponent(b.getAttribute('data-dl')), { credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw new Error('내려받기 실패 (' + r.status + ')'); return r.blob(); }).then(function (bl) { var a = document.createElement('a'); a.href = URL.createObjectURL(bl); a.download = b.getAttribute('data-nm'); a.click(); }).catch(function (e) { toast(e.message); }); }; });
     }
-    $('#ib-f').onchange = draw; $('#ib-r').onclick = load;
+    $('#ib-f').onchange = draw; $('#ib-r').onclick = load; if (kind === 'pool') { $('#ib-fd').onchange = draw; $('#ib-q').oninput = draw; }
     load();
   }
 

@@ -5,7 +5,7 @@
 import { json, gh, readFile, CAN, REPOS } from '../_lib.js';
 import { updateInbox } from '../form/_store.js';
 
-const KINDS = ['apply', 'donate', 'subscribe'];
+const KINDS = ['apply', 'donate', 'subscribe', 'pool'];
 function deny(u) { return !CAN.approve(u); }
 
 export async function onRequestGet({ request, env, data }) {
@@ -13,7 +13,7 @@ export async function onRequestGet({ request, env, data }) {
   const u = new URL(request.url);
   const file = u.searchParams.get('file');
   if (file) {
-    if (!/^inbox\/apply\/[\w-]+\.(pdf|hwp|hwpx|doc|docx)$/i.test(file)) return json({ error: '잘못된 파일 경로' }, 400);
+    if (!/^inbox\/(apply|pool)\/[\w-]+\.(pdf|hwp|hwpx|doc|docx)$/i.test(file)) return json({ error: '잘못된 파일 경로' }, 400);
     const r = await fetch(`https://api.github.com/repos/${env.GH_OWNER}/${REPOS.private}/contents/${file}`, {
       headers: { Authorization: 'Bearer ' + env.GH_TOKEN, 'User-Agent': 'pns-admin', Accept: 'application/vnd.github.raw' }
     });

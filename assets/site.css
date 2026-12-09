@@ -1032,3 +1032,14 @@ a.ev-card:hover{border-color:var(--main)}
 .rp-li time{color:var(--ink-3);font-size:13px}.rp-li a{color:var(--ink);text-decoration:none;font-weight:600}.rp-li a:hover{color:var(--main)}
 .rp-note{margin-top:40px;padding:22px 24px;border-left:4px solid var(--main);background:var(--tint,#f6f7f9);border-radius:0 12px 12px 0}.rp-note p{margin:6px 0 0;color:var(--ink-2)}
 @media (max-width:640px){.rp-li{grid-template-columns:56px 1fr}.rp-li .ev-tag{display:none}}
+/* 전문가 풀 등록 */
+.pool-form{margin-top:36px;padding:28px;border:1px solid var(--line);border-radius:18px;background:var(--bg)}
+.pool-h{font-size:22px;margin:0 0 18px}
+.pf .pf-lab{display:block;font-size:14px;font-weight:600;color:var(--ink-2);margin-bottom:6px}.pf .pf-lab small{font-weight:400;color:var(--ink-3)}
+.pool-top label.dis{opacity:.4;cursor:not-allowed}
+.pool-sub{margin-top:14px;padding:14px 16px;border-radius:12px;background:var(--tint,#f7f8fa)}
+.pool-sub[hidden]{display:none}
+.pool-sub>b{display:block;font-size:15px;margin-bottom:10px}.pool-sub>b small{font-weight:400;color:var(--ink-3);font-size:13px}
+.pool-sub .opts label{background:var(--bg)}
+.pf .pool-etc{display:inline-flex!important;align-items:center;gap:6px;padding:4px 6px 4px 14px!important}.pf .pool-etc input{border:0!important;padding:4px 6px!important;width:150px!important;background:transparent!important}
+@media (max-width:640px){.pool-form{padding:18px}}

@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#15181b" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="../assets/site.css?v=20261208c">
+<link rel="stylesheet" href="../assets/site.css?v=20261209a">
 <script>try{var t=localStorage.getItem("pns-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
@@ -122,17 +122,44 @@
     <div class="card"><span class="ico"><i class="lc" style="--i:url(https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/badge-check.svg)" aria-hidden="true"></i></span><h3>이런 분을 찾습니다</h3><ul><li>기업·비영리 현장 경력이 풍부한 실무자</li><li>사회적기업 관련 분야 경력자, 사회적기업가</li><li>변호사·회계사·세무사·노무사·경영지도사 등 자격 보유자</li></ul><p class="muted" style="font-size:13px;margin:8px 0 0">실제 멘토 위촉은 사업별 자격 기준을 따릅니다.</p></div>
   </div>
   <ol class="flow" style="margin-top:28px">
-    <li><small>01</small><b>등록</b><span>이력서와 전문 분야, 활동 가능 지역을 이메일로 보내기</span></li>
+    <li><small>01</small><b>등록</b><span>아래 신청서에 전문분야를 고르고 이력서 올리기</span></li>
     <li><small>02</small><b>검토</b><span>경력과 사업별 자격 기준 확인</span></li>
     <li><small>03</small><b>연결</b><span>필요한 분야가 생기면 연락</span></li>
     <li><small>04</small><b>활동</b><span>사업 기준에 따라 멘토링·자문 진행</span></li>
   </ol>
-  <div class="btns" style="margin-top:22px"><a class="btn btn-main" href="mailto:recruit@pns.or.kr?subject=%5B%EC%A0%84%EB%AC%B8%EA%B0%80%20%ED%92%80%20%EB%93%B1%EB%A1%9D%5D">전문가 풀 등록하기</a></div>
+  <div class="pool-form" id="pool-form">
+  <h3 class="pool-h">전문가 풀 등록 신청</h3>
+  <form class="pf" data-form="pool" data-done="전문가 풀 등록 신청을 받았습니다. 감사합니다." data-done-sub="경력과 사업별 기준을 확인한 뒤, 맞는 분야가 생기면 적어 주신 연락처로 연락드립니다." novalidate>
+    <fieldset><legend>기본 정보</legend>
+      <div class="row"><label><span>이름<span class="req">*</span></span><input type="text" name="name" required maxlength="40" autocomplete="name"></label>
+      <label><span>소속·직함</span><input type="text" name="org" maxlength="80" placeholder="예: ○○세무회계 대표 세무사"></label></div>
+      <div class="row"><label><span>이메일<span class="req">*</span></span><input type="email" name="email" required maxlength="120" autocomplete="email"></label>
+      <label><span>전화번호<span class="req">*</span></span><input type="tel" name="phone" required maxlength="30" autocomplete="tel" placeholder="010-0000-0000"></label></div>
+      <div><span class="pf-lab">활동 가능 지역<span class="req">*</span> <small>(여러 개 가능)</small></span><div class="opts"><label><input type="checkbox" name="area" value="경기 남부">경기 남부</label><label><input type="checkbox" name="area" value="경기 북부">경기 북부</label><label><input type="checkbox" name="area" value="서울">서울</label><label><input type="checkbox" name="area" value="인천">인천</label><label><input type="checkbox" name="area" value="그 밖의 지역">그 밖의 지역</label><label><input type="checkbox" name="area" value="온라인(비대면)">온라인(비대면)</label></div></div>
+    </fieldset>
+    <fieldset><legend>전문분야 <small style="font-weight:500;color:var(--ink-3)">(최대 3개, 세부 분야는 여러 개)</small></legend>
+      <div id="pool-fields"></div>
+    </fieldset>
+    <fieldset><legend>경력과 자격</legend>
+      <div class="row"><label><span>해당 분야 경력<span class="req">*</span></span><select name="years" required><option value="">고르세요</option><option>3년 미만</option><option>3~5년</option><option>5~10년</option><option>10~15년</option><option>15년 이상</option></select></label>
+      <label><span>자격증·면허</span><input type="text" name="cert" maxlength="200" placeholder="예: 세무사, 경영지도사, 공인노무사"></label></div>
+      <div><span class="pf-lab">멘토링·자문 경험</span><div class="opts"><label><input type="checkbox" name="exp" value="사회적기업 창업지원사업 멘토">창업지원사업 멘토</label><label><input type="checkbox" name="exp" value="성장패키지·경영컨설팅">성장패키지·경영컨설팅</label><label><input type="checkbox" name="exp" value="공공기관 심사·평가위원">심사·평가위원</label><label><input type="checkbox" name="exp" value="강의·교육">강의·교육</label><label><input type="checkbox" name="exp" value="사회적기업 창업·운영">사회적기업 창업·운영</label></div></div>
+      <label><span>주요 경력 요약</span><textarea name="career" maxlength="1500" placeholder="최근 순으로 3~5줄 (기관·기간·맡은 일)"></textarea></label>
+    </fieldset>
+    <fieldset><legend>이력서와 하고 싶은 말</legend>
+      <label><span>이력서 첨부<span class="req">*</span></span><input type="file" name="resume" required accept=".pdf,.hwp,.hwpx,.doc,.docx"><span class="hint">PDF·한글·워드, 10MB 이하. 경력증명·자격증 사본은 이력서 파일에 함께 넣어 주셔도 됩니다.</span></label>
+      <label><span>하고 싶은 말</span><textarea name="msg" maxlength="1000" placeholder="멘토링 가능 시기, 선호하는 방식(대면·비대면) 등"></textarea></label>
+    </fieldset>
+    <div class="agree"><b>개인정보 수집·이용 동의</b><ul><li>수집 항목: 이름, 소속·직함, 이메일, 전화번호, 활동 지역, 전문분야, 경력·자격, 이력서</li><li>목적: 전문가 풀 관리와 멘토링·자문 연계 연락</li><li>보유 기간: 등록일부터 3년 (그 전에 등록 철회·파기를 요청하실 수 있습니다)</li><li>동의하지 않으실 수 있으나, 그 경우 홈페이지로 등록하실 수 없습니다.</li></ul><label><input type="checkbox" name="agree" value="y" required> 위 내용에 동의합니다</label></div>
+    <div class="hp" aria-hidden="true"><label>웹사이트<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div><input type="hidden" name="t0">
+    <div class="btns" style="align-items:center"><button class="btn btn-main" type="submit">전문가 풀 등록 신청</button><p class="msg" role="status"></p></div>
+  </form>
+  </div>
 </div></section>
 <section class="section"><div class="wrap">
   <div class="band">
     <div><h2>채용·전문가 풀 문의</h2><p>채용 공고가 없을 때도 관심 분야를 보내 주시면 다음 채용 때 연락드립니다. 전문가 풀은 언제든 등록할 수 있습니다.</p></div>
-    <div class="btns"><a class="btn btn-main" href="#apply">입사 지원하기</a><a class="btn btn-line" href="mailto:recruit@pns.or.kr?subject=%5B%EC%A0%84%EB%AC%B8%EA%B0%80%20%ED%92%80%20%EB%93%B1%EB%A1%9D%5D">전문가 풀 등록</a></div>
+    <div class="btns"><a class="btn btn-main" href="#apply">입사 지원하기</a><a class="btn btn-line" href="#pool-form">전문가 풀 등록</a></div>
   </div>
 </div></section>
 </main>
@@ -149,8 +176,9 @@
 </div></footer>
 <div class="callbar"><a class="btn btn-main" href="#apply">지원서 쓰기</a><a class="btn btn-line" href="tel:031-894-5120">전화 문의</a></div>
 <script>(function(){var r=document.documentElement,b=document.querySelectorAll(".theme-toggle"),q={matches:false};function cur(){return r.dataset.theme||(q.matches?"dark":"light")}function sync(){var d=cur()==="dark";b.forEach(function(x){x.setAttribute("aria-pressed",d?"true":"false")})}b.forEach(function(x){x.addEventListener("click",function(){var n=cur()==="dark"?"light":"dark";var sys=q.matches?"dark":"light";try{if(n===sys){localStorage.removeItem("pns-theme");delete r.dataset.theme}else{localStorage.setItem("pns-theme",n);r.dataset.theme=n}}catch(e){r.dataset.theme=n}sync()})});q.addEventListener&&q.addEventListener("change",sync);sync()})();</script>
+<script src="../assets/pool.js?v=1"></script>
 <script src="../assets/forms.js?v=3"></script>
-<script src="../assets/chatbot-data.js?v=2"></script>
+<script src="../assets/chatbot-data.js?v=3"></script>
 <script src="../assets/chatbot.js?v=3"></script>
 <script src="../assets/stats.js?v=1" defer></script>
 </body>
