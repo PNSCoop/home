@@ -445,7 +445,7 @@
         };
         API.queue('data/reports/' + m + '.json', 'json', { m: m, published: R.published, ko: pub('ko'), en: pub('en') }, '월간 리포트 공개 ' + m);
         getJSON(ROOT + 'data/reports/index.json').catch(function () { return []; }).then(function (idx) {
-          idx = (idx || []).filter(function (x) { return x.m !== m; }); idx.push({ m: m, ko: R.ko.title, en: R.en.title || R.ko.title }); idx.sort(function (a, b) { return a.m < b.m ? 1 : -1; });
+          idx = (idx || []).filter(function (x) { return x.m !== m; }); var nn = {}; R.ko.done.forEach(function (x) { if (x.on !== false) nn[x.kind] = (nn[x.kind] || 0) + 1; }); idx.push({ m: m, ko: R.ko.title, en: R.en.title || R.ko.title, th: (R.ko.done.filter(function (x) { return x.on !== false && x.kind === 'activity' && x.th; })[0] || {}).th || '', n: nn }); idx.sort(function (a, b) { return a.m < b.m ? 1 : -1; });
           API.queue('data/reports/index.json', 'json', idx, '월간 리포트 목록');
           return saveDraft('월간 리포트 공개 ' + m);
         }).then(function (ok) { if (ok) { toast('공개했습니다. 1~2분 뒤 홈페이지에 나옵니다.'); viewReports(m); } });

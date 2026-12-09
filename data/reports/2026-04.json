@@ -1,0 +1,80 @@
+{
+ "m": "2026-04",
+ "published": "2026-12-09T06:58:15.729Z",
+ "ko": {
+  "title": "2026년 4월 사람과세상 리포트",
+  "summary": "2026년 4월 사람과세상은 교육·행사 2건을 진행했습니다. 언론 보도는 2건이었습니다.",
+  "done": [
+   {
+    "kind": "activity",
+    "d": "2026-04-17",
+    "t": "2026년 경기남부_사회적기업 사업보고서 & 자율경영공시 설명회",
+    "b": "blog",
+    "id": "28-509",
+    "th": "old/blog/509_b01.png"
+   },
+   {
+    "kind": "activity",
+    "d": "2026-04-21",
+    "t": "2026년 경기북부_사회적기업 사업보고서 & 자율경영공시 설명회",
+    "b": "blog",
+    "id": "28-510",
+    "th": "old/blog/510_b01.png"
+   },
+   {
+    "kind": "press",
+    "d": "2026-04-23",
+    "t": "‘제1회 (사협)사람과세상 가치가SE+ 세미나' 성황리 개최",
+    "b": "press",
+    "id": "9-41"
+   },
+   {
+    "kind": "press",
+    "d": "2026-04-29",
+    "t": "사람과세상, ‘2026년 사회연대경제 성장 로드맵’ 공개",
+    "b": "press",
+    "id": "9-42"
+   }
+  ],
+  "next": [],
+  "note": ""
+ },
+ "en": {
+  "title": "People & Society Monthly Report — April 2026",
+  "summary": "In April 2026, People & Society held 2 education and networking events. We were featured in the news 2 times.",
+  "done": [
+   {
+    "kind": "activity",
+    "d": "2026-04-17",
+    "t": "Gyeonggi South: briefing on social enterprise business reports & voluntary management disclosure",
+    "b": "blog",
+    "id": "28-509",
+    "th": "old/blog/509_b01.png"
+   },
+   {
+    "kind": "activity",
+    "d": "2026-04-21",
+    "t": "Gyeonggi North: briefing on social enterprise business reports & voluntary management disclosure",
+    "b": "blog",
+    "id": "28-510",
+    "th": "old/blog/510_b01.png"
+   },
+   {
+    "kind": "press",
+    "d": "2026-04-23",
+    "t": "1st Gachiga SE+ seminar held successfully",
+    "b": "press",
+    "id": "9-41"
+   },
+   {
+    "kind": "press",
+    "d": "2026-04-29",
+    "t": "People & Society unveils its 2026 roadmap for growing the social and solidarity economy",
+    "b": "press",
+    "id": "9-42"
+   }
+  ],
+  "next": [],
+  "note": ""
+ }
+}

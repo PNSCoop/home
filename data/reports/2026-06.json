@@ -1,0 +1,114 @@
+{
+ "m": "2026-06",
+ "published": "2026-12-09T06:58:15.729Z",
+ "ko": {
+  "title": "2026년 6월 사람과세상 리포트",
+  "summary": "2026년 6월 사람과세상은 교육·행사 5건을 진행했습니다. 언론 보도는 1건이었습니다.",
+  "done": [
+   {
+    "kind": "activity",
+    "d": "2026-06-10",
+    "t": "2026 남양주시 입주기업 맞춤형 성장지원 사업 | 임팩트밸류업: SVI&ESG 실전 성장 과정 1회차 교육 성료",
+    "b": "blog",
+    "id": "28-518",
+    "th": "old/blog/518_b01.jpg"
+   },
+   {
+    "kind": "activity",
+    "d": "2026-06-18",
+    "t": "「우리동네 사회적기업가 만나는 날 #고양」 네트워킹 행사 성료",
+    "b": "blog",
+    "id": "28-519",
+    "th": "old/blog/519_b01.png"
+   },
+   {
+    "kind": "press",
+    "d": "2026-06-19",
+    "t": "우리동네 사회적기업가 만나는 날 #고양",
+    "b": "press",
+    "id": "9-45"
+   },
+   {
+    "kind": "activity",
+    "d": "2026-06-24",
+    "t": "2026년 포천시 사회적경제 창업지원사업 '포천씨앗기업' 사전교육 1회차 성료",
+    "b": "blog",
+    "id": "28-520",
+    "th": "old/blog/520_b01.png"
+   },
+   {
+    "kind": "activity",
+    "d": "2026-06-25",
+    "t": "제4회 [(사협)사람과세상] 가치가SE+ 세미나[사회적가치지표(SVI)교육] 성료",
+    "b": "blog",
+    "id": "28-521",
+    "th": "old/blog/521_b01.jpg"
+   },
+   {
+    "kind": "activity",
+    "d": "2026-06-30",
+    "t": "2026년 포천시 사회적경제 창업지원사업 '포천씨앗기업' 사전교육 2회차 성료",
+    "b": "blog",
+    "id": "28-522",
+    "th": "old/blog/522_b01.jpg"
+   }
+  ],
+  "next": [],
+  "note": ""
+ },
+ "en": {
+  "title": "People & Society Monthly Report — June 2026",
+  "summary": "In June 2026, People & Society held 5 education and networking events. We were featured in the news 1 time.",
+  "done": [
+   {
+    "kind": "activity",
+    "d": "2026-06-10",
+    "t": "Namyangju tenant growth program — Impact Value-up: SVI & ESG practical course, session 1 completed",
+    "b": "blog",
+    "id": "28-518",
+    "th": "old/blog/518_b01.jpg"
+   },
+   {
+    "kind": "activity",
+    "d": "2026-06-18",
+    "t": "“Meet the Social Entrepreneurs in Your Neighborhood #Goyang” networking event held",
+    "b": "blog",
+    "id": "28-519",
+    "th": "old/blog/519_b01.png"
+   },
+   {
+    "kind": "press",
+    "d": "2026-06-19",
+    "t": "Meet the Social Entrepreneurs in Your Neighborhood #Goyang",
+    "b": "press",
+    "id": "9-45"
+   },
+   {
+    "kind": "activity",
+    "d": "2026-06-24",
+    "t": "Pocheon social economy start-up program “Pocheon Seed Companies” pre-training session 1 completed",
+    "b": "blog",
+    "id": "28-520",
+    "th": "old/blog/520_b01.png"
+   },
+   {
+    "kind": "activity",
+    "d": "2026-06-25",
+    "t": "4th Gachiga SE+ seminar on the Social Value Index (SVI) completed",
+    "b": "blog",
+    "id": "28-521",
+    "th": "old/blog/521_b01.jpg"
+   },
+   {
+    "kind": "activity",
+    "d": "2026-06-30",
+    "t": "Pocheon “Seed Companies” pre-training session 2 completed",
+    "b": "blog",
+    "id": "28-522",
+    "th": "old/blog/522_b01.jpg"
+   }
+  ],
+  "next": [],
+  "note": ""
+ }
+}

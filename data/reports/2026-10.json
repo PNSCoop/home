@@ -1,0 +1,176 @@
+{
+ "m": "2026-10",
+ "published": "2026-12-09T06:58:15.729Z",
+ "ko": {
+  "title": "2026년 10월 사람과세상 리포트",
+  "summary": "2026년 10월 사람과세상은 교육·행사 8건을 진행했습니다. 언론 보도는 2건이었습니다.",
+  "done": [
+   {
+    "kind": "activity",
+    "d": "2026-10-01",
+    "t": "2026년「우리동네 사회연대경제 만나는 날 #성남」개최 성료",
+    "b": "blog",
+    "id": "28-552",
+    "th": "old/blog/552_b01.jpg"
+   },
+   {
+    "kind": "press",
+    "d": "2026-10-02",
+    "t": "[뉴스보도] 양주시사회적경제지원센터·사람과세상, 사회적경제기업 성장 지원 ‘맞손’",
+    "b": "press",
+    "id": "28-553"
+   },
+   {
+    "kind": "activity",
+    "d": "2026-10-12",
+    "t": "2026년「우리동네 사회연대경제기업 만나는 날」 #안성 성료",
+    "b": "blog",
+    "id": "28-555",
+    "th": "old/blog/555_b01.jpg"
+   },
+   {
+    "kind": "activity",
+    "d": "2026-10-14",
+    "t": "사회연대경기본법 제정에 따른 경기도 사회연대경제 활성화 방안 정책토론회 성료",
+    "b": "blog",
+    "id": "28-558",
+    "th": "old/blog/558_b01.jpg"
+   },
+   {
+    "kind": "activity",
+    "d": "2026-10-14",
+    "t": "제15회 (사협)사람과세상 가치가SE+ 세미나(공공시장의 이해) 경기남부 교육 성료",
+    "b": "blog",
+    "id": "28-557",
+    "th": "old/blog/557_b01.jpg"
+   },
+   {
+    "kind": "activity",
+    "d": "2026-10-15",
+    "t": "제16회 (사협)사람과세상 가치가SE+ 세미나(조달업무 실습) 경기남부 교육 성료",
+    "b": "blog",
+    "id": "28-559",
+    "th": "old/blog/559_b01.png"
+   },
+   {
+    "kind": "activity",
+    "d": "2026-10-20",
+    "t": "제17회 (사협)사람과세상 가치가SE+ 세미나(공공시장의 이해) 경기북부 교육 성료",
+    "b": "blog",
+    "id": "28-561",
+    "th": "old/blog/561_b01.png"
+   },
+   {
+    "kind": "activity",
+    "d": "2026-10-20",
+    "t": "[(사협)사람과세상] 2026년 청년 사회연대경제기업가 정책간담회 개최 성료",
+    "b": "blog",
+    "id": "28-560",
+    "th": "old/blog/560_b01.png"
+   },
+   {
+    "kind": "activity",
+    "d": "2026-10-22",
+    "t": "제18회 (사협)사람과세상 가치가SE+ 세미나(조달업무 실습) 경기북부 교육 성료",
+    "b": "blog",
+    "id": "28-562",
+    "th": "old/blog/562_b01.png"
+   },
+   {
+    "kind": "press",
+    "d": "2026-10-26",
+    "t": "[뉴스보도]\"경기 사회연대경제 기업들, 한 곳에 모였다\"...사회연대경제 스케일업 워크숍 개최",
+    "b": "press",
+    "id": "28-563"
+   }
+  ],
+  "next": [],
+  "note": ""
+ },
+ "en": {
+  "title": "People & Society Monthly Report — October 2026",
+  "summary": "In October 2026, People & Society held 8 education and networking events. We were featured in the news 2 times.",
+  "done": [
+   {
+    "kind": "activity",
+    "d": "2026-10-01",
+    "t": "“Meet the Social and Solidarity Economy in Your Neighborhood #Seongnam” held",
+    "b": "blog",
+    "id": "28-552",
+    "th": "old/blog/552_b01.jpg"
+   },
+   {
+    "kind": "press",
+    "d": "2026-10-02",
+    "t": "Yangju Social Economy Support Center and People & Society join hands to support social economy enterprises",
+    "b": "press",
+    "id": "28-553"
+   },
+   {
+    "kind": "activity",
+    "d": "2026-10-12",
+    "t": "“Meet the Social and Solidarity Economy Enterprises in Your Neighborhood #Anseong” held",
+    "b": "blog",
+    "id": "28-555",
+    "th": "old/blog/555_b01.jpg"
+   },
+   {
+    "kind": "activity",
+    "d": "2026-10-14",
+    "t": "Policy forum on revitalizing Gyeonggi’s social and solidarity economy under the new Framework Act held",
+    "b": "blog",
+    "id": "28-558",
+    "th": "old/blog/558_b01.jpg"
+   },
+   {
+    "kind": "activity",
+    "d": "2026-10-14",
+    "t": "15th Gachiga SE+ seminar (understanding the public market), Gyeonggi South",
+    "b": "blog",
+    "id": "28-557",
+    "th": "old/blog/557_b01.jpg"
+   },
+   {
+    "kind": "activity",
+    "d": "2026-10-15",
+    "t": "16th Gachiga SE+ seminar (public procurement practice), Gyeonggi South",
+    "b": "blog",
+    "id": "28-559",
+    "th": "old/blog/559_b01.png"
+   },
+   {
+    "kind": "activity",
+    "d": "2026-10-20",
+    "t": "17th Gachiga SE+ seminar (understanding the public market), Gyeonggi North",
+    "b": "blog",
+    "id": "28-561",
+    "th": "old/blog/561_b01.png"
+   },
+   {
+    "kind": "activity",
+    "d": "2026-10-20",
+    "t": "2026 policy meeting with young social and solidarity economy entrepreneurs held",
+    "b": "blog",
+    "id": "28-560",
+    "th": "old/blog/560_b01.png"
+   },
+   {
+    "kind": "activity",
+    "d": "2026-10-22",
+    "t": "18th Gachiga SE+ seminar (public procurement practice), Gyeonggi North",
+    "b": "blog",
+    "id": "28-562",
+    "th": "old/blog/562_b01.png"
+   },
+   {
+    "kind": "press",
+    "d": "2026-10-26",
+    "t": "“Gyeonggi’s social and solidarity economy enterprises gather in one place”: scale-up workshop held",
+    "b": "press",
+    "id": "28-563"
+   }
+  ],
+  "next": [],
+  "note": ""
+ }
+}
