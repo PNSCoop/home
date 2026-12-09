@@ -36,7 +36,7 @@
     document.title = BOARDS[b].name + ' | 사람과세상';
     $('#bd-title').textContent = BOARDS[b].name;
     $('#bd-desc').textContent = BOARDS[b].desc;
-    $('#bd-tabs').innerHTML = ORDER.map(function(k){ return '<a href="?b='+k+'"'+(k===b?' aria-current="page"':'')+'>'+BOARDS[k].name+'</a>'; }).join('') + '<a href="'+root+'events/">교육·행사</a>';
+    $('#bd-tabs').innerHTML = ORDER.map(function(k){ return '<a href="?b='+k+'"'+(k===b?' aria-current="page"':'')+'>'+BOARDS[k].name+'</a>'; }).join('') + [['events/','교육·행사'],['report/','월간 리포트'],['faq/','자주 묻는 질문'],['notify/','모집 알림 받기']].map(function(x){ return '<a href="'+root+x[0]+'">'+x[1]+'</a>'; }).join('');
     getJSON(root+'data/'+b+'.json').then(function(data){
       var vis = data.posts.filter(function(p){ return !p.at || p.at <= TODAY; });
       var all = vis.filter(function(p){ return p.pin; }).concat(vis.filter(function(p){ return !p.pin; })), cat = q('c')||'', kw = q('q')||'', only = q('open')==='1', page = Math.max(1,+(q('p')||1));

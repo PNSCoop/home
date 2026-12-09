@@ -589,7 +589,7 @@ button.btn{font-family:inherit;cursor:pointer}
 }
 .bd-head{padding-block:clamp(28px,4vw,44px)}
 .bd-head + .section,.pv-wrap{padding-top:clamp(24px,3vw,36px)}
-@media (max-width:760px){.bd-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.bd-tabs a{white-space:nowrap;padding:10px 12px}}
+@media (max-width:760px){.bd-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.bd-tabs a{white-space:nowrap;padding:10px 12px;flex:none}}
 #home-boards .board li a{align-items:center}
 #home-boards .bd-t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:760px){
