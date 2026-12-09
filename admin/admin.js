@@ -388,7 +388,7 @@
     var now = new Date(Date.now() + 9 * 3600e3), cur = now.toISOString().slice(0, 7), prev = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 1, 1)).toISOString().slice(0, 7);
     var KIND = { activity: '교육·행사', call: '모집', press: '언론 보도', newsletter: '뉴스레터', plan: '계획' };
     if (!m) {
-      main('<h1>월간 리포트</h1><p class="lead">한 달 활동과 다음 달 계획을 한글·영문으로 홈페이지(<a href="../report/" target="_blank">한글</a> · <a href="../en/report/" target="_blank">영문</a>)에 공개합니다. 매달 1일 아침 지난달 초안이 자동으로 만들어지고, 여기서 고친 뒤 [공개]를 눌러야 홈페이지에 나옵니다.</p>' +
+      main('<h1>월간 리포트</h1><p class="lead">지난달 활동과 이번 달 계획을 한글·영문으로 홈페이지(<a href="../report/" target="_blank">한글</a> · <a href="../en/report/" target="_blank">영문</a>)에 공개합니다. 매달 1일 아침 지난달 초안이 자동으로 만들어지고, 여기서 고친 뒤 [공개]를 눌러야 홈페이지에 나옵니다.</p>' +
         '<div class="adm-bar"><select class="adm-sel" id="rr-m"><option>' + prev + '</option><option>' + cur + '</option></select><button class="adm-btn pri" type="button" id="rr-new">초안 만들기</button></div><div id="rr-l"><p class="adm-empty">불러오는 중…</p></div>');
       if (API.mode !== 'live') { $('#rr-l').innerHTML = '<p class="adm-empty">로그인한 뒤에 볼 수 있습니다.</p>'; return; }
       api('reports').then(function (d) {
@@ -414,7 +414,7 @@
       $('#rr-ed').innerHTML =
         '<div class="adm-card rr"><h2>제목·요약</h2><div class="rr-2">' + inp('title.ko', R.ko.title, '제목') + inp('title.en', R.en.title, 'Title (English)', true) + ta('summary.ko', R.ko.summary, '요약') + ta('summary.en', R.en.summary, 'Summary (English)', true) + '</div></div>' +
         '<div class="adm-card rr"><h2>' + esc(m.slice(5).replace(/^0/, '')) + '월 활동 <small>체크를 끄면 공개 리포트에서 빠집니다</small></h2>' + (R.ko.done.length ? R.ko.done.map(function (x, i) { return row('done', x, i); }).join('') : '<p class="adm-empty">이 달에 올라온 활동 글이 없습니다.</p>') + '</div>' +
-        '<div class="adm-card rr"><h2>다음 달 계획</h2><h3 class="st-h3">공지사항에서 가져온 모집 일정</h3>' + (R.ko.next.length ? R.ko.next.map(function (x, i) { return row('next', x, i); }).join('') : '<p class="adm-empty">다음 달 모집 기간이 있는 공지가 없습니다.</p>') +
+        '<div class="adm-card rr"><h2>이번 달 계획 <small>리포트가 나가는 달(' + esc(String(+m.slice(5) % 12 + 1)) + '월)의 계획</small></h2><h3 class="st-h3">공지사항에서 가져온 모집 일정</h3>' + (R.ko.next.length ? R.ko.next.map(function (x, i) { return row('next', x, i); }).join('') : '<p class="adm-empty">다음 달 모집 기간이 있는 공지가 없습니다.</p>') +
         '<h3 class="st-h3">직접 적는 계획</h3>' + R.ko.plan.map(function (x, i) { return row('plan', x, i); }).join('') + '<button class="adm-btn sm" type="button" id="rr-add">+ 계획 한 줄 더하기</button></div>' +
         '<div class="adm-card rr"><h2>남기는 말 <small>선택</small></h2><div class="rr-2">' + ta('note.ko', R.ko.note, '예: 새해에도 함께해 주세요') + ta('note.en', R.en.note, 'Note (English)', true) + '</div></div>' +
         '<div class="adm-inline" style="justify-content:flex-end;gap:8px"><a class="adm-btn" href="#reports">목록</a>' + (R.status === 'published' ? '<button class="adm-btn del" type="button" id="rr-unpub">공개 내리기</button>' : '') + '<button class="adm-btn" type="button" id="rr-save">초안 저장</button><button class="adm-btn pri" type="button" id="rr-pub">공개</button></div>';

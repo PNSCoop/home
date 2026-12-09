@@ -2,8 +2,8 @@
 (function () {
   var EN = document.documentElement.lang === 'en', ROOT = EN ? '../../' : '../';
   var MEDIA = 'https://pnscoop.github.io/home-media/';
-  var T = EN ? { done: 'Last month’s activities', next: 'Coming up', none: 'No report has been published yet.', kinds: { activity: 'Event', call: 'Open call', press: 'In the news', newsletter: 'Newsletter', plan: 'Plan' }, more: 'Read more', note: 'A note from us', past: 'Past reports', mon: function (m) { return new Date(m + '-01T00:00:00Z').toLocaleString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' }); }, empty: 'Nothing listed.' }
-    : { done: '지난달 활동', next: '다음 달 계획', none: '아직 공개된 리포트가 없습니다.', kinds: { activity: '교육·행사', call: '모집', press: '언론 보도', newsletter: '뉴스레터', plan: '계획' }, more: '자세히', note: '전하는 말', past: '지난 리포트', mon: function (m) { return m.slice(0, 4) + '년 ' + (+m.slice(5)) + '월'; }, empty: '등록된 항목이 없습니다.' };
+  var T = EN ? { done: 'Last month’s activities', next: 'Plans for this month', none: 'No report has been published yet.', kinds: { activity: 'Event', call: 'Open call', press: 'In the news', newsletter: 'Newsletter', plan: 'Plan' }, more: 'Read more', note: 'A note from us', past: 'Past reports', mon: function (m) { return new Date(m + '-01T00:00:00Z').toLocaleString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' }); }, empty: 'Nothing listed.' }
+    : { done: '지난달 활동', next: '이번 달 계획', none: '아직 공개된 리포트가 없습니다.', kinds: { activity: '교육·행사', call: '모집', press: '언론 보도', newsletter: '뉴스레터', plan: '계획' }, more: '자세히', note: '전하는 말', past: '지난 리포트', mon: function (m) { return m.slice(0, 4) + '년 ' + (+m.slice(5)) + '월'; }, empty: '등록된 항목이 없습니다.' };
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function get(u) { return fetch(u, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
   function link(x) { return x.b && x.id ? ROOT + 'board/view.html?b=' + x.b + '&id=' + encodeURIComponent(x.id) : ''; }
