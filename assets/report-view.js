@@ -22,7 +22,7 @@
       var acts = L.done.filter(function (x) { return x.kind === 'activity'; }), rest = L.done.filter(function (x) { return x.kind !== 'activity'; });
       var item = function (x) { var u = link(x); return '<li class="rp-li"><time>' + esc(when(x)) + '</time><span class="ev-tag">' + esc(T.kinds[x.kind] || '') + '</span>' + (u ? '<a href="' + u + '">' + esc(x.t) + '</a>' : '<span>' + esc(x.t) + '</span>') + '</li>'; };
       main.innerHTML =
-        '<div class="sec-head"><div><span class="eyebrow">' + T.mon(m) + '</span><h2>' + T.done + '</h2></div></div>' +
+        '<div class="sec-head"><div><span class="eyebrow">' + T.mon(m) + '</span><h2>' + (m === idx[0].m ? T.done : (EN ? 'Activities in ' + T.mon(m) : m.slice(0, 4) + '. ' + m.slice(5) + ' 활동')) + '</h2></div></div>' +
         (acts.length ? '<div class="ev-past rp-acts">' + acts.map(function (x) { return '<a class="ev-ph" href="' + link(x) + '"><span class="ev-img">' + (x.th ? '<img src="' + esc(MEDIA + String(x.th).replace(/^media\//, '')) + '" alt="" loading="lazy" onerror="this.remove()">' : '') + '</span><time>' + esc(when(x)) + '</time><b>' + esc(x.t) + '</b></a>'; }).join('') + '</div>' : '') +
         (rest.length ? '<ul class="rp-list">' + rest.map(item).join('') + '</ul>' : (acts.length ? '' : '<p class="ev-empty">' + T.empty + '</p>')) +
         (L.next.length ? '<div class="sec-head" style="margin-top:48px"><div><span class="eyebrow">' + T.mon(new Date(Date.UTC(+m.slice(0, 4), +m.slice(5), 1)).toISOString().slice(0, 7)) + '</span><h2>' + T.next + '</h2></div></div>' : '') +
