@@ -1162,3 +1162,5 @@ form.pf[hidden]{display:none!important}
 .smile-note{margin:16px 0 0;font-size:13px;color:var(--ink-3)}
 @media (max-width:1000px){.smile{grid-template-columns:1fr 1fr}.smile li::after{display:none}}
 @media (max-width:600px){.smile{grid-template-columns:1fr}}
+.ck-g{display:inline-block;font-style:normal;font-size:11.5px;font-weight:700;color:var(--main);border:1px solid color-mix(in srgb,var(--main) 40%,transparent);border-radius:6px;padding:0 6px;margin-right:6px;vertical-align:2px}
+.smile p b{color:var(--ink)}
