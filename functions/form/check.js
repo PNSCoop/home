@@ -8,12 +8,12 @@ export async function onRequestOptions({ request }) { return new Response(null, 
 const E = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 export function mailHTML(r) {
-  const R = r.result, mk = { ok: ['✓', '충족', '#15803d'], no: ['✕', '부족', '#b91c1c'], chk: ['?', '확인 필요', '#b45309'] };
+  const R = r.result, st = R.mode === 'start', mk = st ? { ok: ['✓', '잘 준비됨', '#15803d'], no: ['✕', '더 준비', '#b91c1c'], chk: ['!', '보완', '#b45309'] } : { ok: ['✓', '충족', '#15803d'], no: ['✕', '부족', '#b91c1c'], chk: ['?', '확인 필요', '#b45309'] };
   return `<div style="font-family:'Apple SD Gothic Neo','Malgun Gothic',sans-serif;max-width:620px;margin:0 auto;color:#111;line-height:1.6">
 <p style="color:#1f3b5c;font-weight:700;margin:0">사회적협동조합 사람과세상</p>
 <h2 style="margin:4px 0 16px">${E(R.title)} 자가진단 결과</h2>
 <p>${E(r.org)} ${E(r.name || '')}님, 자가진단을 해 주셔서 고맙습니다.</p>
-<div style="background:#f3f6fb;border-radius:10px;padding:14px 16px;margin:12px 0"><b>${E(R.verdict)}</b><br><span style="font-size:13px;color:#555">충족 ${R.c.ok} · 부족 ${R.c.no} · 확인 필요 ${R.c.chk}</span></div>
+<div style="background:#f3f6fb;border-radius:10px;padding:14px 16px;margin:12px 0"><b>${E(R.verdict)}</b><br>${st ? '' : `<span style="font-size:13px;color:#555">충족 ${R.c.ok} · 부족 ${R.c.no} · 확인 필요 ${R.c.chk}</span>`}</div>
 <table style="width:100%;border-collapse:collapse;font-size:14px">${R.items.map(x => `<tr><td style="padding:10px 8px;border-bottom:1px solid #eee;vertical-align:top;width:90px;color:${mk[x.s][2]};font-weight:700">${mk[x.s][0]} ${mk[x.s][1]}</td><td style="padding:10px 8px;border-bottom:1px solid #eee"><b>${E(x.n)}</b><br>${E(x.m)}</td></tr>`).join('')}</table>
 <p style="font-size:12px;color:#777;margin-top:16px">입력하신 답으로 만든 참고용 진단입니다. 실제 지정·인증은 공고와 서류 검토·현장실사·심사로 정해지며, 공고마다 세부 조건이 다를 수 있습니다.</p>
 <p>부족한 요건을 어떻게 채울지 궁금하시면 편하게 연락 주세요.<br>사람과세상 031-894-5120 · <a href="https://www.pns.or.kr/">www.pns.or.kr</a></p></div>`;
@@ -27,13 +27,13 @@ export async function onRequestPost({ request, env }) {
     if (t0 && Date.now() - t0 < 3000) return reply(request, { error: '너무 빨리 제출되었습니다. 잠시 후 다시 눌러 주세요.' }, 400);
     if (f.get('agree') !== 'y') return reply(request, { error: '개인정보 수집·이용에 동의해 주세요.' }, 400);
     const r = { org: clean(f.get('org'), 80), name: clean(f.get('name'), 40), email: clean(f.get('email'), 120), phone: clean(f.get('phone'), 30), consult: f.get('consult') === 'y' };
-    if (!r.org) return reply(request, { error: '기업명을 적어 주세요.' }, 400);
+    if (!r.org) return reply(request, { error: '기업·팀 이름을 적어 주세요.' }, 400);
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(r.email)) return reply(request, { error: '이메일 주소를 확인해 주세요.' }, 400);
     if (!r.phone) return reply(request, { error: '연락처를 적어 주세요.' }, 400);
     let res; try { res = JSON.parse(String(f.get('result') || '')); } catch (e) { res = null; }
     if (!res || !Array.isArray(res.items) || !res.c) return reply(request, { error: '진단 결과가 없습니다. 결과 보기를 다시 눌러 주세요.' }, 400);
     r.result = {
-      mode: res.mode === 'cert' ? 'cert' : 'pre', title: clean(res.title, 40), verdict: clean(res.verdict, 120),
+      mode: ['start', 'pre', 'cert'].includes(res.mode) ? res.mode : 'pre', title: clean(res.title, 40), verdict: clean(res.verdict, 120),
       c: { ok: +res.c.ok || 0, no: +res.c.no || 0, chk: +res.c.chk || 0 },
       items: res.items.slice(0, 20).map(x => ({ n: clean(x.n, 60), s: ['ok', 'no', 'chk'].includes(x.s) ? x.s : 'chk', m: clean(x.m, 400) })),
       answers: Object.fromEntries(Object.entries(res.answers || {}).slice(0, 30).map(([k, v]) => [clean(k, 10), clean(v, 20)]))

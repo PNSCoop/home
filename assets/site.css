@@ -1111,3 +1111,12 @@ form.pf[hidden]{display:none!important}
 .ck-num{display:flex;align-items:center;gap:8px;margin:12px 0 0 36px;flex-wrap:wrap}.ck-num input{margin:0!important;width:120px!important}.ck-num span{color:var(--ink-3)}
 .ck-unk{font:inherit;font-size:13px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink-2);cursor:pointer}.ck-unk.on{border-color:var(--main);font-weight:700;background:color-mix(in srgb,var(--main) 10%,var(--bg))}
 @media (max-width:640px){.ck-num{margin-left:0}}
+.ck-tabs{grid-template-columns:repeat(3,1fr)}.ck-tabs button{font-size:15px;padding:12px 8px}
+.ck-stg{margin:0;font-size:15px;color:#333}
+.ck-areas{margin:18px 0 6px;display:flex;flex-direction:column;gap:8px}
+.ck-ar{display:grid;grid-template-columns:170px 1fr 40px;align-items:center;gap:10px;font-size:14px}
+.ck-ar i{height:12px;border-radius:99px;background:var(--line);overflow:hidden}.ck-ar em{display:block;height:100%;border-radius:99px}
+.ck-ar em.ok{background:#15803d}.ck-ar em.chk{background:#d97706}.ck-ar em.no{background:#b91c1c}.ck-ar b{text-align:right;font-variant-numeric:tabular-nums}
+.ck-h3{font-size:17px;margin:26px 0 0}
+.ck-next{margin-top:22px;padding:18px 20px;border-radius:14px;background:var(--tint,#f6f7f9)}.ck-next b{display:block;margin-bottom:10px}
+@media (max-width:640px){.ck-tabs{grid-template-columns:1fr}.ck-ar{grid-template-columns:110px 1fr 32px;font-size:13px}}
