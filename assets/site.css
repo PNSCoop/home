@@ -1073,3 +1073,36 @@ form.pf[hidden]{display:none!important}
 @media (max-width:860px){.mh-list a{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.mh-list li{grid-template-columns:52px 1fr}.mh{grid-template-columns:1fr}.mh-cover{min-height:200px}.mh-cover span{font-size:36px}.mh-body{padding:22px 20px}.mh-stats div{padding:0 10px}.mh-stats b{font-size:26px}}
 #monthly[hidden]{display:none}
 .pv-apply{display:flex;align-items:center;gap:12px;margin:0 0 20px}.pv-apply small{color:var(--ink-3)}
+/* 사회적기업 자가진단 */
+.ck-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px}
+.ck-tabs button{font:inherit;font-weight:700;font-size:16px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink-2);cursor:pointer}
+.ck-tabs button.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.ck-bar{position:sticky;top:64px;z-index:5;display:flex;align-items:center;gap:10px;background:var(--bg);padding:8px 0 10px}
+.ck-bar::before{content:"";position:absolute;left:0;right:56px;height:6px;border-radius:99px;background:var(--line)}
+.ck-bar i{position:relative;display:block;height:6px;border-radius:99px;background:var(--main);transition:width .25s;flex:none;max-width:calc(100% - 56px)}
+.ck-bar span{margin-left:auto;font-size:13px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.ck-item{padding:18px 0;border-bottom:1px solid var(--line)}
+.ck-t{margin:0;font-weight:700;font-size:16px;line-height:1.5;display:flex;gap:10px}.ck-t b{flex:none;width:26px;height:26px;border-radius:50%;background:var(--line);color:var(--ink-2);display:grid;place-items:center;font-size:13px}
+.ck-item.done .ck-t b{background:var(--main);color:#fff}
+.ck-h{margin:6px 0 0 36px;font-size:13px;color:var(--ink-3);line-height:1.6}
+.ck-opts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0 36px}.ck-opts.wide{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+.ck-opts label{display:flex;cursor:pointer}.ck-opts input{position:absolute;opacity:0;pointer-events:none}
+.ck-opts span{display:block;width:100%;padding:10px 14px;border:1px solid var(--line);border-radius:10px;font-size:15px;background:var(--bg)}.ck-opts small{display:block;font-size:12px;color:var(--ink-3)}
+.ck-opts label.on span{border-color:var(--main);background:color-mix(in srgb,var(--main) 10%,var(--bg));font-weight:700}
+.ck-opts input:focus-visible+span{outline:2px solid var(--main);outline-offset:2px}
+.ck-item input[type=number]{margin:12px 0 0 36px;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;width:180px;background:var(--bg);color:var(--ink)}
+.ck-act{margin-top:24px}
+.ck-res{margin-top:36px}
+.ck-sum{padding:22px 24px;border-radius:16px;border-left:6px solid}.ck-sum.ok{border-color:#15803d;background:#ecfdf3}.ck-sum.no{border-color:#b91c1c;background:#fef2f2}.ck-sum.chk{border-color:#b45309;background:#fff8eb}
+.ck-sum span{font-size:13px;color:#555}.ck-sum b{display:block;font-size:22px;margin:4px 0 10px;color:#111}
+.ck-cnt{display:flex;gap:8px;flex-wrap:wrap}.ck-cnt i{font-style:normal;font-size:13px;font-weight:700;padding:4px 10px;border-radius:99px;background:#fff}.ck-cnt .ok{color:#15803d}.ck-cnt .no{color:#b91c1c}.ck-cnt .chk{color:#b45309}
+.ck-list{list-style:none;margin:18px 0 0;padding:0}
+.ck-list li{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.ck-mk{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff}
+.ck-list .ok .ck-mk{background:#15803d}.ck-list .no .ck-mk{background:#b91c1c}.ck-list .chk .ck-mk{background:#d97706}
+.ck-list b em{font-style:normal;font-size:12px;margin-left:6px;color:var(--ink-3)}.ck-list p{margin:4px 0 0;font-size:14px;color:var(--ink-2);line-height:1.6}
+.ck-note{font-size:12px;color:var(--ink-3);margin:14px 0 0;line-height:1.6}
+.ck-send{margin-top:30px;padding:24px;border:1px solid var(--line);border-radius:16px}.ck-send h3{margin:0 0 4px;font-size:20px}.ck-send .ck-h{margin:0 0 14px}
+.ck-cb{display:flex!important;align-items:center;gap:8px;font-size:14px;margin:6px 0 12px}
+@media print{.ck-tabs,.ck-bar,.ck-q,.ck-act,.ck-send,header,footer,.page-head .lead{display:none!important}.ck-res{margin:0}}
+@media (max-width:640px){.ck-opts,.ck-h,.ck-item input[type=number]{margin-left:0}.ck-bar{top:56px}}

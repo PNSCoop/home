@@ -1,7 +1,8 @@
 /* 홈페이지 신청서 전송 (입사 지원·후원 신청) → Cloudflare 중계(/form/*) → 비공개 저장소 */
 (function () {
   var BASE = /pns-home\.pages\.dev$|^www\.pns\.or\.kr$/.test(location.hostname) || location.hostname === 'localhost' ? '/form/' : 'https://pns-home.pages.dev/form/';
-  document.querySelectorAll('form.pf[data-form]').forEach(function (f) {
+  function bind(f) {
+    if (f._pf) return; f._pf = 1;
     var t0 = f.querySelector('[name=t0]'); if (t0) t0.value = Date.now();
     f.querySelectorAll('[data-toggle]').forEach(function (inp) {
       function sync() {
@@ -26,7 +27,9 @@
         })
         .catch(function (err) { msg.className = 'msg err'; msg.textContent = err.message === 'Failed to fetch' ? '연결이 안 됩니다. 잠시 뒤 다시 시도해 주세요.' : err.message; btn.disabled = false; });
     });
-  });
+  }
+  window.PNSForms = { bind: bind };
+  document.querySelectorAll('form.pf[data-form]').forEach(bind);
   /* 접힌 신청서: data-fold 가 있는 신청서는 버튼을 눌러야 펼쳐집니다. 그 신청서로 가는 링크(#apply 등)를 눌러도 펼칩니다. */
   var folds = [];
   document.querySelectorAll('form.pf[data-fold]').forEach(function (f) {

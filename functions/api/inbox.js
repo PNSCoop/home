@@ -5,7 +5,7 @@
 import { json, gh, readFile, CAN, REPOS } from '../_lib.js';
 import { updateInbox } from '../form/_store.js';
 
-const KINDS = ['apply', 'donate', 'subscribe', 'pool'];
+const KINDS = ['apply', 'donate', 'subscribe', 'pool', 'check'];
 function deny(u) { return !CAN.approve(u); }
 
 export async function onRequestGet({ request, env, data }) {
