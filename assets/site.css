@@ -1130,3 +1130,17 @@ form.pf[hidden]{display:none!important}
 .ck-psst b{grid-row:1/3;font-size:28px;font-weight:800;color:var(--ink)}.ck-psst span{font-size:13px;color:var(--ink-3)}.ck-psst em{font-style:normal;font-weight:800;font-size:20px}
 .ck-psst .ok{border-top-color:#15803d}.ck-psst .chk{border-top-color:#d97706}.ck-psst .no{border-top-color:#b91c1c}
 @media (max-width:640px){.ck-psst{grid-template-columns:repeat(2,1fr)}}
+.ck-sec{margin-top:30px}.ck-sec>h3{font-size:19px;margin:0 0 10px;padding-bottom:8px;border-bottom:2px solid var(--line)}.ck-sec>h3 small{font-size:13px;font-weight:500;color:var(--ink-3);margin-left:6px}
+.ck-sec.ok>h3{border-color:#15803d}.ck-sec.chk>h3{border-color:#d97706}
+.ck-sec>ul:not(.ck-list):not(.ck-docs){margin:0;padding-left:18px;line-height:1.7;font-size:15px}.ck-sec>ul li{margin:6px 0}
+.ck-area-fb{border:1px solid var(--line);border-left:5px solid;border-radius:12px;padding:16px 18px;margin:12px 0}
+.ck-area-fb.no{border-left-color:#b91c1c}.ck-area-fb.chk{border-left-color:#d97706}
+.ck-area-fb h4{margin:0;font-size:17px}.ck-area-fb h4 em{font-style:normal;font-size:13px;color:var(--ink-3);margin-left:6px}
+.ck-area-fb .why{margin:6px 0 10px;font-size:14px;color:var(--ink-2);line-height:1.7}
+.ck-area-fb ol{margin:0;padding-left:20px;font-size:14px;line-height:1.7}.ck-area-fb ol li{margin:8px 0}.ck-area-fb ol b{display:block}.ck-area-fb ol span{display:inline-block;font-size:12px;color:var(--ink-3);background:var(--tint,#f3f4f6);border-radius:6px;padding:1px 8px;margin:2px 6px 2px 0}
+.ck-area-fb .help{margin:10px 0 0;font-size:13px;color:var(--main)}
+.ck-plan{list-style:none;margin:0;padding:0}.ck-plan li{display:grid;grid-template-columns:64px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.ck-plan li>span{font-weight:800;color:var(--main)}.ck-plan b{font-size:15px}.ck-plan p{margin:2px 0 0;font-size:14px;color:var(--ink-2);line-height:1.6}
+.ck-docs{list-style:none;margin:0;padding:0;columns:2;column-gap:20px;font-size:14px}.ck-docs li{break-inside:avoid;padding:5px 0}
+@media (max-width:640px){.ck-docs{columns:1}}
+@media print{.ck-sec{break-inside:avoid-page}.ck-area-fb{break-inside:avoid}}

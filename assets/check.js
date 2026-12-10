@@ -81,6 +81,30 @@
     { id: 's21', a: 'ready', t: '매장 자리(입지)와 주변 상권을 알아봤나요?', h: '유동인구, 경쟁 가게, 임대료 등. 소상공인시장진흥공단 ‘상권정보’로 무료로 볼 수 있어요.', k: 'opt', o: [['0', '아직이에요'], ['1', '몇 곳 둘러봤어요'], ['2', '상권 분석까지 해 봤어요']], on: function (a) { return a.s20 === 'y'; } }
   ];
   A.start = {};
+  /* 질문별 해설: g = 잘 준비됐을 때(강점과 활용법), m = 조금 됐을 때(보완), l = 아직일 때(준비 방법) */
+  var FB = {
+    s1: { g: '풀고 싶은 문제를 구체적으로 말할 수 있어요. 사업계획서 첫 장(문제 인식)과 발표의 첫 문장으로 바로 쓰세요.', m: '문제를 “누가 / 언제 / 무엇 때문에 / 얼마나” 어려운지 네 칸으로 나눠 다시 적어 보세요. 통계(지자체 자료, 기사) 1~2개를 붙이면 설득력이 커져요.', l: '내가 왜 이 일을 하려는지부터 적어 보세요. 그다음 “누가 어떤 불편을 겪는가”를 한 문장으로 줄여요. 막연하면 관련 기관·단체 실무자에게 현장 이야기를 먼저 들어 보세요.' },
+    s2: { g: '당사자를 직접 만나 기록한 것은 큰 강점이에요. 인터뷰에서 나온 말 한두 개를 사업계획서에 그대로 인용하세요.', m: '만나 본 분이 아직 적어요. 10명을 목표로, 같은 질문(가장 불편한 점, 지금은 어떻게 해결하는지, 돈을 낼 의향)을 던지고 기록해 두세요.', l: '문제를 겪는 분 5명부터 만나 보세요. 복지관·센터·온라인 커뮤니티를 통해 만날 수 있어요. 질문지는 3개면 충분해요.' },
+    s16: { g: '경쟁자와 다른 점을 정리해 두었어요. 비교표(가격·대상·방식·사회적 가치)로 만들어 사업계획서 ‘차별성’에 넣으세요.', m: '비슷한 곳 3곳을 골라 가격·대상·방식·사회적 가치 네 줄로 비교표를 만들어 보세요. 우리만 가진 칸이 차별성이에요.', l: '“이 문제를 지금 누가, 어떻게 해결하고 있나”를 먼저 찾아보세요(기업·복지기관·지자체 사업 포함). 경쟁자가 없다는 답은 대개 조사가 덜 된 거예요.' },
+    s17: { g: '사업 구조를 그림(도해)으로 그려 두었어요. 협력기관·지자체 미팅 때 이 그림 한 장으로 설명하면 이해가 빨라요.', m: '머릿속 구조를 종이에 옮겨 보세요. 가운데 우리 회사, 둘레에 고객·수혜자·협력기관·지자체를 놓고 ‘서비스는 →, 돈은 ⇢’로 화살표를 그려요(곤도 테츠로의 비즈니스 모델 도해 방식).', l: 'A4 한 장에 동그라미 4~6개(우리, 이용자, 돈 내는 곳, 협력기관 등)를 그리고, 무엇이 가고 돈이 어디서 오는지 화살표로 이어 보세요. 그림이 복잡하면 사업 구조도 복잡한 거예요.' },
+    s18: { g: '우리만의 역발상을 한 줄로 말할 수 있어요. 이 한 줄이 심사위원이 기억하는 문장이 돼요. 슬로건처럼 다듬어 두세요.', m: '“보통은 ○○하는데, 우리는 △△한다”는 문장으로 써 보세요. 쓰기 어렵다면 아직 차별점이 흐릿한 거예요.', l: '돈 내는 사람, 재료, 일하는 사람, 장소 중 하나를 바꿔 생각해 보세요. 예: 이용자 대신 기업이 내요 / 버려지던 것을 재료로 / 도움받던 분이 직원으로.' },
+    s3: { g: '사업이 사회를 바꾸는 순서를 그려 두었어요(변화이론). 성과보고와 SVI 측정 때 그대로 쓸 수 있어요.', m: '“우리 활동 → 바로 생기는 변화 → 1~3년 뒤 사회의 변화” 세 칸으로 정리해 보세요. 칸과 칸 사이가 자연스러운지 확인하세요.', l: '“우리가 ○○를 하면 → ○○가 생기고 → 결국 ○○가 줄어든다” 한 문장부터 써 보세요. 사람과세상 교육에서 변화이론(Theory of Change)을 함께 그려 볼 수 있어요.' },
+    s4: { g: '사회적 성과 목표를 숫자로 정했어요. 1년 뒤 실제 숫자와 비교할 수 있게 지금 기준값을 기록해 두세요.', m: '셀 것을 정했으니 목표 숫자를 붙여 보세요(예: 1년에 취약계층 3명 고용). 너무 크면 못 지키고, 너무 작으면 설득력이 떨어져요.', l: '해마다 셀 숫자 하나만 정해 보세요. 고용 인원, 이용자 수, 줄어든 폐기물 양처럼 쉽게 셀 수 있는 것이 좋아요. 나중에 SVI·인증 심사에도 쓰여요.' },
+    s5: { g: '돈 내는 고객과 가격을 확인했어요. 이 고객이 “왜 우리에게 사는지” 한 줄을 영업 자료 첫머리에 두세요.', m: '돈 내는 고객 5명에게 “얼마면 사겠는지” 직접 물어보세요. 도움받는 사람과 돈 내는 사람이 다르면 둘을 따로 적어요.', l: '먼저 “도움받는 사람”과 “돈 내는 사람”을 나눠 적어 보세요. 사회적기업은 이 둘이 다른 경우가 많아요(예: 이용자는 어르신, 돈은 지자체·보호자).' },
+    s6: { g: '실제로 팔아 보거나 시범 운영해 봤어요. 그때 받은 반응·재구매·후기를 숫자로 정리하면 가장 강한 근거가 돼요.', m: '기획서·시제품을 작게라도 시험해 보세요. 지인 10명, 플리마켓, 시범 수업처럼 작은 판매가 큰 계획서보다 설득력 있어요.', l: '종이 기획서 한 장이나 샘플 하나부터 만들어 보세요. “사겠다”는 말보다 실제 결제 한 번이 더 중요한 근거예요.' },
+    s7: { g: '매출로 유지할 계획이 있어요. 지원금은 시작을 돕는 돈으로만 쓰고, 매출 비중이 커지는 그래프를 사업계획서에 넣으세요.', m: '지원금이 끝나는 시점(보통 1~3년)에 매출만으로 버틸 수 있는지 계산해 보세요. 부족하면 B2B·공공 판로처럼 큰 고객을 찾아보세요.', l: '지원금 없이 버티는 방법부터 고민해야 해요. 공공기관 우선구매, 기업 사회공헌 연계, 정기 구독처럼 꾸준한 매출 길을 찾아보세요.' },
+    s8: { g: '손익을 표로 계산해 두었어요. 월별 매출·비용표를 사업계획서 ‘자금 계획’에 그대로 붙이세요.', m: '대략 아는 숫자를 표로 옮겨 보세요. 한 달 고정비(인건비·임대료·통신비)와 제품 하나당 남는 돈을 적으면 손익분기점이 보여요.', l: '한 달에 꼭 나가는 돈부터 적어 보세요. 그 돈을 벌려면 몇 개를 얼마에 팔아야 하는지 나눗셈 한 번이면 알 수 있어요.' },
+    s9: { g: '역할을 나눈 팀이 있어요. 팀원별 역할과 경력을 한 줄씩 정리해 사업계획서 ‘팀 구성’에 넣으세요.', m: '도와줄 사람과 역할(대표·운영·마케팅·회계)을 정해 보세요. 정식 팀원이 아니어도 자문·멘토로 이름을 올릴 수 있어요.', l: '혼자라면 부족한 분야 하나를 채워 줄 사람부터 찾아보세요. 사람과세상 전문가 풀·멘토링으로 도움을 받을 수 있어요.' },
+    s10: { g: '이 분야 경험자가 팀에 있어요. 경력을 구체적인 숫자(경력 연수, 해 본 일)로 보여 주세요.', m: '부족한 경험은 현장 실습, 관련 기관 자문, 멘토링으로 채울 수 있어요. 무엇을 배웠는지 기록해 두세요.', l: '이 분야 현장을 먼저 경험해 보세요(봉사·인턴·관련 기관 방문). 경험이 없다는 점은 경험 있는 파트너로 보완할 수 있어요.' },
+    s11: { g: '함께 결정하는 방법을 정해 두었어요. 나중에 사회적기업 인증의 ‘의사결정구조’ 요건으로 그대로 이어져요.', m: '직원·이용자·지역 주민 중 누구를 운영위원회나 이사회에 모실지 정해 보세요. 1년에 몇 번 모일지도 정하면 좋아요.', l: '사회적기업은 대표 혼자가 아니라 여러 사람이 함께 결정해요. 직원 대표 1명, 이용자나 지역 주민 1명이 참여하는 회의부터 시작해 보세요.' },
+    s12: { g: '이익을 어디에 다시 쓸지 정해 두었어요. 정관에 그대로 넣으면 인증 요건(이익의 3분의 2 이상 재투자)을 미리 갖추는 거예요.', m: '생각한 사용처를 비율로 정해 보세요(예: 직원 처우 40%, 지역사회 30%, 재투자 30%). 정관에 넣을 때 그대로 쓸 수 있어요.', l: '번 돈을 어디에 쓸지 미리 정해 두세요. 사회적기업은 이익의 3분의 2 이상을 직원·지역사회 등 좋은 일에 다시 써야 해요.' },
+    s13: { g: '창업에 전념할 수 있어요. 첫 3개월 계획을 주 단위로 쪼개 속도를 내 보세요.', m: '시간이 제한적이면 꼭 해야 할 일(고객 만나기, 시제품, 자금)만 남기고 나머지는 미루세요.', l: '창업에 쓸 시간을 먼저 확보하세요. 일주일에 하루라도 정해 두면 준비가 훨씬 빨라져요.' },
+    s14: { g: '회사 형태를 정했어요. 정관을 만들 때 사회적기업 인증에 필요한 조항을 미리 넣어 두면 나중에 고칠 일이 줄어요.', m: '주식회사·협동조합·사회적협동조합의 차이(출자, 의사결정, 배당)를 비교해 보세요. 사람과세상 상담에서 함께 고를 수 있어요.', l: '개인사업자는 사회적기업이 될 수 없어요. 주식회사·협동조합·사회적협동조합 중 무엇이 맞는지부터 알아보세요.' },
+    s15: { g: '자금 계획이 구체적이에요. 자기 자금, 지원사업, 사회적금융을 시기별로 표에 나눠 두세요.', m: '부족한 금액과 시기를 계산해 보세요. 사회적기업 창업지원사업, 사회적금융(신용보증·소액대출)으로 채울 수 있어요.', l: '첫 1년에 필요한 돈을 대략 계산하고, 어디서 마련할지 적어 보세요. 사회적기업 창업지원사업은 초기 사업비를 지원해요.' },
+    s19: { g: '생활비까지 가족과 계획했어요. 버틸 수 있는 기간이 분명하면 무리한 결정을 줄일 수 있어요.', m: '수익이 날 때까지 몇 달을 버틸 수 있는지 숫자로 정해 두세요. 그 기간 안에 꼭 이뤄야 할 목표도 함께요.', l: '수익이 늦게 날 수 있어요. 최소 생활비와 버틸 수 있는 기간을 가족과 먼저 이야기해 보세요.' },
+    s21: { g: '입지와 상권까지 분석했어요. 매장 후보지별 비교표를 만들어 두세요.', m: '후보지 2~3곳의 유동인구·경쟁 가게·임대료를 비교해 보세요. 소상공인시장진흥공단 ‘상권정보’로 무료로 볼 수 있어요.', l: '계약하기 전에 꼭 상권을 살펴보세요. 평일·주말, 낮·저녁에 직접 가 보고, 상권정보 시스템으로 경쟁 가게 수를 확인하세요.' }
+  };
+  var HELP = { prob: '창업 상담', sol: '비즈니스 모델 멘토링', toc: '사회적가치 측정(SVI) 교육', cust: '판로·마케팅 멘토링', rev: '재무·회계 멘토링', team: '전문가 풀 연결', share: '사회적기업 설립·정관 상담', ready: '사회적기업 창업지원사업' };
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function opts(q) { return q.k === 'org' ? ORG : q.k === 'type' ? TYPE : q.k === 'yn3' || q.k === 'opt' ? q.o : YN; }
   function draw() {
@@ -137,6 +161,18 @@
     return R;
   }
   var last = null;
+  function li(x) { return '<li class="' + x.s + '"><span class="ck-mk" aria-hidden="true">' + (x.s === 'ok' ? '✓' : x.s === 'no' ? '✕' : '?') + '</span><div><b>' + esc(x.n) + ' <em>' + (x.s === 'ok' ? '충족' : x.s === 'no' ? '부족' : '확인 필요') + '</em></b><p>' + esc(x.m) + '</p></div></li>'; }
+  function grouped(R) {
+    var ok = R.filter(function (x) { return x.s === 'ok'; }), no = R.filter(function (x) { return x.s === 'no'; }), ck = R.filter(function (x) { return x.s === 'chk'; });
+    var todo = no.concat(ck);
+    return (ok.length ? '<section class="ck-sec ok"><h3>1. 이미 갖춘 것 <small>강점</small></h3><ul class="ck-list">' + ok.map(li).join('') + '</ul></section>' : '') +
+      (todo.length ? '<section class="ck-sec chk"><h3>' + (ok.length ? 2 : 1) + '. 보충하고 준비할 것 <small>부족한 것부터</small></h3><ul class="ck-list">' + todo.map(li).join('') + '</ul></section>' +
+      '<section class="ck-sec"><h3>' + (ok.length ? 3 : 2) + '. 준비 순서 <small>이 순서로 하나씩</small></h3><ol class="ck-plan">' + todo.map(function (x, i) { return '<li><span>' + (i + 1) + '</span><div><b>' + esc(x.n) + '</b><p>' + esc((x.m.match(/^[^.]*\./) || [x.m])[0]) + '</p></div></li>'; }).join('') + '</ol></section>' : '');
+  }
+  function docsHTML() {
+    var D = mode === 'pre' ? ['지정신청서', '사업계획서', '조직형태 서류(법인 등기부등본, 사업자등록증 등)', '공증받은 정관', '직전 3개월 영업활동 실적(재무제표 등)', '유급근로자 명부·4대보험 서류(직원이 있으면)', '노동관계법 준수 확인서', '대표자 이력서', '대표자 사회적기업 기본과정·노무·회계 교육 이수증(1년 이내)', '사회적 목적 실현 실적 서류(있으면)', '개인정보 동의서'] : ['인증 신청서', '사업계획서', '공증받은 정관(인증 필수 조항 포함)', '법인 등기부등본, 사업자등록증', '최근 6개월 유급근로자 명부와 4대보험 가입 증빙', '취약계층 고용·서비스 증빙(해당하면)', '최근 6개월 재무 자료(손익 등)', '이사회·운영위원회 회의록(대표·근로자대표·외부 이해관계자 참석)', '노동관계법 준수 확인 서류'];
+    return '<section class="ck-sec"><h3>준비 서류 체크리스트 <small>공고에서 최종 확인하세요</small></h3><ul class="ck-docs">' + D.map(function (d) { return '<li><label><input type="checkbox"> ' + esc(d) + '</label></li>'; }).join('') + '</ul></section>';
+  }
   function sendForm() {
     return '<form class="pf ck-send" data-form="check" data-done="결과를 접수했습니다." data-done-sub="적어 주신 이메일로 결과지를 보내 드립니다. 상담을 원하시면 담당자가 연락드립니다." novalidate>' +
       '<h3>결과지를 이메일로 받기</h3><p class="ck-h">이름과 연락처를 남기시면 결과지를 보내 드리고, 부족한 부분을 어떻게 채울지 담당자가 상담해 드립니다. 아직 회사가 없으면 팀 이름이나 대표 이름을 적어 주세요.</p>' +
@@ -152,22 +188,33 @@
     return '<h3 class="ck-h3">창업지원사업 사업계획서(PSST)로 보면</h3><div class="ck-psst">' + G.map(function (g) { var a = 0, b = 0; g[2].forEach(function (k) { a += sc[k] || 0; b += mx[k] || 0; }); var v = b ? Math.round(a / b * 100) : 0; return '<div class="' + (v >= 75 ? 'ok' : v >= 40 ? 'chk' : 'no') + '"><b>' + g[0] + '</b><span>' + g[1] + '</span><em>' + v + '</em></div>'; }).join('') + '</div><p class="ck-h" style="margin:6px 0 0">예비·초기창업패키지, 사회적기업가 육성사업 등 정부 창업지원사업 사업계획서는 보통 P·S·S·T 순서로 써요. 점수가 낮은 칸부터 채워 보세요.</p>';
   }
   function resultStart() {
-    var a = A.start, sc = {}, mx = {};
-    Q.start.forEach(function (q) { if (!AREA[q.a] || (q.on && !q.on(a))) return; sc[q.a] = (sc[q.a] || 0) + (+a[q.id] || 0); mx[q.a] = (mx[q.a] || 0) + 2; });
-    var keys = Object.keys(AREA), P = {}, tot = 0, tmx = 0;
+    var a = A.start, sc = {}, mx = {}, keys = Object.keys(AREA), P = {}, tot = 0, tmx = 0;
+    var QS = Q.start.filter(function (q) { return AREA[q.a] && (!q.on || q.on(a)); });
+    QS.forEach(function (q) { sc[q.a] = (sc[q.a] || 0) + (+a[q.id] || 0); mx[q.a] = (mx[q.a] || 0) + 2; });
     keys.forEach(function (k) { P[k] = Math.round(sc[k] / mx[k] * 100); tot += sc[k]; tmx += mx[k]; });
     var all = Math.round(tot / tmx * 100), stage = all >= 70 ? ['도약 단계', '창업 준비가 잘 되어 있어요. 이제 예비사회적기업 지정을 준비해 볼 때예요.'] : all >= 40 ? ['준비 단계', '기본 틀이 잡혔어요. 부족한 영역을 채우면서 사회적기업 창업지원사업에 도전해 보세요.'] : ['아이디어 단계', '좋은 출발이에요. 문제를 겪는 분들을 만나 보고, 창업 교육·상담으로 아이디어를 다듬어 보세요.'];
-    var weak = keys.slice().sort(function (x, y) { return P[x] - P[y]; });
-    var R = keys.map(function (k) { return { n: AREA[k] + ' ' + P[k] + '점', s: P[k] >= 75 ? 'ok' : P[k] >= 40 ? 'chk' : 'no', m: P[k] >= 75 ? '잘 준비되어 있어요.' : TIP[k] }; });
-    var c = { ok: 0, no: 0, chk: 0 }; R.forEach(function (x) { c[x.s]++; });
-    var title = '사회적기업 창업 준비', verdict = stage[0] + ' (' + all + '점) — ' + stage[1];
+    var strong = keys.filter(function (k) { return P[k] >= 75; }).sort(function (x, y) { return P[y] - P[x]; });
+    var weak = keys.filter(function (k) { return P[k] < 75; }).sort(function (x, y) { return P[x] - P[y]; });
+    var good = QS.filter(function (q) { return a[q.id] === '2'; });
+    var lows = QS.filter(function (q) { return a[q.id] !== '2'; }).sort(function (x, y) { return (+a[x.id] || 0) - (+a[y.id] || 0) || P[x.a] - P[y.a]; });
+    var tone = function (k) { return P[k] >= 75 ? 'ok' : P[k] >= 40 ? 'chk' : 'no'; };
+    var oneLine = (strong.length ? '강점은 ' + strong.map(function (k) { return AREA[k]; }).join(', ') + '이고, ' : '아직 뚜렷한 강점 영역은 없지만 ') + (weak.length ? '가장 먼저 채울 곳은 ' + weak.slice(0, 2).map(function (k) { return AREA[k]; }).join(', ') + '이에요.' : '모든 영역이 잘 준비되어 있어요.');
+    var plan = lows.slice(0, 4).map(function (q, i) { var f = FB[q.id] || {}, t = a[q.id] === '1' ? f.m : f.l; return { w: i + 1, area: AREA[q.a], t: (String(t || '').match(/^[^.]*\./) || [String(t || '')])[0] }; });
+    var R = [];
+    strong.forEach(function (k) { R.push({ n: '[강점] ' + AREA[k] + ' ' + P[k] + '점', s: 'ok', m: QS.filter(function (q) { return q.a === k && a[q.id] === '2'; }).map(function (q) { return FB[q.id].g; }).join(' ').slice(0, 780) }); });
+    weak.forEach(function (k) { R.push({ n: '[보충] ' + AREA[k] + ' ' + P[k] + '점', s: tone(k), m: (TIP[k] + ' ' + QS.filter(function (q) { return q.a === k && a[q.id] !== '2'; }).map(function (q) { return a[q.id] === '1' ? FB[q.id].m : FB[q.id].l; }).join(' ')).slice(0, 780) }); });
+    plan.forEach(function (x) { R.push({ n: '[실행 계획] ' + x.w + '주차 · ' + x.area, s: 'chk', m: x.t }); });
+    var c = { ok: strong.length, no: weak.filter(function (k) { return P[k] < 40; }).length, chk: weak.filter(function (k) { return P[k] >= 40; }).length };
+    var title = '사회적기업 창업 준비', verdict = stage[0] + ' (' + all + '점) — ' + oneLine;
     last = { mode: 'start', title: title, verdict: verdict, c: c, items: R, answers: JSON.parse(JSON.stringify(a)) };
     var next = all >= 70 ? '<a class="btn btn-main" href="' + R0 + 'growth/check/?t=pre">예비사회적기업 지정 진단하기</a><a class="btn btn-line" href="' + R0 + 'growth/">성장지원 보기</a>' : all >= 40 ? '<a class="btn btn-main" href="' + R0 + 'startup/">사회적기업 창업지원사업 보기</a><a class="btn btn-line" href="' + R0 + 'notify/">모집 알림 받기</a>' : '<a class="btn btn-main" href="' + R0 + 'events/">창업 교육·행사 보기</a><a class="btn btn-line" href="tel:031-894-5122">창업 상담 031-894-5122</a>';
     var box = root.querySelector('.ck-res'); box.hidden = false;
-    box.innerHTML = '<div class="ck-sum ' + (all >= 70 ? 'ok' : all >= 40 ? 'chk' : 'no') + '"><span>사회적기업 창업 준비도 결과</span><b>' + stage[0] + ' · ' + all + '점</b><p class="ck-stg">' + esc(stage[1]) + '</p></div>' +
-      '<div class="ck-areas">' + keys.map(function (k) { return '<div class="ck-ar"><span>' + esc(AREA[k]) + '</span><i><em style="width:' + Math.max(3, P[k]) + '%" class="' + (P[k] >= 75 ? 'ok' : P[k] >= 40 ? 'chk' : 'no') + '"></em></i><b>' + P[k] + '</b></div>'; }).join('') + '</div>' +
+    box.innerHTML = '<div class="ck-sum ' + (all >= 70 ? 'ok' : all >= 40 ? 'chk' : 'no') + '"><span>사회적기업 창업 준비도 결과지</span><b>' + stage[0] + ' · ' + all + '점</b><p class="ck-stg">' + esc(stage[1]) + '</p><p class="ck-stg" style="margin-top:6px"><strong>' + esc(oneLine) + '</strong></p></div>' +
+      '<div class="ck-areas">' + keys.map(function (k) { return '<div class="ck-ar"><span>' + esc(AREA[k]) + '</span><i><em style="width:' + Math.max(3, P[k]) + '%" class="' + tone(k) + '"></em></i><b>' + P[k] + '</b></div>'; }).join('') + '</div>' +
       psstHTML(sc, mx) +
-      '<h3 class="ck-h3">먼저 채우면 좋은 영역</h3><ul class="ck-list">' + weak.filter(function (k) { return P[k] < 75; }).slice(0, 3).map(function (k) { return '<li class="' + (P[k] >= 40 ? 'chk' : 'no') + '"><span class="ck-mk" aria-hidden="true">' + (P[k] >= 40 ? '!' : '✕') + '</span><div><b>' + esc(AREA[k]) + ' <em>' + P[k] + '점</em></b><p>' + esc(TIP[k]) + '</p></div></li>'; }).join('') + '</ul>' +
+      '<section class="ck-sec ok"><h3>1. 우리의 강점 <small>잘 준비된 점과 활용법</small></h3>' + (good.length ? '<ul>' + good.map(function (q) { return '<li><b>' + esc(AREA[q.a]) + '</b> · ' + esc(FB[q.id].g) + '</li>'; }).join('') + '</ul>' : '<p>아직 “잘 준비됐다”고 답한 항목은 없어요. 괜찮아요. 아래 보충할 점을 하나씩 채우면 강점이 생겨요.</p>') + '</section>' +
+      '<section class="ck-sec chk"><h3>2. 보충하고 준비할 점 <small>점수가 낮은 영역부터</small></h3>' + (weak.length ? weak.map(function (k) { var qs = QS.filter(function (q) { return q.a === k && a[q.id] !== '2'; }); return '<div class="ck-area-fb ' + tone(k) + '"><h4>' + esc(AREA[k]) + ' <em>' + P[k] + '점</em></h4><p class="why">' + esc(TIP[k]) + '</p><ol>' + qs.map(function (q) { return '<li><b>' + esc(q.t) + '</b><span>지금: ' + esc((q.o.filter(function (o) { return o[0] === a[q.id]; })[0] || [])[1] || '') + '</span>' + esc(a[q.id] === '1' ? FB[q.id].m : FB[q.id].l) + '</li>'; }).join('') + '</ol><p class="help">사람과세상 도움: <b>' + esc(HELP[k]) + '</b></p></div>'; }).join('') : '<p>모든 영역이 잘 준비되어 있어요.</p>') + '</section>' +
+      (plan.length ? '<section class="ck-sec"><h3>3. 4주 실행 계획 <small>가장 급한 것부터 한 주에 하나씩</small></h3><ol class="ck-plan">' + plan.map(function (x) { return '<li><span>' + x.w + '주차</span><div><b>' + esc(x.area) + '</b><p>' + esc(x.t) + '</p></div></li>'; }).join('') + '</ol></section>' : '') +
       '<div class="ck-next"><b>다음 단계</b><div class="btns">' + next + '</div></div>' +
       '<p class="ck-note">이 결과는 입력하신 답으로 만든 참고용 진단입니다. 사회적 린 캔버스, 변화이론(Theory of Change), 곤도 테츠로의 비즈니스 모델 도해, 정부 창업지원사업 사업계획서(PSST), 소상공인 창업 점검 항목, 사회적기업가 육성사업 심사 관점, 사회적가치지표(SVI) 등을 참고해 사람과세상이 만들었습니다.</p>' + sendForm();
     box.querySelector('input[name=result]').value = JSON.stringify(last);
@@ -184,7 +231,7 @@
     var box = root.querySelector('.ck-res');
     box.hidden = false;
     box.innerHTML = '<div class="ck-sum ' + (c.no ? 'no' : c.chk ? 'chk' : 'ok') + '"><span>' + esc(title) + ' 자가진단 결과</span><b>' + esc(verdict) + '</b><div class="ck-cnt"><i class="ok">충족 ' + c.ok + '</i><i class="no">부족 ' + c.no + '</i><i class="chk">확인 필요 ' + c.chk + '</i></div></div>' +
-      '<ul class="ck-list">' + R.map(function (x) { return '<li class="' + x.s + '"><span class="ck-mk" aria-hidden="true">' + (x.s === 'ok' ? '✓' : x.s === 'no' ? '✕' : '?') + '</span><div><b>' + esc(x.n) + ' <em>' + (x.s === 'ok' ? '충족' : x.s === 'no' ? '부족' : '확인 필요') + '</em></b><p>' + esc(x.m) + '</p></div></li>'; }).join('') + '</ul>' +
+      grouped(R) + docsHTML() +
       '<p class="ck-note">이 결과는 입력하신 답으로 만든 참고용 진단입니다. 실제 ' + esc(title) + '은 공고와 서류 검토·현장실사·심사로 정해지며, 지역(지자체)·부처 공고마다 세부 조건이 다를 수 있습니다. 근거: 사회적기업 육성법·시행령, 2026 사회적기업 인증·지정 교육자료, 2026년도 예비사회적기업 지정 공고.</p>' +
       sendForm();
     box.querySelector('input[name=result]').value = JSON.stringify(last);

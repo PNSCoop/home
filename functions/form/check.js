@@ -33,9 +33,9 @@ export async function onRequestPost({ request, env }) {
     let res; try { res = JSON.parse(String(f.get('result') || '')); } catch (e) { res = null; }
     if (!res || !Array.isArray(res.items) || !res.c) return reply(request, { error: '진단 결과가 없습니다. 결과 보기를 다시 눌러 주세요.' }, 400);
     r.result = {
-      mode: ['start', 'pre', 'cert'].includes(res.mode) ? res.mode : 'pre', title: clean(res.title, 40), verdict: clean(res.verdict, 120),
+      mode: ['start', 'pre', 'cert'].includes(res.mode) ? res.mode : 'pre', title: clean(res.title, 40), verdict: clean(res.verdict, 300),
       c: { ok: +res.c.ok || 0, no: +res.c.no || 0, chk: +res.c.chk || 0 },
-      items: res.items.slice(0, 20).map(x => ({ n: clean(x.n, 60), s: ['ok', 'no', 'chk'].includes(x.s) ? x.s : 'chk', m: clean(x.m, 400) })),
+      items: res.items.slice(0, 40).map(x => ({ n: clean(x.n, 80), s: ['ok', 'no', 'chk'].includes(x.s) ? x.s : 'chk', m: clean(x.m, 800) })),
       answers: Object.fromEntries(Object.entries(res.answers || {}).slice(0, 30).map(([k, v]) => [clean(k, 10), clean(v, 20)]))
     };
     r.id = newId(); r.at = kstNow(); r.status = 'new'; r.memo = ''; r.mailed = false;
