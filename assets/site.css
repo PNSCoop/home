@@ -1106,3 +1106,8 @@ form.pf[hidden]{display:none!important}
 .ck-cb{display:flex!important;align-items:center;gap:8px;font-size:14px;margin:6px 0 12px}
 @media print{.ck-tabs,.ck-bar,.ck-q,.ck-act,.ck-send,header,footer,.page-head .lead{display:none!important}.ck-res{margin:0}}
 @media (max-width:640px){.ck-opts,.ck-h,.ck-item input[type=number]{margin-left:0}.ck-bar{top:56px}}
+.ck-tabs button small{display:block;font-size:12px;font-weight:500;opacity:.75;margin-top:2px}
+.ck-intro{font-size:14px;line-height:1.7;color:var(--ink-2);background:var(--tint,#f6f7f9);border-radius:12px;padding:12px 16px;margin:0 0 8px}
+.ck-num{display:flex;align-items:center;gap:8px;margin:12px 0 0 36px;flex-wrap:wrap}.ck-num input{margin:0!important;width:120px!important}.ck-num span{color:var(--ink-3)}
+.ck-unk{font:inherit;font-size:13px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink-2);cursor:pointer}.ck-unk.on{border-color:var(--main);font-weight:700;background:color-mix(in srgb,var(--main) 10%,var(--bg))}
+@media (max-width:640px){.ck-num{margin-left:0}}
