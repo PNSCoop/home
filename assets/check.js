@@ -3,6 +3,7 @@
    판정은 참고용이며, 실제 지정·인증은 공고와 심사로 정해집니다. 입력값은 [결과 받기]를 누를 때만 저장됩니다. */
 (function () {
   var root = document.getElementById('ck'); if (!root) return;
+  var R0 = location.pathname.replace(/^\/home\//, '/').split('/').filter(Boolean).length >= 2 ? '../../' : '../';
   var ORG = [['company', '주식회사·유한회사', '사업자등록증에 ‘법인’으로 나와요'], ['coop', '협동조합', ''], ['scoop', '사회적협동조합', ''], ['civil', '사단법인·재단법인', ''], ['npo', '비영리 단체', '고유번호증이 있어요'], ['sole', '개인사업자', '대표 이름으로 사업자등록'], ['none', '아직 사업자등록 전이에요', ''], ['unk', '잘 모르겠어요', '']];
   var TYPE = [['job', '어려운 분들을 직원으로 고용해요', '장애인, 어르신, 저소득층, 경력단절 여성 등'], ['svc', '어려운 분들께 돌봄·교육·복지 서비스를 해요', '서비스를 받는 사람이 어려운 분들'], ['mix', '위 두 가지를 모두 해요', ''], ['local', '우리 동네·지역의 문제를 풀어요', '지역 주민·지역 단체를 돕는 일'], ['inno', '환경·문화 등 다른 방식으로 사회 문제를 풀어요', ''], ['unk', '아직 정하지 못했어요', '']];
   var YN = [['y', '예'], ['n', '아니요'], ['u', '잘 모르겠어요']];
@@ -78,7 +79,7 @@
   function draw() {
     var a = A[mode], list = Q[mode].filter(function (q) { return !q.on || q.on(a); }), done = 0;
     list.forEach(function (q) { if (a[q.id] !== undefined && a[q.id] !== '') done++; });
-    root.querySelector('.ck-tabs').innerHTML = [['start', '① 사회적기업 창업 준비', '아이디어·창업 준비 단계'], ['pre', '② 예비사회적기업 지정', '창업 뒤 첫 단계'], ['cert', '③ 사회적기업 인증', '예비사회적기업 다음 단계']].map(function (x) { return '<button type="button" data-m="' + x[0] + '"' + (mode === x[0] ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"') + '>' + x[1].replace(/ 자가진단$/, '') + '<small>' + x[2] + '</small></button>'; }).join('');
+    root.querySelector('.ck-tabs').innerHTML = [['start', '사회적기업 창업 준비', '아이디어·창업 준비 단계'], ['pre', '예비사회적기업 지정', '처음이라면 여기부터'], ['cert', '사회적기업 인증', '예비사회적기업 다음 단계']].filter(function (x) { return MODES.indexOf(x[0]) >= 0; }).map(function (x) { return '<button type="button" data-m="' + x[0] + '"' + (mode === x[0] ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"') + '>' + x[1].replace(/ 자가진단$/, '') + '<small>' + x[2] + '</small></button>'; }).join('');
     root.querySelector('.ck-intro').innerHTML = mode === 'start' ? '<b>사회적기업 창업 준비도</b>를 7개 영역(사회 문제 · 해결 방식과 사회적 가치 · 고객 · 돈 버는 구조 · 팀 · 함께 결정하고 나누기 · 실행 준비)으로 살펴봐요. 정답은 없어요. 지금 상태 그대로 골라 주세요.' : mode === 'pre' ? '<b>예비사회적기업</b>은 사회적기업이 되기 전 단계예요. 경기도 같은 지자체나 정부 부처가 지정하고, 3년 동안 사업비·컨설팅 등을 지원받으며 인증을 준비해요. <b>처음 시작하는 곳은 여기부터</b> 진단해 보세요.' : '<b>사회적기업 인증</b>은 고용노동부가 하는 정식 인증이에요. 보통 예비사회적기업으로 준비한 뒤 신청하고, 최근 6개월 실적을 봐요.';
     root.querySelector('.ck-bar i').style.width = Math.round(done / list.length * 100) + '%';
     root.querySelector('.ck-bar span').textContent = done + ' / ' + list.length;
@@ -150,7 +151,7 @@
     var c = { ok: 0, no: 0, chk: 0 }; R.forEach(function (x) { c[x.s]++; });
     var title = '사회적기업 창업 준비', verdict = stage[0] + ' (' + all + '점) — ' + stage[1];
     last = { mode: 'start', title: title, verdict: verdict, c: c, items: R, answers: JSON.parse(JSON.stringify(a)) };
-    var next = all >= 70 ? '<button class="btn btn-main" type="button" data-m="pre">② 예비사회적기업 지정 진단하기</button><a class="btn btn-line" href="../startup/">창업지원 보기</a>' : all >= 40 ? '<a class="btn btn-main" href="../startup/">사회적기업 창업지원사업 보기</a><a class="btn btn-line" href="../notify/">모집 알림 받기</a>' : '<a class="btn btn-main" href="../events/">창업 교육·행사 보기</a><a class="btn btn-line" href="tel:031-894-5122">창업 상담 031-894-5122</a>';
+    var next = all >= 70 ? '<a class="btn btn-main" href="' + R0 + 'growth/check/?t=pre">예비사회적기업 지정 진단하기</a><a class="btn btn-line" href="' + R0 + 'growth/">성장지원 보기</a>' : all >= 40 ? '<a class="btn btn-main" href="' + R0 + 'startup/">사회적기업 창업지원사업 보기</a><a class="btn btn-line" href="' + R0 + 'notify/">모집 알림 받기</a>' : '<a class="btn btn-main" href="' + R0 + 'events/">창업 교육·행사 보기</a><a class="btn btn-line" href="tel:031-894-5122">창업 상담 031-894-5122</a>';
     var box = root.querySelector('.ck-res'); box.hidden = false;
     box.innerHTML = '<div class="ck-sum ' + (all >= 70 ? 'ok' : all >= 40 ? 'chk' : 'no') + '"><span>사회적기업 창업 준비도 결과</span><b>' + stage[0] + ' · ' + all + '점</b><p class="ck-stg">' + esc(stage[1]) + '</p></div>' +
       '<div class="ck-areas">' + keys.map(function (k) { return '<div class="ck-ar"><span>' + esc(AREA[k]) + '</span><i><em style="width:' + Math.max(3, P[k]) + '%" class="' + (P[k] >= 75 ? 'ok' : P[k] >= 40 ? 'chk' : 'no') + '"></em></i><b>' + P[k] + '</b></div>'; }).join('') + '</div>' +
@@ -190,6 +191,8 @@
     A[mode][q] = e.target.value; root.querySelector('.ck-res').hidden = true; if (e.target.type !== 'number') draw();
   });
   root.addEventListener('input', function (e) { if (e.target.type === 'number' && e.target.getAttribute('data-q')) { A[mode][e.target.getAttribute('data-q')] = e.target.value; var c = e.target.closest('.ck-item'); if (c) c.classList.toggle('done', e.target.value !== ''); var a = A[mode], list = Q[mode].filter(function (q) { return !q.on || q.on(a); }), done = list.filter(function (q) { return a[q.id] !== undefined && a[q.id] !== ''; }).length; var g = root.querySelector('#ck-go'); g.disabled = done < list.length; g.textContent = done < list.length ? '남은 질문 ' + (list.length - done) + '개' : '결과 보기'; root.querySelector('.ck-bar i').style.width = Math.round(done / list.length * 100) + '%'; root.querySelector('.ck-bar span').textContent = done + ' / ' + list.length; } });
-  var p = new URLSearchParams(location.search).get('t'); if (p === 'cert' || p === 'pre') mode = p;
+  var MODES = (root.getAttribute('data-modes') || 'start,pre,cert').split(','); mode = MODES[0];
+  if (MODES.length < 2) root.querySelector('.ck-tabs').hidden = true; else root.querySelector('.ck-tabs').style.gridTemplateColumns = 'repeat(' + MODES.length + ',1fr)';
+  var p = new URLSearchParams(location.search).get('t'); if (MODES.indexOf(p) >= 0) mode = p;
   draw();
 })();
