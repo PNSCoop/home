@@ -46,19 +46,23 @@
   var mode = 'start', A = { pre: {}, cert: {} };
 
   /* 사회적기업 창업 준비도: 영역별 0~2점. 참고한 틀: 사회적 린 캔버스, 변화이론(Theory of Change), 사회적기업가 육성사업 심사 관점(사회적 가치·사업성·지속가능성·역량), SVI, B Impact Assessment의 지배구조·이해관계자 관점 */
-  var AREA = { prob: '사회 문제 정의', toc: '해결 방식과 사회적 가치', cust: '고객과 시장', rev: '돈 버는 구조', team: '사람과 팀', share: '함께 결정하고 나누기', ready: '실행 준비' };
+  var AREA = { prob: '사회 문제 정의', sol: '해결책과 사업 구조', toc: '해결 방식과 사회적 가치', cust: '고객과 시장', rev: '돈 버는 구조', team: '사람과 팀', share: '함께 결정하고 나누기', ready: '실행 준비' };
   var TIP = {
     prob: '문제를 겪는 분들을 10명 이상 직접 만나 “누가, 언제, 왜 어려운지”를 적어 보세요. 문제를 한 문장으로 말할 수 있으면 사업계획서의 절반이 끝난 거예요.',
+    sol: '비즈니스 모델 도해(곤도 테츠로)로 그려 보세요. 가운데 우리 회사를 두고, 둘레에 고객·수혜자·협력기관·지자체를 놓은 뒤 ‘무엇(제품·서비스)이 누구에게 가고, 돈은 누구에게서 오는지’ 화살표로 이어요. 그리고 기존 방식과 다른 점(역발상) 하나를 한 줄로 적어 보세요. 예: 이용자는 무료, 기업이 대신 내요.',
     toc: '“우리 활동 → 바로 생기는 변화 → 1~3년 뒤 사회의 변화”를 화살표로 이어 그려 보세요(변화이론). 그리고 해마다 셀 숫자 하나(예: 고용 인원, 이용자 수)를 정해 두세요.',
     cust: '도움받는 사람과 돈 내는 사람이 다를 수 있어요(예: 이용자는 어르신, 돈은 지자체). 돈 내는 고객 5명에게 “얼마면 사겠는지” 직접 물어보세요.',
     rev: '지원금이 끝나도 매출로 버틸 수 있어야 해요. 한 달 고정비(인건비·임대료 등)를 적고, 그만큼 벌려면 몇 개를 얼마에 팔아야 하는지 계산해 보세요.',
     team: '혼자보다 역할을 나눈 2~3명의 팀이 훨씬 유리해요. 부족한 분야(회계·마케팅 등)는 멘토나 전문가 풀의 도움을 받을 수 있어요.',
     share: '사회적기업은 직원·이용자·지역이 함께 결정하고, 번 돈의 대부분을 좋은 일에 다시 써요. 지금부터 “누구와 함께 결정할지, 이익을 어디에 쓸지” 정해 두면 나중에 인증 준비가 쉬워져요.',
-    ready: '창업에 쓸 시간, 회사 형태(주식회사·협동조합 등), 1년 치 자금 계획을 정해 보세요. 사회적기업 창업지원사업으로 초기 사업비와 공간·멘토링을 받을 수 있어요.'
+    ready: '창업에 쓸 시간, 수익이 날 때까지의 생활비, 회사 형태(주식회사·협동조합 등), 1년 치 자금 계획을 정해 보세요. 매장이 필요한 사업이면 상권도 미리 살펴보세요(소상공인시장진흥공단 상권정보). 사회적기업 창업지원사업으로 초기 사업비와 공간·멘토링을 받을 수 있어요.',
   };
   Q.start = [
     { id: 's1', a: 'prob', t: '풀고 싶은 사회 문제를 한 문장으로 말할 수 있나요?', h: '예: “경력이 끊긴 여성이 다시 일할 곳이 부족해요”', k: 'opt', o: [['0', '아직 막연해요'], ['1', '대략 말할 수 있어요'], ['2', '누가, 왜 어려운지 구체적으로 말할 수 있어요']] },
     { id: 's2', a: 'prob', t: '그 문제를 겪는 분들을 직접 만나 이야기를 들어 봤나요?', k: 'opt', o: [['0', '아직이에요'], ['1', '몇 명 만나 봤어요'], ['2', '10명 이상 만나서 기록해 두었어요']] },
+    { id: 's16', a: 'sol', t: '비슷한 일을 하는 곳(경쟁자)과 무엇이 다른지 말할 수 있나요?', k: 'opt', o: [['0', '잘 모르겠어요'], ['1', '대략 말할 수 있어요'], ['2', '비교해 보고 정리해 두었어요']] },
+    { id: 's17', a: 'sol', t: '우리 사업에 관계된 사람·기관과, 그 사이에 오가는 서비스와 돈의 흐름을 그림으로 그릴 수 있나요?', h: '가운데 우리 회사, 둘레에 고객·수혜자·협력기관·지자체를 두고 화살표로 ‘무엇이 가고 돈이 어디서 오는지’ 그려요. (곤도 테츠로의 비즈니스 모델 도해)', k: 'opt', o: [['0', '그려 본 적 없어요'], ['1', '머릿속으로는 알아요'], ['2', '그림으로 그려 두었어요']] },
+    { id: 's18', a: 'sol', t: '기존 방식과 다른 우리만의 방법(역발상)이 있나요?', h: '예: 이용자는 무료로 쓰고 기업·지자체가 대신 내요 / 버려지던 것을 재료로 써요 / 도움받던 분이 직원이 돼요', k: 'opt', o: [['0', '아직 없어요'], ['1', '있는 것 같아요'], ['2', '한 줄로 설명할 수 있어요']] },
     { id: 's3', a: 'toc', t: '우리 사업이 그 문제를 어떻게 줄이는지 순서대로 설명할 수 있나요?', h: '예: 교육하고 고용해요 → 일자리가 생겨요 → 생활이 안정돼요', k: 'opt', o: [['0', '아직 어려워요'], ['1', '대략 설명할 수 있어요'], ['2', '단계별로 그려 둔 게 있어요']] },
     { id: 's4', a: 'toc', t: '사업이 잘되면 무엇이 얼마나 좋아지는지 숫자로 셀 계획이 있나요?', h: '예: 1년에 취약계층 3명 고용, 어르신 200명 돌봄', k: 'opt', o: [['0', '생각해 본 적 없어요'], ['1', '셀 것을 정해 두었어요'], ['2', '목표 숫자까지 정했어요']] },
     { id: 's5', a: 'cust', t: '돈을 내는 고객이 누구인지 정해졌나요?', h: '도움받는 사람과 돈 내는 사람이 다를 수 있어요. 예: 이용자는 아이들, 돈은 학교·지자체', k: 'opt', o: [['0', '아직 몰라요'], ['1', '대략 정했어요'], ['2', '누가 얼마에 살지 확인했어요']] },
@@ -71,7 +75,10 @@
     { id: 's12', a: 'share', t: '번 돈(이익)을 어디에 다시 쓸지 정해 두었나요?', h: '사회적기업은 이익의 3분의 2 이상을 직원 처우·지역사회 등 좋은 일에 다시 써요.', k: 'opt', o: [['0', '생각해 본 적 없어요'], ['1', '대략 생각해 봤어요'], ['2', '정해 두었어요']] },
     { id: 's13', a: 'ready', t: '창업에 쓸 수 있는 시간은 어느 정도인가요?', k: 'opt', o: [['0', '틈틈이'], ['1', '일주일에 2~3일'], ['2', '창업에 전념할 수 있어요']] },
     { id: 's14', a: 'ready', t: '회사 형태(주식회사·협동조합 등)를 정했나요?', h: '개인사업자는 사회적기업이 될 수 없어서, 법인이나 협동조합 형태가 필요해요.', k: 'opt', o: [['0', '아직 몰라요'], ['1', '알아보고 있어요'], ['2', '정했거나 이미 만들었어요']] },
-    { id: 's15', a: 'ready', t: '1년 동안 쓸 창업 자금을 어떻게 마련할지 계획이 있나요?', h: '자기 자금, 창업지원사업, 사회적금융 등', k: 'opt', o: [['0', '아직 없어요'], ['1', '일부 마련했어요'], ['2', '구체적인 계획이 있어요']] }
+    { id: 's15', a: 'ready', t: '1년 동안 쓸 창업 자금을 어떻게 마련할지 계획이 있나요?', h: '자기 자금, 창업지원사업, 사회적금융 등', k: 'opt', o: [['0', '아직 없어요'], ['1', '일부 마련했어요'], ['2', '구체적인 계획이 있어요']] },
+    { id: 's19', a: 'ready', t: '수익이 날 때까지(1년 정도) 생활비를 어떻게 할지 가족과 이야기해 봤나요?', h: '사회적기업은 수익이 늦게 나는 경우가 많아요.', k: 'opt', o: [['0', '아직이에요'], ['1', '대략 생각해 봤어요'], ['2', '가족과 상의하고 계획을 세웠어요']] },
+    { id: 's20', a: 'shop', t: '매장(가게·공방 등)을 열어야 하는 사업인가요?', k: 'opt', o: [['n', '아니요'], ['y', '네, 매장이 필요해요']] },
+    { id: 's21', a: 'ready', t: '매장 자리(입지)와 주변 상권을 알아봤나요?', h: '유동인구, 경쟁 가게, 임대료 등. 소상공인시장진흥공단 ‘상권정보’로 무료로 볼 수 있어요.', k: 'opt', o: [['0', '아직이에요'], ['1', '몇 곳 둘러봤어요'], ['2', '상권 분석까지 해 봤어요']], on: function (a) { return a.s20 === 'y'; } }
   ];
   A.start = {};
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -80,7 +87,7 @@
     var a = A[mode], list = Q[mode].filter(function (q) { return !q.on || q.on(a); }), done = 0;
     list.forEach(function (q) { if (a[q.id] !== undefined && a[q.id] !== '') done++; });
     root.querySelector('.ck-tabs').innerHTML = [['start', '사회적기업 창업 준비', '아이디어·창업 준비 단계'], ['pre', '예비사회적기업 지정', '처음이라면 여기부터'], ['cert', '사회적기업 인증', '예비사회적기업 다음 단계']].filter(function (x) { return MODES.indexOf(x[0]) >= 0; }).map(function (x) { return '<button type="button" data-m="' + x[0] + '"' + (mode === x[0] ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"') + '>' + x[1].replace(/ 자가진단$/, '') + '<small>' + x[2] + '</small></button>'; }).join('');
-    root.querySelector('.ck-intro').innerHTML = mode === 'start' ? '<b>사회적기업 창업 준비도</b>를 7개 영역(사회 문제 · 해결 방식과 사회적 가치 · 고객 · 돈 버는 구조 · 팀 · 함께 결정하고 나누기 · 실행 준비)으로 살펴봐요. 정답은 없어요. 지금 상태 그대로 골라 주세요.' : mode === 'pre' ? '<b>예비사회적기업</b>은 사회적기업이 되기 전 단계예요. 경기도 같은 지자체나 정부 부처가 지정하고, 3년 동안 사업비·컨설팅 등을 지원받으며 인증을 준비해요. <b>처음 시작하는 곳은 여기부터</b> 진단해 보세요.' : '<b>사회적기업 인증</b>은 고용노동부가 하는 정식 인증이에요. 보통 예비사회적기업으로 준비한 뒤 신청하고, 최근 6개월 실적을 봐요.';
+    root.querySelector('.ck-intro').innerHTML = mode === 'start' ? '<b>사회적기업 창업 준비도</b>를 8개 영역(사회 문제 · 해결책과 사업 구조 · 사회적 가치 · 고객 · 돈 버는 구조 · 팀 · 함께 결정하고 나누기 · 실행 준비)으로 살펴봐요. 정답은 없어요. 지금 상태 그대로 골라 주세요.' : mode === 'pre' ? '<b>예비사회적기업</b>은 사회적기업이 되기 전 단계예요. 경기도 같은 지자체나 정부 부처가 지정하고, 3년 동안 사업비·컨설팅 등을 지원받으며 인증을 준비해요. <b>처음 시작하는 곳은 여기부터</b> 진단해 보세요.' : '<b>사회적기업 인증</b>은 고용노동부가 하는 정식 인증이에요. 보통 예비사회적기업으로 준비한 뒤 신청하고, 최근 6개월 실적을 봐요.';
     root.querySelector('.ck-bar i').style.width = Math.round(done / list.length * 100) + '%';
     root.querySelector('.ck-bar span').textContent = done + ' / ' + list.length;
     root.querySelector('.ck-q').innerHTML = list.map(function (q, i) {
@@ -140,9 +147,13 @@
       '<input type="hidden" name="result"><input type="hidden" name="t0"><div class="hp" aria-hidden="true"><label>웹사이트<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>' +
       '<div class="btns" style="align-items:center"><button class="btn btn-main" type="submit">결과지 받기</button><button class="btn btn-line" type="button" onclick="window.print()">인쇄 · PDF 저장</button><p class="msg" role="status"></p></div></form>';
   }
+  function psstHTML(sc, mx) {
+    var G = [['P', '문제 인식', ['prob']], ['S', '실현 가능성', ['sol', 'cust']], ['S', '성장 전략', ['rev', 'toc']], ['T', '팀 구성', ['team']]];
+    return '<h3 class="ck-h3">창업지원사업 사업계획서(PSST)로 보면</h3><div class="ck-psst">' + G.map(function (g) { var a = 0, b = 0; g[2].forEach(function (k) { a += sc[k] || 0; b += mx[k] || 0; }); var v = b ? Math.round(a / b * 100) : 0; return '<div class="' + (v >= 75 ? 'ok' : v >= 40 ? 'chk' : 'no') + '"><b>' + g[0] + '</b><span>' + g[1] + '</span><em>' + v + '</em></div>'; }).join('') + '</div><p class="ck-h" style="margin:6px 0 0">예비·초기창업패키지, 사회적기업가 육성사업 등 정부 창업지원사업 사업계획서는 보통 P·S·S·T 순서로 써요. 점수가 낮은 칸부터 채워 보세요.</p>';
+  }
   function resultStart() {
     var a = A.start, sc = {}, mx = {};
-    Q.start.forEach(function (q) { sc[q.a] = (sc[q.a] || 0) + (+a[q.id] || 0); mx[q.a] = (mx[q.a] || 0) + 2; });
+    Q.start.forEach(function (q) { if (!AREA[q.a] || (q.on && !q.on(a))) return; sc[q.a] = (sc[q.a] || 0) + (+a[q.id] || 0); mx[q.a] = (mx[q.a] || 0) + 2; });
     var keys = Object.keys(AREA), P = {}, tot = 0, tmx = 0;
     keys.forEach(function (k) { P[k] = Math.round(sc[k] / mx[k] * 100); tot += sc[k]; tmx += mx[k]; });
     var all = Math.round(tot / tmx * 100), stage = all >= 70 ? ['도약 단계', '창업 준비가 잘 되어 있어요. 이제 예비사회적기업 지정을 준비해 볼 때예요.'] : all >= 40 ? ['준비 단계', '기본 틀이 잡혔어요. 부족한 영역을 채우면서 사회적기업 창업지원사업에 도전해 보세요.'] : ['아이디어 단계', '좋은 출발이에요. 문제를 겪는 분들을 만나 보고, 창업 교육·상담으로 아이디어를 다듬어 보세요.'];
@@ -155,9 +166,10 @@
     var box = root.querySelector('.ck-res'); box.hidden = false;
     box.innerHTML = '<div class="ck-sum ' + (all >= 70 ? 'ok' : all >= 40 ? 'chk' : 'no') + '"><span>사회적기업 창업 준비도 결과</span><b>' + stage[0] + ' · ' + all + '점</b><p class="ck-stg">' + esc(stage[1]) + '</p></div>' +
       '<div class="ck-areas">' + keys.map(function (k) { return '<div class="ck-ar"><span>' + esc(AREA[k]) + '</span><i><em style="width:' + Math.max(3, P[k]) + '%" class="' + (P[k] >= 75 ? 'ok' : P[k] >= 40 ? 'chk' : 'no') + '"></em></i><b>' + P[k] + '</b></div>'; }).join('') + '</div>' +
+      psstHTML(sc, mx) +
       '<h3 class="ck-h3">먼저 채우면 좋은 영역</h3><ul class="ck-list">' + weak.filter(function (k) { return P[k] < 75; }).slice(0, 3).map(function (k) { return '<li class="' + (P[k] >= 40 ? 'chk' : 'no') + '"><span class="ck-mk" aria-hidden="true">' + (P[k] >= 40 ? '!' : '✕') + '</span><div><b>' + esc(AREA[k]) + ' <em>' + P[k] + '점</em></b><p>' + esc(TIP[k]) + '</p></div></li>'; }).join('') + '</ul>' +
       '<div class="ck-next"><b>다음 단계</b><div class="btns">' + next + '</div></div>' +
-      '<p class="ck-note">이 결과는 입력하신 답으로 만든 참고용 진단입니다. 사회적 린 캔버스, 변화이론(Theory of Change), 사회적기업가 육성사업의 심사 관점(사회적 가치·사업성·지속가능성·역량), 사회적가치지표(SVI) 등을 참고해 사람과세상이 만들었습니다.</p>' + sendForm();
+      '<p class="ck-note">이 결과는 입력하신 답으로 만든 참고용 진단입니다. 사회적 린 캔버스, 변화이론(Theory of Change), 곤도 테츠로의 비즈니스 모델 도해, 정부 창업지원사업 사업계획서(PSST), 소상공인 창업 점검 항목, 사회적기업가 육성사업 심사 관점, 사회적가치지표(SVI) 등을 참고해 사람과세상이 만들었습니다.</p>' + sendForm();
     box.querySelector('input[name=result]').value = JSON.stringify(last);
     if (window.PNSForms) window.PNSForms.bind(box.querySelector('form'));
     box.scrollIntoView({ behavior: 'smooth', block: 'start' });

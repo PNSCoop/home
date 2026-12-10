@@ -1125,3 +1125,8 @@ form.pf[hidden]{display:none!important}
 .ck-choose a:hover{border-color:var(--main)}.ck-choose b{font-size:20px;line-height:1.35}.ck-choose p{margin:0;color:var(--ink-2);font-size:14px}.ck-choose em{margin-top:auto;font-style:normal;font-weight:700;color:var(--main)}
 @media (max-width:640px){.ck-choose{grid-template-columns:1fr}}
 .ck-tabs[hidden]{display:none}
+.ck-psst{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+.ck-psst div{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;border-top-width:4px}
+.ck-psst b{grid-row:1/3;font-size:28px;font-weight:800;color:var(--ink)}.ck-psst span{font-size:13px;color:var(--ink-3)}.ck-psst em{font-style:normal;font-weight:800;font-size:20px}
+.ck-psst .ok{border-top-color:#15803d}.ck-psst .chk{border-top-color:#d97706}.ck-psst .no{border-top-color:#b91c1c}
+@media (max-width:640px){.ck-psst{grid-template-columns:repeat(2,1fr)}}
