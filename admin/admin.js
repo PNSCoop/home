@@ -140,6 +140,7 @@
     if (v === 'banners') return viewBanners();
     if (v === 'videos') return viewVideos();
     if (v === 'partners') return viewPartners();
+    if (v === 'impact' && parts[1] === 'docs') return viewImpactDocs();
     if (v === 'impact') return viewImpact();
     if (v === 'chatbot') return viewChatbot();
     if (v === 'settings') return viewSettings();
@@ -911,6 +912,43 @@
   }
 
   /* ---------- 임팩트 출처 ---------- */
+  /* ---------- 임팩트 근거 자료 목록 ---------- */
+  function viewImpactDocs() {
+    main('<h1>임팩트 근거 자료 목록</h1><p class="lead">임팩트 페이지 숫자에 지금 반영된 보고서·자료입니다. 자료별로 어느 연도·사업·항목에 쓰였는지 볼 수 있습니다. 고치거나 새 보고서를 넣을 때는 <a href="#impact">임팩트 출처</a>에서 하세요.</p>' +
+      '<div class="adm-bar"><input class="adm-in" id="idc-q" type="search" placeholder="자료·사업·기관 찾기" style="min-width:240px"><select class="adm-sel" id="idc-k"><option value="">모든 종류</option><option>결과보고서</option><option>실적·증명</option><option>제안서·계획서</option><option>연혁·요약</option><option>그 밖의 자료</option></select><select class="adm-sel" id="idc-y"><option value="">모든 연도</option></select><span class="sp"></span><button class="adm-btn" type="button" id="idc-csv">엑셀(CSV)로 받기</button><a class="adm-btn" href="../impact/#numbers" target="_blank" rel="noopener">임팩트 페이지 ↗</a></div><div id="idc-l"><p class="adm-empty">불러오는 중…</p></div>');
+    function kind(doc) { return /제안서|계획서|신청서/.test(doc) && !/결과\s*보고/.test(doc) ? '제안서·계획서' : /보고서|보고\b/.test(doc) ? '결과보고서' : /실적|증명|확인서|통계|명단/.test(doc) ? '실적·증명' : /연혁|요약|정리|홈페이지/.test(doc) ? '연혁·요약' : '그 밖의 자료'; }
+    var G = [], ML = {};
+    getJSON(ROOT + 'data/impact.json').then(function (d) {
+      (d.metrics || []).forEach(function (m) { ML[m.k] = m; });
+      var by = {};
+      (d.reports || []).forEach(function (r) {
+        var g = by[r.doc] || (by[r.doc] = { doc: r.doc, kind: kind(r.doc || ''), years: {}, biz: {}, org: {}, metrics: {}, need: false, n: 0 });
+        g.n++; g.years[r.y] = 1; g.biz[r.biz] = 1; if (r.org) g.org[r.org] = 1; if (r.need) g.need = true;
+        Object.keys(r.v || {}).forEach(function (k) { g.metrics[k] = (g.metrics[k] || 0) + (+r.v[k] || 0); });
+      });
+      G = Object.keys(by).map(function (k) { var g = by[k]; g.ys = Object.keys(g.years).sort(); return g; }).sort(function (a, b) { return (b.ys[b.ys.length - 1] || '').localeCompare(a.ys[a.ys.length - 1] || '') || a.doc.localeCompare(b.doc); });
+      var Y = {}; G.forEach(function (g) { g.ys.forEach(function (y) { Y[y] = 1; }); });
+      $('#idc-y').innerHTML += Object.keys(Y).sort().reverse().map(function (y) { return '<option>' + y + '</option>'; }).join('');
+      draw();
+    }).catch(function () { $('#idc-l').innerHTML = '<p class="adm-empty">data/impact.json을 불러오지 못했습니다.</p>'; });
+    function pick() { var q = $('#idc-q').value.trim(), k = $('#idc-k').value, y = $('#idc-y').value; return G.filter(function (g) { return (!k || g.kind === k) && (!y || g.years[y]) && (!q || (g.doc + Object.keys(g.biz).join() + Object.keys(g.org).join()).indexOf(q) >= 0); }); }
+    function fv(k, v) { var m = ML[k] || { label: k, unit: '' }; return esc(m.label) + ' ' + Number(v).toLocaleString('ko-KR', { maximumFractionDigits: m.dec || 0 }) + esc(m.unit || ''); }
+    function draw() {
+      var R = pick(), cnt = {}; G.forEach(function (g) { cnt[g.kind] = (cnt[g.kind] || 0) + 1; });
+      $('#idc-l').innerHTML = '<div class="idc-sum">' + ['결과보고서', '실적·증명', '제안서·계획서', '연혁·요약', '그 밖의 자료'].filter(function (k) { return cnt[k]; }).map(function (k) { return '<div><b>' + cnt[k] + '</b><span>' + k + '</span></div>'; }).join('') + '<div><b>' + G.filter(function (g) { return g.need; }).length + '</b><span>원본 보고서 필요</span></div></div>' +
+        '<p class="adm-empty" style="margin:6px 0 10px">자료 ' + R.length + '종 (전체 ' + G.length + '종)</p>' +
+        (R.length ? '<div class="adm-scroll"><table class="adm-table idc"><thead><tr><th>자료</th><th>종류</th><th>연도</th><th>사업 · 기관</th><th>반영 항목</th></tr></thead><tbody>' + R.map(function (g) {
+          return '<tr><td class="t"><b>' + esc(g.doc) + '</b>' + (g.need ? ' <span class="adm-chip" style="border-color:#d33;color:#b32">원본 보고서 필요</span>' : '') + '</td><td><span class="adm-chip">' + g.kind + '</span></td><td class="n">' + (g.ys.length > 2 ? esc(g.ys[0] + '~' + g.ys[g.ys.length - 1]) : esc(g.ys.join(', '))) + '</td><td><small>' + Object.keys(g.biz).map(esc).join('<br>') + (Object.keys(g.org).length ? '<br><span style="color:var(--ink-3)">' + Object.keys(g.org).map(esc).join(', ') + '</span>' : '') + '</small></td><td>' + Object.keys(g.metrics).map(function (k) { return '<span class="adm-chip" style="margin:2px">' + fv(k, g.metrics[k]) + '</span>'; }).join(' ') + '</td></tr>';
+        }).join('') + '</tbody></table></div>' : '<p class="adm-empty">조건에 맞는 자료가 없습니다.</p>');
+    }
+    $('#idc-q').oninput = draw; $('#idc-k').onchange = draw; $('#idc-y').onchange = draw;
+    $('#idc-csv').onclick = function () {
+      var rows = [['자료', '종류', '연도', '사업', '기관', '반영 항목', '원본 보고서 필요']].concat(pick().map(function (g) { return [g.doc, g.kind, g.ys.join(' '), Object.keys(g.biz).join(' / '), Object.keys(g.org).join(' / '), Object.keys(g.metrics).map(function (k) { return ((ML[k] || {}).label || k) + ' ' + g.metrics[k]; }).join(' / '), g.need ? '예' : '']; }));
+      var csv = '﻿' + rows.map(function (r) { return r.map(function (c) { return '"' + String(c).replace(/"/g, '""') + '"'; }).join(','); }).join('\r\n');
+      var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = '임팩트_근거자료_목록.csv'; a.click();
+    };
+  }
+
   /* data/impact.json의 reports: 어떤 사업·보고서 값이 어느 연도·항목에 들어갔는지. 저장하면 연도별 숫자(years)를 reports 합계로 다시 계산합니다. */
   var STG = { '01': '조직 발굴', '02': '인큐베이팅(창업지원)', '03': '제도 진입', '04': '액셀러레이팅', '05': '운영 지원', '06': '네트워크·자원', '07': '지역문제 발굴', '08': '정책 제안' };
   function viewImpact() {
