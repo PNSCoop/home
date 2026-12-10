@@ -1144,3 +1144,11 @@ form.pf[hidden]{display:none!important}
 .ck-docs{list-style:none;margin:0;padding:0;columns:2;column-gap:20px;font-size:14px}.ck-docs li{break-inside:avoid;padding:5px 0}
 @media (max-width:640px){.ck-docs{columns:1}}
 @media print{.ck-sec{break-inside:avoid-page}.ck-area-fb{break-inside:avoid}}
+.ck-smile{grid-template-columns:repeat(5,1fr)}.ck-smile span small{display:block;font-size:11px;opacity:.7}
+.ck-h3 small{font-size:13px;font-weight:500;color:var(--ink-3);margin-left:6px}
+.ck-sh{display:flex;align-items:center;gap:14px;margin:34px 0 4px;padding:14px 16px;border-radius:14px;background:var(--ink);color:var(--bg)}
+.ck-sh:first-child{margin-top:8px}.ck-sh>b{font-size:30px;font-weight:900;line-height:1;width:34px;text-align:center;color:var(--main)}
+.ck-sh strong{display:block;font-size:17px}.ck-sh span{font-size:12.5px;opacity:.75}
+@media (max-width:640px){.ck-smile{grid-template-columns:repeat(2,1fr)}}
+.ck-smile div{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px 12px 10px}
+.ck-smile b{font-size:30px;line-height:1}.ck-smile span{font-size:13px;font-weight:700;color:var(--ink-2);line-height:1.3}.ck-smile span small{font-weight:400}.ck-smile em{font-size:22px;margin-top:4px}
