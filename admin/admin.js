@@ -47,10 +47,10 @@
       if (API.busy) return API.busy;
       toast('저장하는 중…');
       API.busy = flush(message).then(function (r) {
-        API.busy = null; API.pending = API.pending.filter(function (x) { return r.sent.indexOf(x) < 0; }); cache = {};
+        API.busy = null; upDone(); API.pending = API.pending.filter(function (x) { return r.sent.indexOf(x) < 0; }); cache = {};
         var n = $('#adm-pending-n'); n.textContent = API.pending.length; n.classList.toggle('on', API.pending.length > 0);
         toast('저장했습니다. 1~2분 뒤 홈페이지에 반영됩니다.'); return true;
-      }).catch(function (e) { API.busy = null; toast('저장하지 못했습니다: ' + e.message + ' (저장 대기에 남아 있습니다)'); return false; });
+      }).catch(function (e) { API.busy = null; upDone(); toast('저장하지 못했습니다: ' + e.message + ' (저장 대기에 남아 있습니다)'); return false; });
       return API.busy;
     }
   };
@@ -88,6 +88,10 @@
     if (Array.isArray(o)) { o.forEach(function (x) { eachFile(x, fn, (d || 0) + 1); }); return; }
     Object.keys(o).forEach(function (k) { if (k === 'files' && Array.isArray(o[k])) o[k].forEach(function (f) { if (f && typeof f === 'object') fn(f); }); else if (o[k] && typeof o[k] === 'object') eachFile(o[k], fn, (d || 0) + 1); });
   }
+  /* 올리는 중 표시: 화면에 #ib-drop(임팩트 보고서 칸)이 있으면 진행 상황을 보여 줌 */
+  var UP = null;
+  function upProg(i, n, name, pc) { UP = { i: i, n: n, name: name, pc: pc }; window.onbeforeunload = function () { return '파일을 올리는 중입니다.'; }; var d = document.getElementById('ib-drop'); if (!d) return; d.classList.add('busy'); d.querySelector('b').textContent = '올리는 중 ' + (i + 1) + ' / ' + n + ' · ' + Math.round(pc * 100) + '%'; d.querySelector('span').textContent = name + ' — 다 올라갈 때까지 이 창을 닫거나 새로 고치지 마세요. 그동안 놓은 파일은 받지 않습니다.'; }
+  function upDone() { UP = null; window.onbeforeunload = null; var d = document.getElementById('ib-drop'); if (!d) return; d.classList.remove('busy'); d.querySelector('b').textContent = '결과보고서를 끌어다 놓으면 바로 올라갑니다'; d.querySelector('span').textContent = 'PDF·한글·엑셀·PPT 모두 됩니다 · 여러 개 한꺼번에 · 연도·사업명은 적지 않아도 됩니다(Claude가 보고서를 읽고 채웁니다)'; }
   function flush(message) {
     var P = API.pending.slice();
     /* 1) 첨부파일을 먼저 나스(첨부파일/new/글번호/)에 올리고 주소를 글에 넣음 */
@@ -96,8 +100,8 @@
     return (ups.length ? nasSign('put', paths).catch(function (e) { if (ups.every(function (x) { return /^files\/impact\//.test(x.path); })) return { items: paths.map(function () { return {}; }), endpoint: '', base: '' }; throw e; }) : Promise.resolve(null)).then(function (sg) {
       return ups.reduce(function (pr, x, i) {
         return pr.then(function () {
-          toast('첨부 올리는 중 ' + (i + 1) + '/' + ups.length + ': ' + x.data.name);
-          return nasPut(x.data, sg.items[i], sg.endpoint).then(function () {
+          toast('첨부 올리는 중 ' + (i + 1) + '/' + ups.length + ': ' + x.data.name); upProg(i, ups.length, x.data.name, 0);
+          return nasPut(x.data, sg.items[i], sg.endpoint, function (pc) { upProg(i, ups.length, x.data.name, pc); }).then(function () {
             var url = nasUrl(sg.base, paths[i]);
             P.forEach(function (y) { if (y.kind === 'json' && y.data) eachFile(y.data, function (f) { if (f.pendingUpload === x.path) { f.url = url; delete f.pendingUpload; } }); });
           }).catch(function (err) {
@@ -985,6 +989,11 @@
         (Dn.length ? '<details style="margin-top:10px"><summary>반영 완료 ' + Dn.length + '건</summary><ul>' + Dn.map(function (b) { return '<li><span class="adm-chip live">반영 완료</span> ' + esc(b.y) + ' ' + esc(b.biz) + (b.done ? ' <small>(' + esc(b.done) + ')</small>' : '') + (b.result ? ' <small>— ' + esc(b.result) + '</small>' : '') + '</li>'; }).join('') + '</ul></details>' : '') + '</div>';
       function upload(fl) {
         fl = [].slice.call(fl || []); if (!fl.length) return;
+        if (API.busy) { toast('아직 올리는 중입니다. 다 올라간 뒤에 다시 놓아 주세요. 방금 놓은 파일은 올리지 않았습니다.'); return; }
+        var have = {}; D.inbox.forEach(function (b) { if (b.status !== 'done') (b.files || []).forEach(function (f) { have[f.name + '|' + f.size] = 1; }); });
+        var dup = fl.filter(function (f) { return have[f.name + '|' + f.size]; }); fl = fl.filter(function (f) { return !have[f.name + '|' + f.size]; });
+        if (dup.length) toast('이미 올린 파일 ' + dup.length + '개는 빼고 올립니다.');
+        if (!fl.length) return;
         var d = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10), id = 'impact-' + stamp();
         var item = { id: id, y: '', biz: '', at: new Date().toLocaleString('ko-KR'), by: USER.name || USER.email || '', status: 'wait', files: [] };
         var ref = $('#ib-refv').value; if (ref) { item.ref = ref; var r0 = D.reports.filter(function (r) { return r.id === ref; })[0]; if (r0) { item.y = r0.y; item.biz = r0.biz; } }
@@ -996,6 +1005,7 @@
         inbox();
       }
       $('#ib-file').onchange = function () { upload(this.files); this.value = ''; };
+      if (UP) upProg(UP.i, UP.n, UP.name, UP.pc);
       var dz = $('#ib-drop');
       ['dragenter', 'dragover'].forEach(function (t) { dz.addEventListener(t, function (e) { e.preventDefault(); dz.classList.add('on'); }); });
       ['dragleave', 'drop'].forEach(function (t) { dz.addEventListener(t, function (e) { e.preventDefault(); dz.classList.remove('on'); }); });
