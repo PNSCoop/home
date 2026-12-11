@@ -19,6 +19,11 @@
   fetch(root + 'data/partners.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (L) {
     L = (L || []).filter(function (p) { return p && p.n && !p.hide; });
     L = L.filter(function (p) { return p.logo; }).concat(L.filter(function (p) { return !p.logo; })); /* 로고 있는 곳 먼저 */
-    box.innerHTML = '<div class="pt-grid">' + L.map(tile).join('') + '</div>';
+    /* 분류(g)별로 나눠 보여 줌. 분류가 없으면 '기타' */
+    var G = [['gov', '정부·지자체'], ['pub', '공공기관'], ['edu', '학계'], ['civ', '사회적경제·시민사회'], ['biz', '기업'], ['', '기타']];
+    box.innerHTML = G.map(function (g) {
+      var l = L.filter(function (p) { return (G.some(function (x) { return x[0] && x[0] === p.g; }) ? p.g : '') === g[0]; });
+      return l.length ? '<h3 class="pt-h">' + g[1] + ' <small>' + l.length + '</small></h3><div class="pt-grid">' + l.map(tile).join('') + '</div>' : '';
+    }).join('');
   }).catch(function () { var s = box.closest('section'); if (s) s.hidden = true; });
 })();

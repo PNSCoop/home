@@ -2,341 +2,409 @@
  {
   "n": "양주도시공사",
   "logo": "assets/partners/yjuc.png",
-  "url": ""
+  "url": "",
+  "g": "pub"
  },
  {
   "n": "동덕여자대학교 지식재산교육센터",
   "logo": "assets/partners/dongduk.png",
-  "url": ""
+  "url": "",
+  "g": "edu"
  },
  {
   "n": "삼육대학교",
   "logo": "assets/partners/syu.png",
-  "url": ""
+  "url": "",
+  "g": "edu"
  },
  {
   "n": "경기도학교밖청소년지원센터",
   "logo": "assets/partners/gdream.png",
-  "url": ""
+  "url": "",
+  "g": "pub"
  },
  {
   "n": "한국사회적기업중앙협의회 경기지부",
   "logo": "assets/partners/kosea_gg.png",
-  "url": ""
+  "url": "",
+  "g": "civ"
  },
  {
   "n": "고양시사회적경제연합회",
   "logo": "assets/partners/gyse.png",
-  "url": ""
+  "url": "",
+  "g": "civ"
  },
  {
   "n": "한국폐기물협회",
   "logo": "assets/partners/kwaste.png",
-  "url": ""
+  "url": "",
+  "g": "civ"
  },
  {
   "n": "고용노동부",
   "logo": "assets/partners/moel.png",
-  "url": ""
+  "url": "",
+  "g": "gov"
  },
  {
   "n": "재정경제부",
   "logo": "assets/partners/mofe.png",
-  "url": ""
+  "url": "",
+  "g": "gov"
  },
  {
   "n": "행정안전부",
   "logo": "assets/partners/mois.png",
-  "url": ""
+  "url": "",
+  "g": "gov"
  },
  {
   "n": "한국사회적기업진흥원",
   "logo": "assets/partners/kosea.png",
-  "url": ""
+  "url": "",
+  "g": "pub"
  },
  {
   "n": "경기도",
   "logo": "assets/partners/gyeonggi.png",
-  "url": ""
+  "url": "",
+  "g": "gov"
  },
  {
   "n": "경기도의회",
   "logo": "assets/partners/ggc.png",
-  "url": ""
+  "url": "",
+  "g": "gov"
  },
  {
   "n": "경기도사회적경제원",
   "logo": "assets/partners/gsec.png",
-  "url": ""
+  "url": "",
+  "g": "pub"
  },
  {
   "n": "한국지방재정공제회",
   "logo": "assets/partners/lofa.png",
-  "url": ""
+  "url": "",
+  "g": "pub"
  },
  {
   "n": "남양주시",
   "logo": "assets/partners/nyj.png",
-  "url": ""
+  "url": "",
+  "g": "gov"
  },
  {
   "n": "고양시",
   "logo": "assets/partners/goyang.png",
-  "url": ""
+  "url": "",
+  "g": "gov"
  },
  {
   "n": "이천시",
   "logo": "assets/partners/icheon.png",
-  "url": ""
+  "url": "",
+  "g": "gov"
  },
  {
   "n": "포천시",
   "logo": "assets/partners/pocheon.png",
-  "url": ""
+  "url": "",
+  "g": "gov"
  },
  {
   "n": "평택시",
   "logo": "assets/partners/pyeongtaek.png",
-  "url": ""
+  "url": "",
+  "g": "gov"
  },
  {
   "n": "부천시",
   "logo": "assets/partners/bucheon.png",
-  "url": ""
+  "url": "",
+  "g": "gov"
  },
  {
   "n": "시흥시",
   "logo": "assets/partners/siheung.png",
-  "url": ""
+  "url": "",
+  "g": "gov"
  },
  {
   "n": "김포시",
   "logo": "assets/partners/gimpo.png",
-  "url": ""
+  "url": "",
+  "g": "gov"
  },
  {
   "n": "안성시",
   "logo": "assets/partners/anseong.png",
-  "url": ""
+  "url": "",
+  "g": "gov"
  },
  {
   "n": "고양산업진흥원",
   "logo": "assets/partners/gipa.png",
-  "url": ""
+  "url": "",
+  "g": "pub"
  },
  {
   "n": "강남대학교 산학협력단",
   "logo": "assets/partners/kangnam.png",
-  "url": ""
+  "url": "",
+  "g": "edu"
  },
  {
   "n": "서정대학교",
   "logo": "assets/partners/seojeong.png",
-  "url": ""
+  "url": "",
+  "g": "edu"
  },
  {
   "n": "한국중부발전",
   "logo": "assets/partners/komipo.png",
-  "url": ""
+  "url": "",
+  "g": "pub"
  },
  {
   "n": "SK행복나래",
   "logo": "assets/partners/happynarae.png",
-  "url": ""
+  "url": "",
+  "g": "biz"
  },
  {
   "n": "큐네스티",
   "logo": "assets/partners/cunaest.png",
-  "url": ""
+  "url": "",
+  "g": "biz"
  },
  {
   "n": "(재)예술경영지원센터",
   "logo": "assets/partners/gokams.png",
-  "url": ""
+  "url": "",
+  "g": "pub"
  },
  {
   "n": "한국마사회 사회공헌재단 (구 렛츠런재단)",
   "logo": "assets/partners/kraf.png",
-  "url": ""
+  "url": "",
+  "g": "pub"
  },
  {
   "n": "한국지역난방공사",
   "logo": "assets/partners/kdhc.png",
-  "url": ""
+  "url": "",
+  "g": "pub"
  },
  {
   "n": "충북사회연대경제센터",
   "logo": "assets/partners/cbse.png",
-  "url": ""
+  "url": "",
+  "g": "civ"
  },
  {
   "n": "경기도사회적경제기업종합상사",
   "logo": "assets/partners/ggicoop.png",
-  "url": ""
+  "url": "",
+  "g": "biz"
  },
  {
   "n": "시흥여성인력개발센터",
   "logo": "assets/partners/shwomen.png",
-  "url": ""
+  "url": "",
+  "g": "civ"
  },
  {
   "n": "용인시",
   "logo": "assets/partners/yongin.png",
-  "url": ""
+  "url": "",
+  "g": "gov"
  },
  {
   "n": "화성시",
   "logo": "assets/partners/hscity.png",
-  "url": ""
+  "url": "",
+  "g": "gov"
  },
  {
   "n": "광주시",
   "logo": "assets/partners/gjcity.png",
-  "url": ""
+  "url": "",
+  "g": "gov"
  },
  {
   "n": "양평군",
   "logo": "assets/partners/yp21.png",
-  "url": ""
+  "url": "",
+  "g": "gov"
  },
  {
   "n": "가평군",
   "logo": "assets/partners/gp.png",
-  "url": ""
+  "url": "",
+  "g": "gov"
  },
  {
   "n": "안양시",
   "logo": "assets/partners/anyang.png",
-  "url": ""
+  "url": "",
+  "g": "gov"
  },
  {
   "n": "오산시",
   "logo": "assets/partners/osan.png",
-  "url": ""
+  "url": "",
+  "g": "gov"
  },
  {
   "n": "구리시",
   "logo": "assets/partners/guri.png",
-  "url": ""
+  "url": "",
+  "g": "gov"
  },
  {
   "n": "군포시",
   "logo": "assets/partners/gunpo.png",
-  "url": ""
+  "url": "",
+  "g": "gov"
  },
  {
   "n": "여주시",
   "logo": "assets/partners/yeoju.png",
-  "url": ""
+  "url": "",
+  "g": "gov"
  },
  {
   "n": "양주시",
   "logo": "assets/partners/yangju.png",
-  "url": ""
+  "url": "",
+  "g": "gov"
  },
  {
   "n": "광명시",
   "logo": "assets/partners/gm.png",
-  "url": ""
+  "url": "",
+  "g": "gov"
  },
  {
   "n": "안산시",
   "logo": "assets/partners/ansan.png",
-  "url": ""
+  "url": "",
+  "g": "gov"
  },
  {
   "n": "한국보건사회연구원",
   "logo": "assets/partners/kihasa.png",
-  "url": ""
+  "url": "",
+  "g": "pub"
  },
  {
   "n": "한국자원순환산업진흥협회",
   "logo": "assets/partners/ripa.png",
-  "url": ""
+  "url": "",
+  "g": "civ"
  },
  {
   "n": "한국임업진흥원",
   "logo": "assets/partners/kofpi.png",
-  "url": ""
+  "url": "",
+  "g": "pub"
  },
  {
   "n": "경기도사회적기업협의회",
   "logo": "assets/partners/ggsea.png",
-  "url": ""
+  "url": "",
+  "g": "civ"
  },
  {
   "n": "경기도사회적경제지원센터협의회",
   "logo": "assets/partners/ggsecouncil.png",
-  "url": ""
+  "url": "",
+  "g": "civ"
  },
  {
   "n": "경기도사회복지관협회",
   "logo": "assets/partners/ggswc.png",
-  "url": ""
+  "url": "",
+  "g": "civ"
  },
  {
   "n": "경기도지역사회서비스지원단",
   "logo": "assets/partners/ggpass.png",
-  "url": ""
+  "url": "",
+  "g": "pub"
  },
  {
   "n": "경기광역자활센터",
   "logo": "assets/partners/ggjahwal.png",
-  "url": ""
+  "url": "",
+  "g": "pub"
  },
  {
   "n": "(사)사회적경제활성화전국네트워크",
   "logo": "assets/partners/knse.png",
-  "url": ""
+  "url": "",
+  "g": "civ"
  },
  {
   "n": "(사)지역과소셜비즈",
   "logo": "assets/partners/localbiz.png",
-  "url": ""
+  "url": "",
+  "g": "civ"
  },
  {
   "n": "(사)한국마이크로크레디트 신나는조합",
   "logo": "assets/partners/joyfulunion.png",
-  "url": ""
+  "url": "",
+  "g": "civ"
  },
  {
   "n": "(사)충남사회경제네트워크",
   "logo": "assets/partners/cnse.png",
-  "url": ""
+  "url": "",
+  "g": "civ"
  },
  {
   "n": "(재)함께일하는재단",
   "logo": "assets/partners/wf.png",
-  "url": ""
+  "url": "",
+  "g": "civ"
  },
  {
   "n": "한국의료복지사회적협동조합연합회",
   "logo": "assets/partners/hwsocoop.png",
-  "url": ""
+  "url": "",
+  "g": "civ"
  },
  {
   "n": "한국사회혁신금융",
   "logo": "assets/partners/ksif.png",
-  "url": ""
+  "url": "",
+  "g": "biz"
  },
  {
   "n": "한국폴리텍대학 화성캠퍼스",
   "logo": "assets/partners/kopo_hs.png",
-  "url": ""
+  "url": "",
+  "g": "edu"
  },
  {
   "n": "한신대학교",
   "logo": "assets/partners/hanshin.png",
-  "url": ""
+  "url": "",
+  "g": "edu"
  },
  {
   "n": "서원대학교",
   "logo": "assets/partners/seowon.png",
-  "url": ""
+  "url": "",
+  "g": "edu"
  },
  {
   "n": "성공회대학교 임팩트경영대학원",
   "logo": "assets/partners/skhu.png",
-  "url": ""
+  "url": "",
+  "g": "edu"
  }
 ]

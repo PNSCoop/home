@@ -886,8 +886,8 @@
       '<div id="pt-form"></div><div id="pt-list"><p class="adm-empty">불러오는 중…</p></div>');
     getJSON(ROOT + 'data/partners.json').catch(function () { return []; }).then(function (d) { L = d || []; draw(); });
     function draw() {
-      $('#pt-list').innerHTML = '<div class="adm-card"><h2>파트너 <small>(' + L.length + ')</small></h2><p class="hint">페이지에는 로고가 있는 곳이 먼저, 그 안에서는 이 순서대로 보입니다.</p>' + (L.length ? '<div class="adm-scroll"><table class="adm-table"><tbody>' + L.map(function (p, i) {
-        return '<tr' + (p.hide ? ' style="opacity:.5"' : '') + '><td class="n"><span class="adm-ptlogo">' + (p.logo ? '<img src="' + esc(lsrc(p)) + '" alt="">' : '<em>로고 없음</em>') + '</span></td><td class="t"><b>' + esc(p.n) + '</b>' + (p.url ? '<br><small>' + esc(p.url) + '</small>' : '') + '</td><td class="n"><button class="adm-btn sm" type="button" data-up="' + i + '"' + (i ? '' : ' disabled') + ' title="위로">↑</button> <button class="adm-btn sm" type="button" data-dn="' + i + '"' + (i < L.length - 1 ? '' : ' disabled') + ' title="아래로">↓</button> <button class="adm-btn sm" type="button" data-e="' + i + '">고치기</button></td></tr>';
+      $('#pt-list').innerHTML = '<div class="adm-card"><h2>파트너 <small>(' + L.length + ')</small></h2><p class="hint">페이지에는 분류별로 나뉘어, 그 안에서 이 순서대로 보입니다.</p>' + (L.length ? '<div class="adm-scroll"><table class="adm-table"><tbody>' + L.map(function (p, i) {
+        return '<tr' + (p.hide ? ' style="opacity:.5"' : '') + '><td class="n"><span class="adm-ptlogo">' + (p.logo ? '<img src="' + esc(lsrc(p)) + '" alt="">' : '<em>로고 없음</em>') + '</span></td><td class="t"><b>' + esc(p.n) + '</b> <small class="muted">' + ({ gov: '정부·지자체', pub: '공공기관', edu: '학계', civ: '사회적경제·시민사회', biz: '기업' }[p.g] || '기타') + '</small>' + (p.url ? '<br><small>' + esc(p.url) + '</small>' : '') + '</td><td class="n"><button class="adm-btn sm" type="button" data-up="' + i + '"' + (i ? '' : ' disabled') + ' title="위로">↑</button> <button class="adm-btn sm" type="button" data-dn="' + i + '"' + (i < L.length - 1 ? '' : ' disabled') + ' title="아래로">↓</button> <button class="adm-btn sm" type="button" data-e="' + i + '">고치기</button></td></tr>';
       }).join('') + '</tbody></table></div>' : '<p class="adm-empty">없음</p>') + '</div>';
     }
     function same(i, dir) { var j = i + dir; return j >= 0 && j < L.length ? j : -1; }
@@ -903,6 +903,7 @@
       $('#pt-form').innerHTML = '<form class="adm-card adm-form" id="ptf"><h2>' + (i == null ? '파트너 추가' : '파트너 고치기') + '</h2>' +
         row('이름', '<input class="adm-in" name="n" style="width:100%" required value="' + esc(p.n) + '">') +
         row('로고', '<div class="adm-inline"><span class="adm-ptlogo lg" id="ptf-prev"></span><label class="adm-drop sm" id="ptf-drop" style="flex:1"><input type="file" accept="image/*" hidden id="ptf-file"><b>로고 파일을 끌어다 놓으세요</b><span>배경이 투명한 PNG가 가장 좋습니다. 가로 400px로 줄여 저장합니다.</span></label></div><div class="adm-inline" style="margin-top:6px"><button class="adm-btn sm" type="button" id="ptf-rm">로고 빼기</button></div>') +
+        row('분류', '<select class="adm-in" name="g">' + [['gov', '정부·지자체'], ['pub', '공공기관'], ['edu', '학계'], ['civ', '사회적경제·시민사회'], ['biz', '기업'], ['', '기타']].map(function (o) { return '<option value="' + o[0] + '"' + ((p.g || '') === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select>') +
         row('링크', '<input class="adm-in" name="url" style="width:100%" value="' + esc(p.url) + '" placeholder="https://… (비우면 눌러도 이동 안 함)">') +
         row('보이기', '<label class="adm-inline"><input type="checkbox" name="hide"' + (p.hide ? ' checked' : '') + '> 잠시 숨기기</label>') +
         '<div class="adm-inline" style="justify-content:flex-end">' + (i == null ? '' : '<button class="adm-btn del" type="button" id="ptf-del">삭제</button>') + '<button class="adm-btn" type="button" id="ptf-x">닫기</button><button class="adm-btn pri" type="submit">저장</button></div></form>';
@@ -926,7 +927,7 @@
       if ($('#ptf-del')) $('#ptf-del').onclick = function () { if (confirm('이 파트너를 삭제할까요?')) { L.splice(i, 1); $('#pt-form').innerHTML = ''; save('파트너 삭제'); } };
       $('#ptf').onsubmit = function (e) {
         e.preventDefault(); var f = e.target;
-        var np = { n: f.n.value.trim(), logo: p.logo || '', url: f.url.value.trim() };
+        var np = { n: f.n.value.trim(), logo: p.logo || '', url: f.url.value.trim(), g: f.g.value };
         if (f.hide.checked) np.hide = true;
         if (i == null) L.push(np); else L[i] = np;
         $('#pt-form').innerHTML = ''; save('파트너 ' + (i == null ? '추가' : '수정') + ': ' + np.n);
