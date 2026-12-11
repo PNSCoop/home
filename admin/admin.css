@@ -263,3 +263,8 @@ body.adm{background:var(--bg-2);min-height:100vh}
 .idc-sum{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 6px}.idc-sum div{border:1px solid var(--line,#e5e7eb);border-radius:10px;padding:10px 14px;min-width:110px;background:var(--card,#fff)}.idc-sum b{display:block;font-size:22px}.idc-sum span{font-size:12px;color:var(--muted,#6b7280)}
 .idc td{vertical-align:top}
 .adm-drop.busy{border-color:#c98a06;background:repeating-linear-gradient(45deg,#fff8e8,#fff8e8 12px,#fdf0cf 12px,#fdf0cf 24px);cursor:progress}.adm-drop.busy b{color:#9a6400}
+.ib-q{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-direction:column;gap:6px;max-height:360px;overflow:auto}
+.ib-q li{position:relative;display:flex;justify-content:space-between;gap:12px;padding:8px 12px;border:1px solid var(--line,#e5e7eb);border-radius:8px;font-size:13px;overflow:hidden;background:#fff}
+.ib-q li i{position:absolute;left:0;bottom:0;height:3px;background:#c98a06;transition:width .2s}.ib-q li.ok i{background:#15803d}.ib-q li.fail i{background:#b91c1c}
+.ib-q li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ib-q li small{color:#9ca3af}.ib-q li em{font-style:normal;white-space:nowrap;font-weight:600;color:#9a6400}
+.ib-q li.ok em{color:#15803d}.ib-q li.fail em{color:#b91c1c}.ib-q li.wait em{color:#9ca3af}
