@@ -268,3 +268,5 @@ body.adm{background:var(--bg-2);min-height:100vh}
 .ib-q li i{position:absolute;left:0;bottom:0;height:3px;background:#c98a06;transition:width .2s}.ib-q li.ok i{background:#15803d}.ib-q li.fail i{background:#b91c1c}
 .ib-q li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ib-q li small{color:#9ca3af}.ib-q li em{font-style:normal;white-space:nowrap;font-weight:600;color:#9a6400}
 .ib-q li.ok em{color:#15803d}.ib-q li.fail em{color:#b91c1c}.ib-q li.wait em{color:#9ca3af}
+.ib-q li em .adm-btn{margin-left:8px;padding:2px 10px;font-size:12px}
+.ib-retry{margin:-4px 0 14px}
