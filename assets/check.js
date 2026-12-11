@@ -120,6 +120,38 @@
     s24: { g: '필요한 기술과 설비를 갖췄어요. 이것이 경쟁자가 쉽게 따라 하기 어려운 점인지 사업계획서에 강조하세요.', m: '부족한 기술·설비를 무엇으로 채울지(협력업체, 외주, 장비 임대) 정해 보세요.', l: '제품·서비스를 만드는 데 꼭 필요한 기술·설비 목록부터 적어 보세요. 직접 갖추기 어렵다면 협력할 곳을 찾으면 돼요.' },
     s21: { g: '입지와 상권까지 분석했어요. 매장 후보지별 비교표를 만들어 두세요.', m: '후보지 2~3곳의 유동인구·경쟁 가게·임대료를 비교해 보세요. 소상공인시장진흥공단 ‘상권정보’로 무료로 볼 수 있어요.', l: '계약하기 전에 꼭 상권을 살펴보세요. 평일·주말, 낮·저녁에 직접 가 보고, 상권정보 시스템으로 경쟁 가게 수를 확인하세요.' }
   };
+  /* 질문별 할 일: [할 일, 결과물] — 결과지의 체크리스트와 주차별 로드맵에 씁니다 */
+  var ACT = {
+    s1: [['우리 사회·지역의 어려움을 “누가 / 무엇이 / 얼마나” 세 칸으로 적기', '현상 정의 1문장'], ['통계·기사·지자체 자료에서 현상을 보여 주는 숫자 2개 찾기', '근거 자료 2건'], ['현상을 사진·사례 1개로 보여 줄 수 있게 정리하기', '대표 사례 1개']],
+    s25: [['현상에 “왜?”를 세 번 물어 원인 나무(원인 → 더 깊은 원인) 그리기', '원인 나무 1장'], ['원인을 개인·환경·제도 세 갈래로 나누기', '원인 분류표'], ['우리가 겨냥할 핵심 원인 1개 고르고 이유 적기', '핵심 원인 1문장']],
+    s29: [['정부·지자체, 기업, 시민사회단체, 사회연대경제기업 네 줄 표 만들기', '기존 해결 비교표'], ['주체별로 하는 일과 한계(대상의 빈틈·지속성·비용·접근성)를 2개 이상 적기', '한계 목록'], ['관련 기관 1~2곳에 전화·방문해 현장의 한계 직접 듣기', '인터뷰 메모']],
+    s2: [['당사자 인터뷰 질문 5개 만들기(가장 불편한 점, 지금 해결 방법, 바라는 것, 돈을 낼 의향, 추천할 사람)', '인터뷰 질문지'], ['당사자 10명 이상 만나기(복지관·센터·커뮤니티 통해)', '인터뷰 기록 10건'], ['인터뷰에서 반복된 말 3개 뽑아 정리하기', '핵심 인사이트 3개']],
+    s17: [['A4에 우리 회사·이용자·돈 내는 곳·협력기관·지자체 동그라미 그리기', '등장인물 목록'], ['서비스·물건의 흐름(→)과 돈의 흐름(⇢)을 화살표로 잇기', '비즈니스 모델 도해 1장'], ['도해를 다른 사람에게 1분 안에 설명해 보고 고치기', '수정된 도해']],
+    s5: [['도움받는 사람과 돈 내는 사람을 나눠 적기', '고객·수혜자 구분표'], ['돈 내는 고객 5명(곳)에게 가격·구매 의향 묻기', '가격 검증 메모 5건'], ['첫 고객 후보 10곳 목록 만들기', '첫 고객 목록']],
+    s18: [['“기존은 ○○, 우리는 △△” 문장 3개 써 보기', '차별화 문장 3개'], ['돈 내는 사람·재료·일하는 사람·전달 방식 중 바꿀 수 있는 것 찾기', '역발상 아이디어 메모'], ['가장 강한 차별화 요소 1개를 한 줄 슬로건으로 다듬기', '차별화 한 줄']],
+    s7: [['지원금이 끝난 뒤 1년의 매출 목표 정하기', '자립 매출 목표'], ['꾸준한 매출 길 찾기(공공구매, 기업 연계, 정기 구독, B2B)', '매출 채널 목록'], ['매출 대비 지원금 비율이 해마다 줄어드는 3년 그래프 그리기', '자립 계획 그래프']],
+    s8: [['한 달 고정비(인건비·임대료·통신비 등) 표 만들기', '월 고정비 표'], ['제품·서비스 하나당 원가와 남는 돈 계산하기', '단위 수익 계산'], ['손익분기점(몇 개를 팔아야 하는지) 구하고 12개월 손익표 만들기', '12개월 손익표']],
+    s3: [['사업 과정을 “만들기 → 팔기 → 번 돈 쓰기”로 나누기', '사업 과정표'], ['과정마다 누가 도움을 받는지 표시해 사회적가치 장치 찾기', '장치 표시된 도해'], ['장치를 고용·서비스 제공·생산·구매·수익 사용 중 어디에 해당하는지 분류하기', '장치 분류']],
+    s26: [['장치별 수혜자를 구체적으로 적기(예: 혼자 사는 75세 이상 어르신)', '수혜자 정의'], ['수혜자 규모(몇 명) 추정하기', '수혜자 수'], ['수혜자 2~3명에게 우리 서비스가 도움이 될지 물어보기', '수혜자 확인 메모']],
+    s4: [['수혜자별로 셀 지표 1~2개 정하기(인원·시간·소득·만족도 등)', '사회적가치 지표'], ['1년 목표 숫자와 지금 기준값 적기', '목표·기준값 표'], ['어떻게 셀지(명부·설문·기록) 방법 정하기', '측정 방법']],
+    s11: [['이사회나 운영위원회에 참여할 사람(직원 대표, 이용자, 지역 주민) 정하기', '참여자 명단'], ['1년에 몇 번, 무엇을 함께 결정할지 정하기', '운영 규칙 초안'], ['정관에 넣을 이해관계자 참여 문구 초안 쓰기', '정관 문구 초안']],
+    s12: [['이익 사용처와 비율 정하기(직원 처우·지역사회·재투자)', '이익 사용 계획'], ['이익의 3분의 2 이상 재투자 조항을 정관 초안에 넣기', '정관 조항'], ['첫해 이익 사용 예시 1개 만들어 두기', '사용 예시']],
+    s22: [['수혜 대상·고객 수를 통계청·지자체 통계로 찾기', '시장 규모 자료'], ['우리가 1~3년 안에 닿을 수 있는 범위(목표 시장) 정하기', '목표 시장 숫자'], ['시장이 커지는지 줄어드는지 최근 3년 흐름 보기', '시장 추세']],
+    s16: [['S에서 찾은 한계마다 “우리의 보완”을 한 줄씩 적기', '한계-보완 표'], ['보완 덕분에 생기는 결과(더 많은 사람, 더 싼 값, 더 오래)를 숫자로 적기', '경쟁력 근거'], ['경쟁자 3곳과 가격·대상·방식·사회적 가치 비교표 만들기', '경쟁 비교표']],
+    s6: [['가장 작은 형태의 시제품·시범 서비스 만들기', '시제품·시범 프로그램'], ['지인·플리마켓·시범 수업으로 10명 이상에게 팔아 보기', '첫 판매 기록'], ['구매자 반응·재구매 의향 기록하기', '고객 반응 메모']],
+    s23: [['관련 부처·지자체 지원사업과 공공구매 제도 찾기', '정책·제도 목록'], ['올해 공고 일정을 달력에 표시하기', '공고 달력'], ['규제나 인허가가 필요한지 확인하기', '인허가 체크']],
+    s27: [['지역 수요(필요한 서비스) 3가지 적기', '지역 수요 메모'], ['함께할 지역 기관·단체 5곳 목록 만들고 2곳 만나기', '협력처 목록'], ['쓸 수 있는 공간·재료·인력 자원 정리하기', '지역 자원 지도']],
+    s28: [['수혜 대상 통계와 최근 변화(늘고 있는지) 찾기', '수혜대상 자료'], ['같은 대상을 돕는 다른 기관·제도 정리하기', '기존 지원 목록'], ['겹치는 곳과 빈틈을 표시하기', '빈틈 분석']],
+    s9: [['필요한 역할(대표·운영·마케팅·회계) 목록 만들기', '역할표'], ['역할별 담당자나 후보 정하기', '팀 구성안'], ['부족한 역할은 멘토·전문가 풀로 채울 계획 세우기', '외부 지원 계획']],
+    s10: [['팀원별 관련 경력·자격을 한 줄씩 정리하기', '팀 역량표'], ['부족한 경험을 채울 현장 실습·자문 계획 세우기', '역량 보완 계획'], ['업계 선배·전문가 2명에게 조언 받기', '자문 메모']],
+    s13: [['주당 창업에 쓸 시간 정하기', '시간 계획'], ['앞으로 12주 동안 꼭 할 일 3가지 정하기', '12주 목표'], ['매주 같은 요일에 점검하는 시간 정하기', '주간 점검표']],
+    s14: [['주식회사·협동조합·사회적협동조합 비교표 보기', '형태 비교표'], ['우리에게 맞는 형태 고르고 이유 적기', '형태 결정 메모'], ['설립 절차·비용·필요 인원 확인하기', '설립 체크리스트']],
+    s24: [['제품·서비스를 만드는 데 필요한 기술·설비 목록 만들기', '필요 기술 목록'], ['갖춘 것과 없는 것 나누기', '보유 현황'], ['없는 것을 채울 방법(협력업체·외주·임대) 정하기', '기술 확보 계획']],
+    s21: [['후보지 2~3곳 정하기', '후보지 목록'], ['평일·주말, 낮·저녁에 직접 가 보기', '현장 관찰 메모'], ['상권정보 시스템으로 유동인구·경쟁 가게·임대료 비교하기', '상권 비교표']],
+    s15: [['첫 1년에 필요한 돈(설비·인건비·운영비) 계산하기', '1년 자금 계획'], ['자기 자금·지원사업·사회적금융으로 나눠 마련 계획 세우기', '자금 조달 표'], ['사회적기업 창업지원사업·사회적금융 일정 확인하기', '지원 일정']],
+    s19: [['한 달 최소 생활비 계산하기', '생활비 표'], ['수입 없이 버틸 수 있는 개월 수 정하기', '버틸 기간'], ['가족과 계획 공유하고 약속 정하기', '가족 합의']]
+  };
+  var OUT = { S: '문제 정의서 1장(현상·원인·기존 해결과 한계)', M: '비즈니스 모델 도해 1장 + 12개월 손익표', I: '사회적가치 설계표(장치·수혜자·지표·목표)', L: '경쟁력 표(한계→보완) + 환경 분석표(시장·정책·지역·수혜대상)', E: '실행 계획표(사람(조직)·기술·자본)' };
   var HELP = { S: '창업 상담·당사자 인터뷰 설계', M: '비즈니스 모델 멘토링', I: '사회적가치 측정(SVI) 교육·정관 상담', L: '판로·시장조사 멘토링', E: '사회적기업 창업지원사업·전문가 풀 연결' };
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function opts(q) { return q.k === 'org' ? ORG : q.k === 'type' ? TYPE : q.k === 'yn3' || q.k === 'opt' ? q.o : YN; }
@@ -216,11 +248,15 @@
     var lows = QS.filter(function (q) { return a[q.id] !== '2'; }).sort(function (x, y) { return (+a[x.id] || 0) - (+a[y.id] || 0) || P[x.a] - P[y.a]; });
     var tone = function (k) { return P[k] >= 75 ? 'ok' : P[k] >= 40 ? 'chk' : 'no'; };
     var oneLine = (strong.length ? '강점은 ' + strong.map(function (k) { return AREA[k]; }).join(', ') + '이고, ' : '아직 뚜렷한 강점 영역은 없지만 ') + (weak.length ? '가장 먼저 채울 곳은 ' + weak.slice(0, 2).map(function (k) { return AREA[k]; }).join(', ') + '이에요.' : '모든 영역이 잘 준비되어 있어요.');
-    var plan = lows.slice(0, 4).map(function (q, i) { var f = FB[q.id] || {}, t = a[q.id] === '1' ? f.m : f.l; return { w: i + 1, area: AREA[q.a], t: (String(t || '').match(/^[^.]*\./) || [String(t || '')])[0] }; });
+    var ORD = { S: 0, M: 1, I: 2, L: 3, E: 4 }, TASKS = [];
+    QS.filter(function (q) { return a[q.id] !== '2'; }).sort(function (x, y) { return ORD[x.a] - ORD[y.a] || (+a[x.id] || 0) - (+a[y.id] || 0); }).forEach(function (q) { (ACT[q.id] || []).forEach(function (t, k) { if (a[q.id] === '1' && k === 0 && (ACT[q.id] || []).length > 2) return; TASKS.push({ a: q.a, t: t[0], o: t[1] }); }); });
+    var WEEKS = Math.min(12, Math.max(4, Math.ceil(TASKS.length / 3))), per = Math.ceil(TASKS.length / WEEKS), plan = [];
+    for (var w = 0; w < WEEKS; w++) { var ts = TASKS.slice(w * per, (w + 1) * per); if (ts.length) plan.push({ w: w + 1, area: ts.map(function (x) { return AREA[x.a]; }).filter(function (v, i, A) { return A.indexOf(v) === i; }).join(' · '), tasks: ts }); }
+
     var R = [];
     strong.forEach(function (k) { R.push({ n: '[강점] ' + AREA[k] + ' ' + P[k] + '점', s: 'ok', m: QS.filter(function (q) { return q.a === k && a[q.id] === '2'; }).map(function (q) { return FB[q.id].g; }).join(' ').slice(0, 780) }); });
     weak.forEach(function (k) { R.push({ n: '[보충] ' + AREA[k] + ' ' + P[k] + '점', s: tone(k), m: (TIP[k] + ' ' + QS.filter(function (q) { return q.a === k && a[q.id] !== '2'; }).map(function (q) { return a[q.id] === '1' ? FB[q.id].m : FB[q.id].l; }).join(' ')).slice(0, 780) }); });
-    plan.forEach(function (x) { R.push({ n: '[실행 계획] ' + x.w + '주차 · ' + x.area, s: 'chk', m: x.t }); });
+    plan.forEach(function (x) { R.push({ n: '[실행 계획] ' + x.w + '주차 · ' + x.area, s: 'chk', m: x.tasks.map(function (t) { return '☐ ' + t.t + ' → ' + t.o; }).join(' / ').slice(0, 780) }); });
     var c = { ok: strong.length, no: weak.filter(function (k) { return P[k] < 40; }).length, chk: weak.filter(function (k) { return P[k] >= 40; }).length };
     var title = '사회적기업 창업 준비', verdict = stage[0] + ' (' + all + '점) — ' + oneLine;
     last = { mode: 'start', title: title, verdict: verdict, c: c, items: R, answers: JSON.parse(JSON.stringify(a)) };
@@ -229,9 +265,10 @@
     box.innerHTML = '<div class="ck-sum ' + (all >= 70 ? 'ok' : all >= 40 ? 'chk' : 'no') + '"><span>사회적기업 창업 준비도 결과지</span><b>' + stage[0] + ' · ' + all + '점</b><p class="ck-stg">' + esc(stage[1]) + '</p><p class="ck-stg" style="margin-top:6px"><strong>' + esc(oneLine) + '</strong></p></div>' +
       '<div class="ck-areas">' + keys.map(function (k) { return '<div class="ck-ar"><span>' + esc(AREA[k]) + '</span><i><em style="width:' + Math.max(3, P[k]) + '%" class="' + tone(k) + '"></em></i><b>' + P[k] + '</b></div>'; }).join('') + '</div>' +
       psstHTML(sc, mx) +
-      '<section class="ck-sec ok"><h3>1. 우리의 강점 <small>잘 준비된 점과 활용법</small></h3>' + (good.length ? '<ul>' + good.map(function (q) { return '<li><b>' + esc(AREA[q.a]) + '</b> · ' + esc(FB[q.id].g) + '</li>'; }).join('') + '</ul>' : '<p>아직 “잘 준비됐다”고 답한 항목은 없어요. 괜찮아요. 아래 보충할 점을 하나씩 채우면 강점이 생겨요.</p>') + '</section>' +
-      '<section class="ck-sec chk"><h3>2. 보충하고 준비할 점 <small>점수가 낮은 영역부터</small></h3>' + (weak.length ? weak.map(function (k) { var qs = QS.filter(function (q) { return q.a === k && a[q.id] !== '2'; }); return '<div class="ck-area-fb ' + tone(k) + '"><h4>' + esc(AREA[k]) + ' <em>' + P[k] + '점</em></h4><p class="why">' + esc(TIP[k]) + '</p><ol>' + qs.map(function (q) { return '<li><b>' + esc(q.t) + '</b><span>지금: ' + esc((q.o.filter(function (o) { return o[0] === a[q.id]; })[0] || [])[1] || '') + '</span>' + esc(a[q.id] === '1' ? FB[q.id].m : FB[q.id].l) + '</li>'; }).join('') + '</ol><p class="help">사람과세상 도움: <b>' + esc(HELP[k]) + '</b></p></div>'; }).join('') : '<p>모든 영역이 잘 준비되어 있어요.</p>') + '</section>' +
-      (plan.length ? '<section class="ck-sec"><h3>3. 4주 실행 계획 <small>가장 급한 것부터 한 주에 하나씩</small></h3><ol class="ck-plan">' + plan.map(function (x) { return '<li><span>' + x.w + '주차</span><div><b>' + esc(x.area) + '</b><p>' + esc(x.t) + '</p></div></li>'; }).join('') + '</ol></section>' : '') +
+      '<section class="ck-sec ok"><h3>1. 우리의 강점 <small>잘 준비된 점과 활용법</small></h3>' + (good.length ? '<ul>' + good.map(function (q) { var ev = (ACT[q.id] || []).map(function (t) { return t[1]; }); return '<li><b>' + esc(AREA[q.a]) + '</b> · ' + esc(FB[q.id].g) + (ev.length ? '<br><small class="ck-ev">증빙으로 남겨 두면 좋은 것: ' + esc(ev.join(', ')) + '</small>' : '') + '</li>'; }).join('') + '</ul>' : '<p>아직 “잘 준비됐다”고 답한 항목은 없어요. 괜찮아요. 아래 보충할 점을 하나씩 채우면 강점이 생겨요.</p>') + '</section>' +
+      '<section class="ck-sec chk"><h3>2. 보충하고 준비할 점 <small>점수가 낮은 영역부터</small></h3>' + (weak.length ? weak.map(function (k) { var qs = QS.filter(function (q) { return q.a === k && a[q.id] !== '2'; }); return '<div class="ck-area-fb ' + tone(k) + '"><h4>' + esc(AREA[k]) + ' <em>' + P[k] + '점</em></h4><p class="why">' + esc(TIP[k]) + '</p><ol>' + qs.map(function (q) { return '<li><b>' + esc(q.t) + '</b><span>지금: ' + esc((q.o.filter(function (o) { return o[0] === a[q.id]; })[0] || [])[1] || '') + '</span>' + esc(a[q.id] === '1' ? FB[q.id].m : FB[q.id].l) + ((ACT[q.id] || []).length ? '<ul class="ck-todo">' + ACT[q.id].map(function (t) { return '<li><label><input type="checkbox"> ' + esc(t[0]) + '</label><em>결과물: ' + esc(t[1]) + '</em></li>'; }).join('') + '</ul>' : '') + '</li>'; }).join('') + '</ol><p class="help">사람과세상 도움: <b>' + esc(HELP[k]) + '</b></p></div>'; }).join('') : '<p>모든 영역이 잘 준비되어 있어요.</p>') + '</section>' +
+      (plan.length ? '<section class="ck-sec"><h3>3. ' + plan.length + '주 실행 로드맵 <small>S→M→I→L→E 순서로, 한 주에 ' + per + '가지씩 · 할 일 ' + TASKS.length + '개</small></h3><ol class="ck-road">' + plan.map(function (x) { return '<li><span>' + x.w + '주차</span><div><b>' + esc(x.area) + '</b><ul>' + x.tasks.map(function (t) { return '<li><label><input type="checkbox"> ' + esc(t.t) + '</label><em>' + esc(t.o) + '</em></li>'; }).join('') + '</ul></div></li>'; }).join('') + '</ol></section>' : '') +
+      '<section class="ck-sec"><h3>4. 단계별로 만들어 둘 결과물 <small>사업계획서와 지원사업 신청에 그대로 쓰여요</small></h3><table class="ck-out"><thead><tr><th>단계</th><th>결과물</th><th>지금</th></tr></thead><tbody>' + keys.map(function (k) { return '<tr><td><b>' + k + '</b> ' + esc(AREA[k]) + '</td><td>' + esc(OUT[k]) + '</td><td><span class="ck-st ' + tone(k) + '">' + (P[k] >= 75 ? '거의 됨' : P[k] >= 40 ? '만드는 중' : '시작 전') + '</span></td></tr>'; }).join('') + '</tbody></table></section>' +
       '<div class="ck-next"><b>다음 단계</b><div class="btns">' + next + '</div></div>' +
       '<p class="ck-note">이 결과는 입력하신 답으로 만든 참고용 진단입니다. SMILE 5단계는 사람과세상이 만든 틀로, 사회적 린 캔버스, 변화이론(Theory of Change), 곤도 테츠로의 비즈니스 모델 도해, 창업진흥원 사업계획서(PSST), 소상공인 창업 점검 항목, 사회적기업가 육성사업 심사 관점, 사회적가치지표(SVI) 등을 참고했습니다.</p>' + sendForm();
     box.querySelector('input[name=result]').value = JSON.stringify(last);
