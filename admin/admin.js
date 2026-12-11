@@ -93,13 +93,19 @@
     /* 1) 첨부파일을 먼저 나스(첨부파일/new/글번호/)에 올리고 주소를 글에 넣음 */
     var ups = P.filter(function (x) { return x.kind === 'blob' && /^files\//.test(x.path); });
     var paths = ups.map(function (x) { var a = x.path.split('/'); if (a[1] === 'impact') return 'new/임팩트보고서/' + a.slice(2, -1).map(safeName).join('/') + '/' + safeName(a[a.length - 1]); return 'new/' + a[1] + '/' + safeName(a.slice(2).join('/')); });
-    return (ups.length ? nasSign('put', paths) : Promise.resolve(null)).then(function (sg) {
+    return (ups.length ? nasSign('put', paths).catch(function (e) { if (ups.every(function (x) { return /^files\/impact\//.test(x.path); })) return { items: paths.map(function () { return {}; }), endpoint: '', base: '' }; throw e; }) : Promise.resolve(null)).then(function (sg) {
       return ups.reduce(function (pr, x, i) {
         return pr.then(function () {
           toast('첨부 올리는 중 ' + (i + 1) + '/' + ups.length + ': ' + x.data.name);
           return nasPut(x.data, sg.items[i], sg.endpoint).then(function () {
             var url = nasUrl(sg.base, paths[i]);
             P.forEach(function (y) { if (y.kind === 'json' && y.data) eachFile(y.data, function (f) { if (f.pendingUpload === x.path) { f.url = url; delete f.pendingUpload; } }); });
+          }).catch(function (err) {
+            if (!/^files\/impact\//.test(x.path)) throw err;
+            /* 나스에 못 올리면 임팩트 보고서는 비공개 저장소에 대신 저장 */
+            var pp = 'impact-reports/' + x.path.replace(/^files\/impact\//, '');
+            P.push({ path: 'private:' + pp, kind: 'blob', data: x.data, label: x.label });
+            P.forEach(function (y) { if (y.kind === 'json' && y.data) eachFile(y.data, function (f) { if (f.pendingUpload === x.path) { f.private = pp; delete f.pendingUpload; } }); });
           });
         });
     }, Promise.resolve()).then(function () {
@@ -971,36 +977,29 @@
     function inbox() {
       var W = D.inbox.filter(function (b) { return b.status !== 'done'; }), Dn = D.inbox.filter(function (b) { return b.status === 'done'; });
       $('#im-inbox').innerHTML = '<div class="adm-card"><h2>반영 대기 보고서 <small>(' + W.length + ')</small></h2>' +
-        '<p class="hint">새 사업 결과보고서를 올려 두세요. 파일은 나스 첨부파일 저장공간의 <b>임팩트보고서/연도/사업명</b> 폴더에 따로 저장됩니다. 모아 두었다가 Claude에게 <b>"임팩트 보고서 업데이트해줘"</b>라고 요청하면 한꺼번에 읽어서 숫자와 출처를 넣고, 여기서 \'반영 완료\'로 바뀝니다.</p>' +
-        '<form class="adm-form" id="ib-f" style="margin:10px 0 14px"><input type="hidden" name="ref" value=""><p class="hint" id="ib-ref" hidden></p>' +
-        row('연도', '<input class="adm-in" name="y" required pattern="\\d{4}" style="width:100px" value="' + new Date().getFullYear() + '">') +
-        row('사업명', '<input class="adm-in" name="biz" required style="width:100%" placeholder="예: 2026 ○○시 사회적경제기업 컨설팅">') +
-        row('메모', '<input class="adm-in" name="note" style="width:100%" placeholder="예: 12월 말 기준 최종본, 2026 창업지원 부문만 반영 등">') +
-        row('보고서 파일', '<ul class="adm-files" id="ib-list"></ul><label class="adm-drop" id="ib-drop"><input type="file" id="ib-file" multiple hidden><b>결과보고서를 끌어다 놓으세요</b><span>PDF·한글·엑셀·PPT 모두 됩니다 · 여러 개 가능</span></label>') +
-        '<div class="adm-inline" style="justify-content:flex-end"><button class="adm-btn pri" type="submit">올리기</button></div></form>' +
+        '<p class="hint">새 사업 결과보고서를 올려 두세요. 파일은 나스 첨부파일 저장공간의 <b>임팩트보고서/올린 날짜</b> 폴더에 따로 저장됩니다(나스가 꺼져 있으면 비공개 저장소에 대신 저장). 모아 두었다가 Claude에게 <b>"임팩트 보고서 업데이트해줘"</b>라고 요청하면 한꺼번에 읽어서 숫자와 출처를 넣고, 여기서 \'반영 완료\'로 바뀝니다.</p>' +
+        '<label class="adm-drop" id="ib-drop" style="margin:10px 0 14px"><input type="file" id="ib-file" multiple hidden><b>결과보고서를 끌어다 놓으면 바로 올라갑니다</b><span>PDF·한글·엑셀·PPT 모두 됩니다 · 여러 개 한꺼번에 · 연도·사업명은 적지 않아도 됩니다(Claude가 보고서를 읽고 채웁니다)</span></label><p class="hint" id="ib-ref" hidden></p><input type="hidden" id="ib-refv" value="">' +
         (W.length ? '<div class="adm-scroll"><table class="adm-table"><tbody>' + W.map(function (b) {
-          return '<tr><td class="n"><span class="adm-chip wait">대기</span></td><td class="n">' + esc(b.y) + '</td><td class="t"><b>' + esc(b.biz) + '</b>' + (b.ref ? ' <span class="adm-chip">기존 사업에 연결</span>' : '') + (b.note ? '<br><small>' + esc(b.note) + '</small>' : '') + '<br><small>' + (b.files || []).map(function (f) { return f.url ? '<a href="' + esc(f.url) + '" target="_blank" rel="noopener">' + esc(f.name) + '</a>' : esc(f.name) + ' (올리는 중)'; }).join(' · ') + '</small></td><td class="n"><small>' + esc(b.at || '') + (b.by ? '<br>' + esc(b.by) : '') + '</small></td><td class="n"><button class="adm-btn sm del" type="button" data-ib="' + esc(b.id) + '">빼기</button></td></tr>';
+          return '<tr><td class="n"><span class="adm-chip wait">대기</span></td><td class="n">' + esc(b.y || '') + '</td><td class="t"><b>' + esc(b.biz || (b.files || []).map(function (f) { return f.name; }).join(', ')) + '</b>' + (b.ref ? ' <span class="adm-chip">기존 사업에 연결</span>' : '') + (b.note ? '<br><small>' + esc(b.note) + '</small>' : '') + '<br><small>' + (b.files || []).map(function (f) { return f.url ? '<a href="' + esc(f.url) + '" target="_blank" rel="noopener">' + esc(f.name) + '</a>' : esc(f.name) + ' (올리는 중)'; }).join(' · ') + '</small></td><td class="n"><small>' + esc(b.at || '') + (b.by ? '<br>' + esc(b.by) : '') + '</small></td><td class="n"><button class="adm-btn sm del" type="button" data-ib="' + esc(b.id) + '">빼기</button></td></tr>';
         }).join('') + '</tbody></table></div>' : '<p class="adm-empty">대기 중인 보고서가 없습니다.</p>') +
         (Dn.length ? '<details style="margin-top:10px"><summary>반영 완료 ' + Dn.length + '건</summary><ul>' + Dn.map(function (b) { return '<li><span class="adm-chip live">반영 완료</span> ' + esc(b.y) + ' ' + esc(b.biz) + (b.done ? ' <small>(' + esc(b.done) + ')</small>' : '') + (b.result ? ' <small>— ' + esc(b.result) + '</small>' : '') + '</li>'; }).join('') + '</ul></details>' : '') + '</div>';
-      var picked = [];
-      function list() { $('#ib-list').innerHTML = picked.map(function (f, i) { return '<li>' + esc(f.name) + ' <small>' + Math.round(f.size / 1024).toLocaleString() + 'KB</small> <button type="button" class="adm-btn sm" data-rm="' + i + '">빼기</button></li>'; }).join(''); }
-      function add(fl) { [].forEach.call(fl || [], function (f) { picked.push(f); }); list(); }
-      $('#ib-file').onchange = function () { add(this.files); this.value = ''; };
-      $('#ib-list').onclick = function (e) { var b = e.target.closest('[data-rm]'); if (b) { picked.splice(+b.dataset.rm, 1); list(); } };
+      function upload(fl) {
+        fl = [].slice.call(fl || []); if (!fl.length) return;
+        var d = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10), id = 'impact-' + stamp();
+        var item = { id: id, y: '', biz: '', at: new Date().toLocaleString('ko-KR'), by: USER.name || USER.email || '', status: 'wait', files: [] };
+        var ref = $('#ib-refv').value; if (ref) { item.ref = ref; var r0 = D.reports.filter(function (r) { return r.id === ref; })[0]; if (r0) { item.y = r0.y; item.biz = r0.biz; } }
+        fl.forEach(function (f) { var path = 'files/impact/' + d + '_' + id.slice(-6) + '/' + f.name; API.queue(path, 'blob', f, '임팩트 보고서 ' + f.name); item.files.push({ name: f.name, size: f.size, pendingUpload: path }); });
+        D.inbox.push(item);
+        API.queue('data/impact.json', 'json', D, '임팩트 보고서 대기 목록');
+        toast(fl.length + '개 파일을 올리는 중…');
+        API.commit('임팩트 보고서 올림: ' + fl.map(function (f) { return f.name; }).join(', ').slice(0, 80)).then(function (ok) { if (ok) toast('올렸습니다. Claude에게 "임팩트 보고서 업데이트해줘"라고 하면 반영됩니다.'); $('#ib-refv').value = ''; inbox(); });
+        inbox();
+      }
+      $('#ib-file').onchange = function () { upload(this.files); this.value = ''; };
       var dz = $('#ib-drop');
       ['dragenter', 'dragover'].forEach(function (t) { dz.addEventListener(t, function (e) { e.preventDefault(); dz.classList.add('on'); }); });
       ['dragleave', 'drop'].forEach(function (t) { dz.addEventListener(t, function (e) { e.preventDefault(); dz.classList.remove('on'); }); });
-      dz.addEventListener('drop', function (e) { add(e.dataTransfer.files); });
-      $('#ib-f').onsubmit = function (e) {
-        e.preventDefault(); var f = e.target;
-        if (!picked.length) { toast('보고서 파일을 넣어 주세요.'); return; }
-        var id = 'impact-' + stamp(), item = { id: id, y: f.y.value.trim(), biz: f.biz.value.trim(), at: new Date().toLocaleString('ko-KR'), by: USER.name || USER.email || '', status: 'wait', files: [] };
-        if (f.note.value.trim()) item.note = f.note.value.trim(); if (f.ref.value) item.ref = f.ref.value;
-        picked.forEach(function (fl) { var path = 'files/impact/' + (item.y || '연도미상') + '/' + String(item.biz || '사업').replace(/[\\/]/g, '_').slice(0, 60) + '_' + id.slice(-6) + '/' + fl.name; API.queue(path, 'blob', fl, '임팩트 보고서 ' + fl.name); item.files.push({ name: fl.name, size: fl.size, pendingUpload: path }); });
-        D.inbox.push(item);
-        API.queue('data/impact.json', 'json', D, '임팩트 보고서 대기 목록');
-        inbox(); API.commit('임팩트 보고서 올림: ' + item.y + ' ' + item.biz).then(function () { inbox(); });
-      };
+      dz.addEventListener('drop', function (e) { upload(e.dataTransfer.files); });
       $('#im-inbox').onclick = function (e) {
         var b = e.target.closest('[data-ib]'); if (!b) return;
         if (!confirm('대기 목록에서 뺄까요? (나스에 올라간 파일은 남습니다)')) return;
@@ -1032,7 +1031,7 @@
     }
     $('#im-list').onclick = function (e) {
       var u = e.target.closest('button[data-up]');
-      if (u) { var r = D.reports[+u.dataset.up], f = $('#ib-f'); f.y.value = r.y; f.biz.value = r.biz; f.ref.value = r.id; f.note.value = '원본 결과보고서 (지금 근거: ' + r.doc + ')'; var h = $('#ib-ref'); h.hidden = false; h.innerHTML = '<b>' + esc(r.y + ' ' + r.biz) + '</b>의 원본 보고서를 올립니다. 반영하면 이 사업 줄을 보고서 기준으로 고칩니다.'; $('#im-inbox').scrollIntoView({ behavior: 'smooth' }); return; }
+      if (u) { var r = D.reports[+u.dataset.up]; $('#ib-refv').value = r.id; var h = $('#ib-ref'); h.hidden = false; h.innerHTML = '<b>' + esc(r.y + ' ' + r.biz) + '</b>의 원본 보고서를 아래에 끌어다 놓으세요. 반영하면 이 사업 줄을 보고서 기준으로 고칩니다.'; $('#im-inbox').scrollIntoView({ behavior: 'smooth' }); return; }
       var b = e.target.closest('button[data-e]'); if (b) form(+b.dataset.e);
     };
     $('#im-new').onclick = function () { form(null); };
