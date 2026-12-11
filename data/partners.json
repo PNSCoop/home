@@ -351,7 +351,7 @@
  },
  {
   "n": "한국폴리텍대학 화성캠퍼스",
-  "logo": "",
+  "logo": "assets/partners/kopo_hs.png",
   "url": ""
  },
  {
@@ -361,17 +361,17 @@
  },
  {
   "n": "한신대학교",
-  "logo": "",
+  "logo": "assets/partners/hanshin.png",
   "url": ""
  },
  {
   "n": "서원대학교",
-  "logo": "",
+  "logo": "assets/partners/seowon.png",
   "url": ""
  },
  {
-  "n": "성공회대학교 사회적경제대학원",
-  "logo": "",
+  "n": "성공회대학교 임팩트경영대학원",
+  "logo": "assets/partners/skhu.png",
   "url": ""
  }
 ]
