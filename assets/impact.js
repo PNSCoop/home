@@ -15,7 +15,7 @@
       if (sel === 'all') { years.forEach(function (y) { var v = Y[y][m.k]; if (typeof v === 'number') { val = (val || 0) + v; used.push(y); } }); }
       else { var v = Y[sel][m.k]; if (typeof v === 'number') { val = v; used.push(sel); } }
       if (val === null) return '<div class="kp-t none"><span>' + esc(m.label) + '</span><b>자료 없음</b><small>' + (sel === 'all' ? '' : sel + '년 보고서에 없는 항목') + '</small></div>';
-      var sub = sel === 'all' ? rng(used) + (used.length > 1 ? ' 합계' : '') : (m.note || '');
+      var sub = sel === 'all' ? (m.g === 'res' ? rng(used) + ' · 지원 당시 ' + (used.length > 1 ? '합계' : '값') : rng(used) + (used.length > 1 ? ' 합계' : '')) : (m.g === 'res' ? sel + '년 지원 당시 값' : (m.note || ''));
       return '<div class="kp-t"><span>' + esc(m.label) + '</span><b>' + fmt(val, m.dec) + '<small>' + esc(m.unit) + '</small></b><small>' + esc(sub) + '</small></div>';
     }
     function draw(sel) {
@@ -23,7 +23,7 @@
       box.innerHTML = '<div class="oo"><div class="col out"><h3><i>결과</i>우리가 한 일</h3><p class="d">지원 활동의 양 (Output)</p><div class="kp-g">' + out.map(function (m) { return tile(m, sel); }).join('') + '</div></div>' +
         '<div class="arrow" aria-hidden="true">→</div>' +
         '<div class="col res"><h3><i>성과</i>만들어진 변화</h3><p class="d">기업에 생긴 변화 (Outcome)</p><div class="kp-g">' + res.map(function (m) { return tile(m, sel); }).join('') + '</div></div></div>' +
-        '<p class="imp-src">' + (sel === 'all' ? '누적: ' + rng(years) + '년 보고서에 기록된 값을 더했습니다. 해마다 기록 항목이 달라 항목별로 더해진 연도가 다릅니다.' : '출처: ' + esc(Y[sel].src || sel + '년 보고서')) + ' <b>각 사업 보고서를 AI로 모아 정리한 숫자라 빠진 자료가 많으며, 확인되는 대로 바뀔 수 있습니다.</b></p>';
+        '<p class="imp-src">' + (sel === 'all' ? '누적: ' + rng(years) + '년 보고서에 기록된 값을 더했습니다. 해마다 기록 항목이 달라 항목별로 더해진 연도가 다릅니다. 성과(매출·고용 등)는 지원한 해 보고서에 적힌 그해 값이며, 이후 성장분은 들어 있지 않습니다.' : '출처: ' + esc(Y[sel].src || sel + '년 보고서')) + ' <b>각 사업 보고서를 AI로 모아 정리한 숫자라 빠진 자료가 많으며, 확인되는 대로 바뀔 수 있습니다.</b></p>';
     }
     tabs.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return;
