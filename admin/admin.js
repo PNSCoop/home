@@ -84,7 +84,8 @@
       return fetch(s.endpoint + '?act=del&path=' + encodeURIComponent(it.path) + '&exp=' + it.exp + '&sig=' + it.sig, { method: 'POST' }).then(function (r) { if (!r.ok) throw new Error('나스에서 지우지 못했습니다 ' + r.status); });
     });
   }
-  function safeName(n) { return String(n).replace(/[\\/:*?"<>|#%]/g, '_').replace(/^\.+/, '_').slice(-150); }
+  function safeName(n) { return String(n).replace(/[\\/:*?"<>|#%]/g, '_').replace(/\.{2,}/g, '.').replace(/^\.+/, '_').slice(-150); }
+  function repoName(n) { return safeName(n).replace(/[^\w\-.가-힣]/g, '_').replace(/_+/g, '_').replace(/\.{2,}/g, '.'); }
   /* json 안의 모든 files 배열을 돌며 첨부 항목에 fn 적용 (글 첨부, 임팩트 보고서 등) */
   function eachFile(o, fn, d) {
     if (!o || typeof o !== 'object' || (d || 0) > 6) return;
@@ -1014,15 +1015,15 @@
         var ref = $('#ib-refv').value; if (ref) { item.ref = ref; var r0 = D.reports.filter(function (r) { return r.id === ref; })[0]; if (r0) { item.y = r0.y; item.biz = r0.biz; } }
         UPQ = fl.map(function (f) { return { f: f, st: 'wait', pc: 0 }; }); drawQ();
         window.onbeforeunload = function () { return '파일을 올리는 중입니다.'; };
-        var paths = fl.map(function (f) { return dir + safeName(f.name); });
-        nasSign('put', paths).catch(function () { return null; }).then(function (sg) {
+        var signErr = '', paths = fl.map(function (f) { return dir + safeName(f.name); });
+        nasSign('put', paths).catch(function (e) { signErr = e.message; return null; }).then(function (sg) {
           return UPQ.reduce(function (pr, q, i) {
             return pr.then(function () {
               q.st = 'up'; drawQ();
-              var go = sg ? nasPut(q.f, sg.items[i], sg.endpoint, function (pc) { q.pc = pc; drawQ(); }).then(function () { return { name: q.f.name, size: q.f.size, url: nasUrl(sg.base, paths[i]) }; }) : Promise.reject(new Error('나스 연결 안 됨'));
+              var go = sg ? nasPut(q.f, sg.items[i], sg.endpoint, function (pc) { q.pc = pc; drawQ(); }).then(function () { return { name: q.f.name, size: q.f.size, url: nasUrl(sg.base, paths[i]) }; }) : Promise.reject(new Error('나스 연결 안 됨' + (signErr ? '(' + signErr + ')' : '')));
               return go.catch(function (e) {
                 if (q.f.size > 20 * 1024 * 1024) throw new Error((e && e.message || '나스 오류') + ' — 나스가 켜져 있는지 확인 후 재시도'); /* 큰 파일은 비공개 저장소로 대신 올리지 않음 */
-                var pp = 'impact-reports/' + d + '_' + id.slice(-6) + '/' + safeName(q.f.name);
+                var pp = 'impact-reports/' + d + '_' + id.slice(-6) + '/' + repoName(q.f.name);
                 return b64(q.f).then(function (c) { return api('commit', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ message: '임팩트 보고서(비공개 보관) ' + q.f.name, files: [{ target: 'private', path: pp, base64: c }] }) }); }).then(function () { return { name: q.f.name, size: q.f.size, private: pp }; });
               }).then(function (rec) { q.st = 'ok'; q.pc = 1; item.files.push(rec); drawQ(); }, function (e) { q.st = 'fail'; q.err = e.message; drawQ(); });
             });
