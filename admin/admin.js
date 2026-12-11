@@ -92,7 +92,7 @@
     var P = API.pending.slice();
     /* 1) 첨부파일을 먼저 나스(첨부파일/new/글번호/)에 올리고 주소를 글에 넣음 */
     var ups = P.filter(function (x) { return x.kind === 'blob' && /^files\//.test(x.path); });
-    var paths = ups.map(function (x) { var a = x.path.split('/'); return 'new/' + a[1] + '/' + safeName(a.slice(2).join('/')); });
+    var paths = ups.map(function (x) { var a = x.path.split('/'); if (a[1] === 'impact') return 'new/임팩트보고서/' + a.slice(2, -1).map(safeName).join('/') + '/' + safeName(a[a.length - 1]); return 'new/' + a[1] + '/' + safeName(a.slice(2).join('/')); });
     return (ups.length ? nasSign('put', paths) : Promise.resolve(null)).then(function (sg) {
       return ups.reduce(function (pr, x, i) {
         return pr.then(function () {
@@ -971,7 +971,7 @@
     function inbox() {
       var W = D.inbox.filter(function (b) { return b.status !== 'done'; }), Dn = D.inbox.filter(function (b) { return b.status === 'done'; });
       $('#im-inbox').innerHTML = '<div class="adm-card"><h2>반영 대기 보고서 <small>(' + W.length + ')</small></h2>' +
-        '<p class="hint">새 사업 결과보고서를 올려 두세요. 파일은 나스 첨부파일 폴더에 저장됩니다. 모아 두었다가 Claude에게 <b>"임팩트 보고서 업데이트해줘"</b>라고 요청하면 한꺼번에 읽어서 숫자와 출처를 넣고, 여기서 \'반영 완료\'로 바뀝니다.</p>' +
+        '<p class="hint">새 사업 결과보고서를 올려 두세요. 파일은 나스 첨부파일 저장공간의 <b>임팩트보고서/연도/사업명</b> 폴더에 따로 저장됩니다. 모아 두었다가 Claude에게 <b>"임팩트 보고서 업데이트해줘"</b>라고 요청하면 한꺼번에 읽어서 숫자와 출처를 넣고, 여기서 \'반영 완료\'로 바뀝니다.</p>' +
         '<form class="adm-form" id="ib-f" style="margin:10px 0 14px"><input type="hidden" name="ref" value=""><p class="hint" id="ib-ref" hidden></p>' +
         row('연도', '<input class="adm-in" name="y" required pattern="\\d{4}" style="width:100px" value="' + new Date().getFullYear() + '">') +
         row('사업명', '<input class="adm-in" name="biz" required style="width:100%" placeholder="예: 2026 ○○시 사회적경제기업 컨설팅">') +
@@ -996,7 +996,7 @@
         if (!picked.length) { toast('보고서 파일을 넣어 주세요.'); return; }
         var id = 'impact-' + stamp(), item = { id: id, y: f.y.value.trim(), biz: f.biz.value.trim(), at: new Date().toLocaleString('ko-KR'), by: USER.name || USER.email || '', status: 'wait', files: [] };
         if (f.note.value.trim()) item.note = f.note.value.trim(); if (f.ref.value) item.ref = f.ref.value;
-        picked.forEach(function (fl) { var path = 'files/' + id + '/' + fl.name; API.queue(path, 'blob', fl, '임팩트 보고서 ' + fl.name); item.files.push({ name: fl.name, size: fl.size, pendingUpload: path }); });
+        picked.forEach(function (fl) { var path = 'files/impact/' + (item.y || '연도미상') + '/' + String(item.biz || '사업').replace(/[\\/]/g, '_').slice(0, 60) + '_' + id.slice(-6) + '/' + fl.name; API.queue(path, 'blob', fl, '임팩트 보고서 ' + fl.name); item.files.push({ name: fl.name, size: fl.size, pendingUpload: path }); });
         D.inbox.push(item);
         API.queue('data/impact.json', 'json', D, '임팩트 보고서 대기 목록');
         inbox(); API.commit('임팩트 보고서 올림: ' + item.y + ' ' + item.biz).then(function () { inbox(); });
