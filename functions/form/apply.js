@@ -1,5 +1,5 @@
 /* 입사 지원서 받기: POST /form/apply (multipart/form-data) */
-import { reply, cors, clean, newId, kstNow, bytesToB64, updateInbox } from './_store.js';
+import { reply, cors, clean, newId, kstNow, bytesToB64, updateInbox, sendMail } from './_store.js';
 
 const MAX = 10 * 1024 * 1024;
 const EXT = /\.(pdf|hwp|hwpx|doc|docx)$/i;
@@ -35,6 +35,11 @@ export async function onRequestPost({ request, env }) {
     r.file = { path, name: clean(file.name, 120), size: file.size };
     await updateInbox(env, 'apply', list => ({ list: [r].concat(list), result: id }),
       [{ path, base64: bytesToB64(await file.arrayBuffer()) }], '입사 지원서 접수 ' + id);
+    await sendMail(env, r.email, '입사 지원서가 접수되었습니다', r.name + '님, 안녕하세요. 사회적협동조합 사람과세상입니다.\n\n' +
+      '[' + r.field + '] 분야 입사 지원서와 이력서가 정상적으로 접수되었습니다. 관심 가져 주셔서 감사합니다.\n\n' +
+      '■ 앞으로의 진행\n- 담당자가 서류를 검토한 뒤, 서류 전형 결과와 면접 일정은 적어 주신 연락처로 개별 안내드립니다.\n' +
+      '- 검토에는 보통 1~2주가 걸립니다. 모집 공고에 일정이 따로 있으면 그 일정을 따릅니다.\n\n' +
+      '■ 개인정보 안내\n제출하신 지원서와 이력서는 채용 절차에만 쓰고, 채용이 끝나면 관련 법령에 따라 보관 후 파기합니다.\n\n문의: 경영지원팀 031-894-5120');
     return reply(request, { ok: true, id });
   } catch (e) {
     return reply(request, { error: '저장 중 오류가 났습니다. 잠시 뒤 다시 시도하거나 전화(031-894-5120)로 알려 주세요.', detail: String(e.message || e).slice(0, 120) }, 500);

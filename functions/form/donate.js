@@ -1,7 +1,7 @@
 /* 후원(기부) 신청 받기: POST /form/donate
    운영규정 「기부금 관리 및 운영 규정」 별지 1 기부신청서 항목을 따르되,
    주민등록번호·사업자등록번호는 온라인으로 받지 않고 담당자가 영수증 발급 때 따로 확인합니다. */
-import { reply, cors, clean, newId, kstNow, updateInbox } from './_store.js';
+import { reply, cors, clean, newId, kstNow, updateInbox, sendMail } from './_store.js';
 
 export async function onRequestOptions({ request }) { return new Response(null, { status: 204, headers: cors(request) }); }
 
@@ -26,6 +26,11 @@ export async function onRequestPost({ request, env }) {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(r.email)) return reply(request, { error: '이메일 주소를 확인해 주세요.' }, 400);
     r.id = newId(); r.at = kstNow(); r.status = 'new'; r.memo = '';
     await updateInbox(env, 'donate', list => ({ list: [r].concat(list), result: r.id }), [], '후원 신청 접수 ' + r.id);
+    await sendMail(env, r.email, '후원 신청이 접수되었습니다', r.name + '님, 안녕하세요. 사회적협동조합 사람과세상입니다.\n\n' +
+      '사회연대경제가 자라는 길에 함께해 주셔서 진심으로 감사합니다. 후원 신청이 정상적으로 접수되었습니다.\n\n' +
+      '■ 접수 내용\n- 기부금 구분: ' + r.kind + (r.amount ? '\n- 기부금액: ' + Number(r.amount).toLocaleString('ko-KR') + '원' : '') + (r.goods ? '\n- 기부물품: ' + r.goods : '') + '\n\n' +
+      '■ 앞으로의 진행\n- 신청일부터 2주 안에 기부 목적을 검토해 결과를 알려 드리고, 담당자가 연락드려 납부 방법을 안내합니다.\n' +
+      '- 납부가 확인되면 기부금영수증을 이 이메일로 보내 드립니다.\n- 보내 주신 후원금은 지정하신 목적사업에, 조건 없는 기부금은 고유목적사업에 쓰고 모금·사용 내역을 홈페이지에 공개합니다.\n\n후원 문의: 경영지원팀 010-8120-5880');
     return reply(request, { ok: true, id: r.id });
   } catch (e) {
     return reply(request, { error: '저장 중 오류가 났습니다. 잠시 뒤 다시 시도하거나 010-8120-5880으로 알려 주세요.', detail: String(e.message || e).slice(0, 120) }, 500);

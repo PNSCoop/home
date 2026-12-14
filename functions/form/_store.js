@@ -56,3 +56,16 @@ export async function updateInbox(env, kind, mutate, extra = [], message = 'inbo
     catch (e) { if (e.status === 422 && attempt < 3) continue; throw e; }
   }
 }
+
+/* 신청 확인 메일. Cloudflare 설정에 RESEND_API_KEY(비밀)와 MAIL_FROM이 있을 때만 보냄. 실패해도 접수는 그대로 진행 */
+export async function sendMail(env, to, subject, text) {
+  if (!env.RESEND_API_KEY || !env.MAIL_FROM || !to) return false;
+  try {
+    const sign = '\n\n사회적협동조합 사람과세상 드림\n대표전화 031-894-5120 · https://www.pns.or.kr\n(이 메일은 발신 전용입니다. 문의는 전화로 부탁드립니다.)';
+    const m = await fetch('https://api.resend.com/emails', {
+      method: 'POST', headers: { authorization: 'Bearer ' + env.RESEND_API_KEY, 'content-type': 'application/json' },
+      body: JSON.stringify({ from: env.MAIL_FROM, to: [to], subject: '[사람과세상] ' + subject, text: text + sign })
+    });
+    return m.ok;
+  } catch (e) { return false; }
+}
