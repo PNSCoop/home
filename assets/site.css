@@ -422,9 +422,9 @@ a.card{color:inherit;text-decoration:none}
 .photo img[src$="/startteam.jpg"]{scale:1.35;transform-origin:40% 62%}
 .photo img[src$="/team.jpg"]{scale:1.55;transform-origin:50% 72%}
 .photo img[src$="/value.jpg"]{scale:1.45;transform-origin:50% 62%}
-.pband[style*="bandaim"]{background-size:auto 150%;background-position:50% 65%}
-.pband[style*="bandmain"]{background-size:auto 135%;background-position:50% 35%}
-.pband[style*="bandsse"]{background-size:auto 150%;background-position:40% 65%}
+.pband[style*="bandaim"]{background-size:cover;background-position:50% 65%}
+.pband[style*="bandmain"]{background-size:cover;background-position:50% 40%}
+.pband[style*="bandsse"]{background-size:cover;background-position:40% 65%}
 @media (max-width:700px){.pband[style*="band"]{background-size:cover}}
 .g3 .map-card{justify-content:flex-start}.g3 .map-card .btns{margin-top:auto}
 
