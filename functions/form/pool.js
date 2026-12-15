@@ -1,5 +1,6 @@
 /* 전문가 풀 등록 신청 받기: POST /form/pool (multipart/form-data) → 비공개 저장소 inbox/pool.json + inbox/pool/<id>.<ext> */
 import { reply, cors, clean, newId, kstNow, bytesToB64, updateInbox, sendMail } from './_store.js';
+import { MAILS } from './_mails.js';
 
 const MAX = 10 * 1024 * 1024;
 const EXT = /\.(pdf|hwp|hwpx|doc|docx)$/i;
@@ -42,14 +43,9 @@ export async function onRequestPost({ request, env }) {
     const id = newId(), ext = file.name.match(EXT)[0].toLowerCase(), path = `inbox/pool/${id}${ext}`;
     r.id = id; r.at = kstNow(); r.status = 'new'; r.memo = '';
     r.file = { path, name: clean(file.name, 120), size: file.size };
+    r.mailed = await sendMail(env, r.email, ...MAILS.pool(r));
     await updateInbox(env, 'pool', list => ({ list: [r].concat(list), result: id }),
       [{ path, base64: bytesToB64(await file.arrayBuffer()) }], '전문가 풀 등록 접수 ' + id);
-    await sendMail(env, r.email, '전문가 풀 등록 신청이 접수되었습니다', r.name + '님, 안녕하세요. 사회적협동조합 사람과세상입니다.\n\n' +
-      '사람과세상 전문가 풀 등록 신청이 정상적으로 접수되었습니다. 사회연대경제 현장과 함께해 주셔서 감사합니다.\n\n' +
-      '■ 신청하신 전문분야\n' + r.fields.map(x => '- ' + x.top + ': ' + x.subs.join(', ')).join('\n') + '\n\n' +
-      '■ 앞으로의 진행\n- 담당자가 경력과 전문분야를 확인한 뒤 전문가 풀에 등록합니다.\n' +
-      '- 멘토링·컨설팅·강의 등 맞는 사업이 생기면 적어 주신 연락처로 먼저 연락드립니다.\n' +
-      '- 등록 정보를 바꾸거나 등록을 그만두고 싶으시면 언제든 알려 주세요.\n\n문의: 대표전화 031-894-5120');
     return reply(request, { ok: true, id });
   } catch (e) {
     return reply(request, { error: '저장 중 오류가 났습니다. 잠시 뒤 다시 시도하거나 전화(031-894-5120)로 알려 주세요.', detail: String(e.message || e).slice(0, 120) }, 500);

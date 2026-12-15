@@ -1,5 +1,6 @@
 /* 입사 지원서 받기: POST /form/apply (multipart/form-data) */
 import { reply, cors, clean, newId, kstNow, bytesToB64, updateInbox, sendMail } from './_store.js';
+import { MAILS } from './_mails.js';
 
 const MAX = 10 * 1024 * 1024;
 const EXT = /\.(pdf|hwp|hwpx|doc|docx)$/i;
@@ -33,14 +34,9 @@ export async function onRequestPost({ request, env }) {
     const path = `inbox/apply/${id}${ext}`;
     r.id = id; r.at = kstNow(); r.status = 'new'; r.memo = '';
     r.file = { path, name: clean(file.name, 120), size: file.size };
+    r.mailed = await sendMail(env, r.email, ...MAILS.apply(r));
     await updateInbox(env, 'apply', list => ({ list: [r].concat(list), result: id }),
       [{ path, base64: bytesToB64(await file.arrayBuffer()) }], '입사 지원서 접수 ' + id);
-    await sendMail(env, r.email, '입사 지원서가 접수되었습니다', r.name + '님, 안녕하세요. 사회적협동조합 사람과세상입니다.\n\n' +
-      '[' + r.field + '] 분야 입사 지원서와 이력서가 정상적으로 접수되었습니다. 관심 가져 주셔서 감사합니다.\n\n' +
-      '■ 앞으로의 진행\n- 보내 주신 지원서는 사람과세상 인재풀에 등록해 둡니다.\n' +
-      '- 해당 분야에 채용이 필요할 때 적어 주신 연락처로 먼저 연락드려 면접 일정을 잡겠습니다.\n' +
-      '- 연락처나 경력이 바뀌면 지원서를 다시 보내 주셔도 됩니다.\n\n' +
-      '■ 개인정보 안내\n제출하신 지원서와 이력서는 인재풀 관리와 채용에만 쓰고, 등록일부터 1년 뒤 파기합니다. 그 전에 삭제를 원하시면 언제든 알려 주세요.\n\n문의: 경영지원팀 031-894-5120');
     return reply(request, { ok: true, id });
   } catch (e) {
     return reply(request, { error: '저장 중 오류가 났습니다. 잠시 뒤 다시 시도하거나 전화(031-894-5120)로 알려 주세요.', detail: String(e.message || e).slice(0, 120) }, 500);
