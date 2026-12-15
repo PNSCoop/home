@@ -92,6 +92,7 @@
         (p.apply && status(p.recruit)!=='closed' ? '<p class="pv-apply"><a class="btn btn-main" href="'+esc(p.apply)+'" target="_blank" rel="noopener">'+(status(p.recruit)==='soon'?'신청 페이지 미리 보기':'신청하기')+' ↗</a>'+(p.recruit&&p.recruit.e?'<small>'+esc(p.recruit.e.replace(/-/g,'.'))+'까지</small>':'')+'</p>' : '')+
         (files?'<ul class="pv-files" aria-label="첨부파일">'+files+'</ul>':'')+
         '<div class="pv-body">'+body+'</div>'+
+        share(p)+
         (p.link?'<p><a class="btn btn-line" href="'+esc(p.link)+'" target="_blank" rel="noopener">기사 원문 보기</a></p>':'');
       var nav='';
       if(i>0) nav+='<a href="view.html?b='+b+'&id='+encodeURIComponent(L[i-1].id)+'"><small>다음 글</small>'+esc(L[i-1].t)+'</a>';
@@ -140,6 +141,14 @@
     });
   }
 
+  /* 공유 버튼: 링크드인·페이스북·링크 복사 */
+  function share(p){
+    var u=encodeURIComponent('https://www.pns.or.kr/board/view.html?b='+(p.board||'')+'&id='+p.id);
+    return '<div class="pv-share" aria-label="공유하기"><span>공유</span>'+
+      '<a href="https://www.linkedin.com/sharing/share-offsite/?url='+u+'" target="_blank" rel="noopener" data-track="공유: 링크드인">링크드인</a>'+
+      '<a href="https://www.facebook.com/sharer/sharer.php?u='+u+'" target="_blank" rel="noopener" data-track="공유: 페이스북">페이스북</a>'+
+      '<button type="button" onclick="var b=this;navigator.clipboard&&navigator.clipboard.writeText(decodeURIComponent(\''+u+'\')).then(function(){b.textContent=\'복사됨\'})" data-track="공유: 링크 복사">링크 복사</button></div>';
+  }
   window.PNSBoard = { list:renderList, view:renderView, home:renderHome, BOARDS:BOARDS };
   document.addEventListener('DOMContentLoaded', function(){ renderList(); renderView(); renderHome(); renderFeeds(); renderBlogFeeds(); });
 })();
