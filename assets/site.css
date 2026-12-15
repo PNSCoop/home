@@ -1176,3 +1176,12 @@ form.pf[hidden]{display:none!important}
 @media print{.ck-road>li,.ck-todo{break-inside:avoid}}
 
 .pv-share{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:28px 0 8px;padding-top:18px;border-top:1px solid var(--line,#e5e7eb)}.pv-share span{font-size:14px;color:var(--muted,#6b7280);margin-right:4px}.pv-share a,.pv-share button{font:inherit;font-size:14px;padding:6px 14px;border:1px solid var(--line,#d1d5db);border-radius:999px;background:transparent;color:inherit;text-decoration:none;cursor:pointer}.pv-share a:hover,.pv-share button:hover{border-color:currentColor}
+
+.ins-cards{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:28px 22px}
+.ins-card p{margin:0;font-size:14px;line-height:1.6;color:var(--ink-2);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ins-card b{font-size:18px}
+.ins-hero{margin:0 0 24px}.ins-hero img{width:100%;border-radius:var(--radius);display:block}
+.ins-by{display:flex;gap:16px;align-items:center;margin:36px 0 0;padding:20px;border-radius:var(--radius);background:var(--bg-2)}
+.ins-by img{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none}
+.ins-by b{font-size:16px}.ins-by b small{font-weight:500;color:var(--ink-3);margin-left:6px;font-size:14px}.ins-by p{margin:4px 0 0;font-size:14px;line-height:1.6;color:var(--ink-2)}
+.ins-note{font-size:13px;color:var(--ink-3);margin:10px 0 0}

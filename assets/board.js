@@ -6,9 +6,10 @@
     news:   { name:'사회연대경제 소식', desc:'사회연대경제 관련 공고, 행사, 지원사업 소식을 모읍니다.' },
     data:   { name:'자료실', desc:'매뉴얼, 지침, 보고서 등 실무 자료입니다.' },
     blog:   { name:'블로그', desc:'사람과세상의 활동 이야기입니다.' },
+    insight:{ name:'인사이트 칼럼', desc:'사람과세상 임직원과 전문가가 현장에서 길어 올린 생각을 나눕니다.' },
     press:  { name:'보도자료·뉴스레터', desc:'보도자료, 언론보도, 뉴스레터를 모았습니다.' }
   };
-  var ORDER = ['notice','news','data','blog','press'];
+  var ORDER = ['notice','insight','news','data','blog','press'];
   var MEDIA = 'https://pnscoop.github.io/home-media/';   /* 옛 게시판 사진 저장소 */
   var PER = 15, TODAY = new Date().toISOString().slice(0,10);
   var root = (document.currentScript && document.currentScript.getAttribute('data-root')) || '../';
@@ -18,7 +19,7 @@
   function q(k){ return new URLSearchParams(location.search).get(k); }
   function getJSON(u){ return fetch(u,{cache:'no-cache'}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }); }
   function dateText(p){ return p.a ? p.d.slice(0,4)+'년' : p.d.replace(/-/g,'.'); }
-  function media(path){ return path ? MEDIA + String(path).replace(/^media\//,'') : ''; }
+  function media(path){ return !path ? '' : /^(https?:)?\//.test(path) ? path : MEDIA + String(path).replace(/^media\//,''); }
   function status(r){
     if(!r) return null;
     if(typeof r === 'string') return r;
@@ -43,6 +44,7 @@
       var cats = {}; all.forEach(function(p){ cats[p.c]=(cats[p.c]||0)+1; });
       var hasRecruit = all.some(function(p){ return p.r; });
       function link(o){ var u=new URLSearchParams({b:b}); var v=Object.assign({c:cat,q:kw,open:only?'1':'',p:''},o); Object.keys(v).forEach(function(k){ if(v[k]) u.set(k,v[k]); }); return '?'+u.toString(); }
+      $('#bd-chips').style.display = b==='insight' && all.length<12 ? 'none' : '';
       $('#bd-chips').innerHTML = '<a href="'+link({c:'',p:''})+'"'+(!cat?' aria-current="true"':'')+'>전체 <small>'+all.length+'</small></a>' +
         Object.keys(cats).sort(function(x,y){return cats[y]-cats[x];}).map(function(c){ return '<a href="'+link({c:c,p:''})+'"'+(c===cat?' aria-current="true"':'')+'>'+esc(c)+' <small>'+cats[c]+'</small></a>'; }).join('') +
         (hasRecruit ? '<a class="chip-open" href="'+link({open:only?'':'1',p:''})+'"'+(only?' aria-current="true"':'')+'>모집 중만 보기</a>' : '');
@@ -57,6 +59,10 @@
       var rows = list.slice((page-1)*PER,page*PER);
       $('#bd-count').textContent = (kw||cat||only ? '찾은 글 ' : '전체 ')+list.length.toLocaleString()+'개';
       if(!rows.length){ box.innerHTML='<p class="bd-empty">'+(only?'지금 모집 중인 글이 없습니다.':'글이 없습니다.')+'</p>'; }
+      else if(b==='insight'){
+        box.className='bd-cards ins-cards';
+        box.innerHTML = rows.map(function(p){ return '<a class="bd-card ins-card" href="view.html?b='+b+'&id='+encodeURIComponent(p.id)+'"><span class="bd-thumb">'+(p.th?'<img src="'+esc(media(p.th))+'" alt="" loading="lazy" onerror="this.remove()">':'')+'</span><span class="tag">'+esc(p.c)+'</span><b>'+esc(p.t)+'</b>'+(p.s?'<p>'+esc(p.s)+'</p>':'')+'<time>'+(p.w?esc(p.w)+' · ':'')+dateText(p)+'</time></a>'; }).join('');
+      }
       else if(b==='blog'){
         box.className='bd-cards';
         box.innerHTML = rows.map(function(p){ return '<a class="bd-card" href="view.html?b='+b+'&id='+encodeURIComponent(p.id)+'"><span class="bd-thumb">'+(p.th?'<img src="'+esc(media(p.th))+'" alt="" loading="lazy" onerror="this.remove()">':'')+'</span><span class="tag">'+esc(p.c)+'</span><b>'+esc(p.t)+'</b><time>'+dateText(p)+'</time></a>'; }).join('');
@@ -91,7 +97,9 @@
         '<h1>'+esc(p.title)+'</h1><p class="pv-meta"><time>'+(p.approx?p.date.slice(0,4)+'년 (옛 블로그에서 옮긴 글)':p.date.replace(/-/g,'.'))+'</time>'+(p.author?' · '+esc(p.author):'')+'</p></header>'+
         (p.apply && status(p.recruit)!=='closed' ? '<p class="pv-apply"><a class="btn btn-main" href="'+esc(p.apply)+'" target="_blank" rel="noopener">'+(status(p.recruit)==='soon'?'신청 페이지 미리 보기':'신청하기')+' ↗</a>'+(p.recruit&&p.recruit.e?'<small>'+esc(p.recruit.e.replace(/-/g,'.'))+'까지</small>':'')+'</p>' : '')+
         (files?'<ul class="pv-files" aria-label="첨부파일">'+files+'</ul>':'')+
+        (b==='insight' && p.thumb && !/<img/.test(body) ? '<p class="ins-hero"><img src="'+esc(media(p.thumb))+'" alt=""></p>' : '')+
         '<div class="pv-body">'+body+'</div>'+
+        (b==='insight' && p.author ? '<aside class="ins-by">'+(p.photo?'<img src="'+esc(media(p.photo))+'" alt="">':'')+'<div><b>'+esc(p.author)+(p.role?' <small>'+esc(p.role)+'</small>':'')+'</b>'+(p.bio?'<p>'+esc(p.bio)+'</p>':'')+'</div></aside>'+(/편집팀/.test(p.author)?'':'<p class="ins-note">이 칼럼은 필자 개인의 견해이며 사람과세상의 공식 입장과 다를 수 있습니다.</p>') : '')+
         share(p)+
         (p.link?'<p><a class="btn btn-line" href="'+esc(p.link)+'" target="_blank" rel="noopener">기사 원문 보기</a></p>':'');
       var nav='';
