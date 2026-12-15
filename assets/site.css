@@ -1228,3 +1228,29 @@ form.pf[hidden]{display:none!important}
 .pt-band .sub-head{margin-top:0;border-top:0;padding-top:0}
 .home .pt-band{padding-block:clamp(22px,3vw,36px)}
 .home #give{padding-bottom:clamp(28px,3.6vw,48px)}
+/* 뉴스레터 게시글 */
+.nl img{width:100%;display:block;border-radius:8px}
+.nl h3{margin-top:36px}
+.nl-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+.nl-stats div{background:var(--bg-2);border-radius:10px;padding:16px;text-align:center}
+.nl-stats b{display:block;font-size:30px;color:var(--main-ink);line-height:1.2}.nl-stats span{font-size:14px;color:var(--ink-2)}
+.nl-g2,.nl-g3,.nl-g4{display:grid;gap:14px;margin:14px 0}
+.nl-g2{grid-template-columns:1fr 1fr}.nl-g3{grid-template-columns:repeat(3,1fr)}.nl-g4{grid-template-columns:repeat(4,1fr);gap:8px}
+.nl-g4 img{aspect-ratio:4/3;object-fit:cover}
+.nl-card{display:flex;flex-direction:column;gap:6px;color:inherit;text-decoration:none}
+.pv-body .nl-card,.pv-body .nl-card:hover{text-decoration:none}
+.nl-card img{aspect-ratio:16/10;object-fit:cover;border:1px solid var(--line)}
+.nl-card small{font-size:13px;color:var(--main-ink);font-weight:700;margin-top:4px}
+.nl-card b{font-size:16px;line-height:1.45}.nl-card span{font-size:14px;line-height:1.6;color:var(--ink-2)}
+a.nl-card:hover b{color:var(--main-ink)}
+.nl-cap{font-size:14px;font-weight:700;color:var(--ink-3);margin:20px 0 0}
+.nl-sub{margin:36px 0 0;padding:24px;border-radius:12px;background:color-mix(in srgb,var(--main) 12%,var(--bg));text-align:center}
+.nl-sub b{font-size:19px}.nl-sub p{margin:8px auto 14px;max-width:34em;font-size:15px;color:var(--ink-2)}
+.pv-body .nl-sub .btn{text-decoration:none}
+.nl-sns{display:flex;justify-content:center;gap:12px;margin:28px 0 8px}
+.nl-sns img{width:40px;height:40px;border-radius:50%}
+.nl-foot{text-align:center;font-size:13px;color:var(--ink-3)}
+@media (max-width:640px){.nl-g2,.nl-g3{grid-template-columns:1fr}.nl-g4{grid-template-columns:1fr 1fr}}
+.pv-body a.nl-card{color:inherit}
+.pv-body .nl-sub a.btn{color:var(--on-main)}
+.nl-card img[src*="press_"]{aspect-ratio:auto}
