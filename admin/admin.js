@@ -836,10 +836,10 @@
     });
   }
 
-  /* ---------- 옛 게시판(직원 전용) ---------- */
+  /* ---------- 옛 게시판 ---------- */
   function viewArchive() {
     var OB = { '1': '공지사항', '2': '자료실', '8': '뉴스레터', '9': '보도자료', '21': '사회연대경제 소식 (공고·모집)', '23': '사회연대경제 소식', '24': '창업 소식', '28': '블로그' };
-    main('<h1>옛 게시판 (직원 전용)</h1><p class="lead">옛 홈페이지(pns.or.kr) 게시판 글을 원래 게시판별로 모아 봅니다. 글은 지금 홈페이지의 새 게시판으로 옮겨져 있고, 제목을 누르면 홈페이지 글이, [고치기]를 누르면 편집 화면이 열립니다. QnA·국유림영림단 게시판은 백업하지 않았습니다.</p><div class="adm-bar"><select class="adm-sel" id="ar-b"></select><input class="adm-in" id="ar-q" type="search" placeholder="제목 찾기"><span id="ar-n" class="adm-muted"></span></div><div id="ar-l"><p class="adm-empty">불러오는 중…</p></div>');
+    main('<h1>옛 게시판</h1><p class="lead">옛 홈페이지(pns.or.kr) 게시판 글을 원래 게시판별로 모아 봅니다. 글은 지금 홈페이지의 새 게시판으로 옮겨져 있고, 제목을 누르면 홈페이지 글이, [고치기]를 누르면 편집 화면이 열립니다. QnA·국유림영림단 게시판은 백업하지 않았습니다.</p><div class="adm-bar"><select class="adm-sel" id="ar-b"></select><input class="adm-in" id="ar-q" type="search" placeholder="제목 찾기"><span id="ar-n" class="adm-muted"></span></div><div id="ar-l"><p class="adm-empty">불러오는 중…</p></div>');
     var MAP = {}, IDX = {}, cur = '1', PER = 50, page = 1;
     getJSON(ROOT + 'data/old-map.json').then(function (m) {
       MAP = m; var bs = {}; Object.keys(m).forEach(function (k) { var o = k.split('-')[0]; (bs[o] = bs[o] || []).push(k); });
