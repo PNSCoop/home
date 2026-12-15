@@ -1185,3 +1185,4 @@ form.pf[hidden]{display:none!important}
 .ins-by img{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none}
 .ins-by b{font-size:16px}.ins-by b small{font-weight:500;color:var(--ink-3);margin-left:6px;font-size:14px}.ins-by p{margin:4px 0 0;font-size:14px;line-height:1.6;color:var(--ink-2)}
 .ins-note{font-size:13px;color:var(--ink-3);margin:10px 0 0}
+.ins-wt{display:block;font-size:12px;font-weight:600;color:var(--main-ink);margin-bottom:2px}

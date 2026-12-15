@@ -99,7 +99,7 @@
         (files?'<ul class="pv-files" aria-label="첨부파일">'+files+'</ul>':'')+
         (b==='insight' && p.thumb && !/<img/.test(body) ? '<p class="ins-hero"><img src="'+esc(media(p.thumb))+'" alt=""></p>' : '')+
         '<div class="pv-body">'+body+'</div>'+
-        (b==='insight' && p.author ? '<aside class="ins-by">'+(p.photo?'<img src="'+esc(media(p.photo))+'" alt="">':'')+'<div><b>'+esc(p.author)+(p.role?' <small>'+esc(p.role)+'</small>':'')+'</b>'+(p.bio?'<p>'+esc(p.bio)+'</p>':'')+'</div></aside>'+(/편집팀/.test(p.author)?'':'<p class="ins-note">이 칼럼은 필자 개인의 견해이며 사람과세상의 공식 입장과 다를 수 있습니다.</p>') : '')+
+        (b==='insight' && p.author ? '<aside class="ins-by">'+(p.photo?'<img src="'+esc(media(p.photo))+'" alt="">':'')+'<div><span class="ins-wt">'+({org:'법인',staff:'임직원 필자',guest:'객원 필자'}[p.wt||'staff'])+'</span><b>'+esc(p.author)+(p.role?' <small>'+esc(p.role)+'</small>':'')+'</b>'+(p.bio?'<p>'+esc(p.bio)+'</p>':'')+'</div></aside>'+(p.wt==='org'?'':'<p class="ins-note">이 칼럼은 필자 개인의 견해이며 사람과세상의 공식 입장과 다를 수 있습니다.</p>') : '')+
         share(p)+
         (p.link?'<p><a class="btn btn-line" href="'+esc(p.link)+'" target="_blank" rel="noopener">기사 원문 보기</a></p>':'');
       var nav='';

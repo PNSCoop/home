@@ -564,7 +564,7 @@
       '<div class="adm-row"><label for="w-board">게시판</label><div><select class="adm-sel" id="w-board">' + Object.keys(BOARDS).map(function (k) { return '<option value="' + k + '"' + (k === b ? ' selected' : '') + '>' + BOARDS[k].name + '</option>'; }).join('') + '</select>' + (isNew ? '' : '<div class="hint">게시판을 바꾸면 글이 그 게시판으로 옮겨집니다.</div>') + '</div></div>' +
       '<div class="adm-row"><label for="w-cat">말머리</label><div><select class="adm-sel" id="w-cat"></select></div></div>' +
       '<div class="adm-row"><label for="w-title">제목</label><div><input class="adm-in" id="w-title" style="width:100%" required maxlength="150"></div></div>' +
-      '<div class="adm-row" id="w-ins-row" hidden><label>필자·요약</label><div><div class="adm-inline"><input class="adm-in" id="w-au" placeholder="필자 이름" maxlength="40"><input class="adm-in" id="w-role" placeholder="직함 (예: 창업육성본부장)" maxlength="40"></div><input class="adm-in" id="w-bio" style="width:100%;margin-top:6px" placeholder="필자 한 줄 소개 (글 끝에 나옵니다)" maxlength="120"><textarea class="adm-in" id="w-sum" rows="2" style="width:100%;margin-top:6px" placeholder="목록에 보일 요약 2~3줄 (비우면 본문 앞부분)" maxlength="200"></textarea><div class="hint">본문에 사진이 없고 썸네일도 넣지 않으면, 저장할 때 제목과 분류로 썸네일을 자동으로 만듭니다.</div></div></div>' +
+      '<div class="adm-row" id="w-ins-row" hidden><label>필자·요약</label><div><div class="adm-inline"><select class="adm-sel" id="w-wt" aria-label="필자 구분"><option value="staff">임직원</option><option value="org">법인</option><option value="guest">객원</option></select><input class="adm-in" id="w-au" placeholder="필자 이름" maxlength="40"><input class="adm-in" id="w-role" placeholder="직함·소속 (예: 창업육성본부장)" maxlength="40"></div><input class="adm-in" id="w-bio" style="width:100%;margin-top:6px" placeholder="필자 한 줄 소개 (글 끝에 나옵니다)" maxlength="120"><textarea class="adm-in" id="w-sum" rows="2" style="width:100%;margin-top:6px" placeholder="목록에 보일 요약 2~3줄 (비우면 본문 앞부분)" maxlength="200"></textarea><div class="hint">본문에 사진이 없고 썸네일도 넣지 않으면, 저장할 때 제목과 분류로 썸네일을 자동으로 만듭니다.</div></div></div>' +
       '<div class="adm-row"><label for="w-date">게시일</label><div><div class="adm-inline"><input class="adm-in" id="w-date" type="date" required><label class="adm-inline"><input type="checkbox" id="w-pin"> 목록 맨 위에 고정</label></div><div class="hint">오늘 이후 날짜를 넣으면 그날부터 보입니다(예약 게시).</div></div></div>' +
       '<div class="adm-row"><label>모집 기간</label><div><div class="adm-inline"><label class="adm-inline"><input type="checkbox" id="w-rec"> 모집 글입니다</label><input class="adm-in" id="w-rs" type="date" aria-label="모집 시작일"> ~ <input class="adm-in" id="w-re" type="date" aria-label="모집 마감일"></div><div class="hint">마감일이 지나면 \'마감\'으로, 마감 3일 전부터 \'마감 임박\'으로 자동으로 바뀝니다.</div></div></div>' +
       '<div class="adm-row" id="w-ap-row"><label>신청 링크</label><div><input class="adm-in" id="w-apply" type="url" style="width:100%" placeholder="신청서 주소 (예: 구글폼·네이버폼) — 글에 [신청하기] 버튼으로 나옵니다"><input class="adm-in" id="w-result" type="url" style="width:100%;margin-top:6px" placeholder="신청 결과 보기 주소 (예: 응답 시트) — 관리자만 봅니다"><div class="hint">신청 결과 주소는 홈페이지에 공개되지 않고 비공개 저장소에만 저장됩니다. 관리자 대시보드 \'지금 모집 중인 글\'에서 [신청 결과 보기]로 열 수 있습니다.</div></div></div>' +
@@ -634,7 +634,8 @@
       files = (p.files || []).slice(); drawFiles();
       makeEditor(p.body || '');
       thumb = p.thumb ? { path: p.thumb, view: /^\//.test(p.thumb) ? ROOT + p.thumb.slice(1) : MEDIA + String(p.thumb).replace(/^media\//, '') } : null;
-      $('#w-au').value = p.author || USER.name; $('#w-role').value = p.role || ''; $('#w-bio').value = p.bio || ''; $('#w-sum').value = p.summary || '';
+      $('#w-wt').value = p.wt || 'staff'; $('#w-au').value = p.author || USER.name;
+      $('#w-wt').onchange = function () { if (this.value === 'org') { $('#w-au').value = '사회적협동조합 사람과세상'; $('#w-role').value = ''; } else if ($('#w-au').value === '사회적협동조합 사람과세상') $('#w-au').value = this.value === 'staff' ? USER.name : ''; }; $('#w-role').value = p.role || ''; $('#w-bio').value = p.bio || ''; $('#w-sum').value = p.summary || '';
       thumbRow(); drawThumb();
       if (editor && editor.on) editor.on('change', function () { if (!thumb) drawThumb(); });
       else if ($('#adm-fallback')) $('#adm-fallback').oninput = function () { if (!thumb) drawThumb(); };
@@ -667,7 +668,7 @@
       var p = { id: nid, board: nb, cat: $('#w-cat').value, title: title, date: $('#w-date').value || TODAY, author: USER.name, updated: new Date().toISOString(), body: bodyHTML(false) };
       if ($('#w-pin').checked) p.pin = 1;
       if (thumb) p.thumb = thumb.path;
-      if (nb === 'insight') { p.author = $('#w-au').value.trim() || USER.name; ['role', 'bio'].forEach(function (k) { var v = $('#w-' + k).value.trim(); if (v) p[k] = v; }); var sm = $('#w-sum').value.trim(); if (!sm) { var tx0 = document.createElement('div'); tx0.innerHTML = p.body; sm = (tx0.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 140); } p.summary = sm; }
+      if (nb === 'insight') { p.wt = $('#w-wt').value; p.author = $('#w-au').value.trim() || (p.wt === 'org' ? '사회적협동조합 사람과세상' : USER.name); ['role', 'bio'].forEach(function (k) { var v = $('#w-' + k).value.trim(); if (v) p[k] = v; }); var sm = $('#w-sum').value.trim(); if (!sm) { var tx0 = document.createElement('div'); tx0.innerHTML = p.body; sm = (tx0.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 140); } p.summary = sm; }
       if ($('#w-rec').checked) p.recruit = $('#w-re').value ? { s: $('#w-rs').value || undefined, e: $('#w-re').value } : oldRec;
       if ($('#w-rec').checked && $('#w-apply').value.trim()) p.apply = $('#w-apply').value.trim();
       var resU = $('#w-rec').checked ? $('#w-result').value.trim() : '', RL = window.__pnsRL;
@@ -691,7 +692,7 @@
         if (p.date > TODAY) row.at = p.date;
         var th = thumb ? thumb.path : imgs[0];
         if ((nb === 'blog' || nb === 'data' || nb === 'insight') && th) row.th = th.replace(/^media\//, '');
-        if (nb === 'insight') { row.s = p.summary; row.w = p.author; }
+        if (nb === 'insight') { row.s = p.summary; row.w = (p.wt === 'guest' ? '객원 ' : '') + p.author; }
         d.posts = d.posts.filter(function (x) { return x.id !== nid; }); d.posts.push(row);
         d.posts.sort(function (a, c) { return (c.d + c.id).localeCompare(a.d + a.id); });
         if (!isNew) { var old = cache.__old && cache.__old[nid]; }
