@@ -14,5 +14,7 @@ export async function onRequestGet({ request, env, data }) {
   out.subscribe = { on: sub.filter(x => x.status !== 'off').length, month: sub.filter(inM).length, off: sub.filter(x => x.status === 'off').length };
   out.pool = { total: pool.length, new: pool.filter(x => x.status === 'new').length, month: pool.filter(inM).length, recent: pool.slice(0, 3).map(x => ({ at: x.at, name: x.name, top: (x.fields || []).map(f => f.top).join(', '), status: x.status })) };
   out.check = { total: check.length, new: check.filter(x => x.status === 'new').length, month: check.filter(inM).length, recent: check.slice(0, 3).map(x => ({ at: x.at, name: x.org, top: (x.result || {}).title, status: x.status })) };
+  const last = L => L.reduce((m, x) => String(x.at || '') > m ? String(x.at || '') : m, '');
+  out.last = { apply: last(apply), donate: last(donate), subscribe: last(sub), pool: last(pool), check: last(check) };
   return json(out);
 }

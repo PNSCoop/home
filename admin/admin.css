@@ -286,3 +286,10 @@ body.adm{background:var(--bg-2);min-height:100vh}
 .adm-grp a{padding:7px 12px 7px 40px!important;font-size:14px!important}
 .adm-grp.has-cur summary{color:var(--main-ink)}
 .adm-nav.q .adm-grp a[hidden]{display:none}
+/* 새 소식 (아직 열어 보지 않은 메뉴) */
+.adm-new{font-style:normal;font-size:11px;font-weight:800;line-height:1;color:#fff;background:#e03131;border-radius:999px;padding:3px 6px;margin-left:6px;text-transform:uppercase;letter-spacing:.02em}
+.adm-nav a .adm-new{margin-left:auto}
+.adm-grp.has-new summary span::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#e03131;margin-left:6px;vertical-align:middle}
+.adm-stat.is-new b,.adm-stat.is-new span{color:#e03131}
+.adm-stat.is-new{border-color:#f3b4b4}
+tr.is-new td,tr.is-new td a{color:#e03131;font-weight:700}

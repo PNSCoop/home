@@ -57,6 +57,26 @@
   };
 
   function isAdmin() { return USER && (USER.role === 'super' || USER.role === 'admin'); }
+  /* ---------- 새 소식 표시: 로그인한 사람이 아직 열어 보지 않은 메뉴에 new ---------- */
+  var NEWS = { latest: {}, seen: null };
+  function seenKey() { return 'pnsSeen:' + ((USER && USER.email) || 'preview'); }
+  function isNew(r) { var l = NEWS.latest[r]; return !!(l && NEWS.seen && String(NEWS.seen[r] || '') < l); }
+  function markSeen(r) { if (NEWS.seen && NEWS.latest[r] && isNew(r)) { NEWS.seen[r] = NEWS.latest[r]; try { localStorage.setItem(seenKey(), JSON.stringify(NEWS.seen)); } catch (e) {} } paintNew(); }
+  function paintNew() {
+    $$('#adm-nav a[data-r]').forEach(function (a) { var r = a.getAttribute('data-r'), on = isNew(r), e = a.querySelector('.adm-new'); if (on && !e) a.insertAdjacentHTML('beforeend', '<em class="adm-new">new</em>'); else if (!on && e) e.remove(); });
+    $$('#adm-nav .adm-grp').forEach(function (g) { g.classList.toggle('has-new', !!g.querySelector('.adm-new')); });
+    $$('#adm-main a.adm-stat[href^="#"]').forEach(function (a) { a.classList.toggle('is-new', isNew(a.getAttribute('href').slice(1))); });
+    $$('#adm-main [data-new-r]').forEach(function (el) { var r = el.getAttribute('data-new-r'); el.classList.toggle('is-new', !!(NEWS.seen && String(NEWS.seen[r] || '') < el.getAttribute('data-new-at'))); });
+  }
+  function refreshNew() {
+    var ks = Object.keys(BOARDS), jobs = ks.map(function (k) { return board(k).then(function (d) { var m = ''; (d.posts || []).forEach(function (x) { if (x.at && x.at > TODAY) return; var v = String(x.d || '') + ' ' + x.id; if (v > m) m = v; }); NEWS.latest['board/' + k] = m; }).catch(function () {}); });
+    if (API.mode === 'live') jobs.push(api('summary').then(function (sm) { if (sm && sm.last) Object.keys(sm.last).forEach(function (k) { if (sm.last[k]) NEWS.latest['inbox/' + k] = sm.last[k]; }); }).catch(function () {}));
+    return Promise.all(jobs).then(function () {
+      try { NEWS.seen = JSON.parse(localStorage.getItem(seenKey()) || 'null'); } catch (e) { NEWS.seen = null; }
+      if (!NEWS.seen) { NEWS.seen = JSON.parse(JSON.stringify(NEWS.latest)); try { localStorage.setItem(seenKey(), JSON.stringify(NEWS.seen)); } catch (e) {} }
+      markSeen((location.hash || '#home').slice(1));
+    });
+  }
   (function navInit() {
     var KEY = 'pnsAdmNavOpen', st = {};
     try { st = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
@@ -171,6 +191,7 @@
     var h = location.hash.replace(/^#/, '') || 'home', parts = h.split('/');
     $$('#adm-nav a').forEach(function (a) { a.toggleAttribute('aria-current', false); if (h.indexOf(a.getAttribute('data-r')) === 0 && a.getAttribute('data-r') !== 'home' || (h === 'home' && a.getAttribute('data-r') === 'home')) a.setAttribute('aria-current', 'page'); });
     $('#adm-nav').classList.remove('open');
+    markSeen(h);
     $$('#adm-nav .adm-grp').forEach(function (g) { var cur = !!g.querySelector('a[aria-current]'); g.classList.toggle('has-cur', cur); if (cur) g.open = true; });
     if (editor && editor.destroy) { try { editor.destroy(); } catch (e) {} editor = null; }
     var v = parts[0];
@@ -514,6 +535,7 @@
     var keys = Object.keys(BOARDS);
     Promise.all(keys.map(board)).then(function (L) {
       $('#h-stats').innerHTML = L.map(function (d, i) { return '<a class="adm-stat" href="#board/' + keys[i] + '"><b>' + d.posts.length.toLocaleString() + '</b><span>' + BOARDS[keys[i]].name + '</span></a>'; }).join('');
+      paintNew();
       var open = [];
       L.forEach(function (d, i) { d.posts.forEach(function (p) { var s = status(p.r); if (s === 'open' || s === 'urgent' || s === 'soon') open.push([keys[i], p, s]); }); });
       $('#h-open').innerHTML = open.length ? '<table class="adm-table"><tbody>' + open.map(function (x) { return '<tr><td class="n"><span class="adm-chip live">' + ST[x[2]] + '</span></td><td class="t"><a href="#write/' + x[0] + '/' + encodeURIComponent(x[1].id) + '">' + esc(x[1].t) + '</a></td><td class="n" data-rl="' + esc(x[1].id) + '"></td><td class="n">~' + esc(x[1].r.e || '') + '</td></tr>'; }).join('') + '</tbody></table>' : '<p class="adm-empty">지금 모집 중인 글이 없습니다. 모집 글을 쓸 때 모집 기간을 넣으면 여기에 나옵니다.</p>';
@@ -535,7 +557,8 @@
         $('#h-now').hidden = false;
         $('#h-nowg').innerHTML = T.map(function (t) { return '<a class="adm-stat' + (t[4] ? ' hot' : '') + '" href="' + t[0] + '"><b>' + Number(t[1] || 0).toLocaleString() + '</b><span>' + t[2] + '</span><small>' + t[3] + '</small></a>'; }).join('');
         var rc = sm.can ? sm.apply.recent.filter(function (x) { return x.status === 'new'; }).map(function (x) { return ['#inbox/apply', '입사 지원', x.name + ' · ' + (x.field || ''), x.at]; }).concat((sm.check ? sm.check.recent : []).filter(function (x) { return x.status === 'new'; }).map(function (x) { return ['#inbox/check', '자가진단', x.name + ' · ' + (x.top || ''), x.at]; })).concat((sm.pool ? sm.pool.recent : []).filter(function (x) { return x.status === 'new'; }).map(function (x) { return ['#inbox/pool', '전문가 풀', x.name + ' · ' + (x.top || ''), x.at]; })).concat(sm.donate.recent.filter(function (x) { return x.status === 'new'; }).map(function (x) { return ['#inbox/donate', '후원 신청', x.name + ' · ' + (x.kind || ''), x.at]; })) : [];
-        $('#h-recent').innerHTML = rc.length ? '<h3 class="st-h3">처리를 기다리는 접수</h3><table class="adm-table"><tbody>' + rc.map(function (x) { return '<tr><td class="n"><span class="adm-chip live">' + x[1] + '</span></td><td class="t"><a href="' + x[0] + '">' + esc(x[2]) + '</a></td><td class="n"><small>' + esc(x[3]) + '</small></td></tr>'; }).join('') + '</tbody></table>' : '';
+        $('#h-recent').innerHTML = rc.length ? '<h3 class="st-h3">처리를 기다리는 접수</h3><table class="adm-table"><tbody>' + rc.map(function (x) { return '<tr data-new-r="' + x[0].slice(1) + '" data-new-at="' + esc(x[3] || '') + '"><td class="n"><span class="adm-chip live">' + x[1] + '</span></td><td class="t"><a href="' + x[0] + '">' + esc(x[2]) + '</a></td><td class="n"><small>' + esc(x[3]) + '</small></td></tr>'; }).join('') + '</tbody></table>' : '';
+        paintNew();
       });
     }
     var live = (window.BANNERS || []).filter(function (b) { return bannerState(b) === 'live'; });
@@ -1525,5 +1548,7 @@
     if (NEEDLOGIN && API.mode !== 'live') { loginView(); return; }
     var pb = document.createElement('button'); pb.type = 'button'; pb.className = 'adm-logout'; pb.textContent = '비밀번호 변경'; pb.onclick = pwChange; if (API.mode === 'live') $('#adm-logout').before(pb);
     route();
+    refreshNew();
+    setInterval(function () { cache = {}; refreshNew(); }, 5 * 60 * 1000);
   });
 })();
