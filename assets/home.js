@@ -34,5 +34,6 @@
     var one = L.map(function (p) { var src = /^https?:|^\//.test(p.logo) ? p.logo : p.logo.replace(/^\.\.\//, ''); return '<span class="mq-i" title="' + esc(p.n) + '"><img src="' + esc(src) + '" alt="' + esc(p.n) + '"></span>'; }).join('');
     pb.innerHTML = '<div class="mq-track">' + one + '</div><div class="mq-track" aria-hidden="true">' + one + '</div>';
     pb.style.setProperty('--mq-dur', Math.max(40, L.length * 2.2) + 's');
+    var pc = $('pt-count'); if (pc) pc.textContent = '정부·지자체, 공공기관, 학계, 시민사회 ' + L.length + '곳';
   }).catch(function () { $('partner').hidden = true; });
 })();

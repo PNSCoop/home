@@ -1220,3 +1220,11 @@ form.pf[hidden]{display:none!important}
 .endc:hover{border-color:var(--main)}
 .endc b{font-size:20px}.endc p{flex:1;margin:0}
 .endc em{font-style:normal;font-weight:700;font-size:14px;color:var(--main-ink);margin-top:8px}
+.home .section{padding-block:clamp(36px,5vw,68px)}
+.home .sec-head{margin-bottom:22px}
+.sub-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:40px 0 16px;padding-top:24px;border-top:1px solid var(--line)}
+.sub-head h3{font-size:20px;margin:0}.sub-head h3 small{font-size:14px;font-weight:500;color:var(--ink-3);margin-left:8px}
+.sub-head a{font-size:14px;font-weight:700;color:var(--main-ink);text-decoration:none}
+.pt-band .sub-head{margin-top:0;border-top:0;padding-top:0}
+.home .pt-band{padding-block:clamp(28px,4vw,48px)}
+.home #give{padding-bottom:clamp(36px,5vw,68px)}
