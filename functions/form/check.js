@@ -1,7 +1,7 @@
 /* 사회적기업 자가진단 결과 받기: POST /form/check → 비공개 저장소 inbox/check.json
    결과지 메일: Cloudflare 설정에 RESEND_API_KEY(비밀)와 MAIL_FROM(예: 사람과세상 <보내는 주소>)이 있으면 바로 보냅니다.
    없으면 저장만 하고, 관리자 화면에서 [결과 메일 쓰기]로 보냅니다. */
-import { reply, cors, clean, newId, kstNow, updateInbox } from './_store.js';
+import { reply, cors, clean, newId, kstNow, updateInbox, sendMail } from './_store.js';
 
 export async function onRequestOptions({ request }) { return new Response(null, { status: 204, headers: cors(request) }); }
 
@@ -39,13 +39,7 @@ export async function onRequestPost({ request, env }) {
       answers: Object.fromEntries(Object.entries(res.answers || {}).slice(0, 30).map(([k, v]) => [clean(k, 10), clean(v, 20)]))
     };
     r.id = newId(); r.at = kstNow(); r.status = 'new'; r.memo = ''; r.mailed = false;
-    if (env.RESEND_API_KEY && env.MAIL_FROM) {
-      try {
-        const m = await fetch('https://api.resend.com/emails', { method: 'POST', headers: { authorization: 'Bearer ' + env.RESEND_API_KEY, 'content-type': 'application/json' },
-          body: JSON.stringify({ from: env.MAIL_FROM, to: [r.email], subject: `[사람과세상] ${r.result.title} 자가진단 결과`, html: mailHTML(r) }) });
-        r.mailed = m.ok;
-      } catch (e) { r.mailed = false; }
-    }
+    r.mailed = await sendMail(env, r.email, r.result.title + ' 자가진단 결과', '자가진단 결과지입니다. 메일이 제대로 보이지 않으면 홈페이지에서 다시 진단해 보실 수 있습니다.', mailHTML(r));
     await updateInbox(env, 'check', list => ({ list: [r].concat(list), result: r.id }), [], '자가진단 결과 접수 ' + r.id);
     return reply(request, { ok: true, mailed: r.mailed });
   } catch (e) {

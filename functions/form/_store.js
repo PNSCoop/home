@@ -57,15 +57,27 @@ export async function updateInbox(env, kind, mutate, extra = [], message = 'inbo
   }
 }
 
-/* 신청 확인 메일. Cloudflare 설정에 RESEND_API_KEY(비밀)와 MAIL_FROM이 있을 때만 보냄. 실패해도 접수는 그대로 진행 */
-export async function sendMail(env, to, subject, text) {
-  if (!env.RESEND_API_KEY || !env.MAIL_FROM || !to) return false;
+/* 신청 확인 메일. 실패해도 접수는 그대로 진행.
+   1순위: MAIL_HOOK(관리 계정 pnscoop.admin@gmail.com에 설치한 Apps Script 웹앱 주소) + MAIL_HOOK_KEY(비밀) → 그 Gmail 계정으로 발송
+   2순위: RESEND_API_KEY + MAIL_FROM → Resend로 발송 */
+export async function sendMail(env, to, subject, text, html) {
+  if (!to) return false;
+  const sign = '\n\n사회적협동조합 사람과세상 드림\n대표전화 031-894-5120 · https://www.pns.or.kr';
+  subject = '[사람과세상] ' + subject; text = (text || '') + sign;
   try {
-    const sign = '\n\n사회적협동조합 사람과세상 드림\n대표전화 031-894-5120 · https://www.pns.or.kr\n(이 메일은 발신 전용입니다. 문의는 전화로 부탁드립니다.)';
-    const m = await fetch('https://api.resend.com/emails', {
-      method: 'POST', headers: { authorization: 'Bearer ' + env.RESEND_API_KEY, 'content-type': 'application/json' },
-      body: JSON.stringify({ from: env.MAIL_FROM, to: [to], subject: '[사람과세상] ' + subject, text: text + sign })
-    });
-    return m.ok;
-  } catch (e) { return false; }
+    if (env.MAIL_HOOK && env.MAIL_HOOK_KEY) {
+      const m = await fetch(env.MAIL_HOOK, { method: 'POST', headers: { 'content-type': 'application/json' }, redirect: 'follow',
+        body: JSON.stringify({ key: env.MAIL_HOOK_KEY, to, subject, text, html: html || '' }) });
+      const j = await m.json().catch(() => ({}));
+      return !!j.ok;
+    }
+    if (env.RESEND_API_KEY && env.MAIL_FROM) {
+      const m = await fetch('https://api.resend.com/emails', {
+        method: 'POST', headers: { authorization: 'Bearer ' + env.RESEND_API_KEY, 'content-type': 'application/json' },
+        body: JSON.stringify(Object.assign({ from: env.MAIL_FROM, to: [to], subject, text }, html ? { html } : {}))
+      });
+      return m.ok;
+    }
+  } catch (e) {}
+  return false;
 }
