@@ -543,7 +543,7 @@ button.btn{font-family:inherit;cursor:pointer}
 .bd-card b{font-size:16px;line-height:1.45;overflow-wrap:anywhere}
 .bd-card .tag{align-self:flex-start}
 .bd-card time{font-size:13px;color:var(--ink-3)}
-.bd-thumb{display:block;aspect-ratio:16/10;border-radius:var(--radius);overflow:hidden;background:var(--bg-2) url(https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/image.svg) center/40px no-repeat;border:1px solid var(--line)}
+.bd-thumb{display:block;aspect-ratio:16/10;border-radius:var(--radius);overflow:hidden;background:#f6efe2 url(thumbs/ph0.jpg) center/cover no-repeat;border:1px solid var(--line)}
 .bd-thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .bd-card:hover b{color:var(--main-ink)}
 /* 글 보기 */
@@ -620,7 +620,7 @@ button.btn{font-family:inherit;cursor:pointer}
 .section.tight-top{padding-top:clamp(8px,1.5vw,20px)}
 .st-pin{background:var(--sub);color:var(--on-sub)}
 .bd-thumbs .bd-row{grid-template-columns:96px auto 1fr auto}
-.bd-thumb.sm{width:96px;aspect-ratio:4/3;border-radius:8px;background-size:24px}
+.bd-thumb.sm{width:96px;aspect-ratio:4/3;border-radius:8px;background-size:cover}
 @media (max-width:760px){.bd-thumbs .bd-row{grid-template-columns:72px 1fr auto}.bd-thumbs .bd-row .bd-thumb{grid-row:span 2;width:72px}.bd-thumbs .bd-row .tag{grid-column:2/-1}}
 .footer .adm-link{margin-left:10px;font-size:12px;color:var(--ink-3);text-decoration:none;opacity:.8}
 .footer .adm-link:hover{opacity:1;text-decoration:underline}
@@ -1254,3 +1254,7 @@ a.nl-card:hover b{color:var(--main-ink)}
 .pv-body a.nl-card{color:inherit}
 .pv-body .nl-sub a.btn{color:var(--on-main)}
 .nl-card img[src*="press_"]{aspect-ratio:auto}
+
+/* 사진 없는 글: 로고 모티프 기본 썸네일 3가지를 돌아가며 */
+:is(.bd-row,.bd-card,.blog-card,.blog-side):nth-child(3n+2) .bd-thumb{background-image:url(thumbs/ph1.jpg);background-color:#1f3b5c}
+:is(.bd-row,.bd-card,.blog-card,.blog-side):nth-child(3n) .bd-thumb{background-image:url(thumbs/ph2.jpg);background-color:#1f6b45}
