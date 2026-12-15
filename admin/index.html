@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="../assets/site.css?v=20261215j">
 <link rel="stylesheet" href="https://uicdn.toast.com/editor/3.2.2/toastui-editor.min.css">
-<link rel="stylesheet" href="admin.css?v=35">
+<link rel="stylesheet" href="admin.css?v=36">
 </head>
 <body class="adm">
 <header class="adm-top">
@@ -23,36 +23,43 @@
 </header>
 <div class="adm-wrap">
   <nav class="adm-nav" id="adm-nav" aria-label="관리 메뉴">
-    <a href="#home" data-r="home">대시보드</a>
-    <a href="#stats" data-r="stats">방문 통계</a>
-    <a href="#report" data-r="report">월간 보고서 (내부)</a>
-    <a href="#reports" data-r="reports">월간 리포트 (공개)</a>
-    <b>게시판</b>
-    <a href="#board/notice" data-r="board/notice">공지사항</a>
-    <a href="#board/insight" data-r="board/insight">인사이트 칼럼</a>
-    <a href="#board/news" data-r="board/news">사회연대경제 소식</a>
-    <a href="#board/data" data-r="board/data">자료실</a>
-    <a href="#board/blog" data-r="board/blog">블로그</a>
-    <a href="#board/press" data-r="board/press">보도자료·뉴스레터</a>
-    <a href="#board/archive" data-r="board/archive" class="adm-muted">옛 게시판(관리자만)</a>
-    <b>사이트</b>
-    <a href="#banners" data-r="banners">배너</a>
-    <a href="#partners" data-r="partners">파트너 로고</a>
-    <a href="#impact" data-r="impact">임팩트 출처</a>
-    <a href="#impact/docs" data-r="impact/docs">임팩트 근거 자료 목록</a>
-    <a href="#videos" data-r="videos">유튜브 영상</a>
-    <a href="#chatbot" data-r="chatbot">챗봇 상담 답변</a>
-    <a href="#share" data-r="share">파일 공유</a>
-    <a href="#settings" data-r="settings">기본 정보</a>
-    <b>접수</b>
-    <a href="#inbox/apply" data-r="inbox/apply">입사 지원서</a>
-    <a href="#inbox/pool" data-r="inbox/pool">전문가 풀 등록</a>
-    <a href="#inbox/check" data-r="inbox/check">자가진단 결과</a>
-    <a href="#inbox/donate" data-r="inbox/donate">후원 신청</a>
-    <a href="#inbox/subscribe" data-r="inbox/subscribe">모집 알림 신청자</a>
-    <b>관리</b>
-    <a href="#staff" data-r="staff">직원·권한</a>
-    <a href="#pending" data-r="pending">저장 대기 <span class="adm-badge" id="adm-pending-n">0</span></a>
+    <input class="adm-nav-q" id="adm-nav-q" type="search" placeholder="메뉴 찾기" aria-label="메뉴 찾기">
+    <a class="adm-top-link" href="#home" data-r="home"><i class="ai" style="--i:url(https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/layout-dashboard.svg)" aria-hidden="true"></i><span>대시보드</span></a>
+    <a class="adm-top-link" href="#pending" data-r="pending"><i class="ai" style="--i:url(https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/cloud-upload.svg)" aria-hidden="true"></i><span>저장 대기</span> <span class="adm-badge" id="adm-pending-n">0</span></a>
+    <details class="adm-grp" data-g="board"><summary><i class="ai" style="--i:url(https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/pen-line.svg)" aria-hidden="true"></i><span>게시판·글쓰기</span><small>7</small></summary>
+      <a href="#board/notice" data-r="board/notice">공지사항</a>
+      <a href="#board/insight" data-r="board/insight">인사이트 칼럼</a>
+      <a href="#board/news" data-r="board/news">사회연대경제 소식</a>
+      <a href="#board/data" data-r="board/data">자료실</a>
+      <a href="#board/blog" data-r="board/blog">블로그</a>
+      <a href="#board/press" data-r="board/press">보도자료·뉴스레터</a>
+      <a href="#board/archive" data-r="board/archive" class="adm-muted">옛 게시판(관리자만)</a>
+    </details>
+    <details class="adm-grp" data-g="inbox"><summary><i class="ai" style="--i:url(https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/inbox.svg)" aria-hidden="true"></i><span>접수함</span><small>5</small></summary>
+      <a href="#inbox/apply" data-r="inbox/apply">입사 지원서</a>
+      <a href="#inbox/pool" data-r="inbox/pool">전문가 풀 등록</a>
+      <a href="#inbox/check" data-r="inbox/check">자가진단 결과</a>
+      <a href="#inbox/donate" data-r="inbox/donate">후원 신청</a>
+      <a href="#inbox/subscribe" data-r="inbox/subscribe">모집 알림 신청자</a>
+    </details>
+    <details class="adm-grp" data-g="site"><summary><i class="ai" style="--i:url(https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/palette.svg)" aria-hidden="true"></i><span>홈페이지 꾸미기</span><small>5</small></summary>
+      <a href="#banners" data-r="banners">배너</a>
+      <a href="#partners" data-r="partners">파트너 로고</a>
+      <a href="#videos" data-r="videos">유튜브 영상</a>
+      <a href="#chatbot" data-r="chatbot">챗봇 상담 답변</a>
+      <a href="#settings" data-r="settings">기본 정보</a>
+    </details>
+    <details class="adm-grp" data-g="report"><summary><i class="ai" style="--i:url(https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/chart-column.svg)" aria-hidden="true"></i><span>성과·보고</span><small>5</small></summary>
+      <a href="#stats" data-r="stats">방문 통계</a>
+      <a href="#report" data-r="report">월간 보고서 (내부)</a>
+      <a href="#reports" data-r="reports">월간 리포트 (공개)</a>
+      <a href="#impact" data-r="impact">임팩트 출처</a>
+      <a href="#impact/docs" data-r="impact/docs">임팩트 근거 자료 목록</a>
+    </details>
+    <details class="adm-grp" data-g="ops"><summary><i class="ai" style="--i:url(https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/settings.svg)" aria-hidden="true"></i><span>운영</span><small>2</small></summary>
+      <a href="#share" data-r="share">파일 공유</a>
+      <a href="#staff" data-r="staff">직원·권한</a>
+    </details>
   </nav>
   <main class="adm-main" id="adm-main"><p class="adm-empty">불러오는 중…</p></main>
 </div>
@@ -64,6 +71,6 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="../assets/report-build.js?v=1"></script>
 <script src="../assets/pool.js?v=1"></script>
-<script src="admin.js?v=71"></script>
+<script src="admin.js?v=72"></script>
 </body>
 </html>

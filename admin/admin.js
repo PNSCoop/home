@@ -57,6 +57,19 @@
   };
 
   function isAdmin() { return USER && (USER.role === 'super' || USER.role === 'admin'); }
+  (function navInit() {
+    var KEY = 'pnsAdmNavOpen', st = {};
+    try { st = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+    document.querySelectorAll('#adm-nav .adm-grp').forEach(function (g) {
+      var k = g.getAttribute('data-g'); g.open = st[k] !== undefined ? st[k] : (k === 'board' || k === 'inbox');
+      g.addEventListener('toggle', function () { st[k] = g.open; try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} });
+    });
+    var q = document.getElementById('adm-nav-q');
+    if (q) q.addEventListener('input', function () {
+      var v = q.value.trim(), nav = document.getElementById('adm-nav'); nav.classList.toggle('q', !!v);
+      document.querySelectorAll('#adm-nav .adm-grp').forEach(function (g) { var any = false; g.querySelectorAll('a').forEach(function (a) { var hit = !v || a.textContent.indexOf(v) >= 0; a.hidden = !hit; if (hit) any = true; }); g.hidden = !any; if (v && any) g.open = true; });
+    });
+  })();
   function api(path, opt) {
     return fetch('../api/' + path, Object.assign({ credentials: 'same-origin' }, opt || {})).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok) throw new Error(d.error || ('오류 ' + r.status)); return d; });
@@ -158,6 +171,7 @@
     var h = location.hash.replace(/^#/, '') || 'home', parts = h.split('/');
     $$('#adm-nav a').forEach(function (a) { a.toggleAttribute('aria-current', false); if (h.indexOf(a.getAttribute('data-r')) === 0 && a.getAttribute('data-r') !== 'home' || (h === 'home' && a.getAttribute('data-r') === 'home')) a.setAttribute('aria-current', 'page'); });
     $('#adm-nav').classList.remove('open');
+    $$('#adm-nav .adm-grp').forEach(function (g) { var cur = !!g.querySelector('a[aria-current]'); g.classList.toggle('has-cur', cur); if (cur) g.open = true; });
     if (editor && editor.destroy) { try { editor.destroy(); } catch (e) {} editor = null; }
     var v = parts[0];
     if (v === 'board' && parts[1] === 'archive') return viewArchive();
@@ -1397,7 +1411,7 @@
   function viewInbox(kind) {
     var T = kind === 'apply' ? '입사 지원서' : kind === 'pool' ? '전문가 풀 등록' : kind === 'check' ? '자가진단 결과' : '후원 신청';
     var STS = kind === 'check' ? { new: '새 진단', contact: '연락함', consult: '상담 중', done: '종료' } : kind === 'pool' ? { new: '새 접수', review: '검토 중', ok: '풀 등록', contact: '연계 중', hold: '보류', done: '종료' } : kind === 'apply' ? { new: '새 접수', review: '검토 중', interview: '면접', pass: '합격', fail: '불합격', done: '종료' } : { new: '새 접수', contact: '연락함', accept: '채납 결정', paid: '납부 확인', receipt: '영수증 발급', done: '종료', reject: '반려' };
-    var lead = kind === 'check' ? '홈페이지 사회적기업 자가진단에서 결과지를 받겠다고 한 기업입니다. 비공개 저장소에만 저장되며 보유 기간은 진단일부터 1년입니다. [결과 메일 쓰기]로 결과지를 보낼 수 있습니다.' : kind === 'pool' ? '홈페이지 인재모집 화면에서 받은 전문가 풀 등록 신청입니다. 비공개 저장소에만 저장되며, 보유 기간은 등록일부터 3년입니다. 전문분야로 골라 볼 수 있습니다.' : kind === 'apply' ? '홈페이지 인재모집 화면에서 받은 지원서입니다(인재풀). 채용이 필요할 때 연락해 면접을 잡습니다. 비공개 저장소에만 저장되며, 등록일부터 1년이 지나면 지워 주세요.' : '홈페이지 후원하기 화면에서 받은 기부 신청입니다. 운영규정에 따라 신청일부터 2주 안에 채납 여부를 정해 알려 주세요. 주민등록번호는 온라인으로 받지 않으니 영수증 발급 때 따로 확인합니다.';
+    var lead = kind === 'check' ? '홈페이지 사회적기업 자가진단에서 결과지를 받겠다고 한 기업입니다. 비공개 저장소에만 저장되며 보유 기간은 진단일부터 1년입니다. [결과 메일 쓰기]로 결과지를 보낼 수 있습니다.' : kind === 'pool' ? '홈페이지 인재모집 화면에서 받은 전문가 풀 등록 신청입니다. 비공개 저장소에만 저장되며, 보유 기간은 등록일부터 3년입니다. 전문분야로 골라 볼 수 있습니다.' : kind === 'apply' ? '홈페이지 인재모집 화면에서 받은 지원서입니다(인재풀). 채용이 필요할 때 연락해 면접을 잡습니다. 비공개 저장소에만 저장되며, 등록일부터 1년이 지나면 지워 주세요.' : '홈페이지 후원하기 화면에서 받은 기부 신청입니다. 운영규정에 따라 신청일부터 2주 안에 채납 여부를 정해 알려 주세요. 주민·사업자·법인등록번호는 신청자가 적은 경우에만 암호화해 저장되며, [번호 보기]를 눌러야 보입니다. 비어 있으면 영수증 발급 때 따로 확인해 주세요.';
     main('<h1>' + T + '</h1><p class="lead">' + lead + '</p><div class="adm-bar"><select class="adm-sel" id="ib-f"><option value="">전체 상태</option>' + Object.keys(STS).map(function (k) { return '<option value="' + k + '">' + STS[k] + '</option>'; }).join('') + '</select>' + (kind === 'pool' ? '<select class="adm-sel" id="ib-fd"><option value="">모든 전문분야</option>' + (window.PNS_POOL_FIELDS || []).map(function (f) { return '<option>' + esc(f[0]) + '</option>'; }).join('') + '</select><input class="adm-in" id="ib-q" type="search" placeholder="이름·세부분야·지역 찾기">' : '') + '<button class="adm-btn" type="button" id="ib-r">새로고침</button></div><div id="ib-l"><p class="adm-empty">불러오는 중…</p></div>');
     if (!(USER && (isAdmin() || USER.role === 'approver')) || API.mode !== 'live') { $('#ib-l').innerHTML = '<p class="adm-empty">' + (API.mode !== 'live' ? '로그인한 뒤에 볼 수 있습니다.' : '슈퍼관리자·승인 권한자만 볼 수 있습니다.') + '</p>'; return; }
     var L = [];
