@@ -1,8 +1,9 @@
 /* 후원(기부) 신청 받기: POST /form/donate
    2026 기부신청서(assets/docs/pns-donation-form-2026.hwp) 항목을 따르되,
-   주민등록번호·사업자등록번호는 온라인으로 받지 않고 담당자가 영수증 발급 때 따로 확인합니다. */
+   주민등록번호(사업자등록번호)·법인등록번호는 선택 입력이며, 적으면 DONATE_KEY 로 암호화해 저장합니다(키가 없으면 저장하지 않음). */
 import { reply, cors, clean, newId, kstNow, updateInbox, sendMail } from './_store.js';
 import { MAILS } from './_mails.js';
+import { seal } from '../_crypt.js';
 
 export async function onRequestOptions({ request }) { return new Response(null, { status: 204, headers: cors(request) }); }
 
@@ -25,6 +26,14 @@ export async function onRequestPost({ request, env }) {
     if (!r.amount && !r.goods) return reply(request, { error: '기부금액이나 기부물품을 적어 주세요.' }, 400);
     if (r.kind === '지정기부금' && (!r.cond || !r.rest)) return reply(request, { error: '지정기부는 지정기부조건과 잔액처리방법을 적어 주세요.' }, 400);
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(r.email)) return reply(request, { error: '이메일 주소를 확인해 주세요.' }, 400);
+    const idno = clean(f.get('idno'), 20).replace(/[^\d]/g, ''), corpno = clean(f.get('corpno'), 20).replace(/[^\d]/g, '');
+    if (idno && idno.length !== 13 && idno.length !== 10) return reply(request, { error: '주민등록번호(13자리) 또는 사업자등록번호(10자리)를 확인해 주세요. 비워 두셔도 신청됩니다.' }, 400);
+    if (corpno && corpno.length !== 13) return reply(request, { error: '법인등록번호(13자리)를 확인해 주세요. 비워 두셔도 신청됩니다.' }, 400);
+    if (idno || corpno) {
+      const m = idno.length === 13 ? idno.slice(0, 6) + '-*******' : idno ? idno.slice(0, 3) + '-' + idno.slice(3, 5) + '-*****' : '';
+      if (env.DONATE_KEY) { r.idEnc = await seal(env, JSON.stringify({ idno, corpno })); r.idMask = [m, corpno ? '법인 ' + corpno.slice(0, 6) + '-*******' : ''].filter(Boolean).join(' · '); }
+      else r.idNote = '번호를 적었지만 암호화 키가 없어 저장하지 않았습니다. 영수증 발급 때 전화로 확인해 주세요.';
+    }
     r.id = newId(); r.at = kstNow(); r.status = 'new'; r.memo = '';
     r.mailed = await sendMail(env, r.email, ...MAILS.donate(r));
     await updateInbox(env, 'donate', list => ({ list: [r].concat(list), result: r.id }), [], '후원 신청 접수 ' + r.id);

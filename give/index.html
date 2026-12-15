@@ -85,7 +85,7 @@
   <div class="grid g3" style="margin-top:28px">
     <div class="card"><span class="ico"><i class="lc" style="--i:url(https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/receipt.svg)" aria-hidden="true"></i></span><span class="muted">세제 혜택 · 개인</span><b>최대 25% 세액공제</b><p>지정기부금(코드 40) 단체. 3천만원 이하 15%, 초과분 25% (소득금액 30% 한도)</p></div>
     <div class="card"><span class="ico"><i class="lc" style="--i:url(https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/building-2.svg)" aria-hidden="true"></i></span><span class="muted">세제 혜택 · 법인</span><b>소득금액 10% 비용 인정</b><p>법인세법에 따라 손비로 산정합니다.</p></div>
-    <div class="card"><span class="ico"><i class="lc" style="--i:url(https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/phone.svg)" aria-hidden="true"></i></span><span class="muted">후원 문의 · 경영지원팀</span><b>010-8120-5880</b><p>recruit@pns.or.kr</p></div>
+    <div class="card"><span class="ico"><i class="lc" style="--i:url(https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/phone.svg)" aria-hidden="true"></i></span><span class="muted">후원 문의 · 경영지원팀</span><b>010-8120-5880</b><p>pns@pns.or.kr</p></div>
   </div>
   <p class="muted" style="font-size:14px;margin-top:14px">기부금영수증은 소득세법에 따라 기부자 이름으로만 발급하며, 적어 주신 이메일로 보내 드립니다.</p>
 </div></section>
@@ -93,9 +93,8 @@
 <section class="section" id="form"><div class="wrap">
   <div class="sec-head"><div><span class="eyebrow">기부 신청</span><h2>사회적협동조합 사람과세상 기부신청서</h2><p>아래 신청서를 바로 쓰시거나, 신청서 파일을 내려받아 작성한 뒤 이메일로 보내 주셔도 됩니다. 신청서를 받으면 담당자가 연락드려 납부 방법을 안내합니다.</p></div></div>
   <div class="agree" style="margin-bottom:18px;padding:16px 20px;border:1px solid var(--line);border-radius:var(--radius);background:var(--bg-2)"><b>유의사항</b><ul><li>소득세법 제81조에 근거하여 기부금영수증은 기부자 명의로만 발급됩니다.</li><li>기부금영수증은 기부자 인적사항에 적은 이메일로 보내 드립니다.</li></ul></div>
-  <div class="give-mail" style="display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-bottom:18px;padding:18px 20px;border:1px solid var(--line);border-radius:var(--radius)">
-    <div><b>파일로 신청하기</b><p style="margin:4px 0 0;font-size:15px;color:var(--ink-2)">① 기부신청서를 내려받아 ② 작성·서명한 뒤 ③ <b>recruit@pns.or.kr</b>로 보내 주세요. 스캔본이나 사진도 괜찮습니다.</p></div>
-    <div class="btns" style="margin:0"><a class="btn btn-line" href="../assets/docs/pns-donation-form-2026.hwp" download data-track="기부신청서 내려받기">신청서 내려받기 (한글)</a><a class="btn btn-main" href="mailto:recruit@pns.or.kr?subject=%5B%EA%B8%B0%EB%B6%80%EC%8B%A0%EC%B2%AD%EC%84%9C%5D%20" data-track="기부신청서 메일 보내기">이메일로 보내기</a></div>
+  <div class="give-mail" style="margin-bottom:18px;padding:18px 20px;border:1px solid var(--line);border-radius:var(--radius)">
+    <b>파일로 신청하기</b><p style="margin:4px 0 0;font-size:15px;color:var(--ink-2)">① <a href="../assets/docs/pns-donation-form-2026.hwp" download data-track="기부신청서 내려받기">기부신청서(한글 파일)</a>를 내려받아 ② 작성·서명한 뒤 ③ <b>pns@pns.or.kr</b>로 보내 주세요. 스캔본이나 사진도 괜찮습니다.</p>
   </div>
   <form class="pf" data-fold="기부 신청서 쓰기" data-form="donate" data-done="기부 신청서를 받았습니다. 고맙습니다." data-done-sub="담당자가 2주 안에 적어 주신 연락처로 연락드립니다." novalidate>
     <fieldset><legend>구분</legend>
@@ -107,7 +106,9 @@
       <label><span>이메일<span class="req">*</span></span><input type="email" name="email" required maxlength="120" autocomplete="email"></label></div>
       <div class="row"><label><span>연락처<span class="req">*</span></span><input type="tel" name="phone" required maxlength="30" autocomplete="tel"></label>
       <label><span>주소<span class="req">*</span></span><input type="text" name="addr" required maxlength="200" autocomplete="street-address"></label></div>
-      <p class="hint">기부금영수증에 필요한 주민등록번호(사업자등록번호)와 법인등록번호는 개인정보 보호를 위해 홈페이지로 받지 않습니다. 영수증을 발급할 때 담당자가 전화로 따로 확인합니다.</p>
+      <div class="row"><label><span>주민등록번호 (사업자등록번호)</span><input type="text" name="idno" inputmode="numeric" maxlength="14" autocomplete="off" placeholder="선택 · 예: 000000-0000000"></label>
+      <label data-show="법인·단체" data-for="who"><span>법인등록번호</span><input type="text" name="corpno" inputmode="numeric" maxlength="14" autocomplete="off" placeholder="선택 · 예: 000000-0000000"></label></div>
+      <p class="hint">주민등록번호(사업자등록번호)와 법인등록번호는 기부금영수증 발급에만 쓰며, 적지 않아도 신청할 수 있습니다. 적으신 번호는 암호화해 보관하고, 비워 두시면 영수증을 발급할 때 담당자가 따로 확인합니다.</p>
     </fieldset>
     <fieldset><legend>기부 내용</legend>
       <div class="row"><label><span>기부금액 (원)</span><input type="text" name="amount" inputmode="numeric" maxlength="15" placeholder="예: 100000"></label>
@@ -116,7 +117,7 @@
       <label><span>잔액처리방법<span class="req">*</span></span><input type="text" name="rest" data-req maxlength="200" placeholder="예: 순수기부금으로 전환"></label>
       <p class="hint">지정기부조건과 잔액처리방법은 지정기부일 때만 적습니다.</p></div>
     </fieldset>
-    <div class="agree"><b>개인정보 수집 및 이용 동의</b><ul><li>개인정보 수집항목: 성명(법인명), 이메일, 연락처, 주소 (주민등록번호·사업자등록번호·법인등록번호는 영수증 발급 때 담당자가 따로 확인)</li><li>개인정보 수집목적: 기부금영수증 발급, 기부 신청 안내</li><li>개인정보 보유기간: 5년</li><li>동의하지 않으실 수 있으나, 그 경우 홈페이지로 신청하실 수 없습니다.</li></ul><label><input type="checkbox" name="agree" value="y" required> 위 내용에 대해 인지하고 수집 및 이용에 동의합니다</label></div>
+    <div class="agree"><b>개인정보 수집 및 이용 동의</b><ul><li>개인정보 수집항목: 성명(법인명), 이메일, 연락처, 주소, 주민등록번호(사업자등록번호)·법인등록번호(선택)</li><li>개인정보 수집목적: 기부금영수증 발급, 기부 신청 안내 (주민등록번호는 소득세법에 따른 기부금영수증 발급에만 처리)</li><li>개인정보 보유기간: 5년</li><li>동의하지 않으실 수 있으나, 그 경우 홈페이지로 신청하실 수 없습니다.</li></ul><label><input type="checkbox" name="agree" value="y" required> 위 내용에 대해 인지하고 수집 및 이용에 동의합니다</label></div>
     <div class="hp" aria-hidden="true"><label>웹사이트<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div><input type="hidden" name="t0">
     <div class="btns" style="align-items:center"><button class="btn btn-main" type="submit">기부 신청하기</button><p class="msg" role="status"></p></div>
     <p class="hint" style="margin-top:10px">문의: 사회적협동조합 사람과세상 경영지원팀 후원담당자 010-8120-5880</p>
