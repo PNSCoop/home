@@ -1208,7 +1208,7 @@ form.pf[hidden]{display:none!important}
 .open-card b{font-size:16px;line-height:1.5}
 .open-card small{font-size:13px;color:var(--ink-3)}
 .open-none{margin:0;padding:20px;border:1px dashed var(--line);border-radius:10px;color:var(--ink-2);background:var(--bg)}
-.marquee{overflow:hidden;display:flex;gap:0;padding:6px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee{overflow:hidden;display:flex;gap:0;padding:6px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
 .mq-track{display:flex;gap:18px;padding-right:18px;flex:none;animation:mq var(--mq-dur,120s) linear infinite}
 .marquee:hover .mq-track{animation-play-state:paused}
 .mq-i{flex:none;width:168px;height:76px;display:grid;place-items:center;padding:12px 18px;background:#fff;border:1px solid var(--line);border-radius:10px}
