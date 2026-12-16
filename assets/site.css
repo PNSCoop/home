@@ -1291,3 +1291,4 @@ html[lang=en] .cs-list{font-size:12.5px;line-height:1.45}
 html[lang=en] .cycle-label{font-size:clamp(14px,1.35vw,17px)}
 html[lang=en] .cycle-label em{font-size:10.5px}
 html[lang=en] .nav a,html[lang=en] .gnb a{white-space:nowrap}
+html[lang=en] .gnb{gap:clamp(8px,1.05vw,18px);font-size:14px}
