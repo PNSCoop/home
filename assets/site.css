@@ -1268,3 +1268,8 @@ a.nl-card:hover b{color:var(--main-ink)}
 .ins-by img.ava{width:88px;height:auto;aspect-ratio:140/158;border-radius:12px;border:1px solid var(--line);background:#fff;object-fit:contain}
 .ins-av{width:22px;height:22px;border-radius:50%;border:1px solid var(--line);background:#fff;vertical-align:-6px;margin-right:6px}
 .ins-card time{display:flex;align-items:center}
+.ins-by.top{float:right;width:240px;margin:4px 0 20px 28px;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:18px}
+.ins-by.top img.ava{width:96px}
+.ins-by.top b{display:block;font-size:17px}.ins-by.top small{display:block;font-size:13px;color:var(--ink-3);margin-top:2px}
+.ins-by.top p{font-size:13px;margin-top:8px;text-align:left}
+@media (max-width:720px){.ins-by.top{float:none;width:auto;margin:0 0 20px;flex-direction:row;text-align:left}.ins-by.top img.ava{width:72px}}

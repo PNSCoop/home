@@ -94,12 +94,13 @@
       var files = (p.files||[]).map(function(f){ return '<li><a href="'+esc(f.url)+'" target="_blank" rel="noopener"><i class="bd-clip" aria-hidden="true"></i>'+esc(f.name)+'</a>'+(f.bytes?' <small>'+(f.bytes>1048576?(f.bytes/1048576).toFixed(1)+'MB':Math.max(1,Math.round(f.bytes/1024))+'KB')+'</small>':'')+'</li>'; }).join('');
       box.innerHTML =
         '<header class="pv-head"><span class="tag">'+esc(p.cat)+'</span> '+badge(p.recruit)+
-        '<h1>'+esc(p.title)+'</h1>'+(b==='insight' && p.author ? '<p class="ins-auth">'+(p.person?'<img src="'+root+'assets/people/'+esc(p.person)+'.svg" alt="">':'')+'<b>'+esc(p.author)+'</b>'+(p.role?'<span>'+esc(p.role)+'</span>':'')+'</p>' : '')+'<p class="pv-meta"><time>'+(p.approx?p.date.slice(0,4)+'년 (옛 블로그에서 옮긴 글)':p.date.replace(/-/g,'.'))+'</time>'+(p.author && b!=='insight'?' · '+esc(p.author):'')+'</p></header>'+
+        '<h1>'+esc(p.title)+'</h1>'+'<p class="pv-meta"><time>'+(p.approx?p.date.slice(0,4)+'년 (옛 블로그에서 옮긴 글)':p.date.replace(/-/g,'.'))+'</time>'+(p.author && b!=='insight'?' · '+esc(p.author):'')+'</p></header>'+
         (p.apply && status(p.recruit)!=='closed' ? '<p class="pv-apply"><a class="btn btn-main" href="'+esc(p.apply)+'" target="_blank" rel="noopener">'+(status(p.recruit)==='soon'?'신청 페이지 미리 보기':'신청하기')+' ↗</a>'+(p.recruit&&p.recruit.e?'<small>'+esc(p.recruit.e.replace(/-/g,'.'))+'까지</small>':'')+'</p>' : '')+
         (files?'<ul class="pv-files" aria-label="첨부파일">'+files+'</ul>':'')+
         (b==='insight' && p.thumb && !/<img/.test(body) ? '<p class="ins-hero"><img src="'+esc(media(p.thumb))+'" alt=""></p>' : '')+
+        (b==='insight' && p.author ? '<aside class="ins-by top">'+(p.person?'<img class="ava" src="'+root+'assets/people/'+esc(p.person)+'.svg" alt="'+esc(p.author)+' 캐리커처">':p.photo?'<img src="'+esc(media(p.photo))+'" alt="">':'')+'<div>'+(p.wt==='guest'?'<span class="ins-wt">객원 필자</span>':'')+'<b>'+esc(p.author)+'</b>'+(p.role?'<small>'+esc(p.role)+'</small>':'')+(p.bio?'<p>'+esc(p.bio)+'</p>':'')+'</div></aside>' : '')+
         '<div class="pv-body">'+body+'</div>'+
-        (b==='insight' && p.author ? '<aside class="ins-by">'+(p.person?'<img class="ava" src="'+root+'assets/people/'+esc(p.person)+'.svg" alt="'+esc(p.author)+' 캐리커처">':p.photo?'<img src="'+esc(media(p.photo))+'" alt="">':'')+'<div><span class="ins-wt">'+({org:'법인',staff:'임직원 필자',guest:'객원 필자'}[p.wt||'staff'])+'</span><b>'+esc(p.author)+(p.role?' <small>'+esc(p.role)+'</small>':'')+'</b>'+(p.bio?'<p>'+esc(p.bio)+'</p>':'')+'</div></aside>'+(p.wt==='org'?'':'<p class="ins-note">이 칼럼은 필자 개인의 견해이며 사람과세상의 공식 입장과 다를 수 있습니다.</p>') : '')+
+        (b==='insight' && p.author && p.wt!=='org' ? '<p class="ins-note">이 칼럼은 필자 개인의 견해이며 사람과세상의 공식 입장과 다를 수 있습니다.</p>' : '')+
         share(p)+
         (p.link?'<p><a class="btn btn-line" href="'+esc(p.link)+'" target="_blank" rel="noopener">기사 원문 보기</a></p>':'');
       var nav='';
