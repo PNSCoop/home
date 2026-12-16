@@ -23,6 +23,7 @@ window.BANNERS = [
     { id: 'consult', name: '상담·컨설팅', photo: 'assets/photos/consult.jpg' },
     { id: 'startteam', name: '창업팀', photo: 'assets/photos/startteam.jpg' },
     { id: 'esgteam', name: 'ESG', photo: 'assets/photos/esgteam.jpg' },
+    { id: 'audience', name: '교육장(뒷모습)', photo: 'assets/photos/partner.jpg' },
     { id: 'g-dots', name: '점', pattern: 'dots' },
     { id: 'g-waves', name: '물결', pattern: 'waves' },
     { id: 'g-rings', name: '원', pattern: 'rings' },
