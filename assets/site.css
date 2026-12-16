@@ -712,7 +712,7 @@ button.btn{font-family:inherit;cursor:pointer}
 .ci-grid .card h3{margin-bottom:8px}
 .ci-show{display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px}
 .ci-show img{max-width:100%;height:auto;max-height:150px;object-fit:contain}
-.ci-show.dark{background:#22262b;border-color:#22262b}
+.ci-show.dark{background:#1f3a5c;border-color:#1f3a5c}
 .ci-sym,.ci-slogan{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:center}
 .ci-sym .ci-show img{max-height:110px}
 .ci-slogan .ci-show{padding:8px}.ci-slogan .ci-show img{max-height:130px}
