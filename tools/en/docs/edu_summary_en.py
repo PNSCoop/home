@@ -1,8 +1,8 @@
 """English version of the public education framework summary (35 pages, 1440x810)."""
 import html, base64
 E = html.escape
-LOGO = base64.b64encode(open('/home/claude/home/assets/ci/pns-horizontal-en.png', 'rb').read()).decode()
-LOGOW = base64.b64encode(open('/home/claude/home/assets/ci/pns-horizontal-en-white.png', 'rb').read()).decode()
+LOGO = base64.b64encode(open('/home/claude/home/assets/ci/pns-pnsc.png', 'rb').read()).decode()
+LOGOW = base64.b64encode(open('/home/claude/home/assets/ci/pns-pnsc-white.png', 'rb').read()).decode()
 FOOT = 'Social Enterprise Education Framework · Public Summary 2026'
 pages = []
 
@@ -283,7 +283,7 @@ h2{font-size:30px;font-weight:800;color:#1f3a5c;letter-spacing:-.01em;margin-bot
 table{width:100%;border-collapse:collapse;margin-top:20px;font-size:14px;table-layout:fixed}th{background:#1f3a5c;color:#fff;font-weight:700;padding:9px 12px;font-size:13.5px}td{padding:9px 12px;border-bottom:1px solid #e3e6eb;line-height:1.45;vertical-align:middle}td.k{background:#f3f5f8;font-weight:700;color:#1f3a5c;text-align:center}
 .d{font-size:16px;color:#1f3a5c}.d.m{color:#9aa1ab}td:not(.k){}.leg{font-size:13px;color:#555e6b;margin-top:12px}
 .note{margin-top:20px;background:#fdf6e6;border-left:4px solid #d99a12;padding:12px 16px;font-size:14px;line-height:1.6;color:#4a4030}.plain{margin-top:20px;font-size:14.5px;line-height:1.7;color:#4a525e}
-.cover{padding-top:30px}.clogo{height:64px;margin-bottom:28px}.cover .eb{font-size:16px}.bar{width:76px;height:4px;background:#d99a12;margin:4px 0 30px}.cover h1{font-size:54px;font-weight:800;color:#1f3a5c;line-height:1.2;letter-spacing:-.015em}.cs{font-size:19px;color:#4a525e;margin-top:26px}.cd{font-size:15px;font-weight:700;color:#2b3340;margin-top:18px}
+.cover{padding-top:30px}.clogo{height:84px;margin-bottom:28px}.cover .eb{font-size:16px}.bar{width:76px;height:4px;background:#d99a12;margin:4px 0 30px}.cover h1{font-size:54px;font-weight:800;color:#1f3a5c;line-height:1.2;letter-spacing:-.015em}.cs{font-size:19px;color:#4a525e;margin-top:26px}.cd{font-size:15px;font-weight:700;color:#2b3340;margin-top:18px}
 .stm{padding-top:190px}.stm h1{font-size:48px;font-weight:800;line-height:1.3;letter-spacing:-.01em;margin:6px 0 30px}.stm p{font-size:17px;color:#d5dde8;max-width:1150px;line-height:1.6}
 .map{margin-top:18px;font-size:13px}.mis{background:#1f3a5c;color:#fff;padding:12px 16px;font-size:15.5px;font-weight:700}.mis em{font-style:normal;color:#f0b429;margin-right:10px}
 .mrow{display:grid;grid-template-columns:1fr 280px;gap:10px;margin-top:10px}.track{border:2px solid #1f3a5c;padding:10px}.tt{font-size:13px;color:#555e6b;margin-bottom:8px}.tt b{color:#1f3a5c}
