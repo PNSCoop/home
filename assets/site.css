@@ -1282,3 +1282,5 @@ a.nl-card:hover b{color:var(--main-ink)}
 .ins-by.top .p-tags{display:flex;flex-wrap:wrap;gap:6px;margin:0}
 .ins-by.top .p-tags span{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--bg-2);color:var(--ink-2)}
 @media (max-width:720px){.ins-by-row{justify-content:stretch}.ins-by.top{width:100%}}
+.ins-by:not(.top){width:fit-content;max-width:min(100%,520px);margin-left:auto}
+.ins-note{text-align:right}
