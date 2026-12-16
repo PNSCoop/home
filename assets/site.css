@@ -1321,3 +1321,6 @@ html[lang=en] .gnb{gap:clamp(8px,1.05vw,18px);font-size:14px}
 @media (max-width:620px){.chev{grid-template-columns:1fr 1fr}}
 .ins-fig{margin:22px 0 26px}.ins-fig img{display:block;width:100%;border:1px solid var(--line);border-radius:12px;margin:0}
 .ins-fig figcaption{font-size:13.5px;color:var(--ink-2);margin-top:8px;text-align:center}
+@media (min-width:1000px){.ins-fig{position:relative;width:min(1120px,calc(100vw - 80px));left:50%;transform:translateX(-50%)}}
+.ins-fig a::after{content:'누르면 크게 볼 수 있어요';display:block;font-size:12.5px;color:var(--ink-3,#8a9097);text-align:right;margin-top:4px}
+html[lang=en] .ins-fig a::after{content:'Click to enlarge'}
