@@ -1262,3 +1262,9 @@ a.nl-card:hover b{color:var(--main-ink)}
 .banner-slide .go2{background:rgba(255,255,255,.85);color:var(--ink);cursor:pointer}
 @media (max-width:640px){.banner-slide .go-wrap{justify-content:flex-start}}
 .kp-t .kp-hint{display:block;margin-top:2px;color:var(--main-ink);font-weight:600}
+.ins-auth{display:flex;align-items:center;gap:10px;margin:10px 0 4px;font-size:15px}
+.ins-auth img{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;object-fit:cover}
+.ins-auth span{color:var(--ink-3);font-size:14px}
+.ins-by img.ava{width:88px;height:auto;aspect-ratio:140/158;border-radius:12px;border:1px solid var(--line);background:#fff;object-fit:contain}
+.ins-av{width:22px;height:22px;border-radius:50%;border:1px solid var(--line);background:#fff;vertical-align:-6px;margin-right:6px}
+.ins-card time{display:flex;align-items:center}
