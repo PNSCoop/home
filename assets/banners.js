@@ -55,7 +55,9 @@ window.BANNERS = [
       var src = p ? p.photo : bgKey; if (!/^(https?:)?\/\//.test(src) && !/^blob:/.test(src)) src = root + src;
       a.className += " has-bg"; layer = '<i class="bn-bg" aria-hidden="true" style="background-image:url(&quot;' + esc(src) + '&quot;)"></i>';
     }
-    a.innerHTML = layer + '<div class="bn-txt"><small>' + esc(b.tag) + '</small><b>' + esc(b.title) + '</b><span>' + esc(b.sub) + '</span></div><span class="go">' + esc(b.btn || '자세히 보기') + ' →</span>';
+    a.innerHTML = layer + '<div class="bn-txt"><small>' + esc(b.tag) + '</small><b>' + esc(b.title) + '</b><span>' + esc(b.sub) + '</span></div><span class="go-wrap">' + (b.link2 ? '<span class="go go2" role="link" tabindex="0" data-href="' + esc(b.link2) + '">' + esc(b.btn2 || '사업 안내 보기') + ' ↗</span>' : '') + '<span class="go">' + esc(b.btn || '자세히 보기') + ' →</span></span>';
+    var g2 = a.querySelector('.go2');
+    if (g2) { var open2 = function (e) { e.preventDefault(); e.stopPropagation(); window.open(g2.getAttribute('data-href'), '_blank', 'noopener'); }; g2.addEventListener('click', open2); g2.addEventListener('keydown', function (e) { if (e.key === 'Enter') open2(e); }); }
     return a;
   }
   window.PNSBanner = { presets: PRESETS, themes: THEMES, slide: slide };

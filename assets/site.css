@@ -1258,3 +1258,6 @@ a.nl-card:hover b{color:var(--main-ink)}
 /* 사진 없는 글: 로고 모티프 기본 썸네일 3가지를 돌아가며 */
 :is(.bd-row,.bd-card,.blog-card,.blog-side):nth-child(3n+2) .bd-thumb{background-image:url(thumbs/ph1.jpg);background-color:#1f3b5c}
 :is(.bd-row,.bd-card,.blog-card,.blog-side):nth-child(3n) .bd-thumb{background-image:url(thumbs/ph2.jpg);background-color:#1f6b45}
+.banner-slide .go-wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:flex-end;position:relative;z-index:1}
+.banner-slide .go2{background:rgba(255,255,255,.85);color:var(--ink);cursor:pointer}
+@media (max-width:640px){.banner-slide .go-wrap{justify-content:flex-start}}
