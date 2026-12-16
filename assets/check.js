@@ -223,12 +223,13 @@
     return '<section class="ck-sec"><h3>준비 서류 체크리스트 <small>공고에서 최종 확인하세요</small></h3><ul class="ck-docs">' + D.map(function (d) { return '<li><label><input type="checkbox"> ' + esc(d) + '</label></li>'; }).join('') + '</ul></section>';
   }
   function sendForm() {
-    return '<form class="pf ck-send" data-form="check" data-done="결과를 접수했습니다." data-done-sub="적어 주신 이메일로 결과지를 보내 드립니다. 상담을 원하시면 담당자가 연락드립니다." novalidate>' +
-      '<h3>결과지를 이메일로 받기</h3><p class="ck-h">이름과 연락처를 남기시면 결과지를 보내 드리고, 부족한 부분을 어떻게 채울지 담당자가 상담해 드립니다. 아직 회사가 없으면 팀 이름이나 대표 이름을 적어 주세요.</p>' +
+    var st = mode === 'start';
+    return '<form class="pf ck-send" data-form="check" data-done="결과를 접수했습니다." data-done-sub="' + (st ? '적어 주신 이메일로 결과지를 보내 드립니다.' : '적어 주신 이메일로 결과지를 보내 드립니다. 상담을 원하시면 담당자가 연락드립니다.') + '" novalidate>' +
+      '<h3>결과지를 이메일로 받기</h3><p class="ck-h">' + (st ? '이름과 연락처를 남기시면 결과지를 이메일로 보내 드립니다.' : '이름과 연락처를 남기시면 결과지를 보내 드리고, 부족한 부분을 어떻게 채울지 담당자가 상담해 드립니다.') + ' 아직 회사가 없으면 팀 이름이나 대표 이름을 적어 주세요.</p>' +
       '<div class="row"><label><span>기업·팀 이름<span class="req">*</span></span><input type="text" name="org" required maxlength="80"></label><label><span>담당자 이름</span><input type="text" name="name" maxlength="40" autocomplete="name"></label></div>' +
       '<div class="row"><label><span>이메일<span class="req">*</span></span><input type="email" name="email" required maxlength="120" autocomplete="email"></label><label><span>연락처<span class="req">*</span></span><input type="tel" name="phone" required maxlength="30" autocomplete="tel" placeholder="010-0000-0000"></label></div>' +
-      '<label class="ck-cb"><input type="checkbox" name="consult" value="y" checked> 담당자 상담을 원합니다</label>' +
-      '<div class="agree"><b>개인정보 수집·이용 동의</b><ul><li>수집 항목: 기업명, 담당자 이름, 이메일, 연락처, 자가진단 답변과 결과</li><li>목적: 진단 결과 발송과 상담 안내</li><li>보유 기간: 진단일부터 1년 (그 전에 삭제를 요청하실 수 있습니다)</li><li>동의하지 않으실 수 있으나, 그 경우 결과지를 받으실 수 없습니다. 결과는 이 화면에서 인쇄·PDF 저장으로도 보관하실 수 있습니다.</li></ul><label><input type="checkbox" name="agree" value="y" required> 위 내용에 동의합니다</label></div>' +
+      (st ? '' : '<label class="ck-cb"><input type="checkbox" name="consult" value="y" checked> 담당자 상담을 원합니다</label>') +
+      '<div class="agree"><b>개인정보 수집·이용 동의</b><ul><li>수집 항목: 기업명, 담당자 이름, 이메일, 연락처, 자가진단 답변과 결과</li><li>목적: 진단 결과 발송' + (st ? '' : '과 상담 안내') + '</li><li>보유 기간: 진단일부터 1년 (그 전에 삭제를 요청하실 수 있습니다)</li><li>동의하지 않으실 수 있으나, 그 경우 결과지를 받으실 수 없습니다. 결과는 이 화면에서 인쇄·PDF 저장으로도 보관하실 수 있습니다.</li></ul><label><input type="checkbox" name="agree" value="y" required> 위 내용에 동의합니다</label></div>' +
       '<input type="hidden" name="result"><input type="hidden" name="t0"><div class="hp" aria-hidden="true"><label>웹사이트<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>' +
       '<div class="btns" style="align-items:center"><button class="btn btn-main" type="submit">결과지 받기</button><button class="btn btn-line" type="button" onclick="window.print()">인쇄 · PDF 저장</button><p class="msg" role="status"></p></div></form>';
   }
@@ -260,7 +261,7 @@
     var c = { ok: strong.length, no: weak.filter(function (k) { return P[k] < 40; }).length, chk: weak.filter(function (k) { return P[k] >= 40; }).length };
     var title = '사회적기업 창업 준비', verdict = stage[0] + ' (' + all + '점) — ' + oneLine;
     last = { mode: 'start', title: title, verdict: verdict, c: c, items: R, answers: JSON.parse(JSON.stringify(a)) };
-    var next = all >= 70 ? '<a class="btn btn-main" href="' + R0 + 'growth/check/?t=pre">예비사회적기업 지정 진단하기</a><a class="btn btn-line" href="' + R0 + 'growth/">성장지원 보기</a>' : all >= 40 ? '<a class="btn btn-main" href="' + R0 + 'startup/">사회적기업 창업지원사업 보기</a><a class="btn btn-line" href="' + R0 + 'notify/">모집 알림 받기</a>' : '<a class="btn btn-main" href="' + R0 + 'events/">창업 교육·행사 보기</a><a class="btn btn-line" href="tel:031-894-5122">창업 상담 031-894-5122</a>';
+    var next = all >= 70 ? '<a class="btn btn-main" href="' + R0 + 'growth/check/?t=pre">예비사회적기업 지정 진단하기</a><a class="btn btn-line" href="' + R0 + 'growth/">성장지원 보기</a>' : all >= 40 ? '<a class="btn btn-main" href="' + R0 + 'startup/">사회적기업 창업지원사업 보기</a><a class="btn btn-line" href="' + R0 + 'notify/">모집 알림 받기</a>' : '<a class="btn btn-main" href="' + R0 + 'events/">창업 교육·행사 보기</a><a class="btn btn-line" href="' + R0 + 'notify/">모집 알림 받기</a>';
     var box = root.querySelector('.ck-res'); box.hidden = false;
     box.innerHTML = '<div class="ck-sum ' + (all >= 70 ? 'ok' : all >= 40 ? 'chk' : 'no') + '"><span>사회적기업 창업 준비도 결과지</span><b>' + stage[0] + ' · ' + all + '점</b><p class="ck-stg">' + esc(stage[1]) + '</p><p class="ck-stg" style="margin-top:6px"><strong>' + esc(oneLine) + '</strong></p></div>' +
       '<div class="ck-areas">' + keys.map(function (k) { return '<div class="ck-ar"><span>' + esc(AREA[k]) + '</span><i><em style="width:' + Math.max(3, P[k]) + '%" class="' + tone(k) + '"></em></i><b>' + P[k] + '</b></div>'; }).join('') + '</div>' +
