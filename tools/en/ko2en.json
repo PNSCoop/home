@@ -2203,5 +2203,11 @@
 "업체명과 연락처, 간단한 메모만 남겨 주시면 접수 확인 메일을 보내 드리고, 담당자가": "Leave your organization name, contact details and a short note. We will send a confirmation email, and our staff will call you",
 "연락드려 자세한 이야기를 듣겠습니다. 바로 이야기하고 싶으시면": "to hear more. If you'd like to talk right away, you can also call",
 "으로 전화 주셔도 됩니다.": ".",
-"제휴 신청서 쓰기": "Write a partnership request"
+"제휴 신청서 쓰기": "Write a partnership request",
+"영문 시그니처 (해외·영문 자료용)": "English signature (for international and English materials)",
+"가로형·세로형 중 공간에 맞는 것을 쓰고, 어두운 바탕에는 흰 글자 시그니처를 씁니다. 영문 홈페이지와 해외용 자료에는 영문 시그니처(PNSC)를 씁니다.": "Use the horizontal or vertical version to fit the space, and the white-lettered signature on dark backgrounds. For the English website and international materials, use the English signature (PNSC).",
+"영문 가로형 PNG": "English horizontal PNG",
+"영문 흰 글자 PNG": "English white-lettered PNG",
+"PNSC 영문 시그니처": "PNSC English signature",
+"PNSC 영문 시그니처(어두운 바탕용)": "PNSC English signature (for dark backgrounds)"
 }

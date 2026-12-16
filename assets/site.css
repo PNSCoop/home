@@ -719,6 +719,7 @@ button.btn{font-family:inherit;cursor:pointer}
 .ci-sigs{display:grid;grid-template-columns:1fr 1fr 110px;gap:10px;margin-bottom:10px}
 .ci-sigs .ci-show{padding:12px}.ci-sigs .ci-show img{max-height:70px}
 .ci-sigs .tall img{max-height:110px}
+.ci-cap{font-size:13px;font-weight:600;color:var(--ink-3);margin:6px 0 6px}
 .ci-chips,.card .ci-chips{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .card .ci-chips li{padding:0;margin:0}.card .ci-chips li::before{display:none}
 .ci-chips li{display:grid;grid-template-columns:44px 1fr;column-gap:12px;align-items:center}
