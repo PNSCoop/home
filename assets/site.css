@@ -1292,3 +1292,30 @@ html[lang=en] .cycle-label{font-size:clamp(14px,1.35vw,17px)}
 html[lang=en] .cycle-label em{font-size:10.5px}
 html[lang=en] .nav a,html[lang=en] .gnb a{white-space:nowrap}
 html[lang=en] .gnb{gap:clamp(8px,1.05vw,18px);font-size:14px}
+
+/* ===== 가독성 공통 부품 (2026-12-16) ===== */
+.chev{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n,5),1fr);gap:4px}
+.chev li{background:var(--tint,#f6efe2);padding:16px 14px 16px 28px;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,0 100%,16px 50%);display:flex;flex-direction:column;gap:3px;min-height:88px;justify-content:center}
+.chev li:first-child{clip-path:polygon(0 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,0 100%);padding-left:16px}
+.chev li small{font-size:11.5px;font-weight:800;opacity:.7}
+.chev li b{font-size:15.5px}.chev li span{font-size:12.5px;color:var(--ink-2);line-height:1.45}
+.chev li.on{background:#e0a52a}.chev li.on span{color:#1f2427}
+.chev li.goal{background:#1f6b45;color:#fff}.chev li.goal span{color:#e6f2e9}
+.more{margin-top:18px;border:1px solid var(--line);border-radius:14px;background:var(--bg);padding:0 18px}
+.more>summary{cursor:pointer;font-weight:800;padding:14px 0;font-size:15px;list-style:none}
+.more>summary::-webkit-details-marker{display:none}
+.more>summary::before{content:'+ ';color:var(--main,#c98a0b)}.more[open]>summary::before{content:'– '}
+.more[open]{padding-bottom:18px}
+.bignum{display:grid;grid-template-columns:repeat(var(--n,4),1fr);gap:12px}
+.bignum div{background:var(--bg);border-radius:16px;padding:22px 20px;border:1px solid var(--line)}
+.bignum b{display:block;font-size:clamp(26px,3vw,34px);font-weight:900;color:var(--main,#c98a0b);letter-spacing:-.02em}
+.bignum span{font-size:14px;color:var(--ink-2);line-height:1.5}
+.tabbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.tabbar button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:9px 16px;font:inherit;font-size:14.5px;font-weight:700;cursor:pointer}
+.tabbar button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabbar button small{font-weight:600;opacity:.65;margin-left:4px}
+.oneline{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n,2),1fr);gap:0 28px}
+.oneline li{padding:15px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
+.oneline b{font-size:16.5px}.oneline span{font-size:14.5px;color:var(--ink-2);line-height:1.55}
+@media (max-width:960px){.chev{grid-template-columns:repeat(3,1fr);row-gap:8px}.bignum{grid-template-columns:repeat(2,1fr)}.oneline{grid-template-columns:1fr}}
+@media (max-width:620px){.chev{grid-template-columns:1fr 1fr}}
