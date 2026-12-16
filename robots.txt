@@ -1,3 +1,6 @@
+# 다음 웹마스터도구 소유 확인 (지우지 말 것)
+#DaumWebMasterTool:c8941df29ac83d11ee8e67dd8a9620186fff38dcb7405cd77d36144e4d2cee01:q1NETlRFWibVKaVco+1Bow==
+
 User-agent: *
 Disallow: /admin/
 Disallow: /api/

@@ -60,5 +60,5 @@ for loc, lm, alts in urls:
     xml.append(f'<url><loc>{loc}</loc><lastmod>{lm}</lastmod>' + ''.join(f'<xhtml:link rel="alternate" hreflang="{h}" href="{a}"/>' for h, a in alts) + '</url>')
 xml.append('</urlset>')
 open(os.path.join(R, 'sitemap.xml'), 'w', encoding='utf-8').write('\n'.join(xml) + '\n')
-open(os.path.join(R, 'robots.txt'), 'w').write('User-agent: *\nDisallow: /admin/\nDisallow: /api/\nDisallow: /form/\nAllow: /\n\nSitemap: https://www.pns.or.kr/sitemap.xml\n')
+open(os.path.join(R, 'robots.txt'), 'w').write('# 다음 웹마스터도구 소유 확인 (지우지 말 것)\n#DaumWebMasterTool:c8941df29ac83d11ee8e67dd8a9620186fff38dcb7405cd77d36144e4d2cee01:q1NETlRFWibVKaVco+1Bow==\n\nUser-agent: *\nDisallow: /admin/\nDisallow: /api/\nDisallow: /form/\nAllow: /\n\nSitemap: https://www.pns.or.kr/sitemap.xml\n')
 print('pages', len(PAGES), 'urls', len(urls))
