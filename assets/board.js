@@ -153,6 +153,18 @@
   }
 
   /* 공유 버튼: 링크드인·페이스북·링크 복사 */
+
+  /* 칼럼 그림: 누르면 화면에 크게 */
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('.ins-fig a'); if(!a) return;
+    e.preventDefault();
+    var o=document.createElement('div'); o.className='lb'; o.setAttribute('role','dialog'); o.setAttribute('aria-modal','true');
+    o.innerHTML='<img src="'+a.getAttribute('href')+'" alt=""><button type="button" aria-label="닫기">×</button>';
+    function close(){ o.remove(); document.removeEventListener('keydown',k); }
+    function k(ev){ if(ev.key==='Escape') close(); }
+    o.addEventListener('click',close); document.addEventListener('keydown',k);
+    document.body.appendChild(o);
+  });
   function share(p){
     var u=encodeURIComponent('https://www.pns.or.kr/board/view.html?b='+(p.board||'')+'&id='+p.id);
     return '<div class="pv-share" aria-label="공유하기"><span>공유</span>'+
