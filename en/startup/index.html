@@ -10,7 +10,7 @@
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet"/>
 <link href="/assets/site.css?v=20261216i" rel="stylesheet"/>
 <script>try{var t=localStorage.getItem("pns-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link href="https://www.pns.or.kr/startup/" hreflang="ko" rel="alternate"/><link href="https://www.pns.or.kr/en/startup/" hreflang="en" rel="alternate"/><script>window.PNS_LANG='en';</script><script src="/assets/i18n-en.js?v=bfcb2170"></script></head>
+<link href="https://www.pns.or.kr/startup/" hreflang="ko" rel="alternate"/><link href="https://www.pns.or.kr/en/startup/" hreflang="en" rel="alternate"/><script>window.PNS_LANG='en';</script><script src="/assets/i18n-en.js?v=922efbf9"></script></head>
 <body class="sub-startup">
 <div class="family"><div class="wrap">
 <nav aria-label="People &amp; Society family sites">
@@ -30,6 +30,18 @@
 </details>
 </div></header>
 <main>
+<style>
+.trk{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:20px;display:grid;gap:10px}
+.trk-axis{display:grid;grid-template-columns:4fr 2fr;gap:8px;font-size:12.5px;font-weight:800;color:var(--ink-2);border-bottom:2px solid var(--line);padding-bottom:6px}
+.trk-axis span{border-left:2px solid var(--line);padding-left:6px}
+.trk-bars{display:grid;grid-template-columns:4fr 2fr;gap:8px}
+.trk-b{border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:2px}
+.trk-b small{font-size:11.5px;font-weight:800;opacity:.8}.trk-b b{font-size:17px}.trk-b span{font-size:13.5px;line-height:1.45}
+.trk-b.b1{background:#e0a52a;color:#1f2427}.trk-b.b2{background:#1f6b45;color:#fff}.trk-b.b3{background:var(--tint,#f6efe2);border:2px dashed #c98a0b}
+.chev8 li{min-height:70px;padding-right:20px}.chev8 li b{font-size:14px;line-height:1.35}
+@media (max-width:960px){.chev8{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:620px){.trk-axis{display:none}.trk-bars{grid-template-columns:1fr}.chev8{grid-template-columns:1fr 1fr}}
+</style>
 <section class="page-head"><div class="wrap split" style="align-items:center">
 <div>
 <div class="crumb"><a href="/en/">People &amp; Society</a> · Startup Support</div>
@@ -69,30 +81,26 @@
 </div>
 </div></section>
 <section class="section tint"><div class="wrap">
-<div class="sec-head"><div><span class="eyebrow">Eligibility</span><h2>Teams of two or more committed to ongoing activity</h2>
-<p>Teams of two or more (including the representative) with an innovative social enterprise startup idea as of the application deadline may apply.</p></div></div>
-<div class="grid g3">
-<div class="card"><span class="eyebrow" style="margin:0">New ①</span><h3>Early-stage</h3><p>Teams not yet started, or within five years of starting, as of the announcement date</p></div>
-<div class="card"><span class="eyebrow" style="margin:0">New ②</span><h3>Certification transition</h3><p>Corporate businesses more than five years old preparing for social enterprise certification</p></div>
-<div class="card"><span class="eyebrow" style="margin:0">Re-entry ③</span><h3>Second chance</h3><p>People or companies that experienced failure, such as closure or poor results, after joining the program</p></div>
+<div class="sec-head"><div><span class="eyebrow">Eligibility</span><h2>Which track is our team?</h2>
+<p>Teams of two or more (including the representative) with a social enterprise startup idea, as of the application deadline, may apply.</p></div></div>
+<div aria-label="Before founding to 5 years: early-stage; corporations over 5 years: certification transition; experience of failure: second chance" class="trk" role="img">
+<div class="trk-axis"><span>Before founding ~ within 5 years</span><span>More than 5 years since founding</span></div>
+<div class="trk-bars">
+<div class="trk-b b1"><small>New ①</small><b>Early-stage</b><span>Teams not yet started or within 5 years of founding</span></div>
+<div class="trk-b b2"><small>New ②</small><b>Certification transition</b><span>Corporations more than 5 years old preparing for social enterprise certification</span></div>
+</div>
+<div class="trk-b b3"><small>Re-entry ③</small><b>Second chance</b><span>People or companies that experienced failure such as closure or poor results after the program, at any stage</span></div>
 </div>
 </div></section>
 <section class="section tint" id="results"><div class="wrap">
 <div class="sec-head"><div><span class="eyebrow">Startup support record</span><h2>We have supported 361 startup teams since 2016</h2><p>We grew awareness through the academy and went all the way to founding through incubation. (Cumulative as of April 2024)</p></div></div>
-<div class="facts" style="border:1px solid var(--line);border-radius:var(--radius);background:var(--bg);margin-bottom:28px"><div class="wrap" style="padding:0 20px"><div class="fact"><b>361 teams</b><span>Startup incubation</span></div><div class="fact"><b>307</b><span>Successful startups (incorporated)</span></div><div class="fact"><b>KRW 6.4 billion</b><span>Total sales of startups<small style="display:block;font-size:12px;color:var(--ink-3);margin-top:2px">Total sales in the year of support</small></span></div><div class="fact"><b>188 people</b><span>Jobs created</span></div></div></div>
+<div class="bignum" style="margin-bottom:28px"><div><b>361 teams</b><span>Startup incubation</span></div><div><b>307</b><span>Successful startups (incorporated)</span></div><div><b>KRW 6.4 billion</b><span>Total sales of startups<small style="display:block;font-size:12px;color:var(--ink-3);margin-top:2px">Total sales in the year of support</small></span></div><div><b>188 people</b><span>Jobs created</span></div></div>
 <h3 style="margin:0 0 14px">8 stages of startup incubation</h3>
-<ol class="steps8"><li><b>01</b><span>Recruitment &amp; selection</span></li><li><b>02</b><span>Company diagnosis</span></li><li><b>03</b><span>Mission &amp; vision workshop</span></li><li><b>04</b><span>Mind reset workshop</span></li><li><b>05</b><span>Education &amp; mentoring</span></li><li><b>06</b><span>Midterm review (Cynosure Day)</span></li><li><b>07</b><span>Results presentation (Debut Day)</span></li><li><b>08</b><span>Follow-up</span></li></ol>
+<ol class="chev chev8" style="--n:8"><li class="on"><small>01</small><b>Recruitment &amp; selection</b></li><li><small>02</small><b>Company diagnosis</b></li><li><small>03</small><b>Mission &amp; vision workshop</b></li><li><small>04</small><b>Mind reset workshop</b></li><li><small>05</small><b>Education &amp; mentoring</b></li><li><small>06</small><b>Midterm review (Cynosure Day)</b></li><li><small>07</small><b>Results presentation (Debut Day)</b></li><li class="goal"><small>08</small><b>Follow-up</b></li></ol>
 </div></section>
 <section class="section" id="support"><div class="wrap">
 <div class="sec-head"><div><span class="eyebrow">What we offer</span><h2>Six things you need to start, together</h2></div></div>
-<div class="grid g3">
-<div class="card"><div class="ico"><i aria-hidden="true" class="lc" style="--i:url(https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/badge-check.svg)"></i></div><h3>Incorporation &amp; certification</h3><p>We prepare every step together, from incorporation to (pre-)social enterprise certification.</p></div>
-<div class="card"><div class="ico"><i aria-hidden="true" class="lc" style="--i:url(https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/messages-square.svg)"></i></div><h3>Mentoring</h3><p>A dedicated mentor for ongoing advice and expert mentors by field.</p></div>
-<div class="card"><div class="ico"><i aria-hidden="true" class="lc" style="--i:url(https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/coins.svg)"></i></div><h3>Startup funding</h3><p>From KRW 20 million to KRW 80 million by team type, for business model development and operating costs.</p></div>
-<div class="card"><div class="ico"><i aria-hidden="true" class="lc" style="--i:url(https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/graduation-cap.svg)"></i></div><h3>Education</h3><p>Social entrepreneurship and basic startup education.</p></div>
-<div class="card"><div class="ico"><i aria-hidden="true" class="lc" style="--i:url(https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/link.svg)"></i></div><h3>Resource linkage</h3><p>We link market, finance and PR resources for stable growth.</p></div>
-<div class="card"><div class="ico"><i aria-hidden="true" class="lc" style="--i:url(https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/chart-line.svg)"></i></div><h3>Growth support</h3><p>Follow-up mentoring keeps building competitiveness after launch.</p></div>
-</div>
+<ul class="oneline" style="--n:3"><li><b>Incorporation &amp; certification</b><span>We prepare every step together, from incorporation to (pre-)social enterprise certification.</span></li><li><b>Mentoring</b><span>A dedicated mentor for ongoing advice and expert mentors by field.</span></li><li><b>Startup funding</b><span>From KRW 20 million to KRW 80 million by team type, for business model development and operating costs.</span></li><li><b>Education</b><span>Social entrepreneurship and basic startup education.</span></li><li><b>Resource linkage</b><span>We link market, finance and PR resources for stable growth.</span></li><li><b>Growth support</b><span>Follow-up mentoring keeps building competitiveness after launch.</span></li></ul>
 </div></section>
 <section class="section tint" id="smile"><div class="wrap">
 <div class="sec-head"><div><span class="eyebrow">People &amp; Society startup framework</span><h2>SMILE: five steps to a startup that makes the world smile</h2></div><a class="btn btn-main" href="/en/startup/check/">Take the SMILE self-check</a></div>
@@ -106,27 +114,18 @@
 </ol>
 <p class="smile-note">When moving to a government startup program business plan (KISED PSST format), S → problem recognition, M·L → feasibility and growth strategy, E → team.</p>
 </div></section>
-<section class="section" id="apply"><div class="wrap split">
-<div>
-<span class="eyebrow">Selection process · How to apply</span>
-<h2>Recruited once a year, apply online</h2>
-<ol class="steps">
-<li><div><b>Application</b><span>Apply online at the Social Enterprise Integrated System (seis.or.kr) (registration with a joint certificate required)</span></div></li>
-<li><div><b>Document review</b><span>We look at the innovation and social value of the startup idea.</span></div></li>
-<li><div><b>In-depth interview</b><span>We check the team's commitment and capability.</span></div></li>
-<li><div><b>Final selection</b><span>Selected teams go through the whole startup process with AIM for a set period.</span></div></li>
-</ol>
+<section class="section" id="apply"><div class="wrap">
+<div class="sec-head"><div><span class="eyebrow">Selection process · How to apply</span><h2>Recruited once a year, apply online</h2><p>Organized by the Ministry of Employment and Labor · Korea Social Enterprise Promotion Agency</p></div></div>
+<ol class="chev" style="--n:4"><li class="on"><small>STEP 1</small><b>Application</b><span>Apply online at the Social Enterprise Integrated System (seis.or.kr) (registration with a joint certificate required)</span></li><li><small>STEP 2</small><b>Document review</b><span>We look at the innovation and social value of the startup idea.</span></li><li><small>STEP 3</small><b>In-depth interview</b><span>We check the team's commitment and capability.</span></li><li class="goal"><small>STEP 4</small><b>Final selection</b><span>Selected teams go through the whole startup process with AIM for a set period.</span></li></ol>
 <div class="btns" style="margin-top:20px"><a class="btn btn-main" href="https://www.seis.or.kr">Apply online</a><a class="btn btn-line" href="https://www.socialenterprise.or.kr">Call for applications (KoSEA)</a></div>
-<p class="muted" style="margin-top:14px;font-size:14px">Organized by the Ministry of Employment and Labor · Korea Social Enterprise Promotion Agency</p>
-</div>
-<figure class="photo" style="margin:0"><img alt="A startup education lecture" loading="lazy" src="/assets/photos/lecture.jpg"/></figure>
 </div></section>
 <section class="pband" style="--bgi:url(/assets/photos/bandaim.jpg)"><div class="wrap"><div class="pband-in"><i aria-hidden="true" class="lc" style="--i:url(https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/quote.svg)"></i><p>We will be beside you until a good idea becomes a sustainable business.</p><span><span aria-label="AIM×Startup" class="nm">AIM<i aria-hidden="true" class="nx">×</i>Startup</span> · Alliance of Impact Makers</span></div></div></section>
 <section class="section videos" id="videos"><div class="wrap">
 <div class="sec-head"><div><span class="eyebrow">Videos</span><h2>Startup stories on video</h2><p>Program introductions, accounting training, reviews from social venture competition winners, and videos introducing the startup teams we have worked with.</p></div>
 <a class="btn btn-line" href="https://www.youtube.com/channel/UCImvs8jMNp8mggX1YIaOlzw" rel="noopener" target="_blank">YouTube channel ↗</a></div>
-<h3 class="vh">Program guides &amp; training</h3><div class="vgrid" data-cats="startup" data-limit="8"></div>
-<h3 class="vh">Our startup teams</h3><div class="vgrid" data-cats="teams" data-limit="8"></div>
+<div class="tabbar" data-tabs=""><button aria-selected="true" data-tab="v1">Program guides &amp; training</button><button data-tab="v2">Our startup teams</button></div>
+<div id="v1"><div class="vgrid" data-cats="startup" data-limit="8"></div></div>
+<div hidden="" id="v2"><div class="vgrid" data-cats="teams" data-limit="8"></div></div>
 <noscript><p><a href="https://www.youtube.com/channel/UCImvs8jMNp8mggX1YIaOlzw">Watch videos on the People &amp; Society YouTube channel</a></p></noscript>
 </div></section>
 <section class="section tight-top" id="news"><div class="wrap">
@@ -160,6 +159,7 @@
 <script data-root="/" src="/assets/board.js"></script>
 
 
+<script src="/assets/ui.js?v=1"></script>
 <script defer="" src="/assets/stats.js?v=1"></script>
 </body>
 </html>
