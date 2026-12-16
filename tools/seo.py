@@ -30,6 +30,13 @@ for p in PAGES:
     if p in ('', 'about/'): blk += ld(ORG)
     put(os.path.join(R, p, 'index.html'), blk)
     if p in ('', 'about/'): put(os.path.join(R, 'en', p, 'index.html'), ld(ORG_EN))
+    if p == 'sse/':
+        from html import unescape
+        h = open(os.path.join(R, 'en', p, 'index.html'), encoding='utf-8').read()
+        qa = re.findall(r'<details><summary>(.*?)</summary><p>(.*?)</p></details>', h, flags=re.S)
+        strip = lambda x: unescape(re.sub(r'<[^>]+>', '', x)).strip()
+        faq = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": strip(q), "acceptedAnswer": {"@type": "Answer", "text": strip(a)}} for q, a in qa]}
+        if qa: put(os.path.join(R, 'en', p, 'index.html'), ld(faq))
 
 # sitemap
 def lastmod(path):

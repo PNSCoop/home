@@ -68,6 +68,11 @@ def build(page, fname='index.html'):
     s = soup.new_tag('script'); s.string = "window.PNS_LANG='en';"; head.append(s)
     sc = soup.new_tag('script', src='/assets/i18n-en.js?v=' + VER); s.insert_after(sc)
     html = '<!doctype html>\n' + str(soup).replace('<!DOCTYPE html>', '').lstrip()
+    ex = os.path.join(D, 'extra', (page.strip('/').replace('/', '_') or 'home') + '.html')
+    if fname == 'index.html' and os.path.exists(ex):
+        add = open(ex, encoding='utf-8').read()
+        k = html.find('<section class="pband"')
+        html = html[:k] + add + html[k:] if k > 0 else html.replace('</main>', add + '</main>', 1)
     for a, b in FIX.get(page, []):
         if a not in html: print('  fix not found:', page, a[:60])
         html = html.replace(a, b)
