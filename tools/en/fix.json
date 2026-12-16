@@ -134,5 +134,11 @@
    "href=\"/assets/docs/pns-edu-system-2026.pdf\"",
    "href=\"/assets/docs/pns-edu-system-2026-en.pdf\""
   ]
+ ],
+ "*": [
+  [
+   "<img alt=\"People &amp; Society PEOPLE&amp;SOCIETY\" class=\"logo-img\" height=\"44\" src=\"/assets/ci/pns-horizontal.png\" width=\"143\"/>",
+   "<img alt=\"People &amp; Society Social Cooperative\" class=\"logo-img\" height=\"44\" src=\"/assets/ci/pns-horizontal-en.png\" width=\"190\"/>"
+  ]
  ]
 }

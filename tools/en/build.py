@@ -73,7 +73,7 @@ def build(page, fname='index.html'):
         add = open(ex, encoding='utf-8').read()
         k = html.find('<section class="pband"')
         html = html[:k] + add + html[k:] if k > 0 else html.replace('</main>', add + '</main>', 1)
-    for a, b in FIX.get(page, []):
+    for a, b in FIX.get('*', []) + FIX.get(page, []):
         if a not in html: print('  fix not found:', page, a[:60])
         html = html.replace(a, b)
     out = os.path.join(ROOT, 'en', page); os.makedirs(out, exist_ok=True)
