@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /admin/
+Disallow: /api/
+Disallow: /form/
+Allow: /
+
+Sitemap: https://www.pns.or.kr/sitemap.xml

@@ -55,8 +55,16 @@ def build(page, fname='index.html'):
     head = soup.head
     for l in head.find_all('link', rel='alternate'):
         if l.get('hreflang'): l.decompose()
-    head.append(soup.new_tag('link', rel='alternate', hreflang='ko', href='https://www.pns.or.kr/' + page))
-    head.append(soup.new_tag('link', rel='alternate', hreflang='en', href='https://www.pns.or.kr/en/' + page))
+    for l in head.find_all('link', rel='canonical'): l.decompose()
+    if fname == 'index.html':
+        head.append(soup.new_tag('link', rel='alternate', hreflang='ko', href='https://www.pns.or.kr/' + page))
+        head.append(soup.new_tag('link', rel='alternate', hreflang='en', href='https://www.pns.or.kr/en/' + page))
+        head.append(soup.new_tag('link', rel='alternate', hreflang='x-default', href='https://www.pns.or.kr/' + page))
+        head.append(soup.new_tag('link', rel='canonical', href='https://www.pns.or.kr/en/' + page))
+        for m in head.find_all('meta', property='og:url'): m['content'] = 'https://www.pns.or.kr/en/' + page
+    for m in head.find_all('meta', property=re.compile('^og:locale')): m.decompose()
+    head.append(soup.new_tag('meta', property='og:locale', content='en_US'))
+    head.append(soup.new_tag('meta', property='og:locale:alternate', content='ko_KR'))
     s = soup.new_tag('script'); s.string = "window.PNS_LANG='en';"; head.append(s)
     sc = soup.new_tag('script', src='/assets/i18n-en.js?v=' + VER); s.insert_after(sc)
     html = '<!doctype html>\n' + str(soup).replace('<!DOCTYPE html>', '').lstrip()
@@ -81,5 +89,6 @@ if __name__ == '__main__':
     runtime()
     for p in PAGES: build(p)
     for p, f in EXTRA: build(p, f)
+    import subprocess; subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'seo.py')], check=True)
     print('pages', len(PAGES), 'missing', len(missing))
     for m in sorted(missing)[:30]: print(' -', m)
