@@ -71,7 +71,8 @@
    "k": "founded",
    "g": "res",
    "label": "법인 설립",
-   "unit": "팀"
+   "unit": "팀",
+   "hint": "협동조합 설립지원 포함"
   },
   {
    "k": "revenue",

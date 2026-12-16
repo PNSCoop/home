@@ -16,7 +16,7 @@
       else { var v = Y[sel][m.k]; if (typeof v === 'number') { val = v; used.push(sel); } }
       if (val === null) return '<div class="kp-t none"><span>' + esc(m.label) + '</span><b>자료 없음</b><small>' + (sel === 'all' ? '' : sel + '년 보고서에 없는 항목') + '</small></div>';
       var sub = sel === 'all' ? (m.g === 'res' ? rng(used) + ' · 지원 당시 ' + (used.length > 1 ? '합계' : '값') : rng(used) + (used.length > 1 ? ' 합계' : '')) : (m.g === 'res' ? sel + '년 지원 당시 값' : (m.note || ''));
-      return '<div class="kp-t"><span>' + esc(m.label) + '</span><b>' + fmt(val, m.dec) + '<small>' + esc(m.unit) + '</small></b><small>' + esc(sub) + '</small></div>';
+      return '<div class="kp-t"><span>' + esc(m.label) + '</span><b>' + fmt(val, m.dec) + '<small>' + esc(m.unit) + '</small></b><small>' + esc(sub) + '</small>' + (m.hint && sel === 'all' ? '<small class="kp-hint">' + esc(m.hint) + '</small>' : '') + '</div>';
     }
     function draw(sel) {
       var out = M.filter(function (m) { return m.g === 'out'; }), res = M.filter(function (m) { return m.g === 'res'; });

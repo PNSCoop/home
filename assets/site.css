@@ -1261,3 +1261,4 @@ a.nl-card:hover b{color:var(--main-ink)}
 .banner-slide .go-wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:flex-end;position:relative;z-index:1}
 .banner-slide .go2{background:rgba(255,255,255,.85);color:var(--ink);cursor:pointer}
 @media (max-width:640px){.banner-slide .go-wrap{justify-content:flex-start}}
+.kp-t .kp-hint{display:block;margin-top:2px;color:var(--main-ink);font-weight:600}
