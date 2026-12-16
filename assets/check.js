@@ -216,7 +216,7 @@
     var todo = no.concat(ck);
     return (ok.length ? '<section class="ck-sec ok"><h3>1. 이미 갖춘 것 <small>강점</small></h3><ul class="ck-list">' + ok.map(li).join('') + '</ul></section>' : '') +
       (todo.length ? '<section class="ck-sec chk"><h3>' + (ok.length ? 2 : 1) + '. 보충하고 준비할 것 <small>부족한 것부터</small></h3><ul class="ck-list">' + todo.map(li).join('') + '</ul></section>' +
-      '<section class="ck-sec"><h3>' + (ok.length ? 3 : 2) + '. 준비 순서 <small>이 순서로 하나씩</small></h3><ol class="ck-plan">' + todo.map(function (x, i) { return '<li><span>' + (i + 1) + '</span><div><b>' + esc(x.n) + '</b><p>' + esc((x.m.match(/^[^.]*\./) || [x.m])[0]) + '</p></div></li>'; }).join('') + '</ol></section>' : '');
+      '<section class="ck-sec"><h3>' + (ok.length ? 3 : 2) + '. 준비 순서 <small>이 순서로 하나씩</small></h3><ol class="ck-plan">' + todo.map(function (x, i) { return '<li><span>' + (i + 1) + '</span><div><b>' + esc(x.n) + '</b><p>' + esc((function (m) { return (m.match(/^.*?[.!?](?=\s|$)/) || [m])[0]; })(window.pnsT ? window.pnsT(x.m) : x.m)) + '</p></div></li>'; }).join('') + '</ol></section>' : '');
   }
   function docsHTML() {
     var D = mode === 'pre' ? ['지정신청서', '사업계획서', '조직형태 서류(법인 등기부등본, 사업자등록증 등)', '공증받은 정관', '직전 3개월 영업활동 실적(재무제표 등)', '유급근로자 명부·4대보험 서류(직원이 있으면)', '노동관계법 준수 확인서', '대표자 이력서', '대표자 사회적기업 기본과정·노무·회계 교육 이수증(1년 이내)', '사회적 목적 실현 실적 서류(있으면)', '개인정보 동의서'] : ['인증 신청서', '사업계획서', '공증받은 정관(인증 필수 조항 포함)', '법인 등기부등본, 사업자등록증', '최근 6개월 유급근로자 명부와 4대보험 가입 증빙', '취약계층 고용·서비스 증빙(해당하면)', '최근 6개월 재무 자료(손익 등)', '이사회·운영위원회 회의록(대표·근로자대표·외부 이해관계자 참석)', '노동관계법 준수 확인 서류'];

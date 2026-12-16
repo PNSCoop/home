@@ -7,7 +7,7 @@
   function dday(e) { var d = Math.round((new Date(e) - new Date(TODAY)) / 864e5); return d === 0 ? '오늘 마감' : 'D-' + d; }
   function clean(t) { return String(t).replace(/^\s*\[[^\]]*\]\s*/, ''); }
   function tag(t) { var m = String(t).match(/^\s*\[([^\]]*)\]/); return m ? m[1] : '모집'; }
-  Promise.all([get('../data/notice.json'), get('../data/blog.json')]).then(function (r) {
+  Promise.all([get('/data/notice.json'), get('/data/blog.json')]).then(function (r) {
     var N = r[0].posts || [], B = (r[1].posts || []).filter(function (p) { return p.c === '활동'; });
     var open = N.filter(function (p) { return p.r && typeof p.r === 'object' && p.r.e && p.r.e >= TODAY; }).sort(function (a, b) { return a.r.e < b.r.e ? -1 : 1; });
     var yearN = B.filter(function (p) { return String(p.d).slice(0, 4) === Y; }).length;

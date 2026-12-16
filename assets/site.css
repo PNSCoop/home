@@ -1284,3 +1284,10 @@ a.nl-card:hover b{color:var(--main-ink)}
 @media (max-width:720px){.ins-by-row{justify-content:stretch}.ins-by.top{width:100%}}
 .ins-by:not(.top){width:fit-content;max-width:min(100%,520px);margin-left:auto}
 .ins-note{text-align:right}
+
+/* 영문 페이지 보정 */
+html[lang=en] .cs-badge b{font-size:clamp(11.5px,1.1vw,13.5px);line-height:1.25}
+html[lang=en] .cs-list{font-size:12.5px;line-height:1.45}
+html[lang=en] .cycle-label{font-size:clamp(14px,1.35vw,17px)}
+html[lang=en] .cycle-label em{font-size:10.5px}
+html[lang=en] .nav a,html[lang=en] .gnb a{white-space:nowrap}

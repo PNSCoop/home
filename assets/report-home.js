@@ -6,10 +6,10 @@
   function get(u) { return fetch(u, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }); }
   function mon(m) { return (+m.slice(5)) + '월'; }
   function md(d) { return String(d || '').slice(5).replace('-', '.'); }
-  get('data/reports/index.json').then(function (idx) {
+  get('/data/reports/index.json').then(function (idx) {
     if (!idx.length) return;
     var top = idx[0], nm = new Date(Date.UTC(+top.m.slice(0, 4), +top.m.slice(5), 1)).toISOString().slice(0, 7);
-    return get('data/reports/' + top.m + '.json').then(function (R) {
+    return get('/data/reports/' + top.m + '.json').then(function (R) {
       var K = R.ko, n = top.n || {}, acts = K.done.filter(function (x) { return x.kind === 'activity'; });
       var cover = (acts.filter(function (x) { return x.th; })[0] || {}).th || top.th;
       var stats = [['교육·행사', n.activity], ['모집 공고', n.call], ['언론 보도', n.press]].filter(function (x) { return x[1]; });

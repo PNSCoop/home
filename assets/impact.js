@@ -42,6 +42,7 @@
   var root = (document.getElementById('imp-kpi') || {}).getAttribute ? document.getElementById('imp-kpi').getAttribute('data-root') || '../' : '../';
   fetch(root + 'data/impact.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) { REP = d.reports || []; if (cur) detail(cur); }).catch(function () {});
   function e2(x) { return String(x == null ? '' : x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function TR(x) { return window.pnsT ? window.pnsT(x) : x; }
   function detail(i) {
     if (!det) return;
     if (!i || !REP) { det.hidden = true; det.innerHTML = ''; return; }
@@ -55,7 +56,7 @@
     L.sort(function (a, b) { return b.y - a.y; });
     var card = cyc.querySelector('.stg .card[data-i="' + i + '"] h4');
     det.innerHTML = '<h3><b>' + i + '</b> ' + e2(card ? card.textContent : '') + ' <small>관련 사업 ' + L.length + '건</small></h3>' +
-      (L.length ? '<ul>' + L.map(function (r) { return '<li><span class="y">' + e2(r.y) + '</span><span class="b">' + e2(r.biz) + '</span><span class="t">' + e2(r.t.join(' · ')) + '</span></li>'; }).join('') + '</ul>' : '<p>아직 정리된 사업이 없습니다.</p>');
+      (L.length ? '<ul>' + L.map(function (r) { return '<li><span class="y">' + e2(r.y) + '</span><span class="b">' + e2(r.biz) + '</span><span class="t">' + e2(r.t.map(TR).join(' · ')) + '</span></li>'; }).join('') + '</ul>' : '<p>아직 정리된 사업이 없습니다.</p>');
     det.hidden = false;
   }
   function pick(i) {

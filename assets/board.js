@@ -14,6 +14,9 @@
   var PER = 15, TODAY = new Date().toISOString().slice(0,10);
   var root = (document.currentScript && document.currentScript.getAttribute('data-root')) || '../';
 
+  var EN = window.PNS_LANG==='en';
+  function D(b){ return root + (EN && b==='insight' ? 'data/en/' : 'data/'); }
+  (function(){ var L=document.querySelectorAll('a.lang-link'); for(var i=0;i<L.length;i++){ var h=L[i].getAttribute('href')||''; if(location.search && h.indexOf('?')<0) L[i].setAttribute('href', h+location.search); } })();
   function $(s,el){ return (el||document).querySelector(s); }
   function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
   function q(k){ return new URLSearchParams(location.search).get(k); }
@@ -38,7 +41,7 @@
     $('#bd-title').textContent = BOARDS[b].name;
     $('#bd-desc').textContent = BOARDS[b].desc;
     $('#bd-tabs').innerHTML = ORDER.map(function(k){ return '<a href="?b='+k+'"'+(k===b?' aria-current="page"':'')+'>'+BOARDS[k].name+'</a>'; }).join('') + [['events/','교육·행사'],['report/','월간 리포트'],['faq/','자주 묻는 질문'],['notify/','모집 알림 받기']].map(function(x){ return '<a href="'+root+x[0]+'">'+x[1]+'</a>'; }).join('');
-    getJSON(root+'data/'+b+'.json').then(function(data){
+    getJSON(D(b)+b+'.json').then(function(data){
       var vis = data.posts.filter(function(p){ return !p.at || p.at <= TODAY; });
       var all = vis.filter(function(p){ return p.pin; }).concat(vis.filter(function(p){ return !p.pin; })), cat = q('c')||'', kw = q('q')||'', only = q('open')==='1', page = Math.max(1,+(q('p')||1));
       var cats = {}; all.forEach(function(p){ cats[p.c]=(cats[p.c]||0)+1; });
@@ -87,7 +90,7 @@
     if(!b || !id){ box.innerHTML='<p class="bd-empty">글을 찾을 수 없습니다.</p>'; return; }
     $('#bd-back').href = 'index.html?b='+b; $('#bd-back').textContent = BOARDS[b].name+' 목록';
     $('#bd-crumb').innerHTML = '<a href="../">사람과세상</a> · <a href="index.html?b='+b+'">'+BOARDS[b].name+'</a>';
-    Promise.all([ getJSON(root+'data/posts/'+b+'/'+encodeURIComponent(id)+'.json'), getJSON(root+'data/'+b+'.json').catch(function(){return {posts:[]};}) ]).then(function(r){
+    Promise.all([ getJSON(D(b)+'posts/'+b+'/'+encodeURIComponent(id)+'.json'), getJSON(D(b)+b+'.json').catch(function(){return {posts:[]};}) ]).then(function(r){
       var p = r[0], L = r[1].posts, i = L.findIndex(function(x){return x.id===id;});
       document.title = p.title + ' | 사람과세상';
       var body = (p.body||'').replace(/src="media\/([^"]+)"/g, function(_,m){ return 'src="'+MEDIA+m+'" loading="lazy" onerror="this.remove()"'; });
@@ -128,7 +131,7 @@
   function renderFeeds(){
     document.querySelectorAll('[data-feed]').forEach(function(ul){
       var b = ul.getAttribute('data-feed'), cat = ul.getAttribute('data-cat'), n = +(ul.getAttribute('data-limit')||5);
-      getJSON(root+'data/'+b+'.json').then(function(d){
+      getJSON(D(b)+b+'.json').then(function(d){
         var L = d.posts.filter(function(p){ return (!cat || p.c===cat) && (!p.at || p.at <= TODAY); }).slice(0,n);
         ul.innerHTML = L.map(function(p){ return '<li><a href="'+root+'board/view.html?b='+b+'&id='+encodeURIComponent(p.id)+'"><span class="tag">'+kind(p.t)+'</span><span class="bd-t">'+badge(p.r)+esc(p.t)+'</span><time>'+dateText(p)+'</time></a></li>'; }).join('');
       }).catch(function(){});
