@@ -129,6 +129,10 @@
   [
    "<input name=\"lang\" type=\"hidden\" value=\"ko\"/>",
    "<input name=\"lang\" type=\"hidden\" value=\"en\"/>"
+  ],
+  [
+   "href=\"/assets/docs/pns-edu-system-2026.pdf\"",
+   "href=\"/assets/docs/pns-edu-system-2026-en.pdf\""
   ]
  ]
 }
