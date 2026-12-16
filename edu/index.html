@@ -92,6 +92,59 @@
 .ed-eval{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .ed-eval div{border-radius:14px;padding:16px;border:1px solid var(--line);background:var(--bg)}
 .ed-eval small{font-weight:800;color:var(--main,#c98a0b)}.ed-eval b{display:block;font-size:16px;margin:2px 0 6px}.ed-eval span{font-size:13.5px;color:var(--ink-2);line-height:1.55}
+.ed-more{margin-top:18px;border:1px solid var(--line);border-radius:14px;background:var(--bg);padding:0 18px}
+.ed-more>summary{cursor:pointer;font-weight:800;padding:14px 0;font-size:15px;list-style:none}
+.ed-more>summary::before{content:'+ ';color:var(--main,#c98a0b)}.ed-more[open]>summary::before{content:'– '}
+.ed-more[open]{padding-bottom:18px}
+.ed-card{gap:6px;padding:20px}
+.ed-card .ed-st{align-self:flex-start;margin:0}
+.ed-card h3{font-size:18px}
+.ed-card p{margin:0;font-size:14.5px;line-height:1.55}
+.ed-who-l{color:var(--ink-2)}
+.ed-out b{font-size:12.5px;margin-right:4px}
+.ed-fmt{font-size:13px!important;color:var(--ink-2);margin-top:auto!important;padding-top:8px;border-top:1px dashed var(--line)}
+.ed-dev{margin:16px 0 0;font-size:14.5px;color:var(--ink-2);line-height:1.8}
+.ed-dev b{color:var(--ink);margin-right:8px}
+.ed-num{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:22px}
+.ed-num div{background:var(--bg);border-radius:16px;padding:22px 20px;border:1px solid var(--line)}
+.ed-num b{display:block;font-size:clamp(26px,3vw,34px);font-weight:900;color:var(--main,#c98a0b);letter-spacing:-.02em}
+.ed-num span{font-size:14px;color:var(--ink-2);line-height:1.5}
+.ed-why{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:0 28px}
+.ed-why li{padding:16px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
+.ed-why b{font-size:16.5px}.ed-why span{font-size:14.5px;color:var(--ink-2);line-height:1.55}
+@media (max-width:960px){.ed-num{grid-template-columns:repeat(2,1fr)}.ed-why{grid-template-columns:1fr}}
+.ed-map{margin:6px 0 10px;border-radius:20px;background:var(--tint,#f6efe2);padding:18px;display:grid;gap:12px}
+.ed-map-mission{background:var(--ink);color:var(--bg);border-radius:12px;padding:14px 18px;font-weight:800;font-size:16.5px;text-align:center}
+.ed-map-mission small{display:block;font-size:11.5px;font-weight:700;opacity:.7;letter-spacing:.06em;margin-bottom:2px}
+.ed-map-body{display:grid;grid-template-columns:1fr 220px;gap:12px}
+.ed-stairs{position:relative;display:grid;grid-template-columns:repeat(4,1fr);align-items:end;gap:10px;min-height:250px;padding-bottom:30px;background:var(--bg);border-radius:14px;padding:16px 16px 40px}
+.ed-stair{border-radius:12px;padding:14px 12px;color:#fff;display:flex;flex-direction:column;gap:4px;position:relative}
+.ed-stair em{font-style:normal;font-size:11.5px;font-weight:800;opacity:.85}
+.ed-stair b{font-size:16px;line-height:1.3}
+.ed-stair span{font-size:12.5px;line-height:1.45;opacity:.92}
+.ed-stair i{font-style:normal;font-size:12.5px;font-weight:800;margin-top:auto;background:rgba(255,255,255,.2);border-radius:999px;padding:3px 9px;align-self:flex-start}
+.ed-stair.s1{min-height:120px;background:#e0a52a}.ed-stair.s2{min-height:155px;background:#c98a0b}.ed-stair.s3{min-height:190px;background:#1f6b45}.ed-stair.s4{min-height:225px;background:#1f3b5c}
+.ed-stair:not(.s4)::after{content:'';position:absolute;right:-10px;top:24px;border:6px solid transparent;border-left:8px solid var(--ink-2);opacity:.5}
+.ed-track-lbl{position:absolute;left:16px;right:16px;bottom:10px;font-size:12.5px;font-weight:800;color:var(--ink-2);border-top:2px solid var(--line);padding-top:6px}
+.ed-side{display:grid;gap:10px}
+.ed-side div{background:var(--bg);border-radius:12px;padding:12px 14px;border-left:4px solid #8cc63f;display:flex;flex-direction:column;gap:2px;justify-content:center}
+.ed-side b{font-size:15px}.ed-side span{font-size:12.5px;color:var(--ink-2)}
+.ed-map-groups{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.ed-map-groups span{background:var(--bg);border-radius:10px;padding:9px 6px;text-align:center;font-size:13px;font-weight:800}
+.ed-map-base{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#8cc63f;color:#1f2427;border-radius:12px;padding:12px 16px}
+.ed-map-base small{font-weight:800;font-size:12px;margin-right:4px}
+.ed-map-base b{background:rgba(255,255,255,.65);border-radius:999px;padding:4px 14px;font-size:14.5px}
+.ed-map-base span{font-size:13px;font-weight:700;margin-left:auto}
+.ed-conn{margin:34px 0 8px}
+.ed-conn-t{font-weight:800;font-size:16px;margin:0 0 12px}
+.ed-conn ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.ed-conn li{background:var(--tint,#f6efe2);padding:16px 14px 16px 26px;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,0 100%,16px 50%);display:flex;flex-direction:column;gap:3px;min-height:84px;justify-content:center}
+.ed-conn li:first-child{clip-path:polygon(0 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,0 100%);padding-left:16px}
+.ed-conn li b{font-size:15.5px}.ed-conn li span{font-size:12.5px;color:var(--ink-2);line-height:1.4}
+.ed-conn li.on{background:#e0a52a}.ed-conn li.on span{color:#1f2427}
+.ed-conn li.goal{background:#1f6b45;color:#fff}.ed-conn li.goal span{color:#e6f2e9}
+@media (max-width:960px){.ed-map-body{grid-template-columns:1fr}.ed-side{grid-template-columns:repeat(3,1fr)}.ed-map-groups{grid-template-columns:repeat(3,1fr)}.ed-conn ol{grid-template-columns:repeat(3,1fr);row-gap:8px}}
+@media (max-width:620px){.ed-stairs{grid-template-columns:1fr 1fr;min-height:0}.ed-stair{min-height:0!important}.ed-stair::after{display:none}.ed-side{grid-template-columns:1fr}.ed-conn ol{grid-template-columns:1fr 1fr}.ed-map-base span{margin-left:0}}
 @media (max-width:960px){.ed-flow,.ed-pri{grid-template-columns:repeat(2,1fr)}.ed-panel{grid-template-columns:1fr}.ed-comp,.ed-lv,.ed-eval{grid-template-columns:repeat(2,1fr)}.ed-cards{grid-template-columns:1fr 1fr}.ed-groups{grid-template-columns:1fr 1fr}}
 @media (max-width:620px){.ed-flow,.ed-pri,.ed-comp,.ed-lv,.ed-eval,.ed-cards,.ed-groups{grid-template-columns:1fr}.ed-rec td:last-child{white-space:normal}}
 </style>
@@ -101,7 +154,7 @@
     <div class="crumb"><a href="../">사람과세상</a> · 교육지원</div>
     <span class="badge"><i></i>사회적기업 창업지원·성장패키지·지자체 위탁교육 운영기관</span>
     <h1>교육으로 끝나지 않고,<br>다음 단계까지 함께 갑니다</h1>
-    <p class="lead">사회문제를 비즈니스로 풀고, 함께 운영하며, 성과로 증명하는 사람을 키웁니다. 사람과세상은 지원사업을 직접 운영하는 기관이라, 교육이 멘토링·선발·후속지원으로 이어집니다. 지자체·공공기관·기업의 맞춤형 위탁교육도 같은 체계로 설계합니다.</p>
+    <p class="lead">지원사업을 직접 운영하는 기관이라, 교육이 멘토링·선발·후속지원으로 이어집니다. 지자체·공공기관·기업의 맞춤형 위탁교육도 같은 체계로 설계합니다.</p>
     <div class="btns"><a class="btn btn-main" href="#ask">교육 위탁·제휴 문의</a><a class="btn btn-line" href="#who">대상별 교육 보기</a><a class="btn btn-line" href="../assets/docs/pns-edu-system-2026.pdf" download>교육체계 요약본(PDF)</a></div>
   </div>
   <div class="collage"><figure class="photo" style="margin:0;aspect-ratio:3/2"><img src="../assets/photos/lecture.jpg" alt="사람과세상 교육 현장" loading="lazy"></figure><figure class="photo sub" style="margin:0"><img src="../assets/photos/seminar.jpg" alt="" loading="lazy"></figure></div>
@@ -116,14 +169,25 @@
 </div></div>
 
 <section class="section" id="types"><div class="wrap">
-  <div class="sec-head"><div><span class="eyebrow">교육 방식</span><h2>같은 체계에서 세 가지 길로 운영합니다</h2>
-  <p>강사와 주제를 모아 과정을 만드는 방식이 아니라, 대상별 역량과 수준을 먼저 정하고 과정을 배치합니다.</p></div></div>
+  <div class="sec-head"><div><span class="eyebrow">교육 방식</span><h2>세 가지 방식으로 운영합니다</h2></div></div>
   <div class="grid g3">
-    <article class="card top"><div class="ico"><i class="lc" style="--i:url(https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/handshake.svg)" aria-hidden="true"></i></div><span class="eyebrow">지원사업 연계</span><h3>사업연계 패키지</h3><p>사회적기업 창업지원사업, 사회적경제 성장패키지 안에서 교육·멘토링·탐방·경진을 연간 패키지로 운영합니다. 성장패키지 의무교육 20시간, 창업지원사업 의무교육 9시간(2026).</p><p><a href="../startup/">창업지원 보기 →</a> · <a href="../growth/">성장지원 보기 →</a></p></article>
-    <article class="card top"><div class="ico"><i class="lc" style="--i:url(https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/landmark.svg)" aria-hidden="true"></i></div><span class="eyebrow">위탁</span><h3>맞춤형 위탁과정</h3><p>지자체·공공기관·기업·대학의 의뢰에 맞춰 대상 분석, 역량 목표, 성과지표를 갖춘 과정을 설계합니다. 창업 아카데미, 협동조합 학교, ESG 실무교육 등을 운영해 왔습니다.</p><p><a href="#record">위탁 실적 보기 →</a></p></article>
-    <article class="card top"><div class="ico"><i class="lc" style="--i:url(https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/notebook-pen.svg)" aria-hidden="true"></i></div><span class="eyebrow">자체 기획</span><h3>표준과정</h3><p>사람과세상이 직접 기획하고 모집하는 공개 과정입니다. 2일 동안 사업계획서와 12개월 진입 로드맵을 완성하는 ‘사회적기업 진입 사업계획서 캠프’가 대표 과정입니다.</p><p><a href="../events/">교육·행사 일정 보기 →</a></p></article>
+    <article class="card top"><div class="ico"><i class="lc" style="--i:url(https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/handshake.svg)" aria-hidden="true"></i></div><span class="eyebrow">지원사업 연계</span><h3>사업연계 패키지</h3><p>창업지원사업·성장패키지 참여기업에게 교육·멘토링·탐방·경진을 1년 단위로 운영합니다.</p><p><a href="../startup/">창업지원 보기 →</a> · <a href="../growth/">성장지원 보기 →</a></p></article>
+    <article class="card top"><div class="ico"><i class="lc" style="--i:url(https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/landmark.svg)" aria-hidden="true"></i></div><span class="eyebrow">위탁</span><h3>맞춤형 위탁과정</h3><p>지자체·공공기관·기업·대학의 목적에 맞춰 대상·목표·성과지표부터 설계합니다.</p><p><a href="#record">위탁 실적 보기 →</a></p></article>
+    <article class="card top"><div class="ico"><i class="lc" style="--i:url(https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/notebook-pen.svg)" aria-hidden="true"></i></div><span class="eyebrow">자체 기획</span><h3>표준과정</h3><p>사람과세상이 직접 여는 공개 과정. 대표 과정은 2일 만에 사업계획서를 완성하는 ‘사업계획서 캠프’입니다.</p><p><a href="../events/">교육·행사 일정 보기 →</a></p></article>
   </div>
 
+
+  <div class="ed-conn" role="img" aria-label="교육, 선발, 멘토링, 평가, 후속지원, 지정·인증으로 이어지는 흐름">
+    <p class="ed-conn-t">교육으로 끝나지 않습니다 — 사람과세상이 직접 운영하는 다음 단계로 이어집니다</p>
+    <ol>
+      <li class="on"><b>교육</b><span>아카데미·설명회·의무교육·캠프</span></li>
+      <li><b>선발</b><span>서류·면접·대면심사</span></li>
+      <li><b>멘토링</b><span>담임·전문 멘토, 월례 KPI</span></li>
+      <li><b>평가</b><span>중간·최종평가, 쇼케이스</span></li>
+      <li><b>후속지원</b><span>졸업팀 컨설팅</span></li>
+      <li class="goal"><b>지정·인증</b><span>(예비)사회적기업 진입</span></li>
+    </ol>
+  </div>
   <h3 style="margin:40px 0 14px">사람과세상 교육의 다섯 가지 원칙</h3>
   <div class="ed-pri">
     <div><b>현장에서 출발한다</b><span>사전설문과 진단으로 대상의 단계와 과제를 먼저 확인합니다.</span></div>
@@ -192,9 +256,29 @@
 
 <section class="section" id="system"><div class="wrap">
   <div class="sec-head"><div><span class="eyebrow">교육체계</span><h2>사람과세상 사회적기업 교육체계</h2>
-  <p>대상(누구에게) × 내용(무엇을 할 수 있게) × 형식(어떻게 배우게)의 3축으로 교육을 배치합니다. 국가직무능력표준(NCS)의 방식을 참고해 사회적기업에 맞춘 역량모델(SE-NCS)을 만들었습니다.</p></div><a class="btn btn-line" href="../assets/docs/pns-edu-system-2026.pdf" download>요약본 내려받기 (PDF)</a></div>
+  <p>누구에게, 무엇을 할 수 있게, 어떻게 배우게 할지 세 가지 기준으로 과정을 짭니다. NCS 방식을 참고한 사회적기업 역량모델(SE-NCS)이 바탕입니다.</p></div><a class="btn btn-line" href="../assets/docs/pns-edu-system-2026.pdf" download>요약본 내려받기 (PDF)</a></div>
 
-  <h3 style="margin:8px 0 12px">인재상 — 공통역량 4가지</h3>
+  <div class="ed-map" role="img" aria-label="사람과세상 사회적기업 교육체계도: 공통역량을 바탕으로 창업 희망자에서 중견 사회적기업가까지 4단계 성장 트랙과 구성원·파트너·미래세대 트랙">
+    <div class="ed-map-mission"><small>교육 미션</small>사회문제를 비즈니스로 풀고, 함께 운영하며, 성과로 증명하는 사람</div>
+    <div class="ed-map-body">
+      <div class="ed-stairs">
+        <div class="ed-stair s1"><em>L1 입문</em><b>창업 희망자</b><span>사회문제 발견 · 조직 형태 선택</span><i>→ 팀 구성</i></div>
+        <div class="ed-stair s2"><em>L2 기본</em><b>창업팀</b><span>사업계획서 캠프 · 법인 설립·MVP</span><i>→ 법인 설립</i></div>
+        <div class="ed-stair s3"><em>L2~3 기본·심화</em><b>예비사회적기업가</b><span>SVI·KPI 관리 · 자금·판로</span><i>→ 지정·인증</i></div>
+        <div class="ed-stair s4"><em>L3~4 심화·전문</em><b>중견 사회적기업가</b><span>ESG·임팩트 보고 · 리더십·CSV</span><i>→ 임팩트 증명</i></div>
+        <div class="ed-track-lbl">성장 트랙 · 창업에서 인증, 성장까지 하나의 여정</div>
+      </div>
+      <div class="ed-side">
+        <div><b>조직 구성원</b><span>미션 공유 · 실무 행정</span></div>
+        <div><b>생태계 파트너</b><span>공공·기업 · 제도·ESG 협업</span></div>
+        <div><b>미래세대</b><span>학생 · 인식과 진로</span></div>
+      </div>
+    </div>
+    <div class="ed-map-groups"><span>V 가치·미션</span><span>B 비즈니스</span><span>I 임팩트</span><span>O 조직·거버넌스</span><span>R 제도·자원</span><span>L 리더십</span></div>
+    <div class="ed-map-base"><small>공통역량</small><b>사명</b><b>협동</b><b>소통</b><b>혁신</b><span>모든 대상이 함께 갖추는 기본 역량</span></div>
+  </div>
+
+  <h3 style="margin:34px 0 12px">인재상 — 공통역량 4가지</h3>
   <div class="ed-comp">
     <div><i>MISSION</i><b>사명</b><span>사회문제에 대한 문제의식을 놓지 않고, 사회적 가치를 사업의 목적으로 삼는 사람</span></div>
     <div><i>COOPERATION</i><b>협동</b><span>함께 결정하고 나누며, 조직 안팎과 협력해 일을 완수하는 사람</span></div>
@@ -202,7 +286,7 @@
     <div><i>INNOVATION</i><b>혁신</b><span>제한된 자원으로 새로운 방법을 시도하며 변화를 만드는 사람</span></div>
   </div>
 
-  <h3 style="margin:34px 0 4px">직무역량군 6개 · 능력단위 30개</h3>
+  <details class="ed-more"><summary>직무역량군 6개 · 수준 4단계 자세히 보기</summary>  
   <div class="ed-groups">
     <div><code>V</code> 가치·미션 설계 — 사회문제 정의, 소셜미션·변화이론</div>
     <div><code>B</code> 비즈니스 설계·운영 — BM, 계획서, 재무, 자금, 판로</div>
@@ -218,7 +302,9 @@
     <div><b>L4 전문</b>다른 사람을 지도·자문</div>
   </div>
 
-  <h3 style="margin:34px 0 12px">성장 트랙 — 창업 희망자에서 중견 사회적기업가까지</h3>
+  </details>
+
+  <details class="ed-more"><summary>성장 트랙 역량군별 과정표 보기</summary>  
   <div class="ed-scroll"><table class="ed-mx">
     <thead><tr><th>역량군</th><th>창업 희망자<small>L1 입문</small></th><th>창업팀<small>L2 기본</small></th><th>예비사회적기업가<small>L2~3 기본·심화</small></th><th>중견 사회적기업가<small>L3~4 심화·전문</small></th></tr></thead>
     <tbody>
@@ -232,6 +318,7 @@
   </table></div>
   <p class="muted" style="font-size:13.5px;margin-top:8px">가로로 읽으면 한 역량군이 단계에 따라 깊어지고, 세로로 읽으면 한 단계에 필요한 교육의 묶음이 보입니다.</p>
 
+  </details>
   <h3 style="margin:34px 0 12px">배우는 방식 — 진단에서 검증까지 한 바퀴</h3>
   <ol class="ed-flow">
     <li><small>01 시작</small><b>진단</b><span>킥오프·기업진단, 사전설문, KPI 수립</span></li>
@@ -246,34 +333,37 @@
 <section class="pband" style="--bgi:url(../assets/photos/value.jpg)"><div class="wrap"><div class="pband-in"><i class="lc" style="--i:url(https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/quote.svg)" aria-hidden="true"></i><p>사회문제를 비즈니스로 풀고, 함께 운영하며, 성과로 증명하는 사람을 키웁니다.</p><span>사람과세상 교육 미션</span></div></div></section>
 
 <section class="section" id="courses"><div class="wrap">
-  <div class="sec-head"><div><span class="eyebrow">대표 과정</span><h2>모든 과정을 같은 틀로 설명합니다</h2>
-  <p>대상, 수준, 형식, 산출물을 밝히고, 무엇을 할 수 있게 되는지(수행준거)를 학습 목표로 둡니다.</p></div></div>
+  <div class="sec-head"><div><span class="eyebrow">대표 과정</span><h2>지금 운영하는 대표 과정</h2>
+  <p>과정마다 대상과 형식, 끝나고 손에 남는 산출물을 분명히 합니다.</p></div></div>
   <div class="ed-cards">
-    <article class="ed-card"><h3>사회적기업 진입 사업계획서 캠프<span class="ed-st">운영 중</span></h3><dl class="ed-kv"><dt>대상</dt><dd>예비창업자, 창업 5년 이내, 인증전환형</dd><dt>형식</dt><dd>집중연수 2일 · L2</dd><dt>산출물</dt><dd>사업계획서, 12개월 로드맵</dd></dl><ul><li>사회문제를 데이터로 정의</li><li>3×3 도해로 가치와 돈의 흐름 설계</li><li>진흥원 양식 계획서 완성, 3분 피칭</li></ul></article>
-    <article class="ed-card"><h3>사회적가치(SVI) 측정과 관리<span class="ed-st">운영 중</span></h3><dl class="ed-kv"><dt>대상</dt><dd>예비사회적기업가, 중견</dd><dt>형식</dt><dd>집합교육 + 실습 · L2~L3</dd><dt>산출물</dt><dd>자사 SVI 지표·증빙 관리표</dd></dl><ul><li>SVI 구조와 평가 항목 이해</li><li>자사 사업과 지표 연결</li><li>측정 결과를 경영 개선에 활용</li></ul></article>
-    <article class="ed-card"><h3>(예비)사회적기업 인증·지정 요건과 준비<span class="ed-st">운영 중</span></h3><dl class="ed-kv"><dt>대상</dt><dd>창업팀, 예비사회적기업가, 공무원</dd><dt>형식</dt><dd>집합교육, 설명회 · L1~L2</dd><dt>산출물</dt><dd>요건 자가점검표</dd></dl><ul><li>지정·인증 요건과 절차</li><li>자사 요건 충족 점검</li><li>사업보고서 작성 포인트</li></ul></article>
-    <article class="ed-card"><h3>(사회적)협동조합 설립과 운영<span class="ed-st">운영 중</span></h3><dl class="ed-kv"><dt>대상</dt><dd>창업 희망자, 창업팀, 조합 임직원</dd><dt>형식</dt><dd>이해·설립·운영 3단계 · L1~L2</dd><dt>산출물</dt><dd>정관·설립 서류 초안</dd></dl><ul><li>협동조합 7원칙과 사례</li><li>설립 절차·서류·정관 작성</li><li>총회, 변경신고, 경영공시</li></ul></article>
-    <article class="ed-card"><h3>IR 피칭덱 구성과 딜리버리<span class="ed-st">운영 중</span></h3><dl class="ed-kv"><dt>대상</dt><dd>창업팀, 예비, 중견</dd><dt>형식</dt><dd>집합 2h + 특화 집중 6h · L2~L3</dd><dt>산출물</dt><dd>IR 피치덱, 발표 스크립트</dd></dl><ul><li>투자자가 보는 관점</li><li>핵심 메시지 중심 장표 구성</li><li>모의 발표와 팀별 피드백</li></ul></article>
-    <article class="ed-card"><h3>크라우드펀딩 실전<span class="ed-st">운영 중</span></h3><dl class="ed-kv"><dt>대상</dt><dd>창업팀, 예비사회적기업가</dd><dt>형식</dt><dd>워크숍 4h + 교육상담회 · L2</dd><dt>산출물</dt><dd>펀딩 상품·리워드 기획안</dd></dl><ul><li>펀딩 진행 과정과 노하우</li><li>자사 상품에 맞는 리워드 구성</li><li>펀딩 일정과 홍보 계획</li></ul></article>
-    <article class="ed-card"><h3>조직 미션 공유 워크숍<span class="ed-st dev">준비 중</span></h3><dl class="ed-kv"><dt>대상</dt><dd>예비·중견 사회적기업 구성원</dd><dt>형식</dt><dd>찾아가는 워크숍 4h · L2~L3</dd><dt>산출물</dt><dd>조직 미션 문장·행동약속</dd></dl></article>
-    <article class="ed-card"><h3>사회적경제 정책 기획 실무<span class="ed-st dev">준비 중</span></h3><dl class="ed-kv"><dt>대상</dt><dd>지자체 공무원, 지원조직 담당자</dd><dt>형식</dt><dd>집합 + 탐방 + 워크숍 1일 · L2</dd><dt>산출물</dt><dd>지원사업 기획안</dd></dl></article>
-    <article class="ed-card"><h3>ESG·CSV 협업 설계<span class="ed-st dev">준비 중</span></h3><dl class="ed-kv"><dt>대상</dt><dd>ESG·CSR·구매 담당 임직원</dd><dt>형식</dt><dd>집합 + 탐방 + 워크숍 · L1~L3</dd><dt>산출물</dt><dd>협업 모델 기획안</dd></dl></article>
+    <article class="ed-card"><span class="ed-st">운영 중</span><h3>사회적기업 진입 사업계획서 캠프</h3><p class="ed-who-l">예비창업자, 창업 5년 이내, 인증전환형</p><p class="ed-out"><b>산출물</b> 사업계획서, 12개월 로드맵</p><p class="ed-fmt">집중연수 2일 · L2</p></article>
+    <article class="ed-card"><span class="ed-st">운영 중</span><h3>사회적가치(SVI) 측정과 관리</h3><p class="ed-who-l">예비사회적기업가, 중견</p><p class="ed-out"><b>산출물</b> 자사 SVI 지표·증빙 관리표</p><p class="ed-fmt">집합교육 + 실습 · L2~L3</p></article>
+    <article class="ed-card"><span class="ed-st">운영 중</span><h3>(예비)사회적기업 인증·지정 요건과 준비</h3><p class="ed-who-l">창업팀, 예비사회적기업가, 공무원</p><p class="ed-out"><b>산출물</b> 요건 자가점검표</p><p class="ed-fmt">집합교육, 설명회 · L1~L2</p></article>
+    <article class="ed-card"><span class="ed-st">운영 중</span><h3>(사회적)협동조합 설립과 운영</h3><p class="ed-who-l">창업 희망자, 창업팀, 조합 임직원</p><p class="ed-out"><b>산출물</b> 정관·설립 서류 초안</p><p class="ed-fmt">이해·설립·운영 3단계 · L1~L2</p></article>
+    <article class="ed-card"><span class="ed-st">운영 중</span><h3>IR 피칭덱 구성과 딜리버리</h3><p class="ed-who-l">창업팀, 예비, 중견</p><p class="ed-out"><b>산출물</b> IR 피치덱, 발표 스크립트</p><p class="ed-fmt">집합 2h + 특화 집중 6h · L2~L3</p></article>
+    <article class="ed-card"><span class="ed-st">운영 중</span><h3>크라우드펀딩 실전</h3><p class="ed-who-l">창업팀, 예비사회적기업가</p><p class="ed-out"><b>산출물</b> 펀딩 상품·리워드 기획안</p><p class="ed-fmt">워크숍 4h + 교육상담회 · L2</p></article>
   </div>
+  <p class="ed-dev"><b>준비 중</b> 조직 미션 공유 워크숍 <small>(예비·중견 사회적기업 구성원)</small> · 사회적경제 정책 기획 실무 <small>(지자체 공무원, 지원조직 담당자)</small> · ESG·CSV 협업 설계 <small>(ESG·CSR·구매 담당 임직원)</small></p>
 </div></section>
 
 <section class="section tint" id="why"><div class="wrap">
-  <div class="sec-head"><div><span class="eyebrow">특장점</span><h2>교육 전문기관이 아니라, 교육을 가장 잘 연결하는 기관</h2>
-  <p>사람과세상은 사회적기업 지원사업을 직접 운영합니다. 그래서 교육이 선발, 멘토링, 평가, 후속지원으로 이어집니다.</p></div></div>
-  <div class="grid g3">
-    <div class="card"><span class="eyebrow">01</span><h3>지원사업을 직접 운영한 현장 노하우</h3><p>한국사회적기업진흥원 창업지원사업(경기권역), 경기도사회적경제원 성장패키지, 경기도 위탁 인증·지정 지원과 협동조합 설립·운영 지원을 운영해 왔습니다.</p></div>
-    <div class="card"><span class="eyebrow">02</span><h3>교육 뒤에 멘토링과 후속지원</h3><p>교육 → 담임·전문 멘토링 → 중간·최종평가 → 졸업팀 후속지원으로 이어집니다. 2026년 육성사업 졸업팀 후속지원은 접수 목표 대비 113.3%를 달성했습니다.</p></div>
-    <div class="card"><span class="eyebrow">03</span><h3>제도를 가장 잘 아는 교육</h3><p>경기도 사회적기업 인증 현장실사 약 140건, 예비사회적기업 지정 현장실사 약 320건(2021년 기준), 사업보고서·지원제도 대상 약 1,100개 (예비)사회적기업을 지원한 경험이 교육에 담깁니다.</p></div>
-    <div class="card"><span class="eyebrow">04</span><h3>공간과 네트워크가 있는 교육</h3><p>남양주 창업지원센터, 소셜캠퍼스 온 경기 남부·북부 등에서 교육하고, 사회적기업협의회·대학 등 생태계 파트너와 함께합니다.</p></div>
-    <div class="card"><span class="eyebrow">05</span><h3>내부 전문가 + 외부 실무 강사</h3><p>창업·사업계획, SVI·인증·지정·ESG는 내부 전문가가 직접 강의하고, 변리사·세무사·노무사·임팩트 투자사·선배기업 대표 등 실무 강사·멘토 풀이 함께합니다. <a href="../about/#people">사람들 보기 →</a></p></div>
-    <div class="card"><span class="eyebrow">06</span><h3>산출물 중심 참여형 교육과 AI 활용</h3><p>계획서, 피치덱, 로드맵, 지표표를 완성하는 집중연수와 수강료 환급형 같은 수료 동기 설계, AI 리서치·인터뷰 방식 작성으로 본질에 집중합니다.</p></div>
+  <div class="sec-head"><div><span class="eyebrow">특장점</span><h2>왜 사람과세상 교육인가요?</h2></div></div>
+  <div class="ed-num">
+    <div><b>113.3%</b><span>2026 육성사업 졸업팀 후속지원<br>접수 목표 대비 달성</span></div>
+    <div><b>약 140건</b><span>경기도 사회적기업 인증<br>현장실사 (2021년 기준)</span></div>
+    <div><b>약 320건</b><span>경기도 예비사회적기업 지정<br>현장실사 (2021년 기준)</span></div>
+    <div><b>약 1,100곳</b><span>사업보고서·지원제도 대상<br>(예비)사회적기업 지원</span></div>
   </div>
-
-  <div class="card" style="margin-top:18px"><h3 style="margin-top:0">일반적 교육 운영과 무엇이 다른가요?</h3>
+  <ul class="ed-why">
+    <li><b>지원사업을 직접 운영합니다</b><span>창업지원사업(경기권역), 성장패키지, 인증·지정 지원, 협동조합 지원을 운영해 온 현장 노하우</span></li>
+    <li><b>교육 뒤에 멘토링과 후속지원</b><span>교육 → 담임·전문 멘토링 → 중간·최종평가 → 졸업팀 후속지원</span></li>
+    <li><b>제도를 가장 잘 압니다</b><span>현장실사·사업보고서 검토 경험이 교육 내용에 그대로 담깁니다</span></li>
+    <li><b>공간과 네트워크</b><span>남양주 창업지원센터, 소셜캠퍼스 온 경기 남부·북부, 협의회·대학 파트너</span></li>
+    <li><b>내부 전문가 + 실무 강사</b><span>내부 전문가 직강에 변리사·세무사·노무사·투자사·선배 대표가 함께 <a href="../about/#people">사람들 →</a></span></li>
+    <li><b>산출물 중심, AI 활용</b><span>계획서·피치덱·로드맵을 완성하는 집중연수, 수강료 환급형 수료 설계</span></li>
+  </ul>
+  <details class="ed-more"><summary>일반 교육과의 차이 · 성과 측정 방법 보기</summary>
+  <div style="margin-top:14px"><h3 style="margin:0 0 8px">일반적 교육 운영과 무엇이 다른가요?</h3>
   <div class="ed-scroll"><table class="ed-cmp"><thead><tr><th>비교 항목</th><th>일반적 교육 운영</th><th>사람과세상 교육체계</th></tr></thead><tbody>
     <tr><td>설계 기준</td><td>주제와 강사</td><td>대상별 역량모델(SE-NCS)과 수준</td></tr>
     <tr><td>교육 형식</td><td>강의 중심</td><td>진단·집합·연수·탐방·멘토링·경진 조합</td></tr>
@@ -283,20 +373,21 @@
     <tr><td>성과</td><td>수료 인원·만족도</td><td>법인 설립·지정·인증·자금조달 등 단계별 성과</td></tr>
   </tbody></table></div></div>
 
-  <h3 style="margin:34px 0 12px">교육 효과는 4단계로 측정합니다</h3>
+  <h3 style="margin:28px 0 12px">교육 효과는 4단계로 측정합니다</h3>
   <div class="ed-eval">
     <div><small>1 반응</small><b>교육에 만족했는가</b><span>회차별 만족도, 기대 대비 평가</span></div>
     <div><small>2 학습</small><b>무엇을 알게 되었는가</b><span>행동지표 기반 전후 자기진단, 산출물 평가</span></div>
     <div><small>3 행동</small><b>현장에서 달라졌는가</b><span>멘토링 일지, 월별 KPI 진척</span></div>
     <div><small>4 결과</small><b>조직 성과로 이어졌는가</b><span>법인 설립, 지정·인증, 시제품, 자금조달, 매출, 고용</span></div>
   </div>
+  </details>
 </div></section>
 
 <section class="section" id="record"><div class="wrap split" style="align-items:start">
   <div>
     <span class="eyebrow">위탁 실적</span>
     <h2>지자체·공공기관·기업과 함께한 교육</h2>
-    <p>창업 아카데미, 협동조합 학교, ESG 실무교육, 전문가 양성까지 발주처의 목적에 맞춰 설계·운영했습니다. 지원사업 의무교육(창업지원사업·성장패키지)과 인증·지정 설명회는 별도로 해마다 운영합니다.</p>
+    <p>창업 아카데미, 협동조합 학교, ESG 실무교육, 전문가 양성까지 발주처의 목적에 맞춰 운영했습니다.</p>
     <p class="muted" style="font-size:14px">숫자는 각 사업 결과보고서에 기록된 값입니다. 인원이 없는 칸은 보고서에서 확인하지 못한 것입니다.</p>
     <div class="btns" style="margin-top:14px"><a class="btn btn-line" href="../impact/">임팩트에서 더 보기 →</a><a class="btn btn-line" href="../board/view.html?b=insight&amp;id=i20261216-1">칼럼: 교육체계를 정리한 이유</a></div>
   </div>
@@ -309,6 +400,8 @@
     <tr><td>2021</td><td>정왕 도시재생기업 교육·컨설팅</td><td>시흥시 · 15명</td></tr>
     <tr><td>2021</td><td>자원순환분야 사회연대경제기업 육성 교육·컨설팅</td><td>고양지식정보산업진흥원</td></tr>
     <tr><td>2021</td><td>사회연대경제 창업 아카데미 기초과정</td><td>용인 · 강남대 산학협력단</td></tr>
+  </tbody></table>
+  <details class="ed-more"><summary>이전 실적 12건 더 보기</summary><table class="ed-rec"><tbody>
     <tr><td>2020</td><td>사회적경제 창업아카데미</td><td>안성시 · 12명</td></tr>
     <tr><td>2020</td><td>신중년 사회연대경제 전문가 양성·소셜마케터 판로지원</td><td>한국중부발전</td></tr>
     <tr><td>2020</td><td>사회연대경제 창업아카데미</td><td>평택시</td></tr>
@@ -321,7 +414,7 @@
     <tr><td>2015</td><td>사회적경제 창업 아카데미</td><td>가평군 · 24명</td></tr>
     <tr><td>2015</td><td>협동조합 학교</td><td>남양주시 · 28명</td></tr>
     <tr><td>2014</td><td>퇴직자 대상 사회적기업 창업교육·프로보노 협력</td><td>삼성전자 경력컨설팅센터</td></tr>
-  </tbody></table></div>
+  </tbody></table></details></div>
 </div></section>
 
 <section class="section" style="padding-top:0" id="ask"><div class="wrap">

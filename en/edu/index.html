@@ -10,7 +10,7 @@
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet"/>
 <link href="/assets/site.css?v=20261216i" rel="stylesheet"/>
 <script>try{var t=localStorage.getItem("pns-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link href="https://www.pns.or.kr/edu/" hreflang="ko" rel="alternate"/><link href="https://www.pns.or.kr/en/edu/" hreflang="en" rel="alternate"/><script>window.PNS_LANG='en';</script><script src="/assets/i18n-en.js?v=7095475a"></script></head>
+<link href="https://www.pns.or.kr/edu/" hreflang="ko" rel="alternate"/><link href="https://www.pns.or.kr/en/edu/" hreflang="en" rel="alternate"/><script>window.PNS_LANG='en';</script><script src="/assets/i18n-en.js?v=cc7107d7"></script></head>
 <body class="sub-startup">
 <div class="family"><div class="wrap">
 <nav aria-label="People &amp; Society family sites">
@@ -88,6 +88,59 @@
 .ed-eval{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .ed-eval div{border-radius:14px;padding:16px;border:1px solid var(--line);background:var(--bg)}
 .ed-eval small{font-weight:800;color:var(--main,#c98a0b)}.ed-eval b{display:block;font-size:16px;margin:2px 0 6px}.ed-eval span{font-size:13.5px;color:var(--ink-2);line-height:1.55}
+.ed-more{margin-top:18px;border:1px solid var(--line);border-radius:14px;background:var(--bg);padding:0 18px}
+.ed-more>summary{cursor:pointer;font-weight:800;padding:14px 0;font-size:15px;list-style:none}
+.ed-more>summary::before{content:'+ ';color:var(--main,#c98a0b)}.ed-more[open]>summary::before{content:'– '}
+.ed-more[open]{padding-bottom:18px}
+.ed-card{gap:6px;padding:20px}
+.ed-card .ed-st{align-self:flex-start;margin:0}
+.ed-card h3{font-size:18px}
+.ed-card p{margin:0;font-size:14.5px;line-height:1.55}
+.ed-who-l{color:var(--ink-2)}
+.ed-out b{font-size:12.5px;margin-right:4px}
+.ed-fmt{font-size:13px!important;color:var(--ink-2);margin-top:auto!important;padding-top:8px;border-top:1px dashed var(--line)}
+.ed-dev{margin:16px 0 0;font-size:14.5px;color:var(--ink-2);line-height:1.8}
+.ed-dev b{color:var(--ink);margin-right:8px}
+.ed-num{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:22px}
+.ed-num div{background:var(--bg);border-radius:16px;padding:22px 20px;border:1px solid var(--line)}
+.ed-num b{display:block;font-size:clamp(26px,3vw,34px);font-weight:900;color:var(--main,#c98a0b);letter-spacing:-.02em}
+.ed-num span{font-size:14px;color:var(--ink-2);line-height:1.5}
+.ed-why{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:0 28px}
+.ed-why li{padding:16px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
+.ed-why b{font-size:16.5px}.ed-why span{font-size:14.5px;color:var(--ink-2);line-height:1.55}
+@media (max-width:960px){.ed-num{grid-template-columns:repeat(2,1fr)}.ed-why{grid-template-columns:1fr}}
+.ed-map{margin:6px 0 10px;border-radius:20px;background:var(--tint,#f6efe2);padding:18px;display:grid;gap:12px}
+.ed-map-mission{background:var(--ink);color:var(--bg);border-radius:12px;padding:14px 18px;font-weight:800;font-size:16.5px;text-align:center}
+.ed-map-mission small{display:block;font-size:11.5px;font-weight:700;opacity:.7;letter-spacing:.06em;margin-bottom:2px}
+.ed-map-body{display:grid;grid-template-columns:1fr 220px;gap:12px}
+.ed-stairs{position:relative;display:grid;grid-template-columns:repeat(4,1fr);align-items:end;gap:10px;min-height:250px;padding-bottom:30px;background:var(--bg);border-radius:14px;padding:16px 16px 40px}
+.ed-stair{border-radius:12px;padding:14px 12px;color:#fff;display:flex;flex-direction:column;gap:4px;position:relative}
+.ed-stair em{font-style:normal;font-size:11.5px;font-weight:800;opacity:.85}
+.ed-stair b{font-size:16px;line-height:1.3}
+.ed-stair span{font-size:12.5px;line-height:1.45;opacity:.92}
+.ed-stair i{font-style:normal;font-size:12.5px;font-weight:800;margin-top:auto;background:rgba(255,255,255,.2);border-radius:999px;padding:3px 9px;align-self:flex-start}
+.ed-stair.s1{min-height:120px;background:#e0a52a}.ed-stair.s2{min-height:155px;background:#c98a0b}.ed-stair.s3{min-height:190px;background:#1f6b45}.ed-stair.s4{min-height:225px;background:#1f3b5c}
+.ed-stair:not(.s4)::after{content:'';position:absolute;right:-10px;top:24px;border:6px solid transparent;border-left:8px solid var(--ink-2);opacity:.5}
+.ed-track-lbl{position:absolute;left:16px;right:16px;bottom:10px;font-size:12.5px;font-weight:800;color:var(--ink-2);border-top:2px solid var(--line);padding-top:6px}
+.ed-side{display:grid;gap:10px}
+.ed-side div{background:var(--bg);border-radius:12px;padding:12px 14px;border-left:4px solid #8cc63f;display:flex;flex-direction:column;gap:2px;justify-content:center}
+.ed-side b{font-size:15px}.ed-side span{font-size:12.5px;color:var(--ink-2)}
+.ed-map-groups{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.ed-map-groups span{background:var(--bg);border-radius:10px;padding:9px 6px;text-align:center;font-size:13px;font-weight:800}
+.ed-map-base{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#8cc63f;color:#1f2427;border-radius:12px;padding:12px 16px}
+.ed-map-base small{font-weight:800;font-size:12px;margin-right:4px}
+.ed-map-base b{background:rgba(255,255,255,.65);border-radius:999px;padding:4px 14px;font-size:14.5px}
+.ed-map-base span{font-size:13px;font-weight:700;margin-left:auto}
+.ed-conn{margin:34px 0 8px}
+.ed-conn-t{font-weight:800;font-size:16px;margin:0 0 12px}
+.ed-conn ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.ed-conn li{background:var(--tint,#f6efe2);padding:16px 14px 16px 26px;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,0 100%,16px 50%);display:flex;flex-direction:column;gap:3px;min-height:84px;justify-content:center}
+.ed-conn li:first-child{clip-path:polygon(0 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,0 100%);padding-left:16px}
+.ed-conn li b{font-size:15.5px}.ed-conn li span{font-size:12.5px;color:var(--ink-2);line-height:1.4}
+.ed-conn li.on{background:#e0a52a}.ed-conn li.on span{color:#1f2427}
+.ed-conn li.goal{background:#1f6b45;color:#fff}.ed-conn li.goal span{color:#e6f2e9}
+@media (max-width:960px){.ed-map-body{grid-template-columns:1fr}.ed-side{grid-template-columns:repeat(3,1fr)}.ed-map-groups{grid-template-columns:repeat(3,1fr)}.ed-conn ol{grid-template-columns:repeat(3,1fr);row-gap:8px}}
+@media (max-width:620px){.ed-stairs{grid-template-columns:1fr 1fr;min-height:0}.ed-stair{min-height:0!important}.ed-stair::after{display:none}.ed-side{grid-template-columns:1fr}.ed-conn ol{grid-template-columns:1fr 1fr}.ed-map-base span{margin-left:0}}
 @media (max-width:960px){.ed-flow,.ed-pri{grid-template-columns:repeat(2,1fr)}.ed-panel{grid-template-columns:1fr}.ed-comp,.ed-lv,.ed-eval{grid-template-columns:repeat(2,1fr)}.ed-cards{grid-template-columns:1fr 1fr}.ed-groups{grid-template-columns:1fr 1fr}}
 @media (max-width:620px){.ed-flow,.ed-pri,.ed-comp,.ed-lv,.ed-eval,.ed-cards,.ed-groups{grid-template-columns:1fr}.ed-rec td:last-child{white-space:normal}}
 </style>
@@ -96,7 +149,7 @@
 <div class="crumb"><a href="/en/">People &amp; Society</a> · Education</div>
 <span class="badge"><i></i>Operator of the social enterprise startup program, growth package and local government training</span>
 <h1>Education that doesn't end with education:<br/>we go with you to the next step</h1>
-<p class="lead">We develop people who solve social problems through business, run it together, and prove it with results. Because People &amp; Society runs support programs directly, our education leads into mentoring, selection and follow-up support. We design tailored commissioned training for local governments, public institutions and companies within the same framework.</p>
+<p class="lead">Because we run support programs directly, our education leads into mentoring, selection and follow-up support. We design tailored commissioned training for local governments, public institutions and companies within the same framework.</p>
 <div class="btns"><a class="btn btn-main" href="#ask">Commission training / partner with us</a><a class="btn btn-line" href="#who">Education by audience</a><a class="btn btn-line" download="" href="/assets/docs/pns-edu-system-2026.pdf">Education framework summary (PDF)</a></div>
 </div>
 <div class="collage"><figure class="photo" style="margin:0;aspect-ratio:3/2"><img alt="People &amp; Society education in action" loading="lazy" src="/assets/photos/lecture.jpg"/></figure><figure class="photo sub" style="margin:0"><img alt="" loading="lazy" src="/assets/photos/seminar.jpg"/></figure></div>
@@ -109,12 +162,22 @@
 <div class="fact"><b>6 methods</b><span>Diagnosis · group · intensive · visits · mentoring · competitions</span></div>
 </div></div>
 <section class="section" id="types"><div class="wrap">
-<div class="sec-head"><div><span class="eyebrow">How we deliver</span><h2>One framework, three ways to deliver</h2>
-<p>Instead of assembling courses from instructors and topics, we first set competencies and levels for each audience, then design the courses.</p></div></div>
+<div class="sec-head"><div><span class="eyebrow">How we deliver</span><h2>Three ways we deliver</h2></div></div>
 <div class="grid g3">
-<article class="card top"><div class="ico"><i aria-hidden="true" class="lc" style="--i:url(https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/handshake.svg)"></i></div><span class="eyebrow">Linked to support programs</span><h3>Program-linked packages</h3><p>Within the social enterprise startup support program and the social economy growth package, we run education, mentoring, site visits and competitions as an annual package. Growth package required training: 20 hours; startup program required training: 9 hours (2026).</p><p><a href="/en/startup/">See startup support →</a> · <a href="/en/growth/">See growth support →</a></p></article>
-<article class="card top"><div class="ico"><i aria-hidden="true" class="lc" style="--i:url(https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/landmark.svg)"></i></div><span class="eyebrow">Commissioned</span><h3>Tailored commissioned courses</h3><p>We design courses with audience analysis, competency goals and performance indicators to fit requests from local governments, public institutions, companies and universities. We have run startup academies, cooperative schools, practical ESG training and more.</p><p><a href="#record">See commissioned work →</a></p></article>
-<article class="card top"><div class="ico"><i aria-hidden="true" class="lc" style="--i:url(https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/notebook-pen.svg)"></i></div><span class="eyebrow">Our own</span><h3>Standard courses</h3><p>Open courses that People &amp; Society plans and recruits for directly. Our flagship is the 'Social Enterprise Entry Business Plan Camp', where participants complete a business plan and a 12-month entry roadmap in two days.</p><p><a href="/en/events/">See the education &amp; events calendar →</a></p></article>
+<article class="card top"><div class="ico"><i aria-hidden="true" class="lc" style="--i:url(https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/handshake.svg)"></i></div><span class="eyebrow">Linked to support programs</span><h3>Program-linked packages</h3><p>Education, mentoring, site visits and competitions for startup program and growth package participants, run year-round.</p><p><a href="/en/startup/">See startup support →</a> · <a href="/en/growth/">See growth support →</a></p></article>
+<article class="card top"><div class="ico"><i aria-hidden="true" class="lc" style="--i:url(https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/landmark.svg)"></i></div><span class="eyebrow">Commissioned</span><h3>Tailored commissioned courses</h3><p>We design from audience, goals and performance indicators to fit local governments, public institutions, companies and universities.</p><p><a href="#record">See commissioned work →</a></p></article>
+<article class="card top"><div class="ico"><i aria-hidden="true" class="lc" style="--i:url(https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/notebook-pen.svg)"></i></div><span class="eyebrow">Our own</span><h3>Standard courses</h3><p>Open courses run by People &amp; Society. Our flagship is the 'Business Plan Camp', which completes a business plan in two days.</p><p><a href="/en/events/">See the education &amp; events calendar →</a></p></article>
+</div>
+<div aria-label="Flow from education to selection, mentoring, evaluation, follow-up support, and designation &amp; certification" class="ed-conn" role="img">
+<p class="ed-conn-t">Education doesn't end there. It leads into next steps that People &amp; Society runs directly</p>
+<ol>
+<li class="on"><b>Education</b><span>Academies, briefings, required training, camps</span></li>
+<li><b>Selection</b><span>Documents, interviews, pitch review</span></li>
+<li><b>Mentoring</b><span>Homeroom &amp; expert mentors, monthly KPIs</span></li>
+<li><b>Evaluation</b><span>Midterm &amp; final evaluation, showcase</span></li>
+<li><b>Follow-up support</b><span>Consulting for graduated teams</span></li>
+<li class="goal"><b>Designation &amp; certification</b><span>Entry as a (pre-)social enterprise</span></li>
+</ol>
 </div>
 <h3 style="margin:40px 0 14px">Five principles of People &amp; Society education</h3>
 <div class="ed-pri">
@@ -181,15 +244,34 @@
 </div></section>
 <section class="section" id="system"><div class="wrap">
 <div class="sec-head"><div><span class="eyebrow">Framework</span><h2>People &amp; Society Social Enterprise Education Framework</h2>
-<p>We place education on three axes: audience (who) × content (what they can do) × format (how they learn). Referring to the approach of the National Competency Standards (NCS), we built a competency model tailored to social enterprises (SE-NCS).</p></div><a class="btn btn-line" download="" href="/assets/docs/pns-edu-system-2026.pdf">Download the summary (PDF)</a></div>
-<h3 style="margin:8px 0 12px">Talent profile: four common competencies</h3>
+<p>We design courses around three questions: who, what they should be able to do, and how they learn. It is based on a social enterprise competency model (SE-NCS) modeled on the NCS approach.</p></div><a class="btn btn-line" download="" href="/assets/docs/pns-edu-system-2026.pdf">Download the summary (PDF)</a></div>
+<div aria-label="People &amp; Society social enterprise education framework: a 4-stage growth track from aspiring founders to established social entrepreneurs built on common competencies, plus tracks for staff, partners and future generations" class="ed-map" role="img">
+<div class="ed-map-mission"><small>Education mission</small>People who solve social problems through business, run it together, and prove it with results</div>
+<div class="ed-map-body">
+<div class="ed-stairs">
+<div class="ed-stair s1"><em>L1 Introductory</em><b>Aspiring founders</b><span>Discovering social problems · choosing a legal form</span><i>→ Team formed</i></div>
+<div class="ed-stair s2"><em>L2 Basic</em><b>Startup teams</b><span>Business plan camp · incorporation, MVP</span><i>→ Incorporated</i></div>
+<div class="ed-stair s3"><em>L2–3 Basic–Advanced</em><b>Pre-social entrepreneurs</b><span>SVI &amp; KPI management · funding, sales channels</span><i>→ Designation &amp; certification</i></div>
+<div class="ed-stair s4"><em>L3–4 Advanced–Expert</em><b>Established social entrepreneurs</b><span>ESG &amp; impact reporting · leadership, CSV</span><i>→ Impact proven</i></div>
+<div class="ed-track-lbl">Growth track: one journey from startup to certification and growth</div>
+</div>
+<div class="ed-side">
+<div><b>Organization members</b><span>Sharing the mission · practical admin</span></div>
+<div><b>Ecosystem partners</b><span>Public &amp; corporate · systems &amp; ESG partnerships</span></div>
+<div><b>Future generations</b><span>Students · awareness and careers</span></div>
+</div>
+</div>
+<div class="ed-map-groups"><span>V Values &amp; mission</span><span>B Business</span><span>I Impact</span><span>O Organization &amp; governance</span><span>R Systems &amp; resources</span><span>L Leadership</span></div>
+<div class="ed-map-base"><small>Common competencies</small><b>Mission</b><b>Cooperation</b><b>Communication</b><b>Innovation</b><span>Core competencies shared by every audience</span></div>
+</div>
+<h3 style="margin:34px 0 12px">Talent profile: four common competencies</h3>
 <div class="ed-comp">
 <div><i>MISSION</i><b>Mission</b><span>Someone who keeps a critical eye on social problems and makes social value the purpose of the business</span></div>
 <div><i>COOPERATION</i><b>Cooperation</b><span>Someone who decides and shares together, and gets work done by cooperating inside and outside the organization</span></div>
 <div><i>COMMUNICATION</i><b>Communication</b><span>Someone who understands others assuming difference, and conveys and persuades clearly</span></div>
 <div><i>INNOVATION</i><b>Innovation</b><span>Someone who tries new methods with limited resources and creates change</span></div>
 </div>
-<h3 style="margin:34px 0 4px">6 job competency groups · 30 competency units</h3>
+<details class="ed-more"><summary>More on the 6 competency groups and 4 levels</summary>
 <div class="ed-groups">
 <div><code>V</code> Values &amp; mission design: defining social problems, social mission and theory of change</div>
 <div><code>B</code> Business design &amp; operations: BM, plans, finance, funding, sales channels</div>
@@ -204,7 +286,8 @@
 <div><b>L3 Advanced</b>Performs and improves independently</div>
 <div><b>L4 Expert</b>Guides and advises others</div>
 </div>
-<h3 style="margin:34px 0 12px">Growth track: from aspiring founders to established social entrepreneurs</h3>
+</details>
+<details class="ed-more"><summary>Course table by competency group</summary>
 <div class="ed-scroll"><table class="ed-mx">
 <thead><tr><th>Competency group</th><th>Aspiring founders<small>L1 Introductory</small></th><th>Startup teams<small>L2 Basic</small></th><th>Pre-social entrepreneurs<small>L2–3 Basic–Advanced</small></th><th>Established social entrepreneurs<small>L3–4 Advanced–Expert</small></th></tr></thead>
 <tbody>
@@ -217,6 +300,7 @@
 </tbody>
 </table></div>
 <p class="muted" style="font-size:13.5px;margin-top:8px">Read across to see one competency group deepen by stage; read down to see the education bundle each stage needs.</p>
+</details>
 <h3 style="margin:34px 0 12px">How people learn: one cycle from diagnosis to validation</h3>
 <ol class="ed-flow">
 <li><small>01 Start</small><b>Diagnosis</b><span>Kick-off and company diagnosis, pre-survey, KPI setting</span></li>
@@ -229,32 +313,36 @@
 </div></section>
 <section class="pband" style="--bgi:url(/assets/photos/value.jpg)"><div class="wrap"><div class="pband-in"><i aria-hidden="true" class="lc" style="--i:url(https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/quote.svg)"></i><p>We develop people who solve social problems through business, run it together, and prove it with results.</p><span>People &amp; Society's education mission</span></div></div></section>
 <section class="section" id="courses"><div class="wrap">
-<div class="sec-head"><div><span class="eyebrow">Featured courses</span><h2>Every course described in the same frame</h2>
-<p>We state the audience, level, format and outputs, and set as learning goals what participants will be able to do (performance criteria).</p></div></div>
+<div class="sec-head"><div><span class="eyebrow">Featured courses</span><h2>Featured courses running now</h2>
+<p>For each course we make clear the audience, the format and the output participants take away.</p></div></div>
 <div class="ed-cards">
-<article class="ed-card"><h3>Social Enterprise Entry Business Plan Camp<span class="ed-st">Running</span></h3><dl class="ed-kv"><dt>Audience</dt><dd>Aspiring founders, companies within 5 years of founding, certification transition</dd><dt>Format</dt><dd>2-day intensive · L2</dd><dt>Outputs</dt><dd>Business plan, 12-month roadmap</dd></dl><ul><li>Define the social problem with data</li><li>Design value and money flows with a 3×3 diagram</li><li>Complete a KoSEA-format plan, 3-minute pitch</li></ul></article>
-<article class="ed-card"><h3>Social Value Index (SVI) measurement and management<span class="ed-st">Running</span></h3><dl class="ed-kv"><dt>Audience</dt><dd>Pre-social entrepreneurs, established</dd><dt>Format</dt><dd>Group training + practice · L2–L3</dd><dt>Outputs</dt><dd>Company SVI indicator and evidence table</dd></dl><ul><li>Understand SVI structure and evaluation items</li><li>Link your business to indicators</li><li>Use results to improve management</li></ul></article>
-<article class="ed-card"><h3>(Pre-)social enterprise certification &amp; designation: requirements and preparation<span class="ed-st">Running</span></h3><dl class="ed-kv"><dt>Audience</dt><dd>Startup teams, pre-social entrepreneurs, public officials</dd><dt>Format</dt><dd>Group training, briefings · L1–L2</dd><dt>Outputs</dt><dd>Requirements self-check sheet</dd></dl><ul><li>Designation and certification requirements and procedures</li><li>Check whether you meet the requirements</li><li>Key points for business reports</li></ul></article>
-<article class="ed-card"><h3>(Social) cooperative founding and operation<span class="ed-st">Running</span></h3><dl class="ed-kv"><dt>Audience</dt><dd>Aspiring founders, startup teams, cooperative staff</dd><dt>Format</dt><dd>3 stages: understanding, founding, operating · L1–L2</dd><dt>Outputs</dt><dd>Draft articles and founding documents</dd></dl><ul><li>The 7 cooperative principles and cases</li><li>Founding procedure, documents, articles</li><li>General meetings, change reports, disclosure</li></ul></article>
-<article class="ed-card"><h3>Building and delivering an IR pitch deck<span class="ed-st">Running</span></h3><dl class="ed-kv"><dt>Audience</dt><dd>Startup teams, pre-social, established</dd><dt>Format</dt><dd>2h group + 6h specialized intensive · L2–L3</dd><dt>Outputs</dt><dd>IR pitch deck, presentation script</dd></dl><ul><li>How investors see it</li><li>Slides built around key messages</li><li>Mock pitch and team feedback</li></ul></article>
-<article class="ed-card"><h3>Crowdfunding in practice<span class="ed-st">Running</span></h3><dl class="ed-kv"><dt>Audience</dt><dd>Startup teams, pre-social entrepreneurs</dd><dt>Format</dt><dd>4h workshop + consultation day · L2</dd><dt>Outputs</dt><dd>Funding product and reward plan</dd></dl><ul><li>Funding process and know-how</li><li>Rewards that fit your product</li><li>Funding schedule and promotion plan</li></ul></article>
-<article class="ed-card"><h3>Organizational mission-sharing workshop<span class="ed-st dev">Coming soon</span></h3><dl class="ed-kv"><dt>Audience</dt><dd>Staff of pre-social and established social enterprises</dd><dt>Format</dt><dd>4h on-site workshop · L2–L3</dd><dt>Outputs</dt><dd>Mission statement and commitments</dd></dl></article>
-<article class="ed-card"><h3>Social economy policy planning in practice<span class="ed-st dev">Coming soon</span></h3><dl class="ed-kv"><dt>Audience</dt><dd>Local government officials, support organization staff</dd><dt>Format</dt><dd>Group + visit + workshop, 1 day · L2</dd><dt>Outputs</dt><dd>Support program plan</dd></dl></article>
-<article class="ed-card"><h3>Designing ESG and CSV partnerships<span class="ed-st dev">Coming soon</span></h3><dl class="ed-kv"><dt>Audience</dt><dd>ESG, CSR and procurement staff</dd><dt>Format</dt><dd>Group + visit + workshop · L1–L3</dd><dt>Outputs</dt><dd>Partnership model plan</dd></dl></article>
+<article class="ed-card"><span class="ed-st">Running</span><h3>Social Enterprise Entry Business Plan Camp</h3><p class="ed-who-l">Aspiring founders, companies within 5 years of founding, certification transition</p><p class="ed-out"><b>Outputs</b> Business plan, 12-month roadmap</p><p class="ed-fmt">2-day intensive · L2</p></article>
+<article class="ed-card"><span class="ed-st">Running</span><h3>Social Value Index (SVI) measurement and management</h3><p class="ed-who-l">Pre-social entrepreneurs, established</p><p class="ed-out"><b>Outputs</b> Company SVI indicator and evidence table</p><p class="ed-fmt">Group training + practice · L2–L3</p></article>
+<article class="ed-card"><span class="ed-st">Running</span><h3>(Pre-)social enterprise certification &amp; designation: requirements and preparation</h3><p class="ed-who-l">Startup teams, pre-social entrepreneurs, public officials</p><p class="ed-out"><b>Outputs</b> Requirements self-check sheet</p><p class="ed-fmt">Group training, briefings · L1–L2</p></article>
+<article class="ed-card"><span class="ed-st">Running</span><h3>(Social) cooperative founding and operation</h3><p class="ed-who-l">Aspiring founders, startup teams, cooperative staff</p><p class="ed-out"><b>Outputs</b> Draft articles and founding documents</p><p class="ed-fmt">3 stages: understanding, founding, operating · L1–L2</p></article>
+<article class="ed-card"><span class="ed-st">Running</span><h3>Building and delivering an IR pitch deck</h3><p class="ed-who-l">Startup teams, pre-social, established</p><p class="ed-out"><b>Outputs</b> IR pitch deck, presentation script</p><p class="ed-fmt">2h group + 6h specialized intensive · L2–L3</p></article>
+<article class="ed-card"><span class="ed-st">Running</span><h3>Crowdfunding in practice</h3><p class="ed-who-l">Startup teams, pre-social entrepreneurs</p><p class="ed-out"><b>Outputs</b> Funding product and reward plan</p><p class="ed-fmt">4h workshop + consultation day · L2</p></article>
 </div>
+<p class="ed-dev"><b>Coming soon</b> Organizational mission-sharing workshop <small>(staff of pre-social and established social enterprises)</small> · Social economy policy planning in practice <small>(local government officials, support organization staff)</small> · Designing ESG and CSV partnerships <small>(ESG, CSR and procurement staff)</small></p>
 </div></section>
 <section class="section tint" id="why"><div class="wrap">
-<div class="sec-head"><div><span class="eyebrow">Strengths</span><h2>Not just an education provider, but the organization that best connects education</h2>
-<p>People &amp; Society runs social enterprise support programs directly, so our education leads into selection, mentoring, evaluation and follow-up support.</p></div></div>
-<div class="grid g3">
-<div class="card"><span class="eyebrow">01</span><h3>Field know-how from running support programs</h3><p>We have run the KoSEA social enterprise startup support program (Gyeonggi region), the Gyeonggi Social Economy Institute growth package, and Gyeonggi-commissioned certification and designation support and cooperative founding and operations support.</p></div>
-<div class="card"><span class="eyebrow">02</span><h3>Mentoring and follow-up after education</h3><p>Education → homeroom &amp; expert mentoring → midterm &amp; final evaluation → follow-up support for graduates. In 2026, follow-up support for graduates of the development program reached 113.3% of its application target.</p></div>
-<div class="card"><span class="eyebrow">03</span><h3>Education from those who know the system best</h3><p>Our education draws on experience of about 140 site inspections for social enterprise certification and about 320 for pre-social enterprise designation in Gyeonggi (as of 2021), and supporting about 1,100 (pre-)social enterprises with business reports and support systems.</p></div>
-<div class="card"><span class="eyebrow">04</span><h3>Education with spaces and networks</h3><p>We teach at the Namyangju Startup Support Center and Social Campus ON Southern and Northern Gyeonggi, together with ecosystem partners such as social enterprise councils and universities.</p></div>
-<div class="card"><span class="eyebrow">05</span><h3>In-house experts + external practitioners</h3><p>In-house experts teach startup and business planning, SVI, certification, designation and ESG, joined by a pool of practitioner instructors and mentors including patent attorneys, tax accountants, labor attorneys, impact investors and senior company founders. <a href="/en/about/#people">Meet our people →</a></p></div>
-<div class="card"><span class="eyebrow">06</span><h3>Output-focused participatory education using AI</h3><p>Intensive workshops that complete plans, pitch decks, roadmaps and indicator tables; completion incentives such as fee refunds; and AI-assisted research and interview-based writing to focus on what matters.</p></div>
+<div class="sec-head"><div><span class="eyebrow">Strengths</span><h2>Why People &amp; Society education?</h2></div></div>
+<div class="ed-num">
+<div><b>113.3%</b><span>Follow-up support for 2026 development program graduates,<br/>achieved against the application target</span></div>
+<div><b>about 140</b><span>Gyeonggi social enterprise certification<br/>site inspections (as of 2021)</span></div>
+<div><b>about 320</b><span>Gyeonggi pre-social enterprise designation<br/>site inspections (as of 2021)</span></div>
+<div><b>about 1,100</b><span>(Pre-)social enterprises supported with<br/>business reports and support systems</span></div>
 </div>
-<div class="card" style="margin-top:18px"><h3 style="margin-top:0">How is it different from typical training?</h3>
+<ul class="ed-why">
+<li><b>We run support programs directly</b><span>Field know-how from running the startup program (Gyeonggi), growth package, certification &amp; designation support and cooperative support</span></li>
+<li><b>Mentoring and follow-up after education</b><span>Education → homeroom &amp; expert mentoring → midterm &amp; final evaluation → follow-up for graduates</span></li>
+<li><b>We know the system best</b><span>Experience in site inspections and business report reviews goes straight into the content</span></li>
+<li><b>Spaces and networks</b><span>Namyangju Startup Support Center, Social Campus ON Southern &amp; Northern Gyeonggi, councils and universities</span></li>
+<li><b>In-house experts + practitioners</b><span>In-house experts teach, joined by patent attorneys, tax accountants, labor attorneys, investors and senior founders <a href="/en/about/#people">Our people →</a></span></li>
+<li><b>Output-focused, using AI</b><span>Intensive workshops that complete plans, pitch decks and roadmaps; fee-refund completion design</span></li>
+</ul>
+<details class="ed-more"><summary>How we differ from typical training · how we measure results</summary>
+<div style="margin-top:14px"><h3 style="margin:0 0 8px">How is it different from typical training?</h3>
 <div class="ed-scroll"><table class="ed-cmp"><thead><tr><th>Item</th><th>Typical training</th><th>People &amp; Society framework</th></tr></thead><tbody>
 <tr><td>Design basis</td><td>Topics and instructors</td><td>Competency model by audience (SE-NCS) and levels</td></tr>
 <tr><td>Format</td><td>Lecture-based</td><td>Mix of diagnosis, group, intensive, visits, mentoring, competitions</td></tr>
@@ -263,19 +351,20 @@
 <tr><td>Outputs</td><td>None or optional</td><td>Outputs specified per course, required for completion</td></tr>
 <tr><td>Outcomes</td><td>Number of graduates, satisfaction</td><td>Stage-specific outcomes such as incorporation, designation, certification, funding</td></tr>
 </tbody></table></div></div>
-<h3 style="margin:34px 0 12px">We measure education impact in four levels</h3>
+<h3 style="margin:28px 0 12px">We measure education impact in four levels</h3>
 <div class="ed-eval">
 <div><small>1 Reaction</small><b>Were participants satisfied?</b><span>Per-session satisfaction, evaluation against expectations</span></div>
 <div><small>2 Learning</small><b>What did they learn?</b><span>Before-and-after self-assessment based on behavioral indicators, output evaluation</span></div>
 <div><small>3 Behavior</small><b>Did anything change in the field?</b><span>Mentoring logs, monthly KPI progress</span></div>
 <div><small>4 Results</small><b>Did it lead to organizational results?</b><span>Incorporation, designation &amp; certification, prototypes, funding, sales, jobs</span></div>
 </div>
+</details>
 </div></section>
 <section class="section" id="record"><div class="wrap split" style="align-items:start">
 <div>
 <span class="eyebrow">Commissioned work</span>
 <h2>Education with local governments, public institutions and companies</h2>
-<p>From startup academies and cooperative schools to practical ESG training and expert development, we have designed and run courses to fit each client's goals. Required training for support programs (startup program, growth package) and certification and designation briefings are run separately every year.</p>
+<p>From startup academies and cooperative schools to practical ESG training and expert development, run to fit each client's goals.</p>
 <p class="muted" style="font-size:14px">Figures are as recorded in each program's final report. Blank participant numbers could not be confirmed in the reports.</p>
 <div class="btns" style="margin-top:14px"><a class="btn btn-line" href="/en/impact/">See more on Impact →</a><a class="btn btn-line" href="/en/board/view.html?b=insight&amp;id=i20261216-1">Column: why we organized our education framework</a></div>
 </div>
@@ -288,6 +377,8 @@
 <tr><td>2021</td><td>Jeongwang urban regeneration company education &amp; consulting</td><td>Siheung · 15 people</td></tr>
 <tr><td>2021</td><td>Education &amp; consulting to develop resource circulation SSE enterprises</td><td>Goyang Industry Promotion Agency</td></tr>
 <tr><td>2021</td><td>Social &amp; solidarity economy startup academy (basic)</td><td>Yongin · Kangnam University</td></tr>
+</tbody></table>
+<details class="ed-more"><summary>12 more earlier projects</summary><table class="ed-rec"><tbody>
 <tr><td>2020</td><td>Social economy startup academy</td><td>Anseong · 12 people</td></tr>
 <tr><td>2020</td><td>Training middle-aged SSE experts and social marketer sales support</td><td>Korea Midland Power</td></tr>
 <tr><td>2020</td><td>Social &amp; solidarity economy startup academy</td><td>Pyeongtaek</td></tr>
@@ -300,7 +391,7 @@
 <tr><td>2015</td><td>Social economy startup academy</td><td>Gapyeong · 24 people</td></tr>
 <tr><td>2015</td><td>Cooperative school</td><td>Namyangju · 28 people</td></tr>
 <tr><td>2014</td><td>Social enterprise startup education and pro bono cooperation for retirees</td><td>Samsung Electronics Career Consulting Center</td></tr>
-</tbody></table></div>
+</tbody></table></details></div>
 </div></section>
 <section class="section" id="ask" style="padding-top:0"><div class="wrap">
 <div class="band">
