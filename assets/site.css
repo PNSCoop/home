@@ -1273,3 +1273,12 @@ a.nl-card:hover b{color:var(--main-ink)}
 .ins-by.top b{display:block;font-size:17px}.ins-by.top small{display:block;font-size:13px;color:var(--ink-3);margin-top:2px}
 .ins-by.top p{font-size:13px;margin-top:8px;text-align:left}
 @media (max-width:720px){.ins-by.top{float:none;width:auto;margin:0 0 20px;flex-direction:row;text-align:left}.ins-by.top img.ava{width:72px}}
+/* 칼럼 필자 카드: 썸네일과 본문 사이, 오른쪽 정렬 (사람들 카드 모양) */
+.ins-by-row{display:flex;justify-content:flex-end;margin:0 0 24px}
+.ins-by.top{float:none;width:min(100%,340px);margin:0;flex-direction:row;align-items:flex-start;text-align:left;gap:14px;padding:16px;background:var(--bg);border:1px solid var(--line);border-radius:12px}
+.ins-by.top img.ava{width:72px;flex:none}
+.ins-by.top b{font-size:16px;display:block}.ins-by.top b small{display:inline;font-size:13px;font-weight:600;color:var(--ink-2);margin-left:4px}
+.ins-by.top .ins-meta{font-size:13px;color:var(--ink-3);margin:2px 0 8px;text-align:left}
+.ins-by.top .p-tags{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.ins-by.top .p-tags span{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--bg-2);color:var(--ink-2)}
+@media (max-width:720px){.ins-by-row{justify-content:stretch}.ins-by.top{width:100%}}
