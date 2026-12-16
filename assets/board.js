@@ -61,7 +61,7 @@
       if(!rows.length){ box.innerHTML='<p class="bd-empty">'+(only?'지금 모집 중인 글이 없습니다.':'글이 없습니다.')+'</p>'; }
       else if(b==='insight'){
         box.className='bd-cards ins-cards';
-        box.innerHTML = rows.map(function(p){ return '<a class="bd-card ins-card" href="view.html?b='+b+'&id='+encodeURIComponent(p.id)+'"><span class="bd-thumb">'+(p.th?'<img src="'+esc(media(p.th))+'" alt="" loading="lazy" onerror="this.remove()">':'')+'</span><span class="tag">'+esc(p.c)+'</span><b>'+esc(p.t)+'</b>'+(p.s?'<p>'+esc(p.s)+'</p>':'')+'<time>'+(p.pk?'<img class="ins-av" src="'+root+'assets/people/'+esc(p.pk)+'.svg" alt="">':'')+(p.w?esc(p.w)+' · ':'')+dateText(p)+'</time></a>'; }).join('');
+        box.innerHTML = rows.map(function(p){ return '<a class="bd-card ins-card" href="view.html?b='+b+'&id='+encodeURIComponent(p.id)+'"><span class="bd-thumb">'+(p.th?'<img src="'+esc(media(p.th))+'" alt="" loading="lazy" onerror="this.remove()">':'')+'</span><span class="tag">'+esc(p.c)+'</span><b>'+esc(p.t)+'</b>'+(p.s?'<p>'+esc(p.s)+'</p>':'')+'<time>'+(p.pk?'<img class="ins-av" src="'+root+'assets/people/'+esc(p.pk)+'.svg" alt="">':'')+esc((p.w||'')+(p.wr?' '+p.wr:''))+'</time></a>'; }).join('');
       }
       else if(b==='blog'){
         box.className='bd-cards';

@@ -731,7 +731,7 @@
         if (p.date > TODAY) row.at = p.date;
         var th = thumb ? thumb.path : imgs[0];
         if ((nb === 'blog' || nb === 'data' || nb === 'insight') && th) row.th = th.replace(/^media\//, '');
-        if (nb === 'insight') { row.s = p.summary; row.w = (p.wt === 'guest' ? '객원 ' : '') + p.author; if (p.person) row.pk = p.person; }
+        if (nb === 'insight') { row.s = p.summary; row.w = (p.wt === 'guest' ? '객원 ' : '') + p.author; if (p.person) row.pk = p.person; if (p.role) row.wr = p.role.split(' · ')[0]; }
         d.posts = d.posts.filter(function (x) { return x.id !== nid; }); d.posts.push(row);
         d.posts.sort(function (a, c) { return (c.d + c.id).localeCompare(a.d + a.id); });
         if (!isNew) { var old = cache.__old && cache.__old[nid]; }

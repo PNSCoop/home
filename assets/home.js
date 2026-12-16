@@ -24,7 +24,7 @@
   if (ib) get('data/insight.json').then(function (d) {
     var L = (d.posts || []).filter(function (p) { return !p.at || p.at <= TODAY; }).slice(0, 3);
     if (!L.length) { $('insight').hidden = true; return; }
-    ib.innerHTML = L.map(function (p) { return '<a class="bd-card ins-card" href="board/view.html?b=insight&id=' + encodeURIComponent(p.id) + '"><span class="bd-thumb">' + (p.th ? '<img src="' + esc(media(p.th)) + '" alt="" loading="lazy" onerror="this.remove()">' : '') + '</span><span class="tag">' + esc(p.c) + '</span><b>' + esc(p.t) + '</b>' + (p.s ? '<p>' + esc(p.s) + '</p>' : '') + '<time>' + (p.w ? esc(p.w) + ' · ' : '') + p.d.replace(/-/g, '.') + '</time></a>'; }).join('');
+    ib.innerHTML = L.map(function (p) { return '<a class="bd-card ins-card" href="board/view.html?b=insight&id=' + encodeURIComponent(p.id) + '"><span class="bd-thumb">' + (p.th ? '<img src="' + esc(media(p.th)) + '" alt="" loading="lazy" onerror="this.remove()">' : '') + '</span><span class="tag">' + esc(p.c) + '</span><b>' + esc(p.t) + '</b>' + (p.s ? '<p>' + esc(p.s) + '</p>' : '') + '<time>' + (p.pk ? '<img class="ins-av" src="assets/people/' + esc(p.pk) + '.svg" alt="">' : '') + esc((p.w || '') + (p.wr ? ' ' + p.wr : '')) + '</time></a>'; }).join('');
   }).catch(function () { $('insight').hidden = true; });
 
   var pb = $('home-partners');
