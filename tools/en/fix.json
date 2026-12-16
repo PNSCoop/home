@@ -149,6 +149,10 @@
   [
    "download=\"PNSC_영문_가로형_흰글자.png\"",
    "download=\"PNSC_English_horizontal_white.png\""
+  ],
+  [
+   "download=\"PNSC_영문_세로형.png\"",
+   "download=\"PNSC_English_vertical.png\""
   ]
  ]
 }

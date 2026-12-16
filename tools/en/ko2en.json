@@ -2209,5 +2209,7 @@
 "영문 가로형 PNG": "English horizontal PNG",
 "영문 흰 글자 PNG": "English white-lettered PNG",
 "PNSC 영문 시그니처": "PNSC English signature",
-"PNSC 영문 시그니처(어두운 바탕용)": "PNSC English signature (for dark backgrounds)"
+"PNSC 영문 시그니처(어두운 바탕용)": "PNSC English signature (for dark backgrounds)",
+"PNSC 영문 세로형 시그니처": "PNSC English vertical signature",
+"영문 세로형 PNG": "English vertical PNG"
 }
