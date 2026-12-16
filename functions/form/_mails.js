@@ -17,6 +17,8 @@ export const MAILS = {
       '■ 접수 내용\n- 기부금 구분: ' + r.kind + (r.amount ? '\n- 기부금액: ' + Number(r.amount).toLocaleString('ko-KR') + '원' : '') + (r.goods ? '\n- 기부물품: ' + r.goods : '') + '\n\n' +
       '■ 앞으로의 진행\n- 신청일부터 2주 안에 기부 목적을 검토해 결과를 알려 드리고, 담당자가 연락드려 납부 방법을 안내합니다.\n' +
       '- 납부가 확인되면 기부금영수증을 이 이메일로 보내 드립니다.\n- 보내 주신 후원금은 지정하신 목적사업에, 조건 없는 기부금은 고유목적사업에 쓰고 모금·사용 내역을 홈페이지에 공개합니다.\n\n후원 문의: 경영지원팀 010-8120-5880'],
+  partner: r => r.lang === 'en' ? ['We received your partnership proposal', 'Dear ' + r.person + ',\n\nThank you for contacting People & Society Social Cooperative. We have received your partnership proposal.\n\n■ What you sent\n- Organization: ' + r.org + '\n- Contact: ' + r.person + ' · ' + r.phone + (r.msg ? '\n- Message: ' + r.msg : '') + '\n\n■ Next steps\nOur staff will review your proposal and contact you within one week to hear more about it. If you would like to talk sooner, please call +82-31-894-5120.'] :
+    [(r.topic === '교육 위탁' ? '교육 위탁·제휴' : '사업제휴') + ' 신청이 접수되었습니다', r.person + '님, 안녕하세요. 사회적협동조합 사람과세상입니다.\n\n' + r.org + '의 ' + (r.topic === '교육 위탁' ? '교육 위탁·제휴' : '사업제휴(협업 제안)') + ' 신청이 정상적으로 접수되었습니다. 관심 가져 주셔서 감사합니다.\n\n■ 접수 내용\n- 업체·기관명: ' + r.org + '\n- 담당자: ' + r.person + ' · ' + r.phone + (r.msg ? '\n- 메모: ' + r.msg : '') + '\n\n■ 앞으로의 진행\n- 담당자가 내용을 확인하고 1주일 안에 전화로 연락드려 자세한 이야기를 듣겠습니다.\n- 더 빨리 이야기하고 싶으시면 대표전화 031-894-5120으로 언제든 연락 주세요.'],
   subscribe: ({ name, topics }) => ['모집 알림 신청이 완료되었습니다', (name ? name + '님, ' : '') + '안녕하세요. 사회적협동조합 사람과세상입니다.\n\n' +
       '모집 알림 신청이 완료되었습니다. 앞으로 아래 분야의 모집 공고가 올라오면 이 주소로 알려 드리겠습니다.\n\n' +
       topics.map(t => '- ' + t).join('\n') + '\n\n알림을 그만 받고 싶으시면 홈페이지 [모집 알림 받기] 페이지에서 해지하시거나 알려 주세요.\nhttps://www.pns.or.kr/notify/']

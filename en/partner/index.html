@@ -11,7 +11,7 @@
 <link href="/assets/site.css?v=20261216m" rel="stylesheet"/>
 <script>try{var t=localStorage.getItem("pns-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <!-- seo --><!-- /seo -->
-<link href="https://www.pns.or.kr/partner/" hreflang="ko" rel="alternate"/><link href="https://www.pns.or.kr/en/partner/" hreflang="en" rel="alternate"/><link href="https://www.pns.or.kr/partner/" hreflang="x-default" rel="alternate"/><link href="https://www.pns.or.kr/en/partner/" rel="canonical"/><meta content="en_US" property="og:locale"/><meta content="ko_KR" property="og:locale:alternate"/><script>window.PNS_LANG='en';</script><script src="/assets/i18n-en.js?v=720c63ef"></script></head>
+<link href="https://www.pns.or.kr/partner/" hreflang="ko" rel="alternate"/><link href="https://www.pns.or.kr/en/partner/" hreflang="en" rel="alternate"/><link href="https://www.pns.or.kr/partner/" hreflang="x-default" rel="alternate"/><link href="https://www.pns.or.kr/en/partner/" rel="canonical"/><meta content="en_US" property="og:locale"/><meta content="ko_KR" property="og:locale:alternate"/><script>window.PNS_LANG='en';</script><script src="/assets/i18n-en.js?v=53abef19"></script></head>
 <body>
 <div class="family"><div class="wrap">
 <nav aria-label="People &amp; Society family sites">
@@ -91,10 +91,20 @@
 <div data-root="/" id="partners"><p class="muted">Loading…</p></div>
 </div></section>
 <section class="section" id="contact"><div class="wrap">
-<div class="band">
-<div><h2>Propose a partnership</h2><p>Our team will review it and contact you.</p></div>
-<div class="btns"><a class="btn btn-main" href="tel:031-894-5120">031-894-5120</a><a class="btn btn-line" href="mailto:pns@pns.or.kr?subject=%EC%82%AC%EC%97%85%EC%A0%9C%ED%9C%B4%20%EB%AC%B8%EC%9D%98">pns@pns.or.kr</a></div>
-</div>
+<div class="sec-head"><div><span class="eyebrow">Partnership request</span><h2>Propose a partnership</h2><p>Leave your organization name, contact details and a short note. We will send a confirmation email, and our staff will call you <b>within one week</b> to hear more. If you'd like to talk right away, you can also call <a href="tel:031-894-5120">031-894-5120</a>.</p></div></div>
+<form class="pf" data-done="We received your request. Thank you." data-done-sub="We have sent a confirmation email. Our staff will call you within one week." data-fold="Write a partnership request" data-form="partner" novalidate="">
+<input name="lang" type="hidden" value="en"/><input name="topic" type="hidden" value="사업제휴"/>
+<fieldset><legend>Your details</legend>
+<div class="row"><label><span>Organization name<span class="req">*</span></span><input autocomplete="organization" maxlength="80" name="org" required="" type="text"/></label>
+<label><span>Contact person<span class="req">*</span></span><input autocomplete="name" maxlength="40" name="person" required="" type="text"/></label></div>
+<div class="row"><label><span>Phone<span class="req">*</span></span><input autocomplete="tel" maxlength="30" name="phone" placeholder="010-0000-0000" required="" type="tel"/></label>
+<label><span>Email<span class="req">*</span></span><input autocomplete="email" maxlength="120" name="email" required="" type="email"/></label></div>
+<label><span>Short note</span><textarea maxlength="1500" name="msg" placeholder="Feel free to describe what you'd like to work on, the target group and timing."></textarea></label>
+</fieldset>
+<div class="agree"><b>Consent to collection and use of personal information</b><ul><li>Items collected: organization name, contact person, phone, email, note</li><li>Purpose: contacting you about partnership and sending a confirmation email</li><li>Retention: 1 year from the request (you may request deletion earlier)</li><li>You may refuse, but then you cannot apply online. You can also call +82-31-894-5120.</li></ul><label><input name="agree" required="" type="checkbox" value="y"/> I agree to the above</label></div>
+<div aria-hidden="true" class="hp"><label>Website<input autocomplete="off" name="website" tabindex="-1" type="text"/></label></div><input name="t0" type="hidden"/>
+<div class="btns" style="align-items:center"><button class="btn btn-main" type="submit">Submit</button><p class="msg" role="status"></p></div>
+</form>
 </div></section>
 </main>
 <footer class="footer"><div class="wrap">
@@ -107,9 +117,10 @@
 <nav aria-label="Family sites"><b>Family sites</b><a href="/aim/" rel="noopener" target="_blank">AIM•StartUP</a><a href="/esg/" rel="noopener" target="_blank">SVI•ESG</a></nav>
 <div class="copy">Copyright © Social Cooperative People &amp; Society. <span class="foot-links"><a href="/en/check/">Social enterprise self-check</a><a href="/en/events/">Education &amp; events</a><a href="/report/">Monthly Report</a><a href="/en/faq/">FAQ</a><a href="/en/notify/">Get recruitment alerts</a></span> <a class="old-site" href="https://pns.or.kr/" rel="noopener" target="_blank">Visit our previous website ↗</a> <a class="adm-link" href="https://pns-home.pages.dev/admin/" rel="nofollow">Admin</a></div>
 </div></footer>
-<div class="callbar"><a class="btn btn-main" href="tel:031-894-5120">Call us</a><a class="btn btn-line" href="mailto:pns@pns.or.kr">Email us</a></div>
+<div class="callbar"><a class="btn btn-main" href="tel:031-894-5120">Call us</a><a class="btn btn-line" href="#contact">Partnership request</a></div>
 <script>(function(){var r=document.documentElement,b=document.querySelectorAll(".theme-toggle"),q={matches:false};function cur(){return r.dataset.theme||(q.matches?"dark":"light")}function sync(){var d=cur()==="dark";b.forEach(function(x){x.setAttribute("aria-pressed",d?"true":"false")})}b.forEach(function(x){x.addEventListener("click",function(){var n=cur()==="dark"?"light":"dark";var sys=q.matches?"dark":"light";try{if(n===sys){localStorage.removeItem("pns-theme");delete r.dataset.theme}else{localStorage.setItem("pns-theme",n);r.dataset.theme=n}}catch(e){r.dataset.theme=n}sync()})});q.addEventListener&&q.addEventListener("change",sync);sync()})();</script>
 <script src="/assets/partners.js?v=2"></script>
+<script src="/assets/forms.js?v=5"></script>
 
 
 <script defer="" src="/assets/stats.js?v=1"></script>

@@ -118,5 +118,17 @@
    "<a href=\"#types\">Main actors</a>",
    "<a href=\"#types\">Main actors</a><a href=\"#korea\">Korea's laws &amp; system</a><a href=\"#faq-sse\">FAQ</a>"
   ]
+ ],
+ "partner/": [
+  [
+   "<input name=\"lang\" type=\"hidden\" value=\"ko\"/>",
+   "<input name=\"lang\" type=\"hidden\" value=\"en\"/>"
+  ]
+ ],
+ "edu/": [
+  [
+   "<input name=\"lang\" type=\"hidden\" value=\"ko\"/>",
+   "<input name=\"lang\" type=\"hidden\" value=\"en\"/>"
+  ]
  ]
 }

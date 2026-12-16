@@ -8,7 +8,7 @@ import { MAILS } from '../form/_mails.js';
 export async function onRequestPost({ request, env, data }) {
   if (!CAN.approve(data.user)) return json({ error: '권한이 없습니다.' }, 403);
   const b = await request.json().catch(() => ({}));
-  if (!['apply', 'pool', 'donate'].includes(b.kind)) return json({ error: 'kind 값이 필요합니다.' }, 400);
+  if (!['apply', 'pool', 'donate', 'partner'].includes(b.kind)) return json({ error: 'kind 값이 필요합니다.' }, 400);
   const t = await readFile(env, REPOS.private, `inbox/${b.kind}.json`);
   const todo = (t ? JSON.parse(t) : []).filter(x => x.mailed !== true && x.email);
   if (b.dry) return json({ count: todo.length, names: todo.map(x => x.name) });

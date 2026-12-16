@@ -62,8 +62,9 @@ export async function updateInbox(env, kind, mutate, extra = [], message = 'inbo
    2순위: RESEND_API_KEY + MAIL_FROM → Resend로 발송 */
 export async function sendMail(env, to, subject, text, html) {
   if (!to) return false;
-  const sign = '\n\n사회적협동조합 사람과세상 드림\n대표전화 031-894-5120 · https://www.pns.or.kr';
-  subject = '[사람과세상] ' + subject; text = (text || '') + sign;
+  const en = /^[\x00-\x7F■·]*$/.test(subject);
+  const sign = en ? '\n\nPeople & Society Social Cooperative\n+82-31-894-5120 · https://www.pns.or.kr/en/' : '\n\n사회적협동조합 사람과세상 드림\n대표전화 031-894-5120 · https://www.pns.or.kr';
+  subject = (en ? '[People & Society] ' : '[사람과세상] ') + subject; text = (text || '') + sign;
   try {
     if (env.MAIL_HOOK && env.MAIL_HOOK_KEY) {
       const m = await fetch(env.MAIL_HOOK, { method: 'POST', headers: { 'content-type': 'application/json' }, redirect: 'follow',

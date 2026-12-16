@@ -156,7 +156,7 @@
     <span class="badge"><i></i>사회적기업 창업지원·성장패키지·지자체 위탁교육 운영기관</span>
     <h1>교육으로 끝나지 않고,<br>다음 단계까지 함께 갑니다</h1>
     <p class="lead">지원사업을 직접 운영하는 기관이라, 교육이 멘토링·선발·후속지원으로 이어집니다. 지자체·공공기관·기업의 맞춤형 위탁교육도 같은 체계로 설계합니다.</p>
-    <div class="btns"><a class="btn btn-main" href="#ask">교육 위탁·제휴 문의</a><a class="btn btn-line" href="#who">대상별 교육 보기</a><a class="btn btn-line" href="../assets/docs/pns-edu-system-2026.pdf" download>교육체계 요약본(PDF)</a></div>
+    <div class="btns"><a class="btn btn-main" href="#ask">교육 위탁·제휴 신청</a><a class="btn btn-line" href="#who">대상별 교육 보기</a><a class="btn btn-line" href="../assets/docs/pns-edu-system-2026.pdf" download>교육체계 요약본(PDF)</a></div>
   </div>
   <div class="collage"><figure class="photo" style="margin:0;aspect-ratio:3/2"><img src="../assets/photos/lecture.jpg" alt="사람과세상 교육 현장" loading="lazy"></figure><figure class="photo sub" style="margin:0"><img src="../assets/photos/seminar.jpg" alt="" loading="lazy"></figure></div>
 </div></section>
@@ -418,11 +418,21 @@
   </tbody></table></details></div>
 </div></section>
 
-<section class="section" style="padding-top:0" id="ask"><div class="wrap">
-  <div class="band">
-    <div><h2>우리 기관에 맞는 교육을 함께 설계해요</h2><p>지자체·공공기관 위탁교육, 기업 ESG·사회공헌 교육, 대학 협력 프로그램을 대상 분석·역량 목표·성과지표를 갖춘 설계안으로 제안해 드립니다.</p></div>
-    <div class="btns"><a class="btn btn-sub" href="mailto:pns@pns.or.kr?subject=%EA%B5%90%EC%9C%A1%20%EC%9C%84%ED%83%81%C2%B7%EC%A0%9C%ED%9C%B4%20%EB%AC%B8%EC%9D%98">교육 위탁·제휴 메일 문의</a><a class="btn btn-line" href="tel:031-894-5120">031-894-5120</a><a class="btn btn-line" href="mailto:pns@pns.or.kr">pns@pns.or.kr</a></div>
-  </div>
+<section class="section" id="ask"><div class="wrap">
+  <div class="sec-head"><div><span class="eyebrow">교육 위탁·제휴 신청</span><h2>우리 기관에 맞는 교육을 함께 설계해요</h2><p>지자체·공공기관 위탁교육, 기업 ESG·사회공헌 교육, 대학 협력 프로그램을 대상 분석·역량 목표·성과지표를 갖춘 설계안으로 제안해 드립니다. 기관명과 연락처, 간단한 메모만 남겨 주시면 담당자가 <b>1주일 안에 전화로</b> 연락드립니다. 바로 이야기하고 싶으시면 <a href="tel:031-894-5120">031-894-5120</a>으로 전화 주세요.</p></div></div>
+  <form class="pf" data-fold="교육 위탁·제휴 신청서 쓰기" data-form="partner" data-done="신청을 받았습니다. 감사합니다." data-done-sub="적어 주신 이메일로 접수 확인 메일을 보냈습니다. 담당자가 1주일 안에 전화로 연락드리겠습니다." novalidate>
+    <input type="hidden" name="lang" value="ko"><input type="hidden" name="topic" value="교육 위탁">
+    <fieldset><legend>신청 정보</legend>
+      <div class="row"><label><span>업체·기관명<span class="req">*</span></span><input type="text" name="org" required maxlength="80" autocomplete="organization"></label>
+      <label><span>담당자 이름<span class="req">*</span></span><input type="text" name="person" required maxlength="40" autocomplete="name"></label></div>
+      <div class="row"><label><span>전화번호<span class="req">*</span></span><input type="tel" name="phone" required maxlength="30" autocomplete="tel" placeholder="010-0000-0000"></label>
+      <label><span>이메일<span class="req">*</span></span><input type="email" name="email" required maxlength="120" autocomplete="email"></label></div>
+      <label><span>간단한 메모</span><textarea name="msg" maxlength="1500" placeholder="협업하고 싶은 내용, 대상, 시기 등을 자유롭게 적어 주세요."></textarea></label>
+    </fieldset>
+    <div class="agree"><b>개인정보 수집·이용 동의</b><ul><li>수집 항목: 업체·기관명, 담당자 이름, 전화번호, 이메일, 메모</li><li>목적: 제휴 상담 연락과 접수 확인 메일 발송</li><li>보유 기간: 신청일부터 1년 (그 전에 삭제를 요청하실 수 있습니다)</li><li>동의하지 않으실 수 있으나, 그 경우 홈페이지로 신청하실 수 없습니다. 전화(031-894-5120)로도 문의하실 수 있습니다.</li></ul><label><input type="checkbox" name="agree" value="y" required> 위 내용에 동의합니다</label></div>
+    <div class="hp" aria-hidden="true"><label>웹사이트<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div><input type="hidden" name="t0">
+    <div class="btns" style="align-items:center"><button class="btn btn-main" type="submit">신청하기</button><p class="msg" role="status"></p></div>
+  </form>
 </div></section>
 <script>(function(){var b=[].slice.call(document.querySelectorAll('.ed-who [role=tab]'));b.forEach(function(x){x.addEventListener('click',function(){b.forEach(function(y){var on=y===x;y.setAttribute('aria-selected',on);document.getElementById(y.getAttribute('data-t')).hidden=!on;});});});})();</script>
 </main>
@@ -443,6 +453,7 @@
 <script>(function(){var r=document.documentElement,b=document.querySelectorAll(".theme-toggle"),q={matches:false};function cur(){return r.dataset.theme||(q.matches?"dark":"light")}function sync(){var d=cur()==="dark";b.forEach(function(x){x.setAttribute("aria-pressed",d?"true":"false")})}b.forEach(function(x){x.addEventListener("click",function(){var n=cur()==="dark"?"light":"dark";var sys=q.matches?"dark":"light";try{if(n===sys){localStorage.removeItem("pns-theme");delete r.dataset.theme}else{localStorage.setItem("pns-theme",n);r.dataset.theme=n}}catch(e){r.dataset.theme=n}sync()})});q.addEventListener&&q.addEventListener("change",sync);sync()})();</script>
 <script src="../assets/chatbot-data.js?v=10"></script>
 <script src="../assets/chatbot.js?v=3"></script>
+<script src="../assets/forms.js?v=5"></script>
 <script src="../assets/stats.js?v=1" defer></script>
 </body>
 </html>
