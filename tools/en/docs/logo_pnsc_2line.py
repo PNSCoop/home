@@ -1,3 +1,4 @@
+PW='SemiBold'  # PNSC 굵기 (2026-12-17 사용자 요청으로 Bold→SemiBold)
 from PIL import Image, ImageDraw, ImageFont
 import numpy as np
 im=Image.open('hit.png').convert('RGBA');a=np.array(im)[:,:,3];ys,xs=np.where(a>20)
@@ -19,7 +20,7 @@ def make(cap=66, w2='Medium', tr=0.04, gap=30, gapP=48, out=None, col2=INK):
     line(d,b1,[('PEOPLE & SOCIETY',col2)],f,t)
     line(d,b2,[('SOCIAL COOPERATIVE',col2)],f,t)
     pn_base=b1-cap-gapP; capP=pn_base-200
-    g=ImageFont.truetype(P%'Bold',500); chp=-g.getbbox('H',anchor='ls')[1]; sz=int(500*capP/chp); g=ImageFont.truetype(P%'Bold',sz)
+    g=ImageFont.truetype(P%PW,500); chp=-g.getbbox('H',anchor='ls')[1]; sz=int(500*capP/chp); g=ImageFont.truetype(P%PW,sz)
     L=Image.new('RGBA',(4000,1000),(0,0,0,0)); dl=ImageDraw.Draw(L); xx=50
     for i,c in enumerate('PNSC'):
         dl.text((xx,800),c,font=g,fill=INK,anchor='ls'); xx+=g.getlength('PNSC'[i:i+2])-(g.getlength('PNSC'[i+1]) if i<3 else 0)-0.02*sz
