@@ -12,7 +12,7 @@
     news:   { name: '사회연대경제 소식', cats: ['공통', '사회적기업', '협동조합', '사회적가치', '창업', '기타'] },
     data:   { name: '자료실', cats: ['기관', '사회적기업', '협동조합', '소셜벤처'] },
     blog:   { name: '블로그', cats: ['활동', '사회적기업', '협동조합', '사회적가치', '인터뷰', '카드뉴스'] },
-    insight: { name: '인사이트 칼럼', cats: ['창업·성장 인사이트', '현장 노트', '정책 읽기', '연구·아티클', '기업 이야기'] },
+    insight: { name: '인사이트 칼럼', cats: ['창업·성장 인사이트', '교육 인사이트', '현장 노트', '정책 읽기', '연구·아티클', '기업 이야기'] },
     press:  { name: '보도자료·뉴스레터', cats: ['보도자료', '언론보도', '뉴스레터'] }
   };
   var VCATS = { cert: '인증·지정 교육', startup: '창업 교육·안내', teams: '창업팀 소개', biz: '사업 안내', story: '현장 이야기', esg: 'ESG', esgc: 'SVI×ESG 강좌' };
@@ -822,7 +822,7 @@
     return h;
   }
   /* 인사이트 칼럼: 사진 없는 글의 썸네일을 제목·분류로 그림 (홈페이지 아치·점 모티프) */
-  var INS_PAL = { '창업·성장 인사이트': ['#1f3b5c', '#ffffff', '#d99a12', '#8cc63f'], '현장 노트': ['#f6efe2', '#1f2427', '#e0a52a', '#8cc63f'], '정책 읽기': ['#1f6b45', '#ffffff', '#f0c75a', '#cfe8a0'], '연구·아티클': ['#2b3440', '#ffffff', '#7fa6d9', '#f0b43a'], '기업 이야기': ['#f3c75a', '#1f2427', '#ffffff', '#1f6b45'] };
+  var INS_PAL = { '창업·성장 인사이트': ['#1f3b5c', '#ffffff', '#d99a12', '#8cc63f'], '현장 노트': ['#f6efe2', '#1f2427', '#e0a52a', '#8cc63f'], '교육 인사이트': ['#1f3b5c', '#ffffff', '#f5b324', '#8cc63f'], '정책 읽기': ['#1f6b45', '#ffffff', '#f0c75a', '#cfe8a0'], '연구·아티클': ['#2b3440', '#ffffff', '#7fa6d9', '#f0b43a'], '기업 이야기': ['#f3c75a', '#1f2427', '#ffffff', '#1f6b45'] };
   function insThumb(title, cat) {
     var FN = '"Pretendard Variable", Pretendard, sans-serif';
     return (document.fonts ? Promise.all([document.fonts.load('800 60px ' + FN, title), document.fonts.load('700 30px ' + FN, cat)]).catch(function () {}) : Promise.resolve()).then(function () {
