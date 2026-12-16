@@ -1,6 +1,6 @@
 import sys
 from PIL import Image, ImageDraw, ImageFont
-v=Image.open('/home/claude/home/assets/ci/pns-vertical.png').convert('RGBA')
+v=Image.open('/home/claude/home/assets/ci/pns-vertical.png?v=2').convert('RGBA')
 sym=v.crop((0,0,v.width,757)); sym=sym.crop(sym.getbbox())
 F='/root/.fonts/Pretendard-%s.otf'
 def make(weight, sx, color, sub, out, size=80, tr=0.0):
@@ -32,7 +32,7 @@ def make(weight, sx, color, sub, out, size=80, tr=0.0):
     im=im.resize((im.width//S,H//S),Image.LANCZOS); im.save(out); return im
 if __name__=='__main__':
     f=ImageFont.truetype(F%'SemiBold',26)
-    rows=[('지금 한국어 로고',Image.open('/home/claude/home/assets/ci/pns-horizontal.png'))]
+    rows=[('지금 한국어 로고',Image.open('/home/claude/home/assets/ci/pns-horizontal.png?v=2'))]
     for n,tr in [('1안 자간 -2%',-.02),('2안 자간 -4%',-.04),('3안 자간 -6%',-.06)]:
         rows.append((n+' · SemiBold · 장평 95%',make('SemiBold',.95,(39,39,39,255),(110,110,110,255),'t_%d.png'%(-tr*100),tr=tr)))
     W=max(i.width for _,i in rows)+80;H=sum(i.height+70 for _,i in rows)
