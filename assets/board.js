@@ -98,16 +98,14 @@
         (p.apply && status(p.recruit)!=='closed' ? '<p class="pv-apply"><a class="btn btn-main" href="'+esc(p.apply)+'" target="_blank" rel="noopener">'+(status(p.recruit)==='soon'?'신청 페이지 미리 보기':'신청하기')+' ↗</a>'+(p.recruit&&p.recruit.e?'<small>'+esc(p.recruit.e.replace(/-/g,'.'))+'까지</small>':'')+'</p>' : '')+
         (files?'<ul class="pv-files" aria-label="첨부파일">'+files+'</ul>':'')+
         (b==='insight' && p.thumb && !/<img/.test(body) ? '<p class="ins-hero"><img src="'+esc(media(p.thumb))+'" alt=""></p>' : '')+
-        (b==='insight' && p.author ? '<div class="ins-by-row"><aside class="ins-by top" id="ins-by">'+(p.person?'<img class="ava" src="'+root+'assets/people/'+esc(p.person)+'.svg" alt="'+esc(p.author)+' 캐리커처">':p.photo?'<img src="'+esc(media(p.photo))+'" alt="">':'')+'<div>'+(p.wt==='guest'?'<span class="ins-wt">객원 필자</span>':'')+'<b>'+esc(p.author)+(p.role?' <small>'+esc(p.role)+'</small>':'')+'</b><p class="ins-meta">'+esc(p.bio||'')+'</p><p class="p-tags" data-pk="'+esc(p.person||'')+'"></p></div></aside></div>' : '')+
         '<div class="pv-body">'+body+'</div>'+
-        (b==='insight' && p.author && p.wt!=='org' ? '<p class="ins-note">이 칼럼은 필자 개인의 견해이며 사람과세상의 공식 입장과 다를 수 있습니다.</p>' : '')+
+        (b==='insight' && p.author ? '<aside class="ins-by">'+(p.person?'<img class="ava" src="'+root+'assets/people/'+esc(p.person)+'.svg" alt="'+esc(p.author)+' 캐리커처">':p.photo?'<img src="'+esc(media(p.photo))+'" alt="">':'')+'<div>'+(p.wt==='guest'?'<span class="ins-wt">객원 필자</span>':'')+'<b>'+esc(p.author)+(p.role?' <small>'+esc(p.role)+'</small>':'')+'</b>'+(p.bio?'<p>'+esc(p.bio)+'</p>':'')+'</div></aside>'+(p.wt==='org'?'':'<p class="ins-note">이 칼럼은 필자 개인의 견해이며 사람과세상의 공식 입장과 다를 수 있습니다.</p>') : '')+
         share(p)+
         (p.link?'<p><a class="btn btn-line" href="'+esc(p.link)+'" target="_blank" rel="noopener">기사 원문 보기</a></p>':'');
       var nav='';
       if(i>0) nav+='<a href="view.html?b='+b+'&id='+encodeURIComponent(L[i-1].id)+'"><small>다음 글</small>'+esc(L[i-1].t)+'</a>';
       if(i>=0 && i<L.length-1) nav+='<a href="view.html?b='+b+'&id='+encodeURIComponent(L[i+1].id)+'"><small>이전 글</small>'+esc(L[i+1].t)+'</a>';
       $('#pv-nav').innerHTML = nav;
-      fillPerson();
     }).catch(function(){ box.innerHTML='<p class="bd-empty">글을 불러오지 못했습니다. 주소를 확인하거나 목록에서 다시 찾아 주세요.</p>'; });
   }
 
