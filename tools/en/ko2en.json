@@ -2211,5 +2211,17 @@
 "PNSC 영문 시그니처": "PNSC English signature",
 "PNSC 영문 시그니처(어두운 바탕용)": "PNSC English signature (for dark backgrounds)",
 "PNSC 영문 세로형 시그니처": "PNSC English vertical signature",
-"영문 세로형 PNG": "English vertical PNG"
+"영문 세로형 PNG": "English vertical PNG",
+"한글 시그니처": "Korean signature",
+"영문 시그니처": "English signature",
+"해외·영문 자료용": "for international and English materials",
+"가로형": "Horizontal",
+"어두운 바탕": "Dark background",
+"세로형": "Vertical",
+"내려받기": "Download",
+"흰 글자 PNG": "White-lettered PNG",
+"공간에 맞춰 가로형·세로형을 고르고, 어두운 바탕에는 흰 글자 시그니처를 씁니다. 영문 홈페이지와 해외용 자료에는 영문 시그니처(PNSC)를 씁니다.": "Choose the horizontal or vertical version to fit the space, and use the white-lettered signature on dark backgrounds. For the English website and international materials, use the English signature (PNSC).",
+"PNS 네이비": "PNS Navy",
+"#1F3A5C · 어두운 바탕": "#1F3A5C · dark backgrounds",
+"PNSC 영문 가로형 시그니처": "PNSC English horizontal signature"
 }

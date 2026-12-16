@@ -19,7 +19,7 @@ body.esg{ --main:#1f6b45; --main-ink:#1f6b45; --on-main:#ffffff; --sub:#d99a12; 
   :root[data-theme="dark"] body.aim{ --main:#3d66f5; --main-ink:#8ea8ff; --on-main:#ffffff; --sub:#f0b43a; --sub-ink:#f0bf55; --on-sub:#15181b; }
   :root[data-theme="dark"] body.esg{ --main:#2f8a5c; --main-ink:#7fcfa2; --on-main:#ffffff; --sub:#e0a52a; --sub-ink:#f0bf55; --on-sub:#15181b; }
   :root[data-theme="dark"] .logo-img{ content:url("ci/pns-horizontal-white.png?v=2"); }
-  :root[data-theme="dark"] .logo-img[src*="pns-pnsc."]{ content:url("ci/pns-pnsc-white.png?v=5"); }
+  :root[data-theme="dark"] .logo-img[src*="pns-pnsc."]{ content:url("ci/pns-pnsc-white.png?v=6"); }
   :root[data-theme="dark"] .photo img{ filter:brightness(.9); }
 }
 
@@ -32,7 +32,7 @@ body.esg{ --main:#1f6b45; --main-ink:#1f6b45; --on-main:#ffffff; --sub:#d99a12; 
 :root[data-theme="dark"] body.aim{ --main:#3d66f5; --main-ink:#8ea8ff; --on-main:#ffffff; --sub:#f0b43a; --sub-ink:#f0bf55; --on-sub:#15181b; }
 :root[data-theme="dark"] body.esg{ --main:#2f8a5c; --main-ink:#7fcfa2; --on-main:#ffffff; --sub:#e0a52a; --sub-ink:#f0bf55; --on-sub:#15181b; }
 :root[data-theme="dark"] .logo-img{ content:url("ci/pns-horizontal-white.png?v=2"); }
-:root[data-theme="dark"] .logo-img[src*="pns-pnsc."]{ content:url("ci/pns-pnsc-white.png?v=5"); }
+:root[data-theme="dark"] .logo-img[src*="pns-pnsc."]{ content:url("ci/pns-pnsc-white.png?v=6"); }
 :root[data-theme="dark"] .photo img{ filter:brightness(.9); }
 
 :root[data-theme="light"]{color-scheme:light}
@@ -708,28 +708,33 @@ button.btn{font-family:inherit;cursor:pointer}
 .pt-tile:hover img{filter:none;opacity:1}
 @media (max-width:560px){.pt-grid{grid-template-columns:repeat(2,1fr)}.pt-tile{min-height:64px}}
 /* 기관소개: CI */
-.ci-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-.ci-grid .card h3{margin-bottom:8px}
 .ci-show{display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px}
-.ci-show img{max-width:100%;height:auto;max-height:150px;object-fit:contain}
 .ci-show.dark{background:#1f3a5c;border-color:#1f3a5c}
-.ci-sym,.ci-slogan{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:center}
-.ci-sym .ci-show img{max-height:110px}
-.ci-slogan .ci-show{padding:8px}.ci-slogan .ci-show img{max-height:130px}
-.ci-sigs{display:grid;grid-template-columns:1fr 1fr 110px;gap:10px;margin-bottom:10px}
-.ci-sigs .ci-show{padding:12px}.ci-sigs .ci-show img{max-height:70px}
-.ci-sigs .tall img{max-height:110px}
-.ci-cap{font-size:13px;font-weight:600;color:var(--ink-3);margin:6px 0 6px}
+.ci-tbl{display:grid;grid-template-columns:96px 1fr 1fr;gap:12px 14px;align-items:center}
+.ci-h{font-weight:700;font-size:16px;color:var(--ink)}.ci-h small{font-weight:500;font-size:13px;color:var(--ink-3);margin-left:6px}
+.ci-l{font-size:14px;font-weight:600;color:var(--ink-3)}
+.ci-tbl .ci-show{height:140px;padding:16px}
+.ci-tbl .ci-show img.h{height:62px;width:auto;max-width:100%;object-fit:contain}
+.ci-tbl .ci-show:has(img.v){height:210px}
+.ci-tbl .ci-show img.v{height:170px;width:auto;max-width:100%;object-fit:contain}
+.ci-note{margin-top:16px}
+.ci-row3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.ci-item{display:flex;flex-direction:column}.ci-item h3{margin:14px 0 8px}.ci-item p{margin:0}
+.ci-item .ci-show{height:170px}.ci-item .ci-show img{max-height:120px;width:auto;max-width:100%}
+.ci-item .ci-show.slogan{padding:6px}.ci-item .ci-show.slogan img{max-height:156px}
+.ci-color h3{margin-top:0}
+.ci-item .ci-dl{margin-top:auto;padding-top:16px}
 .ci-chips,.card .ci-chips{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .card .ci-chips li{padding:0;margin:0}.card .ci-chips li::before{display:none}
-.ci-chips li{display:grid;grid-template-columns:44px 1fr;column-gap:12px;align-items:center}
-.ci-chips i{grid-row:span 2;width:44px;height:44px;border-radius:10px;border:1px solid rgba(0,0,0,.06)}
-.ci-chips span{color:var(--ink-3);font-size:14px;font-variant-numeric:tabular-nums}
-.ci-dl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:18px}
-.ci-dl b{margin-right:6px;font-size:15px}
-.ci-dl .btn{padding:8px 14px;font-size:14px}
-@media (max-width:860px){.ci-grid{grid-template-columns:1fr}.ci-sigs{grid-template-columns:1fr 1fr}.ci-sigs .tall{grid-column:span 2}}
-@media (max-width:480px){.ci-sym,.ci-slogan{grid-template-columns:1fr}}
+.ci-chips li{display:grid;grid-template-columns:40px 1fr;column-gap:12px;align-items:center}
+.ci-chips i{grid-row:span 2;width:40px;height:40px;border-radius:10px;border:1px solid rgba(0,0,0,.06)}
+.ci-chips span{color:var(--ink-3);font-size:13.5px;font-variant-numeric:tabular-nums}
+.ci-dl{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ci-dl .btn{padding:7px 12px;font-size:13.5px}
+@media (max-width:960px){.ci-row3{grid-template-columns:1fr 1fr}.ci-row3 .ci-item:last-child{grid-column:span 2}}
+@media (max-width:700px){.ci-tbl{grid-template-columns:1fr 1fr;gap:10px}.ci-tbl>.ci-h:first-child{display:none}.ci-l{grid-column:span 2;margin-top:6px}
+ .ci-tbl .ci-show{height:110px;padding:10px}.ci-tbl .ci-show img.h{height:40px}.ci-tbl .ci-show:has(img.v){height:160px}.ci-tbl .ci-show img.v{height:130px}
+ .ci-h small{display:block;margin:2px 0 0}.ci-row3{grid-template-columns:1fr}.ci-row3 .ci-item:last-child{grid-column:auto}}
 
 /* ===== 임팩트 페이지 (impact/) ===== */
 .imp .mn{background:#fff7e0;border:1px dashed #e2a017;color:#7a5600;border-radius:10px;padding:7px 12px;font-size:12.5px;display:inline-block;margin-top:10px}
