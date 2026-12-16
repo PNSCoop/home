@@ -100,7 +100,7 @@
         '<h1>'+esc(p.title)+'</h1>'+'<p class="pv-meta"><time>'+(p.approx?p.date.slice(0,4)+'년 (옛 블로그에서 옮긴 글)':p.date.replace(/-/g,'.'))+'</time>'+(p.author && b!=='insight'?' · '+esc(p.author):'')+'</p></header>'+
         (p.apply && status(p.recruit)!=='closed' ? '<p class="pv-apply"><a class="btn btn-main" href="'+esc(p.apply)+'" target="_blank" rel="noopener">'+(status(p.recruit)==='soon'?'신청 페이지 미리 보기':'신청하기')+' ↗</a>'+(p.recruit&&p.recruit.e?'<small>'+esc(p.recruit.e.replace(/-/g,'.'))+'까지</small>':'')+'</p>' : '')+
         (files?'<ul class="pv-files" aria-label="첨부파일">'+files+'</ul>':'')+
-        (b==='insight' && p.thumb && !/<img/.test(body) ? '<p class="ins-hero"><img src="'+esc(media(p.thumb))+'" alt=""></p>' : '')+
+        (b==='insight' && p.thumb && !/<img/.test(body.replace(/<figure class="ins-fig">[\s\S]*?<\/figure>/g,'')) ? '<p class="ins-hero"><img src="'+esc(media(p.thumb))+'" alt=""></p>' : '')+
         '<div class="pv-body">'+body+'</div>'+
         (b==='insight' && p.author ? '<aside class="ins-by">'+(p.person?'<img class="ava" src="'+root+'assets/people/'+esc(p.person)+'.svg" alt="'+esc(p.author)+' 캐리커처">':p.photo?'<img src="'+esc(media(p.photo))+'" alt="">':'')+'<div>'+(p.wt==='guest'?'<span class="ins-wt">객원 필자</span>':'')+'<b>'+esc(p.author)+(p.role?' <small>'+esc(p.role)+'</small>':'')+'</b>'+(p.bio?'<p>'+esc(p.bio)+'</p>':'')+'</div></aside>'+(p.wt==='org'?'':'<p class="ins-note">이 칼럼은 필자 개인의 견해이며 사람과세상의 공식 입장과 다를 수 있습니다.</p>') : '')+
         share(p)+

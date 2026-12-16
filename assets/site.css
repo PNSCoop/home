@@ -1319,3 +1319,5 @@ html[lang=en] .gnb{gap:clamp(8px,1.05vw,18px);font-size:14px}
 .oneline b{font-size:16.5px}.oneline span{font-size:14.5px;color:var(--ink-2);line-height:1.55}
 @media (max-width:960px){.chev{grid-template-columns:repeat(3,1fr);row-gap:8px}.bignum{grid-template-columns:repeat(2,1fr)}.oneline{grid-template-columns:1fr}}
 @media (max-width:620px){.chev{grid-template-columns:1fr 1fr}}
+.ins-fig{margin:22px 0 26px}.ins-fig img{display:block;width:100%;border:1px solid var(--line);border-radius:12px;margin:0}
+.ins-fig figcaption{font-size:13.5px;color:var(--ink-2);margin-top:8px;text-align:center}
