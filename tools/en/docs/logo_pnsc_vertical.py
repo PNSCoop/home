@@ -1,3 +1,4 @@
+WORD='PNS'
 from PIL import Image, ImageDraw, ImageFont
 import numpy as np
 im=Image.open('hit.png').convert('RGBA');a=np.array(im)[:,:,3];ys,xs=np.where(a>20)
@@ -13,7 +14,7 @@ def textimg(t,f,col,tr=0.0):
     bb=L.getbbox(); return L.crop((bb[0],0,bb[2],1200)), 900
 def make(col=INK, symw=1000, capP=300, cap2=62, out=None):
     s=sym.resize((symw,int(sym.height*symw/sym.width)),Image.LANCZOS)
-    pn,bp=textimg('PNSC',capfont(SERIF,capP),col)
+    pn,bp=textimg(WORD,capfont(SERIF,capP),col)
     l1,b1=textimg('PEOPLE & SOCIETY',capfont(MED,cap2),col,0.04)
     l2,b2=textimg('SOCIAL COOPERATIVE',capfont(MED,cap2),col,0.04)
     W=max(s.width,pn.width,l1.width,l2.width)+40

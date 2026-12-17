@@ -2223,5 +2223,11 @@
 "공간에 맞춰 가로형·세로형을 고르고, 어두운 바탕에는 흰 글자 시그니처를 씁니다. 영문 홈페이지와 해외용 자료에는 영문 시그니처(PNSC)를 씁니다.": "Choose the horizontal or vertical version to fit the space, and use the white-lettered signature on dark backgrounds. For the English website and international materials, use the English signature (PNSC).",
 "PNS 네이비": "PNS Navy",
 "#1F3A5C · 어두운 바탕": "#1F3A5C · dark backgrounds",
-"PNSC 영문 가로형 시그니처": "PNSC English horizontal signature"
+"PNSC 영문 가로형 시그니처": "PNSC English horizontal signature",
+"가로형·세로형 중 공간에 맞는 것을 쓰고, 어두운 바탕에는 흰 글자 시그니처를 씁니다. 영문 홈페이지와 해외용 자료에는 영문 시그니처(PNS)를 씁니다.": "Use the horizontal or vertical version to fit the space, and the white-lettered signature on dark backgrounds. For the English website and international materials, use the English signature (PNS).",
+"PNS 영문 시그니처": "PNS English signature",
+"PNS 영문 시그니처(어두운 바탕용)": "PNS English signature (for dark backgrounds)",
+"PNS 영문 세로형 시그니처": "PNS English vertical signature",
+"공간에 맞춰 가로형·세로형을 고르고, 어두운 바탕에는 흰 글자 시그니처를 씁니다. 영문 홈페이지와 해외용 자료에는 영문 시그니처(PNS)를 씁니다.": "Choose the horizontal or vertical version to fit the space, and use the white-lettered signature on dark backgrounds. For the English website and international materials, use the English signature (PNS).",
+"PNS 영문 가로형 시그니처": "PNS English horizontal signature"
 }

@@ -1,3 +1,4 @@
+WORD='PNS'  # 2026-12-17 사용자 요청으로 마지막 C 제거
 from PIL import Image, ImageDraw, ImageFont
 import numpy as np
 im=Image.open('hit.png').convert('RGBA');a=np.array(im)[:,:,3];ys,xs=np.where(a>20)
@@ -21,8 +22,9 @@ def text(t,f,col,targetw=None):
         else: lo=m
     return r(lo)
 def make(col=INK,out=None):
-    pn,_=text('PNSC',capfont(SERIF,80*k),col)
-    pn=pn.resize((int(285*k),int(pn.height*285*k/pn.width)),Image.LANCZOS)
+    full,_=text('PNSC',capfont(SERIF,80*k),col); f=285*k/full.width   # 사용자 조정본 배율 유지
+    pn,_=text(WORD,capfont(SERIF,80*k),col)
+    pn=pn.resize((int(pn.width*f),int(pn.height*f)),Image.LANCZOS)
     l1,_=text('PEOPLE & SOCIETY',capfont(MED,16*k),col,184*k)
     l2,_=text('SOCIAL COOPERATIVE',capfont(MED,16*k),col,217*k)
     x0=sym.width+int(40*k); W=x0+max(pn.width,l1.width,l2.width)+10
