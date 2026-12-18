@@ -424,15 +424,16 @@
     var CQ = null, NSEL = null;
     function nationHTML(vis, srch) {
       var M = {}, L = [];
-      var get = function (nm) { if (!M[nm]) { M[nm] = { k: nm, v: 0, c: 0, i: 0 }; L.push(M[nm]); } return M[nm]; };
-      (vis || []).forEach(function (r) { get(CN[r.k] || r.k).v += r.v; });
+      var get = function (nm) { if (!M[nm]) { M[nm] = { k: nm, v: 0, en: 0, c: 0, i: 0 }; L.push(M[nm]); } return M[nm]; };
+      (vis || []).forEach(function (r) { var o = get(CN[r.k] || r.k); o.v += r.v; o.en += r.en || 0; });
+      var ab = (vis || []).filter(function (r) { return r.k !== 'KR' && r.k !== '??'; }), abV = ab.reduce(function (a, r) { return a + r.v; }, 0), abE = ab.reduce(function (a, r) { return a + (r.en || 0); }, 0);
       (srch || []).forEach(function (r) { var o = get(cname(r.k)); o.c += r.clicks || 0; o.i += r.impr || 0; });
       if (!L.length) return '<p class="adm-empty">아직 기록이 없습니다.</p>';
       L.sort(function (a, b) { return (b.v + b.c) - (a.v + a.c) || b.i - a.i; });
       var has = function (k) { return CQ && CQ[k] && CQ[k].length; };
       var detail = '';
       if (NSEL && has(NSEL)) detail = '<h3 class="st-h3">' + esc(NSEL) + '에서 찾은 검색어 <small>검색엔진 합산</small></h3><table class="st-tbl"><tr><th></th><th>클릭</th><th>노출</th></tr>' + CQ[NSEL].slice(0, 20).map(function (r) { return '<tr><td>' + esc(r.k) + '</td><td>' + n(r.clicks) + '</td><td>' + n(r.impr) + '</td></tr>'; }).join('') + '</table>';
-      return '<table class="st-tbl st-ntbl"><tr><th></th><th>방문</th>' + (srch ? '<th>검색 클릭</th><th>검색 노출</th>' : '') + '</tr>' + L.slice(0, 15).map(function (r) { var c = has(r.k); return '<tr' + (c ? ' class="can' + (NSEL === r.k ? ' on' : '') + '" data-nat="' + esc(r.k) + '" title="누르면 이 나라의 검색어를 봅니다"' : '') + '><td>' + esc(r.k) + (c ? ' <small>검색어 ›</small>' : '') + '</td><td>' + n(r.v) + '</td>' + (srch ? '<td>' + n(r.c) + '</td><td>' + n(r.i) + '</td>' : '') + '</tr>'; }).join('') + '</table>' + detail +
+      return (abV ? '<p class="st-abroad">해외 방문 <b>' + n(abV) + '</b> 중 영문 페이지를 본 방문 <b>' + n(abE) + '</b> <span>(' + pct(abE, abV) + '%)</span></p>' : '') + '<table class="st-tbl st-ntbl"><tr><th></th><th>방문</th><th title="영문 페이지(/en/)를 한 쪽이라도 본 방문">영문 본 방문</th>' + (srch ? '<th>검색 클릭</th><th>검색 노출</th>' : '') + '</tr>' + L.slice(0, 15).map(function (r) { var c = has(r.k); return '<tr' + (c ? ' class="can' + (NSEL === r.k ? ' on' : '') + '" data-nat="' + esc(r.k) + '" title="누르면 이 나라의 검색어를 봅니다"' : '') + '><td>' + esc(r.k) + (c ? ' <small>검색어 ›</small>' : '') + '</td><td>' + n(r.v) + '</td><td>' + (r.v ? n(r.en) + ' <small class="st-mut">' + pct(r.en, r.v) + '%</small>' : '-') + '</td>' + (srch ? '<td>' + n(r.c) + '</td><td>' + n(r.i) + '</td>' : '') + '</tr>'; }).join('') + '</table>' + detail +
         (srch ? '<p class="st-note">방문은 위에서 고른 기간, 검색 클릭·노출은 아래 검색엔진 표와 같은 기간입니다.' + (CQ ? '' : ' 나라별 검색어는 Google 자동 연결(GSC_KEY) 뒤에 나옵니다.') + '</p>' : '');
     }
     function bindNation(vis, srch) {

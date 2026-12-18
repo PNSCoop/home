@@ -167,6 +167,7 @@ body.adm{background:var(--bg-2);min-height:100vh}
 .st-src{font-size:13px;color:var(--muted,#6b7280);margin:0 0 12px}.st-src a{color:#2f5f9e}
 .st-badge{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:#fdf0cf;color:#7a5600;margin-right:4px}.st-badge.ok{background:#e3f3e6;color:#1e6b34}
 .st-err{color:#b42318}
+.st-abroad{font-size:13.5px;margin:0 0 8px;color:var(--ink,#111827)}.st-abroad span,.st-mut{color:var(--muted,#6b7280)}
 .st-ntbl tr.can{cursor:pointer}.st-ntbl tr.can:hover td,.st-ntbl tr.on td{background:#eef3fa}.st-ntbl td small{color:#2f5f9e}
 .st-badge.off{background:#f1f2f4;color:#8a9099}
 .st-tbl th.l,.st-tbl td.l{text-align:left}

@@ -30,7 +30,7 @@ export async function onRequestGet({ request, env }) {
     all(`SELECT day, COUNT(*) pv, COUNT(DISTINCT vid) v FROM hits WHERE kind='pv' AND ${W} GROUP BY day ORDER BY day`, from, to),
     all(`SELECT dow, hour, COUNT(*) c FROM hits WHERE kind='pv' AND ${W} GROUP BY dow, hour`, from, to),
     all(`SELECT COALESCE(NULLIF(region,''),'알 수 없음') k, COUNT(DISTINCT day||vid) v, COUNT(*) pv FROM hits WHERE kind='pv' AND country='KR' AND ${W} GROUP BY k ORDER BY v DESC`, from, to),
-    all(`SELECT COALESCE(NULLIF(country,''),'??') k, COUNT(DISTINCT day||vid) v FROM hits WHERE kind='pv' AND ${W} GROUP BY k ORDER BY v DESC LIMIT 15`, from, to),
+    all(`SELECT COALESCE(NULLIF(country,''),'??') k, COUNT(DISTINCT day||vid) v, COUNT(DISTINCT CASE WHEN path LIKE '%/en/%' THEN day||vid END) en FROM hits WHERE kind='pv' AND ${W} GROUP BY k ORDER BY v DESC LIMIT 15`, from, to),
     all(`SELECT CASE WHEN src LIKE 'other:%' THEN 'other' ELSE src END k, COUNT(*) c FROM hits WHERE kind='pv' AND src<>'internal' AND ${W} GROUP BY k ORDER BY c DESC`, from, to),
     all(`SELECT campaign k, COUNT(*) c FROM hits WHERE kind='pv' AND campaign<>'' AND ${W} GROUP BY k ORDER BY c DESC LIMIT 15`, from, to),
     all(`SELECT path k, MAX(title) t, COUNT(*) pv, COUNT(DISTINCT day||vid) v FROM hits WHERE kind='pv' AND ${W} GROUP BY path ORDER BY pv DESC LIMIT 25`, from, to),
