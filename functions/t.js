@@ -9,6 +9,21 @@ function cors(req) {
   const o = req.headers.get('Origin') || '';
   return ALLOW.includes(o) ? { 'Access-Control-Allow-Origin': o, 'Vary': 'Origin' } : {};
 }
+/* 서울은 Cloudflare가 도시를 'Seoul'까지만 알려 주는 일이 많아, 위·경도로 가장 가까운 구청을 골라 구를 추정합니다.
+   서울시청 근처 기본 좌표(도시 단위 위치)는 구를 알 수 없는 것으로 봅니다. */
+const SEOUL_GU = [['Jongno',37.5735,126.9790],['Jung',37.5641,126.9979],['Yongsan',37.5326,126.9905],['Seongdong',37.5634,127.0369],['Gwangjin',37.5385,127.0823],['Dongdaemun',37.5744,127.0400],['Jungnang',37.6066,127.0927],['Seongbuk',37.5894,127.0167],['Gangbuk',37.6397,127.0256],['Dobong',37.6688,127.0471],['Nowon',37.6542,127.0568],['Eunpyeong',37.6027,126.9291],['Seodaemun',37.5791,126.9368],['Mapo',37.5663,126.9019],['Yangcheon',37.5170,126.8664],['Gangseo',37.5510,126.8495],['Guro',37.4954,126.8874],['Geumcheon',37.4569,126.8955],['Yeongdeungpo',37.5264,126.8962],['Dongjak',37.5124,126.9393],['Gwanak',37.4784,126.9516],['Seocho',37.4837,127.0324],['Gangnam',37.5173,127.0473],['Songpa',37.5145,127.1059],['Gangdong',37.5301,127.1238]];
+function seoulGu(cf) {
+  const la = +cf.latitude, lo = +cf.longitude;
+  if (!la || !lo || (Math.abs(la - 37.5665) < 0.006 && Math.abs(lo - 126.978) < 0.006)) return '';
+  let best = '', bd = 1e9;
+  for (const [k, a, b] of SEOUL_GU) { const d = (la - a) ** 2 + ((lo - b) * 0.79) ** 2; if (d < bd) { bd = d; best = k; } }
+  return Math.sqrt(bd) < 0.05 ? best + '-gu' : '';
+}
+function cityOf(cf) {
+  const c = String(cf.city || ''), r = String(cf.region || '');
+  if (/^seoul/i.test(r) && (!c || /^seoul/i.test(c))) return seoulGu(cf) || c;
+  return c;
+}
 const clip = (v, n) => String(v == null ? '' : v).replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, n);
 
 export const SCHEMA = `CREATE TABLE IF NOT EXISTS hits (
@@ -91,7 +106,7 @@ export async function onRequestPost({ request, env }) {
       VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`).bind(
       now, day, hour, dow, kind, clip(b.p, 200), clip(b.ti, 120), clip(b.e, 40), clip(b.l, 160),
       clip(b.r, 300), kind === 'pv' ? source(b.r, host) : null, clip(b.c, 60),
-      clip(cf.country, 4), clip(cf.region, 60), clip(cf.city, 60),
+      clip(cf.country, 4), clip(cf.region, 60), clip(cityOf(cf), 60),
       device(ua, sw), browser(ua), vid, b.n ? 1 : 0, Math.min(+b.d || 0, 3600), clip(host, 40)
     ).run();
     /* 기록은 지우지 않고 계속 보관합니다 */
