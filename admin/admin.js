@@ -375,11 +375,10 @@
         '<div><span>평균 머문 시간 <small>(페이지당)</small></span><b>' + dur(c.dur) + '</b>' + delta(c.dur, p.dur) + '</div>' +
         '<div><span>처음 온 방문 비율</span><b>' + pct(c.newv, c.visits) + '%</b><span class="st-d">이 기기에서 처음 연 방문</span></div>' +
         '<div><span>한 페이지만 보고 나감</span><b>' + pct(c.single, c.visits) + '%</b>' + delta(pct(c.single, c.visits), pct(p.single, p.visits), true) + '</div></div>' +
-        '<div id="st-search"></div>' +
         '<div class="st-grid">' +
         card('페이지뷰·방문 추이 <span class="st-seg">' + ['day:일', 'week:주', 'month:월'].map(function (x) { x = x.split(':'); return '<button type="button" data-g="' + x[0] + '"' + (st.g === x[0] ? ' class="on"' : '') + '>' + x[1] + '</button>'; }).join('') + '</span>', line(pts), true) +
         card('요일·시간대별 방문', heat(d.heat || []), true) +
-        card('지역별 방문', regCols(kreg, d.cities).replace('%NATION%', bars(d.countries || [], function (r) { return CN[r.k] || r.k; }, function (r) { return r.v; })), true) +
+        card('지역별 방문', regCols(kreg, d.cities).replace('%NATION%', '<div id="st-nation">' + nationHTML(d.countries || [], null) + '</div>'), true) +
         card('어떻게 들어왔나 <small>검색으로 온 비율 ' + pct(search, srcTot) + '%</small>', bars((d.sources || []).slice(0, 12), function (r) { return SRC[r.k] || r.k; }, function (r) { return r.c; }, 0, function (r) { return n(r.c) + ' · ' + pct(r.c, srcTot) + '%'; })) +
         card('많이 본 페이지 <small>페이지뷰 · 방문</small>', d.pages && d.pages.length ? '<ol class="st-pages" style="--rows:' + Math.ceil(d.pages.length / 4) + '">' + d.pages.map(function (r, k) { var t = String(r.t || r.k).replace(/\s*[|·]\s*(사회적협동조합\s*)?사람과세상$/, '').replace(/\s*·\s*People & Society.*$/, ''); return '<li title="' + esc(r.k) + '"><span class="rk">' + (k + 1) + '</span><span class="tt"><b>' + esc(t) + '</b><small>' + esc(r.k) + '</small></span><span class="nm"><b>' + n(r.pv) + '</b><small>' + n(r.v) + '</small></span><a class="go" href="' + esc((/^\/home\//.test(r.k) ? 'https://pnscoop.github.io' : 'https://www.pns.or.kr') + r.k) + '" target="_blank" rel="noopener" title="새 창으로 열기" aria-label="' + esc(t) + ' 새 창으로 열기">↗</a></li>'; }).join('') + '</ol>' : '<p class="adm-empty">아직 기록이 없습니다.</p>', true) +
         card('신청 전환 <small>페이지 방문 → 작성 시작 → 제출</small>', fun(f.recruit, '입사 지원서') + fun(f.give, '후원 신청')) +
@@ -388,40 +387,102 @@
         card('챗봇이 답을 못 찾은 질문 <small>챗봇 답변 보강에 쓰세요</small>', bars(d.miss || [], function (r) { return r.k; }, function (r) { return r.c; })) +
         card('기기·브라우저', '<h3 class="st-h3">기기</h3>' + bars(d.devices || [], function (r) { return DEV[r.k] || r.k; }, function (r) { return r.v; }) + '<h3 class="st-h3">브라우저·앱</h3>' + bars((d.browsers || []).slice(0, 6), function (r) { return r.k; }, function (r) { return r.v; })) +
         (d.campaigns && d.campaigns.length ? card('캠페인 링크(utm)로 온 방문', bars(d.campaigns, function (r) { return r.k; }, function (r) { return r.c; })) : '') +
-        '</div><p class="st-note">기록 시작: ' + esc(d.since || '-') + ' · 기간 ' + esc(d.from) + ' ~ ' + esc(d.to) + ' · 이름·IP·쿠키는 남기지 않으며, 같은 기기는 하루 단위로만 한 명으로 셉니다. 검색로봇은 빼고 셉니다.</p>';
+        '</div><div id="st-search"></div><p class="st-note">기록 시작: ' + esc(d.since || '-') + ' · 기간 ' + esc(d.from) + ' ~ ' + esc(d.to) + ' · 이름·IP·쿠키는 남기지 않으며, 같은 기기는 하루 단위로만 한 명으로 셉니다. 검색로봇은 빼고 셉니다.</p>';
       $$('[data-g]').forEach(function (b) { b.onclick = function () { st.g = b.getAttribute('data-g'); draw(d); }; });
-      bindLine(pts); bindTree(); searchBox();
+      LASTD = d; bindLine(pts); bindTree(); searchBox();
     }
     /* 검색엔진 노출 (Google·Bing API 또는 웹마스터 도구에서 옮긴 스냅숏) */
-    var SRCH = null, SE = { google: 'Google', bing: 'Bing', naver: '네이버', daum: '다음' };
+    var SRCH = null, LASTD = null, SE = { google: 'Google', bing: 'Bing', naver: '네이버', daum: '다음' };
     var SE_URL = { google: 'https://search.google.com/search-console', bing: 'https://www.bing.com/webmasters', naver: 'https://searchadvisor.naver.com/console/board', daum: 'https://webmaster.daum.net' };
     var C3 = { kor: '한국', usa: '미국', jpn: '일본', chn: '중국', deu: '독일', gbr: '영국', fra: '프랑스', can: '캐나다', ind: '인도', bra: '브라질', vnm: '베트남', phl: '필리핀', arg: '아르헨티나', aus: '호주', sgp: '싱가포르', twn: '대만', hkg: '홍콩', idn: '인도네시아', tha: '태국', civ: '코트디부아르' };
     var DV = { DESKTOP: '데스크톱', MOBILE: '모바일', TABLET: '태블릿' };
+    var PN = { '/': '홈', '/sse/': '사회연대경제', '/edu/': '교육지원', '/startup/': '창업지원', '/growth/': '성장지원', '/board/': '소통공간', '/recruit/': '인재모집', '/partner/': '사업제휴', '/about/': '기관소개', '/impact/': '임팩트', '/give/': '후원하기', '/report/': '보고서' };
+    var BN = { notice: '공지사항', insight: '인사이트 칼럼', news: '사회연대경제 소식', data: '자료실', press: '보도자료', blog: '블로그' };
+    var OLD = null, POSTS = {};
+    function needPages(list) {
+      var need = { map: false, boards: {} };
+      list.forEach(function (r) { var u; try { u = new URL(r.k, 'https://www.pns.or.kr'); } catch (e) { return; } var q = u.searchParams; if (q.get('com_board_idx')) need.map = true; else if (/\/board\/view/.test(u.pathname) && q.get('b')) need.boards[q.get('b')] = 1; });
+      var ps = [];
+      if (need.map && !OLD) ps.push(getJSON(ROOT + 'data/old-map.json').then(function (m) { OLD = m; Object.keys(m).forEach(function (k) { need.boards[m[k][0]] = 1; }); }).catch(function () { OLD = {}; }));
+      return Promise.all(ps).then(function () {
+        if (OLD) list.forEach(function (r) { try { var q = new URL(r.k, 'https://www.pns.or.kr').searchParams, m = OLD[q.get('com_board_id') + '-' + q.get('com_board_idx')]; if (m) need.boards[m[0]] = 1; } catch (e) {} });
+        return Promise.all(Object.keys(need.boards).filter(function (b) { return !POSTS[b]; }).map(function (b) { return getJSON(ROOT + 'data/' + b + '.json').then(function (d) { var M = {}; (d.posts || []).forEach(function (x) { M[x.id] = x.t; }); POSTS[b] = M; }).catch(function () { POSTS[b] = {}; }); }));
+      });
+    }
+    function pageInfo(k) {
+      var u; try { u = new URL(k, 'https://www.pns.or.kr'); } catch (e) { return { name: k, href: k }; }
+      var q = u.searchParams, path = u.pathname, en = /^\/en\//.test(path), base = en ? path.slice(3) : path;
+      if (q.get('com_board_idx')) {
+        var m = OLD && OLD[q.get('com_board_id') + '-' + q.get('com_board_idx')];
+        if (m) return { name: (BN[m[0]] || m[0]) + ' · ' + ((POSTS[m[0]] || {})[m[1]] || m[1]), href: 'https://www.pns.or.kr/board/view?b=' + m[0] + '&id=' + encodeURIComponent(m[1]), old: true };
+        return { name: '옛 홈페이지 주소 (옮긴 글을 찾지 못함)', href: u.href.replace(/ \(.*$/, ''), old: true };
+      }
+      if (/\/board\/view/.test(path) && q.get('b')) { var b = q.get('b'), id = q.get('id'); return { name: (en ? '영문 · ' : '') + (BN[b] || b) + ' · ' + ((POSTS[b] || {})[id] || id), href: u.href }; }
+      return { name: (en ? '영문 · ' : '') + (PN[base] || path), href: u.href };
+    }
+    function cname(k) { return C3[k] || CN[k] || k; }
+    var CQ = null, NSEL = null;
+    function nationHTML(vis, srch) {
+      var M = {}, L = [];
+      var get = function (nm) { if (!M[nm]) { M[nm] = { k: nm, v: 0, c: 0, i: 0 }; L.push(M[nm]); } return M[nm]; };
+      (vis || []).forEach(function (r) { get(CN[r.k] || r.k).v += r.v; });
+      (srch || []).forEach(function (r) { var o = get(cname(r.k)); o.c += r.clicks || 0; o.i += r.impr || 0; });
+      if (!L.length) return '<p class="adm-empty">아직 기록이 없습니다.</p>';
+      L.sort(function (a, b) { return (b.v + b.c) - (a.v + a.c) || b.i - a.i; });
+      var has = function (k) { return CQ && CQ[k] && CQ[k].length; };
+      var detail = '';
+      if (NSEL && has(NSEL)) detail = '<h3 class="st-h3">' + esc(NSEL) + '에서 찾은 검색어 <small>검색엔진 합산</small></h3><table class="st-tbl"><tr><th></th><th>클릭</th><th>노출</th></tr>' + CQ[NSEL].slice(0, 20).map(function (r) { return '<tr><td>' + esc(r.k) + '</td><td>' + n(r.clicks) + '</td><td>' + n(r.impr) + '</td></tr>'; }).join('') + '</table>';
+      return '<table class="st-tbl st-ntbl"><tr><th></th><th>방문</th>' + (srch ? '<th>검색 클릭</th><th>검색 노출</th>' : '') + '</tr>' + L.slice(0, 15).map(function (r) { var c = has(r.k); return '<tr' + (c ? ' class="can' + (NSEL === r.k ? ' on' : '') + '" data-nat="' + esc(r.k) + '" title="누르면 이 나라의 검색어를 봅니다"' : '') + '><td>' + esc(r.k) + (c ? ' <small>검색어 ›</small>' : '') + '</td><td>' + n(r.v) + '</td>' + (srch ? '<td>' + n(r.c) + '</td><td>' + n(r.i) + '</td>' : '') + '</tr>'; }).join('') + '</table>' + detail +
+        (srch ? '<p class="st-note">방문은 위에서 고른 기간, 검색 클릭·노출은 아래 검색엔진 표와 같은 기간입니다.' + (CQ ? '' : ' 나라별 검색어는 Google 자동 연결(GSC_KEY) 뒤에 나옵니다.') + '</p>' : '');
+    }
+    function bindNation(vis, srch) {
+      $$('#st-nation [data-nat]').forEach(function (tr) { tr.onclick = function () { var k = tr.getAttribute('data-nat'); NSEL = NSEL === k ? null : k; $('#st-nation').innerHTML = nationHTML(vis, srch); bindNation(vis, srch); }; });
+    }
     function searchBox() {
       var box = $('#st-search'); if (!box) return;
-      if (SRCH && SRCH.key === F + T) return paintSearch(box, SRCH.d);
+      if (SRCH && SRCH.key === F + T) return paintAll(SRCH.d);
       box.innerHTML = card('검색엔진에서 본 우리 홈페이지', '<p class="adm-empty">불러오는 중…</p>', true);
-      api('search?from=' + F + '&to=' + T).then(function (d) { SRCH = { key: F + T, d: d }; paintSearch($('#st-search'), d); })
+      api('search?from=' + F + '&to=' + T).then(function (d) { SRCH = { key: F + T, d: d }; paintAll(d); })
         .catch(function (e) { box.innerHTML = card('검색엔진에서 본 우리 홈페이지', '<p class="adm-empty">' + esc(e.message) + '</p>', true); });
+    }
+    function merge(E, field) {
+      var M = {}, L = [];
+      Object.keys(E).forEach(function (k) { ((E[k] && E[k][field]) || []).forEach(function (r) { var key = field === 'queries' ? String(r.k).toLowerCase().replace(/\s+/g, ' ') : r.k; var o = M[key]; if (!o) { o = M[key] = { k: r.k, clicks: 0, impr: 0, se: [] }; L.push(o); } o.clicks += r.clicks || 0; o.impr += r.impr || 0; if (o.se.indexOf(SE[k]) < 0) o.se.push(SE[k]); }); });
+      return L.sort(function (a, b) { return b.clicks - a.clicks || b.impr - a.impr; });
+    }
+    function paintAll(d) {
+      var E = d.engines || {}, nat = [];
+      Object.keys(E).forEach(function (k) { (E[k].countries || []).forEach(function (r) { nat.push(r); }); });
+      CQ = null; Object.keys(E).forEach(function (k) { var m = E[k].countryQueries; if (!m) return; CQ = CQ || {}; Object.keys(m).forEach(function (c) { var nm = cname(c), L = CQ[nm] = CQ[nm] || []; m[c].forEach(function (r) { var o = L.filter(function (x) { return x.k === r.k; })[0]; if (!o) { o = { k: r.k, clicks: 0, impr: 0 }; L.push(o); } o.clicks += r.clicks || 0; o.impr += r.impr || 0; }); }); });
+      if (CQ) Object.keys(CQ).forEach(function (c) { CQ[c].sort(function (a, b) { return b.clicks - a.clicks || b.impr - a.impr; }); });
+      var nb = $('#st-nation'); if (nb && LASTD) { nb.innerHTML = nationHTML(LASTD.countries || [], nat); bindNation(LASTD.countries || [], nat); }
+      var pages = []; Object.keys(E).forEach(function (k) { (E[k].pages || []).forEach(function (r) { pages.push(r); }); });
+      needPages(pages).then(function () { paintSearch($('#st-search'), d); }, function () { paintSearch($('#st-search'), d); });
     }
     function paintSearch(box, d) {
       if (!box) return;
-      var E = d.engines || {}, keys = Object.keys(SE).filter(function (k) { return E[k]; });
-      var sel = paintSearch.sel && E[paintSearch.sel] ? paintSearch.sel : keys[0];
-      var tabs = Object.keys(SE).map(function (k) { return '<button type="button" data-se="' + k + '"' + (k === sel ? ' class="on"' : '') + (E[k] ? '' : ' disabled title="아직 데이터 없음"') + '>' + SE[k] + '</button>'; }).join('');
+      var E = d.engines || {};
+      var sel = paintSearch.sel && (paintSearch.sel === 'all' || E[paintSearch.sel]) ? paintSearch.sel : 'all';
+      var tabs = '<button type="button" data-se="all"' + (sel === 'all' ? ' class="on"' : '') + '>전체</button>' + Object.keys(SE).map(function (k) { return '<button type="button" data-se="' + k + '"' + (k === sel ? ' class="on"' : '') + (E[k] ? '' : ' disabled title="아직 데이터 없음"') + '>' + SE[k] + '</button>'; }).join('');
+      var qrows = function (list, withSe) { if (!list || !list.length) return '<p class="adm-empty">아직 데이터가 없습니다.</p>'; var hasPos = list[0].pos != null && !withSe; return '<table class="st-tbl"><tr><th></th>' + (withSe ? '<th class="l">검색엔진</th>' : '') + '<th>클릭</th><th>노출</th>' + (hasPos ? '<th>평균 순위</th>' : '') + '</tr>' + list.map(function (r) { return '<tr><td title="' + esc(r.k) + '">' + esc(DV[r.k] || r.k) + '</td>' + (withSe ? '<td class="l"><small>' + esc(r.se.join('·')) + '</small></td>' : '') + '<td>' + n(r.clicks) + '</td><td>' + n(r.impr) + '</td>' + (hasPos ? '<td>' + r.pos + '</td>' : '') + '</tr>'; }).join('') + '</table>'; };
+      var prows = function (list, withSe) { if (!list || !list.length) return '<p class="adm-empty">아직 데이터가 없습니다.</p>'; return '<table class="st-tbl st-ptbl"><tr><th></th>' + (withSe ? '<th class="l">검색엔진</th>' : '') + '<th>클릭</th><th>노출</th><th></th></tr>' + list.map(function (r) { var p = pageInfo(r.k); return '<tr><td title="' + esc(r.k) + '">' + esc(p.name) + (p.old ? ' <span class="st-badge">옛 주소</span>' : '') + '</td>' + (withSe ? '<td class="l"><small>' + esc(r.se.join('·')) + '</small></td>' : '') + '<td>' + n(r.clicks) + '</td><td>' + n(r.impr) + '</td><td><a class="adm-btn sm" href="' + esc(p.href) + '" target="_blank" rel="noopener">바로보기 ↗</a></td></tr>'; }).join('') + '</table>'; };
+      var srcLine = function (k) { var e = E[k]; if (!e) return '<span class="st-badge off">아직 없음</span>'; return e.source === 'api' ? '<span class="st-badge ok">자동 연결</span> ' + esc(e.from) + ' ~ ' + esc(e.to) : '<span class="st-badge">도구에서 옮긴 값</span> ' + esc(e.from || '') + ' ~ ' + esc(e.to || '') + ' <small>(' + esc(e.taken || '') + ' 기준)</small>'; };
       var body;
-      if (!sel) body = '<p class="adm-empty">아직 검색엔진 데이터가 없습니다.</p>';
-      else {
+      if (sel === 'all') {
+        var tot = { c: 0, i: 0 };
+        var rows = Object.keys(SE).map(function (k) { var e = E[k], t = (e && e.totals) || {}; if (e) { tot.c += t.clicks || 0; tot.i += t.impr || 0; } return '<tr><td><b>' + SE[k] + '</b></td><td class="l">' + srcLine(k) + '</td><td>' + (e ? n(t.clicks) : '-') + '</td><td>' + (e ? n(t.impr) : '-') + '</td><td>' + (e && t.ctr != null ? t.ctr + '%' : '-') + '</td><td>' + (e && t.pos ? t.pos : '-') + '</td><td><a class="adm-btn sm" href="' + SE_URL[k] + '" target="_blank" rel="noopener">도구 열기 ↗</a></td></tr>'; }).join('');
+        body = '<div class="st-kpi sm"><div><span>검색 클릭 (전체)</span><b>' + n(tot.c) + '</b></div><div><span>검색 노출 (전체)</span><b>' + n(tot.i) + '</b></div><div><span>클릭률</span><b>' + (tot.i ? Math.round(tot.c / tot.i * 1000) / 10 : 0) + '%</b></div><div><span>데이터가 들어온 검색엔진</span><b>' + Object.keys(E).length + ' / 4</b></div></div>' +
+          '<table class="st-tbl st-etbl"><tr><th></th><th class="l">데이터</th><th>클릭</th><th>노출</th><th>클릭률</th><th>평균 순위</th><th></th></tr>' + rows + '</table>' +
+          '<div class="st-scols"><div><h3 class="st-h3">검색어 <small>검색엔진 합산</small></h3>' + qrows(merge(E, 'queries').slice(0, 20), true) + '</div><div><h3 class="st-h3">검색으로 들어온 페이지 <small>검색엔진 합산</small></h3>' + prows(merge(E, 'pages').slice(0, 12), true) + '</div></div>';
+      } else {
         var e = E[sel], t = e.totals || {};
-        var lab = function (r) { var k = r.k; if (sel === 'google' && C3[k]) return C3[k]; if (DV[k]) return DV[k]; return String(k).replace('https://www.pns.or.kr', '') || '/'; };
-        var rows = function (list, head) { if (!list || !list.length) return ''; return '<h3 class="st-h3">' + head + '</h3><table class="st-tbl"><tr><th></th><th>클릭</th><th>노출</th>' + (list[0].pos != null ? '<th>평균 순위</th>' : '') + '</tr>' + list.map(function (r) { return '<tr><td title="' + esc(r.k) + '">' + esc(lab(r)) + '</td><td>' + n(r.clicks) + '</td><td>' + n(r.impr) + '</td>' + (r.pos != null ? '<td>' + r.pos + '</td>' : '') + '</tr>'; }).join('') + '</table>'; };
-        var src = e.source === 'api' ? '<span class="st-badge ok">자동 연결</span> 기간 ' + esc(e.from) + ' ~ ' + esc(e.to) : '<span class="st-badge">웹마스터 도구에서 옮긴 값</span> ' + esc(e.taken || '') + ' 기준 · 데이터 기간 ' + esc(e.from || '') + ' ~ ' + esc(e.to || '') + ' <small>(위에서 고른 기간과 무관)</small>';
-        body = '<p class="st-src">' + src + (e.error ? ' · <span class="st-err">자동 연결 오류: ' + esc(e.error) + '</span>' : '') + ' · <a href="' + SE_URL[sel] + '" target="_blank" rel="noopener">' + SE[sel] + ' 도구 열기 ↗</a></p>' +
+        body = '<p class="st-src">' + srcLine(sel) + (e.error ? ' · <span class="st-err">자동 연결 오류: ' + esc(e.error) + '</span>' : '') + ' · <a href="' + SE_URL[sel] + '" target="_blank" rel="noopener">' + SE[sel] + ' 도구 열기 ↗</a></p>' +
           '<div class="st-kpi sm"><div><span>클릭</span><b>' + n(t.clicks) + '</b></div><div><span>노출</span><b>' + n(t.impr) + '</b></div><div><span>클릭률</span><b>' + (t.ctr != null ? t.ctr : 0) + '%</b></div><div><span>평균 순위</span><b>' + (t.pos || '-') + '</b></div></div>' +
-          '<div class="st-scols"><div>' + rows((e.queries || []).slice(0, 15), '검색어') + '</div><div>' + rows((e.pages || []).slice(0, 10), '페이지') + rows((e.countries || []).slice(0, 8), '나라') + rows(e.devices, '기기') + '</div></div>';
+          '<div class="st-scols"><div><h3 class="st-h3">검색어</h3>' + qrows((e.queries || []).slice(0, 15)) + (e.devices && e.devices.length ? '<h3 class="st-h3">기기</h3>' + qrows(e.devices) : '') + '</div><div><h3 class="st-h3">페이지</h3>' + prows((e.pages || []).slice(0, 12)) + '</div></div>';
       }
-      var setup = (!d.setup || (!d.setup.google || !d.setup.bing)) ? '<p class="st-note">' + (!d.setup.google ? 'Google' : '') + (!d.setup.google && !d.setup.bing ? '·' : '') + (!d.setup.bing ? 'Bing' : '') + ' 자동 연결 전입니다. Cloudflare 비밀값 GSC_KEY·BING_KEY를 넣으면 고른 기간의 값이 매번 자동으로 나옵니다. 네이버·다음은 자동 연결 방법이 없어 각 도구에서 확인한 값을 옮겨 둡니다.</p>' : '<p class="st-note">네이버·다음은 자동 연결 방법이 없어 각 도구에서 확인한 값을 옮겨 둡니다.</p>';
-      box.innerHTML = card('검색엔진에서 본 우리 홈페이지 <small>검색 결과에 보인 횟수(노출)와 누른 횟수(클릭)</small> <span class="st-seg">' + tabs + '</span>', body + setup, true);
+      var missing = Object.keys(SE).filter(function (k) { return !E[k]; }).map(function (k) { return SE[k]; });
+      var note = '<p class="st-note">' + (!d.setup || !d.setup.google || !d.setup.bing ? 'Google·Bing은 Cloudflare 비밀값 GSC_KEY·BING_KEY를 넣으면 고른 기간의 값이 자동으로 나옵니다. ' : '') + '네이버·다음은 자동 연결 방법이 없어 각 도구에서 확인한 값을 옮겨 둡니다.' + (missing.length ? ' 아직 데이터가 없는 곳: ' + missing.join(', ') + '.' : '') + ' 나라별 검색 값은 위 \'지역별 방문\'의 나라별 표에 합쳐 보여 줍니다.</p>';
+      box.innerHTML = card('검색엔진에서 본 우리 홈페이지 <small>검색 결과에 보인 횟수(노출)와 누른 횟수(클릭)</small> <span class="st-seg">' + tabs + '</span>', body + note, true);
       $$('[data-se]').forEach(function (b) { b.onclick = function () { paintSearch.sel = b.getAttribute('data-se'); paintSearch(box, d); }; });
     }
     main('<h1>방문 통계</h1><p class="lead">홈페이지 방문 흐름을 봅니다. 언제·어디서·무엇을 보러 오는지, 신청까지 이어지는지 확인하세요.</p>' +

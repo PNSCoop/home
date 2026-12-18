@@ -32,14 +32,17 @@ async function google(env, from, to) {
     method: 'POST', headers: { authorization: 'Bearer ' + tok, 'content-type': 'application/json' },
     body: JSON.stringify({ startDate: from, endDate: to, dimensions: dims, rowLimit: rows, dataState: 'all' })
   }).then(async r => { const j = await r.json(); if (j.error) throw new Error('서치 콘솔: ' + j.error.message); return j.rows || []; });
-  const [tot, days, queries, pages, countries, devices] = await Promise.all([q([], 1), q(['date'], 500), q(['query'], 25), q(['page'], 15), q(['country'], 12), q(['device'], 5)]);
+  const [tot, days, queries, pages, countries, devices, cq] = await Promise.all([q([], 1), q(['date'], 500), q(['query'], 25), q(['page'], 15), q(['country'], 12), q(['device'], 5), q(['country', 'query'], 1000)]);
+  const countryQueries = {};
+  cq.forEach(r => { (countryQueries[r.keys[0]] = countryQueries[r.keys[0]] || []).push({ k: r.keys[1], clicks: r.clicks, impr: r.impressions, pos: Math.round(r.position * 10) / 10 }); });
+  Object.keys(countryQueries).forEach(k => { countryQueries[k] = countryQueries[k].sort((a, b) => b.clicks - a.clicks || b.impr - a.impr).slice(0, 30); });
   const t = tot[0] || { clicks: 0, impressions: 0, ctr: 0, position: 0 };
   const row = r => ({ k: r.keys[0], clicks: r.clicks, impr: r.impressions, pos: Math.round(r.position * 10) / 10 });
   return {
     source: 'api', from, to,
     totals: { clicks: t.clicks, impr: t.impressions, ctr: Math.round(t.ctr * 1000) / 10, pos: Math.round(t.position * 10) / 10 },
     series: days.map(r => ({ day: r.keys[0], clicks: r.clicks, impr: r.impressions })),
-    queries: queries.map(row), pages: pages.map(row), countries: countries.map(row), devices: devices.map(row)
+    queries: queries.map(row), pages: pages.map(row), countries: countries.map(row), devices: devices.map(row), countryQueries
   };
 }
 
