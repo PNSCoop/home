@@ -8,6 +8,7 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replac
 export async function boardOG({ request, next, env }, en) {
   const res = await next();
   const u = new URL(request.url);
+  if (/\/board\/(index\.html)?$/.test(u.pathname)) return boardList(res, u, en);
   if (!/\/board\/view(\.html)?$/.test(u.pathname)) return res;
   const b = u.searchParams.get('b'), id = u.searchParams.get('id');
   if (!BN[b] || !/^[\w.-]+$/.test(id || '')) return res;
@@ -39,4 +40,26 @@ export async function boardOG({ request, next, env }, en) {
     .on('link[rel="canonical"]', { element(e) { e.remove(); } })
     .on('head', { element(e) { e.append(meta, { html: true }); } })
     .transform(res);
+}
+
+/* 게시판 목록(?b=…&p=…&c=…): 검색로봇이 모든 목록을 같은 제목·설명으로 보지 않도록 게시판·쪽마다 다르게.
+   검색 결과 목록(?q=)은 색인하지 않음 */
+const BD = { notice: '사람과세상의 사업 공고·모집·행사 안내를 모았습니다.', insight: '사회연대경제 현장에서 쓴 사람과세상의 인사이트 칼럼입니다.', news: '사회적기업·협동조합 등 사회연대경제 분야의 공고·모집·지원사업 소식을 모았습니다.', data: '사회적기업·협동조합 운영에 필요한 서식·안내서·보고서를 모았습니다.', blog: '사회적기업·창업팀 인터뷰와 현장 이야기를 담은 블로그입니다.', press: '사람과세상 보도자료와 뉴스레터를 모았습니다.' };
+const BD_EN = { notice: 'Announcements, calls and events from People & Society.', insight: 'Insight columns from the field of the social and solidarity economy.', news: 'Calls, programs and news from Korea’s social and solidarity economy.', data: 'Forms, guides and reports for social enterprises and cooperatives.', blog: 'Interviews and field stories from social enterprises and startup teams.', press: 'Press releases and newsletters from People & Society.' };
+function boardList(res, u, en) {
+  const b = u.searchParams.get('b'), q = u.searchParams.get('q'), c = plain(u.searchParams.get('c') || '').slice(0, 30);
+  const pg = Math.max(1, parseInt(u.searchParams.get('p') || '1', 10) || 1);
+  if (!BN[b] && !q) return res;
+  const name = BN[b] ? (en ? BN_EN[b] : BN[b]) : (en ? 'Search' : '검색');
+  const title = name + (c ? ' · ' + c : '') + (pg > 1 ? (en ? ` (page ${pg})` : ` (${pg}쪽)`) : '') + (en ? ' | People & Society' : ' | 사람과세상');
+  const desc = (BN[b] ? (en ? BN_EN[b] : BN[b]) + ' — ' + (en ? BD_EN[b] : BD[b]) : '') + (pg > 1 ? (en ? ` Page ${pg}.` : ` ${pg}쪽 목록입니다.`) : '');
+  const canon = SITE + (en ? '/en' : '') + '/board/?b=' + b + (c ? '&c=' + encodeURIComponent(c) : '') + (pg > 1 ? '&p=' + pg : '');
+  let rw = new HTMLRewriter()
+    .on('title', { element(e) { e.setInnerContent(title); } })
+    .on('meta[property="og:title"]', { element(e) { e.setAttribute('content', title.replace(/ \| .*$/, '')); } });
+  if (q) rw = rw.on('head', { element(e) { e.append('<meta name="robots" content="noindex, follow">', { html: true }); } });
+  else rw = rw.on('meta[name="description"]', { element(e) { e.setAttribute('content', desc); } })
+    .on('meta[property="og:description"]', { element(e) { e.setAttribute('content', desc); } })
+    .on('link[rel="canonical"]', { element(e) { e.setAttribute('href', canon); } });
+  return rw.transform(res);
 }
