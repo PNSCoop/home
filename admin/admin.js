@@ -370,6 +370,7 @@
         '<div><span>평균 머문 시간 <small>(페이지당)</small></span><b>' + dur(c.dur) + '</b>' + delta(c.dur, p.dur) + '</div>' +
         '<div><span>처음 온 방문 비율</span><b>' + pct(c.newv, c.visits) + '%</b><span class="st-d">이 기기에서 처음 연 방문</span></div>' +
         '<div><span>한 페이지만 보고 나감</span><b>' + pct(c.single, c.visits) + '%</b>' + delta(pct(c.single, c.visits), pct(p.single, p.visits), true) + '</div></div>' +
+        '<div id="st-search"></div>' +
         '<div class="st-grid">' +
         card('페이지뷰·방문 추이 <span class="st-seg">' + ['day:일', 'week:주', 'month:월'].map(function (x) { x = x.split(':'); return '<button type="button" data-g="' + x[0] + '"' + (st.g === x[0] ? ' class="on"' : '') + '>' + x[1] + '</button>'; }).join('') + '</span>', line(pts), true) +
         card('요일·시간대별 방문', heat(d.heat || []), true) +
@@ -384,7 +385,39 @@
         (d.campaigns && d.campaigns.length ? card('캠페인 링크(utm)로 온 방문', bars(d.campaigns, function (r) { return r.k; }, function (r) { return r.c; })) : '') +
         '</div><p class="st-note">기록 시작: ' + esc(d.since || '-') + ' · 기간 ' + esc(d.from) + ' ~ ' + esc(d.to) + ' · 이름·IP·쿠키는 남기지 않으며, 같은 기기는 하루 단위로만 한 명으로 셉니다. 검색로봇은 빼고 셉니다.</p>';
       $$('[data-g]').forEach(function (b) { b.onclick = function () { st.g = b.getAttribute('data-g'); draw(d); }; });
-      bindLine(pts); bindTree();
+      bindLine(pts); bindTree(); searchBox();
+    }
+    /* 검색엔진 노출 (Google·Bing API 또는 웹마스터 도구에서 옮긴 스냅숏) */
+    var SRCH = null, SE = { google: 'Google', bing: 'Bing', naver: '네이버', daum: '다음' };
+    var SE_URL = { google: 'https://search.google.com/search-console', bing: 'https://www.bing.com/webmasters', naver: 'https://searchadvisor.naver.com/console/board', daum: 'https://webmaster.daum.net' };
+    var C3 = { kor: '한국', usa: '미국', jpn: '일본', chn: '중국', deu: '독일', gbr: '영국', fra: '프랑스', can: '캐나다', ind: '인도', bra: '브라질', vnm: '베트남', phl: '필리핀', arg: '아르헨티나', aus: '호주', sgp: '싱가포르', twn: '대만', hkg: '홍콩', idn: '인도네시아', tha: '태국', civ: '코트디부아르' };
+    var DV = { DESKTOP: '데스크톱', MOBILE: '모바일', TABLET: '태블릿' };
+    function searchBox() {
+      var box = $('#st-search'); if (!box) return;
+      if (SRCH && SRCH.key === F + T) return paintSearch(box, SRCH.d);
+      box.innerHTML = card('검색엔진에서 본 우리 홈페이지', '<p class="adm-empty">불러오는 중…</p>', true);
+      api('search?from=' + F + '&to=' + T).then(function (d) { SRCH = { key: F + T, d: d }; paintSearch($('#st-search'), d); })
+        .catch(function (e) { box.innerHTML = card('검색엔진에서 본 우리 홈페이지', '<p class="adm-empty">' + esc(e.message) + '</p>', true); });
+    }
+    function paintSearch(box, d) {
+      if (!box) return;
+      var E = d.engines || {}, keys = Object.keys(SE).filter(function (k) { return E[k]; });
+      var sel = paintSearch.sel && E[paintSearch.sel] ? paintSearch.sel : keys[0];
+      var tabs = Object.keys(SE).map(function (k) { return '<button type="button" data-se="' + k + '"' + (k === sel ? ' class="on"' : '') + (E[k] ? '' : ' disabled title="아직 데이터 없음"') + '>' + SE[k] + '</button>'; }).join('');
+      var body;
+      if (!sel) body = '<p class="adm-empty">아직 검색엔진 데이터가 없습니다.</p>';
+      else {
+        var e = E[sel], t = e.totals || {};
+        var lab = function (r) { var k = r.k; if (sel === 'google' && C3[k]) return C3[k]; if (DV[k]) return DV[k]; return String(k).replace('https://www.pns.or.kr', '') || '/'; };
+        var rows = function (list, head) { if (!list || !list.length) return ''; return '<h3 class="st-h3">' + head + '</h3><table class="st-tbl"><tr><th></th><th>클릭</th><th>노출</th>' + (list[0].pos != null ? '<th>평균 순위</th>' : '') + '</tr>' + list.map(function (r) { return '<tr><td title="' + esc(r.k) + '">' + esc(lab(r)) + '</td><td>' + n(r.clicks) + '</td><td>' + n(r.impr) + '</td>' + (r.pos != null ? '<td>' + r.pos + '</td>' : '') + '</tr>'; }).join('') + '</table>'; };
+        var src = e.source === 'api' ? '<span class="st-badge ok">자동 연결</span> 기간 ' + esc(e.from) + ' ~ ' + esc(e.to) : '<span class="st-badge">웹마스터 도구에서 옮긴 값</span> ' + esc(e.taken || '') + ' 기준 · 데이터 기간 ' + esc(e.from || '') + ' ~ ' + esc(e.to || '') + ' <small>(위에서 고른 기간과 무관)</small>';
+        body = '<p class="st-src">' + src + (e.error ? ' · <span class="st-err">자동 연결 오류: ' + esc(e.error) + '</span>' : '') + ' · <a href="' + SE_URL[sel] + '" target="_blank" rel="noopener">' + SE[sel] + ' 도구 열기 ↗</a></p>' +
+          '<div class="st-kpi sm"><div><span>클릭</span><b>' + n(t.clicks) + '</b></div><div><span>노출</span><b>' + n(t.impr) + '</b></div><div><span>클릭률</span><b>' + (t.ctr != null ? t.ctr : 0) + '%</b></div><div><span>평균 순위</span><b>' + (t.pos || '-') + '</b></div></div>' +
+          '<div class="st-scols"><div>' + rows((e.queries || []).slice(0, 15), '검색어') + '</div><div>' + rows((e.pages || []).slice(0, 10), '페이지') + rows((e.countries || []).slice(0, 8), '나라') + rows(e.devices, '기기') + '</div></div>';
+      }
+      var setup = (!d.setup || (!d.setup.google || !d.setup.bing)) ? '<p class="st-note">' + (!d.setup.google ? 'Google' : '') + (!d.setup.google && !d.setup.bing ? '·' : '') + (!d.setup.bing ? 'Bing' : '') + ' 자동 연결 전입니다. Cloudflare 비밀값 GSC_KEY·BING_KEY를 넣으면 고른 기간의 값이 매번 자동으로 나옵니다. 네이버·다음은 자동 연결 방법이 없어 각 도구에서 확인한 값을 옮겨 둡니다.</p>' : '<p class="st-note">네이버·다음은 자동 연결 방법이 없어 각 도구에서 확인한 값을 옮겨 둡니다.</p>';
+      box.innerHTML = card('검색엔진에서 본 우리 홈페이지 <small>검색 결과에 보인 횟수(노출)와 누른 횟수(클릭)</small> <span class="st-seg">' + tabs + '</span>', body + setup, true);
+      $$('[data-se]').forEach(function (b) { b.onclick = function () { paintSearch.sel = b.getAttribute('data-se'); paintSearch(box, d); }; });
     }
     main('<h1>방문 통계</h1><p class="lead">홈페이지 방문 흐름을 봅니다. 언제·어디서·무엇을 보러 오는지, 신청까지 이어지는지 확인하세요.</p>' +
       '<div class="adm-bar st-range">' + [[7, '7일'], [30, '30일'], [90, '90일'], [365, '1년']].map(function (x) { return '<button class="adm-btn sm' + (st.days === x[0] ? ' pri' : '') + '" type="button" data-days="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '<span class="st-custom"><input type="date" id="st-from" value="' + (st.from || kday(-(st.days - 1))) + '"> ~ <input type="date" id="st-to" value="' + (st.to || kday(0)) + '"><button class="adm-btn sm' + (st.days === 0 ? ' pri' : '') + '" type="button" id="st-go">기간 조회</button><button class="adm-btn sm" type="button" id="st-all">전체</button></span>' + '<button class="adm-btn sm st-print" type="button" onclick="window.print()">A4로 인쇄 · PDF 저장</button></div><div class="st-ptitle">사회적협동조합 사람과세상 · 홈페이지 방문 통계</div><div id="st-body"><p class="adm-empty">불러오는 중…</p></div>');
