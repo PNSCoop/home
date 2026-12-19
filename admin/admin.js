@@ -419,7 +419,8 @@
         return { name: '옛 홈페이지 주소 (옮긴 글을 찾지 못함)', href: u.href.replace(/ \(.*$/, ''), old: true };
       }
       if (/\/board\/view/.test(path) && q.get('b')) { var b = q.get('b'), id = q.get('id'); return { name: (en ? '영문 · ' : '') + (BN[b] || b) + ' · ' + ((POSTS[b] || {})[id] || id), href: u.href }; }
-      return { name: (en ? '영문 · ' : '') + (PN[base] || path), href: u.href };
+      var sub = /^(\/[^/]+\/)check\/$/.exec(base);
+      return { name: (en ? '영문 · ' : '') + (PN[base] || (sub && PN[sub[1]] ? PN[sub[1]] + ' 자가진단' : path)), href: u.href };
     }
     function cname(k) { return C3[k] || CN[k] || k; }
     var CQ = null, NSEL = null;
@@ -472,7 +473,7 @@
       var body;
       if (sel === 'all') {
         var tot = { c: 0, i: 0 };
-        var rows = Object.keys(SE).map(function (k) { var e = E[k], t = (e && e.totals) || {}, has = e && e.totals; if (has) { tot.c += t.clicks || 0; tot.i += t.impr || 0; } return '<tr><td><b>' + SE[k] + '</b></td><td class="l">' + srcLine(k) + (e && e.diag ? ' <small>사이트 진단만</small>' : '') + '</td><td>' + (has ? n(t.clicks) : '-') + '</td><td>' + (has ? n(t.impr) : '-') + '</td><td>' + (has && t.ctr != null ? t.ctr + '%' : '-') + '</td><td>' + (has && t.pos ? t.pos : '-') + '</td><td><a class="adm-btn sm" href="' + SE_URL[k] + '" target="_blank" rel="noopener">도구 열기 ↗</a></td></tr>'; }).join('');
+        var rows = Object.keys(SE).map(function (k) { var e = E[k], t = (e && e.totals) || {}, has = e && e.totals; if (has) { tot.c += t.clicks || 0; tot.i += t.impr || 0; } return '<tr><td><b>' + SE[k] + '</b></td><td class="l">' + srcLine(k) + (e && e.diag && !e.totals ? ' <small>사이트 진단만</small>' : '') + '</td><td>' + (has ? n(t.clicks) : '-') + '</td><td>' + (has ? n(t.impr) : '-') + '</td><td>' + (has && t.ctr != null ? t.ctr + '%' : '-') + '</td><td>' + (has && t.pos ? t.pos : '-') + '</td><td><a class="adm-btn sm" href="' + SE_URL[k] + '" target="_blank" rel="noopener">도구 열기 ↗</a></td></tr>'; }).join('');
         body = '<div class="st-kpi sm"><div><span>검색 클릭 (전체)</span><b>' + n(tot.c) + '</b></div><div><span>검색 노출 (전체)</span><b>' + n(tot.i) + '</b></div><div><span>클릭률</span><b>' + (tot.i ? Math.round(tot.c / tot.i * 1000) / 10 : 0) + '%</b></div><div><span>데이터가 들어온 검색엔진</span><b>' + Object.keys(E).length + ' / 4</b></div></div>' +
           '<table class="st-tbl st-etbl"><tr><th></th><th class="l">데이터</th><th>클릭</th><th>노출</th><th>클릭률</th><th>평균 순위</th><th></th></tr>' + rows + '</table>' +
           '<div class="st-scols"><div><h3 class="st-h3">검색어 <small>검색엔진 합산</small></h3>' + qrows(merge(E, 'queries').slice(0, 20), true) + '</div><div><h3 class="st-h3">검색으로 들어온 페이지 <small>검색엔진 합산</small></h3>' + prows(merge(E, 'pages').slice(0, 12), true) + '</div></div>';
