@@ -410,6 +410,7 @@
       });
     }
     function pageInfo(k) {
+      if (!/^(https?:|\/)/.test(String(k))) return { name: k, href: '', old: /옛/.test(k) };
       var u; try { u = new URL(k, 'https://www.pns.or.kr'); } catch (e) { return { name: k, href: k }; }
       var q = u.searchParams, path = u.pathname, en = /^\/en\//.test(path), base = en ? path.slice(3) : path;
       if (q.get('com_board_idx')) {
@@ -466,7 +467,7 @@
       var sel = paintSearch.sel && (paintSearch.sel === 'all' || E[paintSearch.sel]) ? paintSearch.sel : 'all';
       var tabs = '<button type="button" data-se="all"' + (sel === 'all' ? ' class="on"' : '') + '>전체</button>' + Object.keys(SE).map(function (k) { return '<button type="button" data-se="' + k + '"' + (k === sel ? ' class="on"' : '') + (E[k] ? '' : ' disabled title="아직 데이터 없음"') + '>' + SE[k] + '</button>'; }).join('');
       var qrows = function (list, withSe) { if (!list || !list.length) return '<p class="adm-empty">아직 데이터가 없습니다.</p>'; var hasPos = list[0].pos != null && !withSe; return '<table class="st-tbl"><tr><th></th>' + (withSe ? '<th class="l">검색엔진</th>' : '') + '<th>클릭</th><th>노출</th>' + (hasPos ? '<th>평균 순위</th>' : '') + '</tr>' + list.map(function (r) { return '<tr><td title="' + esc(r.k) + '">' + esc(DV[r.k] || r.k) + '</td>' + (withSe ? '<td class="l"><small>' + esc(r.se.join('·')) + '</small></td>' : '') + '<td>' + n(r.clicks) + '</td><td>' + n(r.impr) + '</td>' + (hasPos ? '<td>' + r.pos + '</td>' : '') + '</tr>'; }).join('') + '</table>'; };
-      var prows = function (list, withSe) { if (!list || !list.length) return '<p class="adm-empty">아직 데이터가 없습니다.</p>'; return '<table class="st-tbl st-ptbl"><tr><th></th>' + (withSe ? '<th class="l">검색엔진</th>' : '') + '<th>클릭</th><th>노출</th><th></th></tr>' + list.map(function (r) { var p = pageInfo(r.k); return '<tr><td title="' + esc(r.k) + '">' + esc(p.name) + (p.old ? ' <span class="st-badge">옛 주소</span>' : '') + '</td>' + (withSe ? '<td class="l"><small>' + esc(r.se.join('·')) + '</small></td>' : '') + '<td>' + n(r.clicks) + '</td><td>' + n(r.impr) + '</td><td><a class="adm-btn sm" href="' + esc(p.href) + '" target="_blank" rel="noopener">바로보기 ↗</a></td></tr>'; }).join('') + '</table>'; };
+      var prows = function (list, withSe) { if (!list || !list.length) return '<p class="adm-empty">아직 데이터가 없습니다.</p>'; return '<table class="st-tbl st-ptbl"><tr><th></th>' + (withSe ? '<th class="l">검색엔진</th>' : '') + '<th>클릭</th><th>노출</th><th></th></tr>' + list.map(function (r) { var p = pageInfo(r.k); return '<tr><td title="' + esc(r.k) + '">' + esc(p.name) + (p.old ? ' <span class="st-badge">옛 주소</span>' : '') + '</td>' + (withSe ? '<td class="l"><small>' + esc(r.se.join('·')) + '</small></td>' : '') + '<td>' + n(r.clicks) + '</td><td>' + n(r.impr) + '</td><td>' + (p.href ? '<a class="adm-btn sm" href="' + esc(p.href) + '" target="_blank" rel="noopener">바로보기 ↗</a>' : '') + '</td></tr>'; }).join('') + '</table>'; };
       var srcLine = function (k) { var e = E[k]; if (!e) return '<span class="st-badge off">아직 없음</span>'; return e.source === 'api' ? '<span class="st-badge ok">자동 연결</span> ' + esc(e.from) + ' ~ ' + esc(e.to) : '<span class="st-badge">도구에서 옮긴 값</span> ' + (e.from ? esc(e.from) + ' ~ ' + esc(e.to || '') + ' ' : '') + '<small>(' + esc(e.taken || '') + ' 기준)</small>'; };
       var body;
       if (sel === 'all') {
