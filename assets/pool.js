@@ -36,3 +36,22 @@ window.PNS_POOL_FIELDS = [
   }, true);
   sync();
 })();
+
+/* 서명 칸: 손가락·마우스로 그린 서명을 PNG(투명 바탕)로 hidden input "sign"에 담음 */
+(function () {
+  document.querySelectorAll('.sign-pad').forEach(function (pad) {
+    var cv = pad.querySelector('canvas'), ctx = cv.getContext('2d'), f = pad.closest('form'), out = f && f.querySelector('[name=sign]'), drawing = false, has = false, last = null;
+    ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#111';
+    function pt(e) { var r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) * cv.width / r.width, y: (e.clientY - r.top) * cv.height / r.height }; }
+    cv.addEventListener('pointerdown', function (e) { e.preventDefault(); drawing = true; last = pt(e); cv.setPointerCapture(e.pointerId); ctx.beginPath(); ctx.arc(last.x, last.y, 1.5, 0, 7); ctx.fill(); });
+    cv.addEventListener('pointermove', function (e) { if (!drawing) return; var p = pt(e); ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(p.x, p.y); ctx.stroke(); last = p; has = true; });
+    function end() { if (!drawing) return; drawing = false; if (has && out) out.value = cv.toDataURL('image/png'); }
+    cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end); cv.addEventListener('pointerleave', end);
+    pad.querySelector('.sign-clear').addEventListener('click', function () { ctx.clearRect(0, 0, cv.width, cv.height); has = false; if (out) out.value = ''; });
+    if (f) f.addEventListener('submit', function (e) { if (out && out.value) return; e.preventDefault(); e.stopImmediatePropagation(); var m = f.querySelector('.msg'); m.className = 'msg err'; m.textContent = '서명 칸에 서명해 주세요.'; pad.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, true);
+  });
+  /* 증빙서류: 합쳐서 15MB 이하 */
+  document.querySelectorAll('input[name=proof]').forEach(function (inp) {
+    inp.addEventListener('change', function () { var t = 0; for (var i = 0; i < inp.files.length; i++) t += inp.files[i].size; if (t > 15 * 1024 * 1024 || inp.files.length > 5) { alert('증빙서류는 5개, 합쳐서 15MB 이하로 올려 주세요.'); inp.value = ''; } });
+  });
+})();

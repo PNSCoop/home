@@ -916,6 +916,10 @@ button.btn{font-family:inherit;cursor:pointer}
 .pf .msg{margin:0;font-weight:700}.pf .msg.err{color:#c43c3c}.pf .msg.ok{color:#1d7a46}
 .pf .done{text-align:center;padding:30px 10px}.pf .done b{display:block;font-size:20px;margin-bottom:8px}
 .pf [data-show]{display:none}.pf [data-show].on{display:grid}
+.pf-grid{display:grid;gap:6px}.pf-r3{display:grid;grid-template-columns:1.1fr 1.5fr 1.2fr;gap:6px}@media(max-width:640px){.pf-r3{grid-template-columns:1fr}.pf-r3+.pf-r3{margin-top:8px}}
+.pf .agree label{display:flex;gap:8px;align-items:flex-start;margin-top:6px}.pf .agree .pf-more{gap:8px;margin-top:10px;padding:12px 14px;border-radius:10px;background:var(--bg-2,#f6f7f9)}.pf .agree .pf-more label{display:grid}
+.pf .agree.kosea{border-left:3px solid #1f3a5c}.pf .agree .pf-file{display:grid;gap:4px;margin-top:10px}.pf .agree .pf-file .hint,.pf .agree .hint{font-weight:400}
+.sign-pad{position:relative;max-width:600px}.sign-pad canvas{width:100%;height:auto;aspect-ratio:600/180;background:#fff;border:1.5px dashed var(--line,#cfd5dd);border-radius:10px;touch-action:none;cursor:crosshair;display:block}.sign-pad .sign-clear{position:absolute;right:8px;top:8px;padding:4px 10px;font-size:13px}
 @media (max-width:640px){.pf{padding:20px}.pf .car{grid-template-columns:1fr}}
 .welfare{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .welfare .card h3{font-size:17px;margin:0}.welfare .card ul{margin:0;padding-left:16px;display:grid;gap:4px;font-size:14.5px;color:var(--ink-2)}
