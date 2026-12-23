@@ -43,4 +43,20 @@
   document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href^="#"]'); if (a) openFor(decodeURIComponent(a.getAttribute('href').slice(1))); });
   addEventListener('hashchange', function () { openFor(decodeURIComponent(location.hash.slice(1))); });
   openFor(decodeURIComponent(location.hash.slice(1)));
+  /* 관심 분야 고르기: data-pick 카드를 누르거나 주소에 ?i=분야 가 있으면 신청서의 관심 분야에 체크하고 신청서를 엽니다 */
+  function pick(v, go) {
+    var box = null;
+    document.querySelectorAll('form.pf input[name="interest"]').forEach(function (x) { if (x.value === v) { x.checked = true; box = x.form; } });
+    if (!box) return;
+    folds.forEach(function (x) { if (x.f === box) x.open(false); });
+    if (go) box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (window.pnsTrack) pnsTrack('click', '관심 분야: ' + v);
+  }
+  document.querySelectorAll('[data-pick]').forEach(function (c) {
+    function go(e) { if (e.target.closest('a')) return; pick(c.getAttribute('data-pick'), true); }
+    c.addEventListener('click', go);
+    c.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(e); } });
+  });
+  var qi = new URLSearchParams(location.search).get('i');
+  if (qi) setTimeout(function () { pick(qi, true); }, 300);
 })();

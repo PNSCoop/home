@@ -19,6 +19,7 @@ export async function onRequestPost({ request, env }) {
     const need = en ? { org: 'Organization name', person: 'Contact person', phone: 'Phone', email: 'Email' } : { org: '업체·기관명', person: '담당자 이름', phone: '전화번호', email: '이메일' };
     for (const k in need) if (!r[k]) return reply(request, { error: E(need[k] + '을(를) 적어 주세요.', 'Please enter: ' + need[k]) }, 400);
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(r.email)) return reply(request, { error: E('이메일 주소를 확인해 주세요.', 'Please check the email address.') }, 400);
+    r.interest = f.getAll('interest').map(x => clean(x, 30)).filter(Boolean).slice(0, 8).join(', ');
     r.name = r.org; r.id = newId(); r.at = kstNow(); r.status = 'new'; r.memo = '';
     r.mailed = await sendMail(env, r.email, ...MAILS.partner(r));
     await updateInbox(env, 'partner', list => ({ list: [r].concat(list), result: r.id }), [], '사업제휴 신청 접수 ' + r.id);

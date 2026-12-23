@@ -17,7 +17,7 @@ export async function boardOG({ request, next, env }, en) {
   for (const t of tries) {
     try { const r = await env.ASSETS.fetch(new URL(t, u.origin)); if (r.ok) { p = await r.json(); break; } } catch (e) {}
   }
-  if (!p) return res;
+  if (!p) return new Response(res.body, { status: 404, headers: res.headers });
   const site = en ? 'People & Society Social Cooperative' : '사회적협동조합 사람과세상';
   const title = plain(p.title) + (en ? ' | People & Society' : ' | 사람과세상');
   const desc = plain(p.summary || p.body).slice(0, 150) || (en ? BN_EN[b] : BN[b]);
@@ -26,19 +26,36 @@ export async function boardOG({ request, next, env }, en) {
   else if (img && !/^https?:/.test(img)) img = SITE + '/' + img.replace(/^(\.\.\/)+|^\//, '');
   if (!img) img = SITE + '/assets/ci/og-image.png';
   const q = `?b=${b}&id=${encodeURIComponent(id)}`;
-  const ko = `${SITE}/board/view.html${q}`, enu = `${SITE}/en/board/view.html${q}`;
+  const ko = `${SITE}/board/view${q}`, enu = `${SITE}/en/board/view${q}`;
   const url = en ? enu : ko;
   let meta = `<meta property="og:type" content="article"><meta property="og:site_name" content="${esc(site)}">` +
     `<meta property="og:title" content="${esc(plain(p.title))}"><meta property="og:description" content="${esc(desc)}">` +
     `<meta property="og:url" content="${esc(url)}"><meta property="og:image" content="${esc(img)}"><meta property="og:locale" content="${en ? 'en_US' : 'ko_KR'}"><meta name="twitter:card" content="summary_large_image">` +
     `<link rel="canonical" href="${esc(url)}">`;
   if (b === 'insight') meta += `<link rel="alternate" hreflang="ko" href="${esc(ko)}"><link rel="alternate" hreflang="en" href="${esc(enu)}"><link rel="alternate" hreflang="x-default" href="${esc(ko)}">`;
+  /* 검색엔진이 알아보는 글 정보(구조화 데이터) */
+  const iso = d => /^\d{4}-\d{2}-\d{2}/.test(d || '') ? String(d).slice(0, 10) : undefined;
+  const ld = { '@context': 'https://schema.org', '@type': b === 'insight' || b === 'blog' ? 'Article' : 'NewsArticle',
+    headline: plain(p.title).slice(0, 110), description: desc, image: [img], datePublished: iso(p.date), dateModified: iso(p.updated) || iso(p.date),
+    mainEntityOfPage: url, inLanguage: en ? 'en' : 'ko',
+    author: b === 'insight' && p.author ? { '@type': 'Person', name: plain(p.author), jobTitle: p.role ? plain(p.role) : undefined } : { '@type': 'Organization', name: site, url: SITE + '/' },
+    publisher: { '@type': 'Organization', '@id': SITE + '/#org', name: site, logo: { '@type': 'ImageObject', url: SITE + '/assets/ci/og-image.png' } } };
+  const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: en ? 'Home' : '사람과세상', item: SITE + (en ? '/en/' : '/') },
+    { '@type': 'ListItem', position: 2, name: en ? BN_EN[b] : BN[b], item: SITE + (en ? '/en' : '') + '/board/?b=' + b },
+    { '@type': 'ListItem', position: 3, name: plain(p.title).slice(0, 80), item: url }] };
+  meta += '<script type="application/ld+json">' + JSON.stringify(ld).replace(/</g, '\\u003c') + '</script><script type="application/ld+json">' + JSON.stringify(crumbs).replace(/</g, '\\u003c') + '</script>';
+  /* 자바스크립트를 돌리지 않는 검색로봇(네이버·다음 등)도 본문을 읽도록 글을 미리 넣어 둠. 화면에서는 board.js가 곧바로 다시 그림 */
+  const MEDIA = 'https://pnscoop.github.io/home-media/';
+  const body = String(p.body || '').replace(/<script[\s\S]*?<\/script>/gi, '').replace(/ on\w+="[^"]*"/gi, '').replace(/src="media\/([^"]+)"/g, (_, m) => `src="${MEDIA}${m}" loading="lazy"`);
+  const pre = `<header class="pv-head"><span class="tag">${esc(plain(p.cat || ''))}</span><h1>${esc(plain(p.title))}</h1><p class="pv-meta"><time datetime="${esc(iso(p.date) || '')}">${esc(String(p.date || '').replace(/-/g, '.'))}</time></p></header><div class="pv-body">${body}</div>`;
   return new HTMLRewriter()
     .on('title', { element(e) { e.setInnerContent(title); } })
     .on('meta[name="description"]', { element(e) { e.setAttribute('content', desc); } })
     .on('meta[property^="og:"]', { element(e) { e.remove(); } })
     .on('link[rel="canonical"]', { element(e) { e.remove(); } })
     .on('head', { element(e) { e.append(meta, { html: true }); } })
+    .on('article#pv', { element(e) { e.setInnerContent(pre, { html: true }); } })
     .transform(res);
 }
 
@@ -56,10 +73,11 @@ function boardList(res, u, en) {
   const canon = SITE + (en ? '/en' : '') + '/board/?b=' + b + (c ? '&c=' + encodeURIComponent(c) : '') + (pg > 1 ? '&p=' + pg : '');
   let rw = new HTMLRewriter()
     .on('title', { element(e) { e.setInnerContent(title); } })
-    .on('meta[property="og:title"]', { element(e) { e.setAttribute('content', title.replace(/ \| .*$/, '')); } });
+    .on('meta[property="og:title"]', { element(e) { e.setAttribute('content', title); } });
   if (q) rw = rw.on('head', { element(e) { e.append('<meta name="robots" content="noindex, follow">', { html: true }); } });
   else rw = rw.on('meta[name="description"]', { element(e) { e.setAttribute('content', desc); } })
     .on('meta[property="og:description"]', { element(e) { e.setAttribute('content', desc); } })
-    .on('link[rel="canonical"]', { element(e) { e.setAttribute('href', canon); } });
+    .on('link[rel="canonical"]', { element(e) { e.setAttribute('href', canon); } })
+    .on('meta[property="og:url"]', { element(e) { e.setAttribute('content', canon); } });
   return rw.transform(res);
 }

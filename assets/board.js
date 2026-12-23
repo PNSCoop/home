@@ -34,7 +34,31 @@
   function badge(r){ var s=status(r); return s&&ST[s] ? '<span class="st '+ST[s][1]+'">'+ST[s][0]+'</span>' : ''; }
 
   /* ---------- 목록 ---------- */
+  /* 전체 검색: ?q=낱말 (게시판 b 없이) — 모든 게시판의 제목·요약에서 찾음 */
+  function renderSearchAll(kw){
+    var box = $('#bd'); if(!box) return;
+    var page = Math.max(1,+(q('p')||1));
+    document.title = '전체 검색: '+kw+' | 사람과세상';
+    $('#bd-title').textContent = '전체 검색';
+    $('#bd-desc').textContent = '공지사항·인사이트 칼럼·사회연대경제 소식·자료실·블로그·보도자료에서 찾은 글입니다.';
+    $('#bd-tabs').innerHTML = ORDER.map(function(k){ return '<a href="?b='+k+'&q='+encodeURIComponent(kw)+'">'+BOARDS[k].name+'</a>'; }).join('');
+    var f = $('#bd-search'); f.q.value = kw; f.onsubmit = function(e){ e.preventDefault(); var v=f.q.value.trim(); if(v) location.search = '?q='+encodeURIComponent(v); };
+    var K = kw.toLowerCase().split(/\s+/).filter(Boolean);
+    Promise.all(ORDER.map(function(k){ return getJSON(D(k)+k+'.json').then(function(d){ return d.posts.filter(function(p){ return (!p.at || p.at <= TODAY); }).map(function(p){ p._b=k; return p; }); }).catch(function(){ return []; }); })).then(function(R){
+      var list = [].concat.apply([], R).filter(function(p){ var h=(p.t+' '+(p.s||'')+' '+(p.c||'')).toLowerCase(); return K.every(function(w){ return h.indexOf(w)>=0; }); });
+      list.sort(function(a,b){ return (b.d||'').localeCompare(a.d||''); });
+      var pages = Math.max(1,Math.ceil(list.length/PER)); page=Math.min(page,pages);
+      $('#bd-count').textContent = '찾은 글 '+list.length.toLocaleString()+'개';
+      $('#bd-chips').innerHTML = '';
+      box.className = 'bd-list';
+      box.innerHTML = list.length ? list.slice((page-1)*PER,page*PER).map(function(p){ return '<a class="bd-row" href="view.html?b='+p._b+'&id='+encodeURIComponent(p.id)+'"><span class="tag">'+BOARDS[p._b].name+'</span><span class="bd-t">'+esc(p.t)+'</span><time>'+dateText(p)+'</time></a>'; }).join('') : '<p class="bd-empty">찾은 글이 없습니다. 다른 낱말로 찾아보세요.</p>';
+      var pg=''; var s0=Math.max(1,page-4), e0=Math.min(pages,s0+9), L=function(i){ return '?q='+encodeURIComponent(kw)+(i>1?'&p='+i:''); };
+      if(pages>1){ if(page>1) pg+='<a href="'+L(page-1)+'" aria-label="이전 쪽">‹</a>'; for(var i=s0;i<=e0;i++) pg+='<a href="'+L(i)+'"'+(i===page?' aria-current="page"':'')+'>'+i+'</a>'; if(page<pages) pg+='<a href="'+L(page+1)+'" aria-label="다음 쪽">›</a>'; }
+      $('#bd-pages').innerHTML = pg;
+    });
+  }
   function renderList(){
+    if(!BOARDS[q('b')] && q('q')) return renderSearchAll(q('q'));
     var b = BOARDS[q('b')] ? q('b') : 'notice';
     var box = $('#bd'); if(!box) return;
     document.title = BOARDS[b].name + ' | 사람과세상';
@@ -60,7 +84,7 @@
       });
       var pages = Math.max(1,Math.ceil(list.length/PER)); page=Math.min(page,pages);
       var rows = list.slice((page-1)*PER,page*PER);
-      $('#bd-count').textContent = (kw||cat||only ? '찾은 글 ' : '전체 ')+list.length.toLocaleString()+'개';
+      $('#bd-count').innerHTML = esc((kw||cat||only ? '찾은 글 ' : '전체 ')+list.length.toLocaleString()+'개') + (kw ? ' · <a href="?q='+encodeURIComponent(kw)+'">모든 게시판에서 찾기 →</a>' : '');
       if(!rows.length){ box.innerHTML='<p class="bd-empty">'+(only?'지금 모집 중인 글이 없습니다.':'글이 없습니다.')+'</p>'; }
       else if(b==='insight'){
         box.className='bd-cards ins-cards';
@@ -104,6 +128,7 @@
         '<div class="pv-body">'+body+'</div>'+
         (b==='insight' && p.author ? '<aside class="ins-by">'+(p.person?'<img class="ava" src="'+root+'assets/people/'+esc(p.person)+'.svg" alt="'+esc(p.author)+' 캐리커처">':p.photo?'<img src="'+esc(media(p.photo))+'" alt="">':'')+'<div>'+(p.wt==='guest'?'<span class="ins-wt">객원 필자</span>':'')+'<b>'+esc(p.author)+(p.role?' <small>'+esc(p.role)+'</small>':'')+'</b>'+(p.bio?'<p>'+esc(p.bio)+'</p>':'')+'</div></aside>'+(p.wt==='org'?'':'<p class="ins-note">이 칼럼은 필자 개인의 견해이며 사람과세상의 공식 입장과 다를 수 있습니다.</p>') : '')+
         share(p)+
+        ((b==='insight'||b==='blog') ? '<aside class="pv-cta"><div><b>'+(b==='insight'?'이 주제로 함께 일해 보고 싶으신가요?':'이런 현장을 함께 만들고 싶으신가요?')+'</b><p>교육·창업지원·CSR·ESG 협력 등 어떤 제안이든 편하게 남겨 주세요. 담당자가 1주일 안에 연락드립니다.</p></div><a class="btn btn-main" href="'+root+'partner/#contact" data-track="글 아래 협업 제안">협업 제안하기</a></aside>' : '')+
         (p.link?'<p><a class="btn btn-line" href="'+esc(p.link)+'" target="_blank" rel="noopener">기사 원문 보기</a></p>':'');
       var nav='';
       if(i>0) nav+='<a href="view.html?b='+b+'&id='+encodeURIComponent(L[i-1].id)+'"><small>다음 글</small>'+esc(L[i-1].t)+'</a>';

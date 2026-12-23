@@ -308,3 +308,11 @@ body.adm{background:var(--bg-2);min-height:100vh}
 .adm-stat.is-new b,.adm-stat.is-new span{color:#e03131}
 .adm-stat.is-new{border-color:#f3b4b4}
 tr.is-new td,tr.is-new td a{color:#e03131;font-weight:700}
+/* 글쓰기: 검색·공유 미리보기 */
+.adm-seo{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px;align-items:start}
+.adm-seo .seo-g{padding:14px 16px;border:1px solid var(--line,#e4e6e8);border-radius:12px;background:#fff;color:#202124;font-family:arial,sans-serif}
+.adm-seo .seo-g small{display:block;color:#4d5156;font-size:12px}.adm-seo .seo-g b{display:block;color:#1a0dab;font-size:18px;font-weight:400;margin:4px 0}.adm-seo .seo-g p{margin:0;color:#4d5156;font-size:13.5px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.adm-seo .seo-k{border:1px solid var(--line,#e4e6e8);border-radius:12px;overflow:hidden;background:#fff;color:#1f2427}
+.adm-seo .seo-k img{display:block;width:100%;aspect-ratio:1.91/1;object-fit:cover;background:#f4f5f6}.adm-seo .seo-k b{display:block;padding:10px 12px 2px;font-size:14px}.adm-seo .seo-k p{margin:0;padding:0 12px;font-size:12.5px;color:#5b636b}.adm-seo .seo-k small{display:block;padding:6px 12px 10px;font-size:11.5px;color:#8a9097}
+.adm-seo .seo-w,.adm-seo .seo-ok{grid-column:1/-1;margin:0;font-size:13.5px}.adm-seo .seo-w{padding-left:18px;color:#a35d00}.adm-seo .seo-ok{color:#1f6b45}
+@media (max-width:760px){.adm-seo{grid-template-columns:1fr}}
