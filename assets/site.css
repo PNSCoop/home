@@ -1358,3 +1358,8 @@ html[lang=en] .ins-fig a::after{content:'Click to enlarge'}
 /* 전체 검색 결과 */
 .bd-row .bd-b{flex:none;font-size:12px;font-weight:700;color:var(--main-ink);margin-right:8px}
 .pf-field{display:grid;gap:6px;font-size:14px;font-weight:600;color:var(--ink-2)}.pf-field small{font-weight:500;color:var(--ink-3)}
+/* 기관소개 · 소개 자료 내려받기 */
+.doc-dl .card{display:flex;flex-direction:column;gap:8px}
+.doc-dl img{width:100%;height:190px;object-fit:contain;background:var(--bg-2);border-radius:10px;padding:10px;box-sizing:border-box}
+.doc-dl h3 small{font-size:13px;font-weight:600;color:var(--ink-3);margin-left:4px}
+.doc-dl p{flex:1;margin:0}.doc-dl .btns{display:flex;gap:8px;flex-wrap:wrap}
