@@ -1490,6 +1490,14 @@
     main('<h1>기본 정보</h1><p class="lead">홈페이지 여러 곳에 나오는 연락처입니다. 여기서 한 번 고치면 모든 페이지에 반영되도록 4단계에서 연결합니다.</p>' +
       '<form class="adm-card adm-form" id="sf">' + row('대표전화', '<input class="adm-in" name="tel" value="' + esc(S.tel) + '">') + row('창업지원팀', '<input class="adm-in" name="tel_startup" value="' + esc(S.tel_startup) + '">') + row('팩스', '<input class="adm-in" name="fax" value="' + esc(S.fax) + '" placeholder="확정 전에는 비워 둡니다">') + row('이메일', '<input class="adm-in" name="email" value="' + esc(S.email) + '">') + row('주소', '<input class="adm-in" name="addr" style="width:100%" value="' + esc(S.addr) + '">') + row('사업자등록번호', '<input class="adm-in" name="biz" value="' + esc(S.biz) + '">') + '<div class="adm-inline" style="justify-content:flex-end"><button class="adm-btn pri" type="submit">저장</button></div></form>');
     $('#sf').onsubmit = function (e) { e.preventDefault(); var f = e.target, o = {}; Object.keys(S).forEach(function (k) { o[k] = f[k].value.trim(); }); API.queue('data/site.json', 'json', o, '기본 정보'); API.commit('기본 정보 수정'); };
+    /* 주간 운영 리포트 메일 (functions/_weekly.js) */
+    $('#adm-main').insertAdjacentHTML('beforeend', '<section class="adm-card" style="margin-top:16px"><h2>주간 운영 리포트 메일</h2><p class="hint">매주 월요일 아침 지난주 방문·신청 접수·이번 주 마감 모집·고칠 링크를 메일로 보냅니다.</p><p id="wk-to" class="adm-empty">불러오는 중…</p><div class="adm-inline"><button class="adm-btn" type="button" id="wk-prev">지난주 리포트 미리보기</button><button class="adm-btn pri" type="button" id="wk-send">지금 보내기</button></div><div id="wk-box" style="margin-top:12px"></div></section>');
+    if (API.mode !== 'live') { $('#wk-to').textContent = '실제 사이트에서만 쓸 수 있습니다.'; return; }
+    api('weekly').then(function (d) {
+      $('#wk-to').innerHTML = d.to && d.to.length ? '받는 사람: <b>' + d.to.map(esc).join(', ') + '</b> <small>(바꾸려면 비공개 저장소 report.json)</small>' : '받는 사람이 아직 정해지지 않았습니다.';
+      $('#wk-prev').onclick = function () { var f = document.createElement('iframe'); f.style.cssText = 'width:100%;height:720px;border:1px solid var(--line);border-radius:12px;background:#fff'; f.srcdoc = '<body style="margin:20px">' + d.html + '</body>'; $('#wk-box').innerHTML = ''; $('#wk-box').appendChild(f); };
+    }).catch(function (e) { $('#wk-to').textContent = e.message; });
+    $('#wk-send').onclick = function () { if (!confirm('지난주 리포트를 지금 받는 사람에게 보낼까요?')) return; this.disabled = true; api('weekly', { method: 'POST' }).then(function (r) { toast(r.ok ? '보냈습니다 (' + r.ok + '/' + r.total + ')' : '보내지 못했습니다.'); }).catch(function (e) { toast(e.message); }).then(function () { $('#wk-send').disabled = false; }); };
   }
 
   /* ---------- 직원·권한 ---------- */
