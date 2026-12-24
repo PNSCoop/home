@@ -17,7 +17,20 @@ export async function onRequestPost({ request, env, data }) {
       /* 관리자 화면은 비밀번호 값을 모르므로, 저장할 때 기존 비밀번호를 이메일로 찾아 그대로 둠 */
       const old = await staffList(env, true), inc = JSON.parse(f.text || '[]');
       if (u.role !== 'super' && inc.some(x => x.role === 'super' && !old.some(o => o.email === x.email && o.role === 'super'))) return json({ error: '슈퍼관리자 지정은 슈퍼관리자만 할 수 있습니다.' }, 403);
-      inc.forEach(x => { delete x.hasPw; const o = old.find(y => y.email === x.email); if (o && o.pw) x.pw = o.pw; else delete x.pw; });
+      /* 회사 계정(ms)도 같은 방식: 고유번호(msid)는 서버에 있는 값만 쓰고, 회사 계정을 바꾸거나 비우면 연결을 끊음 */
+      const low = v => String(v || '').trim().toLowerCase(), sup = String(env.SUPER_ADMINS || '').toLowerCase().split(',').map(s => s.trim());
+      const isSuper = o => o && (o.role === 'super' || sup.includes(o.email));
+      for (const x of inc) {
+        delete x.hasPw; delete x.hasMs; delete x.msid;
+        const o = old.find(y => y.email === x.email);
+        if (o && o.pw) x.pw = o.pw; else delete x.pw;
+        x.ms = x.ms === undefined ? low(o && o.ms) : low(x.ms);
+        if (u.role !== 'super' && (isSuper(o) || isSuper(x)) && x.ms !== low(o && o.ms)) return json({ error: '슈퍼관리자의 회사 계정은 슈퍼관리자만 바꿀 수 있습니다.' }, 403);
+        if (x.ms && !/^[a-z0-9._%+'-]+@[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(x.ms)) return json({ error: '회사 계정을 이메일 모양으로 적어 주세요: ' + x.name }, 400);
+        if (o && o.msid && x.ms === low(o.ms)) x.msid = o.msid;
+        if (!x.ms) delete x.ms;
+      }
+      const mss = inc.map(x => x.ms).filter(Boolean); if (new Set(mss).size !== mss.length) return json({ error: '같은 회사 계정이 두 명에게 적혀 있습니다.' }, 400);
       f.text = JSON.stringify(inc, null, 1);
     }
     (groups[target] = groups[target] || []).push(f);

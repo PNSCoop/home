@@ -5,6 +5,7 @@
      GH_TOKEN        GitHub 토큰 (home, home-media, home-archive 쓰기 + Actions 쓰기)  ※ 비밀(secret)
      GH_OWNER        PNSCoop
      SUPER_ADMINS    kimsr@pns.or.kr   (쉼표로 여러 명)
+     MS_LOGIN_SECRET 관리자 화면 'Microsoft로 로그인'용 클라이언트 암호 값(비밀). 없으면 버튼이 안 보임. functions/_ms.js
      FILES_PROVIDER  webdav(나스, 기본) | onedrive   (첨부 저장소)
      ── onedrive일 때: MS_TENANT, MS_CLIENT_ID, MS_CLIENT_SECRET(비밀), MS_DRIVE_ID, MS_FOLDER
      ── webdav(나스)일 때: DAV_URL(예: https://pns.synology.me:5006/home-files), DAV_USER, DAV_PASS(비밀), FILES_PUBLIC_BASE(예: https://pns.synology.me/home-files)
@@ -15,7 +16,7 @@ export function json(data, status = 200) {
   return new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
 }
 
-function b64urlToBytes(s) {
+export function b64urlToBytes(s) {
   s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '=';
   const bin = atob(s); const out = new Uint8Array(bin.length);
   for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
@@ -137,7 +138,7 @@ async function sessKey(env) {
   const seed = await crypto.subtle.digest('SHA-256', enc.encode('pns-session:' + (env.SESSION_SECRET || env.GH_TOKEN || '')));
   return crypto.subtle.importKey('raw', seed, { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
 }
-async function sig(env, data) { return hex(await crypto.subtle.sign('HMAC', await sessKey(env), enc.encode(data))); }
+export async function sig(env, data) { return hex(await crypto.subtle.sign('HMAC', await sessKey(env), enc.encode(data))); }
 export const SESSION_HOURS = 12;
 export async function makeSession(env, email) {
   const body = b64u(JSON.stringify({ e: email, x: Date.now() + SESSION_HOURS * 3600e3 }));

@@ -1534,12 +1534,19 @@
     }
     function draw() {
       main('<h1>직원·권한</h1><p class="lead">관리자 화면에 들어올 수 있는 직원입니다. 명단은 비공개 저장소에 둡니다.</p>' +
-        '<div class="adm-card" style="margin-bottom:16px"><h2>로그인 방법</h2><p style="margin:0">직원마다 <b>법인 이메일 + 비밀번호</b>로 로그인합니다. 직원을 등록하면 <b>비밀번호 설정 링크</b>가 만들어지니 메일로 보내 주세요. 비밀번호를 잊으면 표에서 [비밀번호 설정 링크]를 다시 보내면 됩니다.</p></div>' +
-        '<div class="adm-scroll"><table class="adm-table"><thead><tr><th>이름</th><th>법인 이메일</th><th>권한</th><th>비밀번호</th><th></th></tr></thead><tbody>' +
-        (L.length ? '' : '<tr><td colspan="5" class="adm-empty">명단을 불러오는 중이거나 비어 있습니다.</td></tr>') + L.map(function (s, i) { return '<tr><td class="n">' + esc(s.name) + '</td><td class="n">' + esc(s.email) + '</td><td class="n">' + (locked(s) ? (R[s.role] || esc(s.role)) : '<select class="adm-sel" data-role="' + i + '">' + ROLES.map(function (k) { return '<option value="' + k + '"' + (k === s.role ? ' selected' : '') + '>' + R[k] + '</option>'; }).join('') + '</select>') + '</td><td class="t">' + state(s) + '</td><td class="n">' + (locked(s) ? (s.email === USER.email ? '<small>본인</small>' : '') : '<button class="adm-btn sm" type="button" data-inv="' + i + '">비밀번호 설정 링크</button> <button class="adm-btn sm del" type="button" data-d="' + i + '">빼기</button>') + '</td></tr>'; }).join('') + '</tbody></table></div>' +
+        '<div class="adm-card" style="margin-bottom:16px"><h2>로그인 방법</h2><p style="margin:0">직원마다 <b>법인 이메일 + 비밀번호</b>로 로그인합니다. 표에 <b>회사 계정</b>(Teams에 로그인하는 주소)을 적어 두면 [Microsoft로 로그인]으로도 들어올 수 있습니다. 직원을 등록하면 <b>비밀번호 설정 링크</b>가 만들어지니 메일로 보내 주세요. 비밀번호를 잊으면 표에서 [비밀번호 설정 링크]를 다시 보내면 됩니다.</p></div>' +
+        '<div class="adm-scroll"><table class="adm-table"><thead><tr><th>이름</th><th>법인 이메일</th><th>권한</th><th>회사 계정</th><th>비밀번호</th><th></th></tr></thead><tbody>' +
+        (L.length ? '' : '<tr><td colspan="6" class="adm-empty">명단을 불러오는 중이거나 비어 있습니다.</td></tr>') + L.map(function (s, i) { return '<tr><td class="n">' + esc(s.name) + '</td><td class="n">' + esc(s.email) + '</td><td class="n">' + (locked(s) ? (R[s.role] || esc(s.role)) : '<select class="adm-sel" data-role="' + i + '">' + ROLES.map(function (k) { return '<option value="' + k + '"' + (k === s.role ? ' selected' : '') + '>' + R[k] + '</option>'; }).join('') + '</select>') + '</td><td class="t">' + (s.ms ? esc(s.ms) + (s.hasMs ? ' <span class="adm-chip live">연결됨</span>' : ' <span class="adm-chip off">첫 로그인 전</span>') + ' ' : '') + (locked(s) && !(s.email === USER.email && USER.role === 'super') ? '' : '<button class="adm-btn sm" type="button" data-ms="' + i + '">' + (s.ms ? '바꾸기' : '적기') + '</button>') + '</td><td class="t">' + state(s) + '</td><td class="n">' + (locked(s) ? (s.email === USER.email ? '<small>본인</small>' : '') : '<button class="adm-btn sm" type="button" data-inv="' + i + '">비밀번호 설정 링크</button> <button class="adm-btn sm del" type="button" data-d="' + i + '">빼기</button>') + '</td></tr>'; }).join('') + '</tbody></table></div>' +
         '<form class="adm-card adm-form" id="stf" style="margin-top:16px"><h2>직원 추가</h2>' + row('이름', '<input class="adm-in" name="name" required>') + row('법인 이메일', '<input class="adm-in" name="email" type="email" required placeholder="이름@pns.or.kr">') + row('권한', '<select class="adm-sel" name="role"><option value="writer">글쓰기</option><option value="approver">글쓰기 + 승인 (챗봇 답변·지원서·후원 신청 보기)</option><option value="admin">관리자 (모든 기능, 직원 관리 포함)</option>' + (USER.role === 'super' ? '<option value="super">슈퍼관리자</option>' : '') + '</select>') + '<div class="adm-inline" style="justify-content:flex-end"><button class="adm-btn pri" type="submit" data-mode="direct">등록</button></div></form>');
       $$('[data-d]').forEach(function (b) { b.onclick = function () { var s = L[+b.getAttribute('data-d')]; if (!confirm(s.name + '님을 명단에서 뺄까요? 더 이상 관리자 화면에 들어올 수 없습니다.')) return; L.splice(+b.getAttribute('data-d'), 1); save('직원 빼기'); }; });
       $$('[data-role]').forEach(function (sel) { sel.onchange = function () { var s = L[+sel.getAttribute('data-role')]; s.role = sel.value; API.queue('private:staff.json', 'json', L, '직원 명단'); API.commit('직원 권한 변경').then(function () { toast(s.name + '님 권한을 바꿨습니다.'); }); }; });
+      $$('[data-ms]').forEach(function (b) { b.onclick = function () {
+        var s = L[+b.getAttribute('data-ms')], v = prompt(s.name + '님이 Teams에 로그인할 때 쓰는 주소를 적어 주세요. 비우면 연결을 끊습니다.', s.ms || ''); if (v === null) return;
+        v = v.trim().toLowerCase(); if (v === (s.ms || '')) return;
+        if (v && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) { toast('이메일 모양으로 적어 주세요. 예: hong@pns2014.onmicrosoft.com'); return; }
+        if (v && L.some(function (x) { return x !== s && x.ms === v; })) { toast('이미 다른 직원에게 적혀 있는 회사 계정입니다.'); return; }
+        s.ms = v; s.hasMs = false; save('회사 계정 변경');
+      }; });
       $$('[data-inv]').forEach(function (b) { b.onclick = function () { var s = L[+b.getAttribute('data-inv')]; s.invite = token(); s.inviteExp = Date.now() + 7 * 864e5; save('비밀번호 설정 링크 발급').then(function () { mail(s); }); }; });
       $('#stf').onsubmit = function (e) {
         e.preventDefault(); var f = e.target, em = f.email.value.trim().toLowerCase();
@@ -1570,10 +1577,28 @@
   function loginView() {
     document.body.classList.add('adm-locked');
     var box = document.createElement('div'); box.className = 'adm-modal adm-login';
-    box.innerHTML = '<form class="adm-card adm-form" id="lgf" style="max-width:420px"><h2>사람과세상 관리자 로그인</h2>' + row('이메일', '<input class="adm-in" type="email" name="email" required autocomplete="username" placeholder="이름@pns.or.kr">') + row('비밀번호', '<input class="adm-in" type="password" name="password" required autocomplete="current-password">') + '<div class="adm-inline" style="justify-content:space-between;align-items:center"><small>비밀번호를 잊으면 관리자에게 설정 링크를 요청하세요.</small><button class="adm-btn pri" type="submit">로그인</button></div></form>';
+    box.innerHTML = '<form class="adm-card adm-form" id="lgf" style="max-width:420px"><h2>사람과세상 관리자 로그인</h2>' + row('이메일', '<input class="adm-in" type="email" name="email" required autocomplete="username" placeholder="이름@pns.or.kr">') + row('비밀번호', '<input class="adm-in" type="password" name="password" required autocomplete="current-password">') + '<div class="adm-inline" style="justify-content:space-between;align-items:center"><small>비밀번호를 잊으면 관리자에게 설정 링크를 요청하세요.</small><button class="adm-btn pri" type="submit">로그인</button></div><button class="adm-btn" type="button" id="lg-ms" style="display:none;width:100%;margin-top:12px;justify-content:center">Microsoft로 로그인</button></form>';
     document.body.appendChild(box);
     box.querySelector('[name=email]').focus();
+    fetch('/auth/microsoft/start', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) { if (d.on) $('#lg-ms').style.display = 'flex'; }).catch(function () {});
+    $('#lg-ms').onclick = function () { msGo(this); };
     $('#lgf').onsubmit = function (e) { e.preventDefault(); var f = e.target, b = f.querySelector('button'); b.disabled = true; authPost('login', { email: f.email.value, password: f.password.value }).then(function () { location.reload(); }).catch(function (er) { b.disabled = false; toast(er.message); }); };
+  }
+  /* 회사(Microsoft) 계정 로그인. 신분 확인은 서버(functions/_ms.js)가 함 */
+  function msGo(b, pick) { b.disabled = true; authPost('microsoft/start', { pick: !!pick }).then(function (d) { location.href = d.url; }).catch(function (e) { b.disabled = false; toast(e.message); }); }
+  window.addEventListener('pageshow', function (e) { if (e.persisted && document.querySelector('.adm-login')) location.reload(); });
+  function msResult(k) {
+    var T = { expired: '로그인 시간이 지났거나 다른 창에서 시작한 로그인입니다. 다시 눌러 주세요.', company: '사람과세상 회사 계정으로만 로그인할 수 있습니다.', consent: '회사 Microsoft 관리자가 이 프로그램을 한 번 승인해야 합니다.', key: 'Microsoft 로그인 비밀키가 맞지 않거나 기한이 지났습니다. 이메일과 비밀번호로 로그인해 주세요.', server: 'Microsoft로 로그인하지 못했습니다. 이메일과 비밀번호로 로그인해 주세요.' };
+    if (k !== 'new') { loginView(); toast(T[k] || T.server); return; }
+    fetch('/auth/microsoft/link', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
+      if (!d.upn) { loginView(); toast(T.expired); return; }
+      document.body.classList.add('adm-locked');
+      var box = document.createElement('div'); box.className = 'adm-modal adm-login';
+      box.innerHTML = '<form class="adm-card adm-form" id="lkf" style="max-width:420px"><h2>회사 계정 연결</h2><p style="margin:0 0 12px">' + esc(d.upn) + ' 계정은 아직 연결되지 않았습니다. 지금까지 쓰던 이메일과 비밀번호를 한 번만 적어 주세요.</p>' + row('이메일', '<input class="adm-in" type="email" name="email" required autocomplete="username" placeholder="이름@pns.or.kr">') + row('비밀번호', '<input class="adm-in" type="password" name="password" required autocomplete="current-password">') + '<div class="adm-inline" style="justify-content:space-between;align-items:center"><button class="adm-btn" type="button" data-x>다른 계정으로</button><button class="adm-btn pri" type="submit">연결하고 들어가기</button></div></form>';
+      document.body.appendChild(box); box.querySelector('[name=email]').focus();
+      box.querySelector('[data-x]').onclick = function () { msGo(this, true); };
+      $('#lkf').onsubmit = function (e) { e.preventDefault(); var f = e.target, b = f.querySelector('[type=submit]'); b.disabled = true; authPost('microsoft/link', { email: f.email.value, password: f.password.value }).then(function () { location.reload(); }).catch(function (er) { b.disabled = false; toast(er.message); }); };
+    }).catch(function () { loginView(); });
   }
   function pwChange() {
     var box = document.createElement('div'); box.className = 'adm-modal';
@@ -1680,6 +1705,8 @@
   window.addEventListener('hashchange', route);
   var JOIN = (location.search.match(/[?&]join=([0-9a-f]{20,})/) || location.hash.match(/^#join\/([0-9a-f]{20,})$/) || [])[1];
   if (JOIN) { history.replaceState(null, '', location.pathname); joinFlow(JOIN); return; }
+  var MSR = (location.hash.match(/^#ms=([a-z]+)$/) || [])[1];
+  if (MSR) history.replaceState(null, '', location.pathname);
   var NEEDLOGIN = false;
   Promise.all([
     api('me').then(function (d) { API.mode = 'live'; USER = d.user; if (d.media) MEDIA = d.media; }).catch(function (e) { if (/명단에 없는|로그인이 필요/.test(e.message)) { NEEDLOGIN = /pages\.dev$|pns\.or\.kr$/.test(location.hostname); if (/명단에 없는/.test(e.message)) toast(e.message); } }),
@@ -1690,7 +1717,7 @@
     $('#adm-mode').textContent = API.mode === 'live' ? (USER.role === 'super' ? '슈퍼관리자' : USER.role === 'admin' ? '관리자' : USER.role === 'approver' ? '글쓰기·승인' : '글쓰기') : '미리보기 모드 · 저장 안 됨';
     $('#adm-mode').classList.toggle('live', API.mode === 'live');
     $$('#adm-nav a[data-r="staff"]').forEach(function (a) { a.hidden = API.mode === 'live' && !isAdmin(); });
-    if (NEEDLOGIN && API.mode !== 'live') { loginView(); return; }
+    if (NEEDLOGIN && API.mode !== 'live') { if (MSR) msResult(MSR); else loginView(); return; }
     var pb = document.createElement('button'); pb.type = 'button'; pb.className = 'adm-logout'; pb.textContent = '비밀번호 변경'; pb.onclick = pwChange; if (API.mode === 'live') $('#adm-logout').before(pb);
     route();
     refreshNew();
