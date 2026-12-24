@@ -1,0 +1,24 @@
+name: 게시글·FAQ 미리 만든 페이지 갱신
+# 글이 올라오거나 고쳐지면 board/p/… 와 faq 목록을 다시 만들어 올림 (Cloudflare 무료 한도 아끼기)
+on:
+  push:
+    branches: [main]
+    paths: ['data/*.json', 'data/posts/**', 'data/en/*.json', 'data/en/posts/**', 'board/view.html', 'en/board/view.html', 'assets/chatbot-data.js', 'faq/index.html', 'tools/static_pages.py']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: static-pages
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 페이지 만들기
+        run: python3 tools/static_pages.py
+      - name: 바뀐 것 올리기
+        run: |
+          git add -A board/p en/board/p faq/index.html
+          if git diff --cached --quiet; then echo "바뀐 것 없음"; exit 0; fi
+          git -c user.name="pns-bot" -c user.email="actions@github.com" commit -q -m "게시글·FAQ 페이지 갱신 (자동)"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 5; done
+          exit 1

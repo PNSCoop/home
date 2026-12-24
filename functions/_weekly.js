@@ -56,7 +56,7 @@ export async function build(env, origin) {
       const r = await env.ASSETS.fetch(new URL(`/data/${b}.json`, origin)); if (!r.ok) continue;
       for (const p of (await r.json()).posts || []) {
         if (p.d >= from && p.d <= to) posted.push(B[b]);
-        if (p.r && typeof p.r === 'object' && p.r.e && p.r.e >= W.today && p.r.e <= thisSun) closing.push({ t: p.t, e: p.r.e, u: `https://www.pns.or.kr/board/view?b=${b}&id=${encodeURIComponent(p.id)}` });
+        if (p.r && typeof p.r === 'object' && p.r.e && p.r.e >= W.today && p.r.e <= thisSun) closing.push({ t: p.t, e: p.r.e, u: `https://www.pns.or.kr/board/p/${b}/${encodeURIComponent(p.id)}` });
       }
     } catch (e) {}
   }

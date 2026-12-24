@@ -10,7 +10,7 @@ export async function oldRedirect({ request, env }) {
   if (bid && idx) {
     if (!MAP) { try { const r = await env.ASSETS.fetch(new URL('/data/old-map.json', u.origin)); MAP = r.ok ? await r.json() : {}; } catch (e) { MAP = {}; } }
     const hit = MAP[bid + '-' + idx];
-    if (hit) to = '/board/view?b=' + hit[0] + '&id=' + encodeURIComponent(hit[1]);
+    if (hit) to = '/board/p/' + hit[0] + '/' + encodeURIComponent(hit[1]);
     else if (BOARD[bid]) to = '/board/?b=' + BOARD[bid];
   } else if (bid && BOARD[bid]) to = '/board/?b=' + BOARD[bid];
   return new Response(null, { status: 301, headers: { Location: to, 'Cache-Control': 'public, max-age=86400' } });

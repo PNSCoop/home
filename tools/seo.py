@@ -93,15 +93,15 @@ for p in PAGES:
 ins = json.load(open(os.path.join(R, 'data', 'insight.json'), encoding='utf-8'))['posts']
 en_ids = {x['id'] for x in json.load(open(os.path.join(R, 'data', 'en', 'insight.json'), encoding='utf-8'))['posts']}
 for x in ins:
-    q = 'board/view?b=insight&amp;id=' + x['id']
-    alts = [('ko', SITE + q)] + ([('en', SITE + 'en/' + q)] if x['id'] in en_ids else [])
+    q = 'board/p/insight/' + x['id']
+    alts = [('ko', SITE + q), ('en', SITE + 'en/' + q), ('x-default', SITE + q)] if x['id'] in en_ids else []
     urls.append((SITE + q, x['d'], alts))
     if x['id'] in en_ids: urls.append((SITE + 'en/' + q, x['d'], alts))
 # 다른 게시판 글(한국어만) — 옛 글도 검색으로 많이 들어오므로 모두 넣음
 for b in ('notice', 'news', 'data', 'blog', 'press'):
     for x in json.load(open(os.path.join(R, 'data', b + '.json'), encoding='utf-8'))['posts']:
         if x.get('at') and x['at'] > today: continue
-        q = 'board/view?b=' + b + '&amp;id=' + x['id']
+        q = 'board/p/' + b + '/' + x['id']
         d = x.get('d') or today
         urls.append((SITE + q, d if re.match(r'^\d{4}-\d{2}-\d{2}$', d) else today, []))
 xml = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']

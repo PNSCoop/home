@@ -16,7 +16,7 @@ export async function onRequestGet({ request, env }) {
   }
   items.sort((a, z) => (z.d || '').localeCompare(a.d || ''));
   const body = items.slice(0, 40).map(p => {
-    const link = `${SITE}/board/view.html?b=${p.b}&amp;id=${encodeURIComponent(p.id)}`;
+    const link = `${SITE}/board/p/${p.b}/${encodeURIComponent(p.id)}`;
     return `<item><title>${x(p.t)}</title><link>${link}</link><guid isPermaLink="true">${link}</guid>${p.s ? `<description>${x(p.s)}</description>` : ''}<category>${x(BN[p.b] + (p.c ? ' · ' + p.c : ''))}</category><pubDate>${new Date((p.d || '2026-01-01') + 'T09:00:00+09:00').toUTCString()}</pubDate></item>`;
   }).join('');
   const xml = `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>사회적협동조합 사람과세상 새 글</title><link>${SITE}/</link><description>사회연대경제 창업·성장 지원 소식</description><language>ko</language>${body}</channel></rss>`;

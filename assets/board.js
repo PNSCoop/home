@@ -20,6 +20,11 @@
   function $(s,el){ return (el||document).querySelector(s); }
   function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
   function q(k){ return new URLSearchParams(location.search).get(k); }
+  /* 글 주소: 한국어는 미리 만든 페이지(/board/p/게시판/id), 영문은 view.html */
+  var BR = EN ? '/en/board/' : root + 'board/';
+  function vurl(b,id){ return EN ? BR+'view.html?b='+b+'&id='+encodeURIComponent(id) : BR+'p/'+b+'/'+encodeURIComponent(id); }
+  /* 옛 주소(view.html?b=&id=)로 들어오면 새 주소로 (미리 만든 페이지가 아직 없을 때 돌아온 경우 s=1은 그대로) */
+  if(!EN && /\/board\/view(\.html)?$/.test(location.pathname) && q('b') && q('id') && !q('s')) location.replace(vurl(q('b'), q('id')));
   function getJSON(u){ return fetch(u,{cache:'no-cache'}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }); }
   function dateText(p){ return p.a ? p.d.slice(0,4)+'년' : p.d.replace(/-/g,'.'); }
   function media(path){ return !path ? '' : /^(https?:)?\//.test(path) ? path : MEDIA + String(path).replace(/^media\//,''); }
@@ -51,7 +56,7 @@
       $('#bd-count').textContent = '찾은 글 '+list.length.toLocaleString()+'개';
       $('#bd-chips').innerHTML = '';
       box.className = 'bd-list';
-      box.innerHTML = list.length ? list.slice((page-1)*PER,page*PER).map(function(p){ return '<a class="bd-row" href="view.html?b='+p._b+'&id='+encodeURIComponent(p.id)+'"><span class="tag">'+BOARDS[p._b].name+'</span><span class="bd-t">'+esc(p.t)+'</span><time>'+dateText(p)+'</time></a>'; }).join('') : '<p class="bd-empty">찾은 글이 없습니다. 다른 낱말로 찾아보세요.</p>';
+      box.innerHTML = list.length ? list.slice((page-1)*PER,page*PER).map(function(p){ return '<a class="bd-row" href="'+vurl(p._b,p.id)+'"><span class="tag">'+BOARDS[p._b].name+'</span><span class="bd-t">'+esc(p.t)+'</span><time>'+dateText(p)+'</time></a>'; }).join('') : '<p class="bd-empty">찾은 글이 없습니다. 다른 낱말로 찾아보세요.</p>';
       var pg=''; var s0=Math.max(1,page-4), e0=Math.min(pages,s0+9), L=function(i){ return '?q='+encodeURIComponent(kw)+(i>1?'&p='+i:''); };
       if(pages>1){ if(page>1) pg+='<a href="'+L(page-1)+'" aria-label="이전 쪽">‹</a>'; for(var i=s0;i<=e0;i++) pg+='<a href="'+L(i)+'"'+(i===page?' aria-current="page"':'')+'>'+i+'</a>'; if(page<pages) pg+='<a href="'+L(page+1)+'" aria-label="다음 쪽">›</a>'; }
       $('#bd-pages').innerHTML = pg;
@@ -88,14 +93,14 @@
       if(!rows.length){ box.innerHTML='<p class="bd-empty">'+(only?'지금 모집 중인 글이 없습니다.':'글이 없습니다.')+'</p>'; }
       else if(b==='insight'){
         box.className='bd-cards ins-cards';
-        box.innerHTML = rows.map(function(p){ return '<a class="bd-card ins-card" href="view.html?b='+b+'&id='+encodeURIComponent(p.id)+'"><span class="bd-thumb">'+(p.th?'<img src="'+esc(media(p.th))+'" alt="" loading="lazy" onerror="this.remove()">':'')+'</span><span class="tag">'+esc(p.c)+'</span><b>'+esc(p.t)+'</b>'+(p.s?'<p>'+esc(p.s)+'</p>':'')+'<time>'+(p.pk?'<img class="ins-av" src="'+root+'assets/people/'+esc(p.pk)+'.svg" alt="">':'')+esc((p.w||'')+(p.wr?' '+p.wr:''))+'</time></a>'; }).join('');
+        box.innerHTML = rows.map(function(p){ return '<a class="bd-card ins-card" href="'+vurl(b,p.id)+'"><span class="bd-thumb">'+(p.th?'<img src="'+esc(media(p.th))+'" alt="" loading="lazy" onerror="this.remove()">':'')+'</span><span class="tag">'+esc(p.c)+'</span><b>'+esc(p.t)+'</b>'+(p.s?'<p>'+esc(p.s)+'</p>':'')+'<time>'+(p.pk?'<img class="ins-av" src="'+root+'assets/people/'+esc(p.pk)+'.svg" alt="">':'')+esc((p.w||'')+(p.wr?' '+p.wr:''))+'</time></a>'; }).join('');
       }
       else if(b==='blog'){
         box.className='bd-cards';
-        box.innerHTML = rows.map(function(p){ return '<a class="bd-card" href="view.html?b='+b+'&id='+encodeURIComponent(p.id)+'"><span class="bd-thumb">'+(p.th?'<img src="'+esc(media(p.th))+'" alt="" loading="lazy" onerror="this.remove()">':'')+'</span><span class="tag">'+esc(p.c)+'</span><b>'+esc(p.t)+'</b><time>'+dateText(p)+'</time></a>'; }).join('');
+        box.innerHTML = rows.map(function(p){ return '<a class="bd-card" href="'+vurl(b,p.id)+'"><span class="bd-thumb">'+(p.th?'<img src="'+esc(media(p.th))+'" alt="" loading="lazy" onerror="this.remove()">':'')+'</span><span class="tag">'+esc(p.c)+'</span><b>'+esc(p.t)+'</b><time>'+dateText(p)+'</time></a>'; }).join('');
       } else {
         box.className = (b==='data'||b==='press') ? 'bd-list bd-thumbs' : 'bd-list';
-        box.innerHTML = rows.map(function(p){ return '<a class="bd-row" href="view.html?b='+b+'&id='+encodeURIComponent(p.id)+'">'+((b==='data'||b==='press')?'<span class="bd-thumb sm">'+(p.th?'<img src="'+esc(media(p.th))+'" alt="" loading="lazy" onerror="this.remove()">':'')+'</span>':'')+'<span class="tag">'+esc(p.c)+'</span><span class="bd-t">'+(p.pin?'<span class="st st-pin">고정</span>':'')+badge(p.r)+esc(p.t)+(p.f?' <i class="bd-clip" title="첨부 '+p.f+'개" aria-label="첨부 있음"></i>':'')+'</span><time>'+dateText(p)+'</time></a>'; }).join('');
+        box.innerHTML = rows.map(function(p){ return '<a class="bd-row" href="'+vurl(b,p.id)+'">'+((b==='data'||b==='press')?'<span class="bd-thumb sm">'+(p.th?'<img src="'+esc(media(p.th))+'" alt="" loading="lazy" onerror="this.remove()">':'')+'</span>':'')+'<span class="tag">'+esc(p.c)+'</span><span class="bd-t">'+(p.pin?'<span class="st st-pin">고정</span>':'')+badge(p.r)+esc(p.t)+(p.f?' <i class="bd-clip" title="첨부 '+p.f+'개" aria-label="첨부 있음"></i>':'')+'</span><time>'+dateText(p)+'</time></a>'; }).join('');
       }
       var pg=''; var s=Math.max(1,page-4), e=Math.min(pages,s+9);
       if(pages>1){
@@ -109,11 +114,11 @@
 
   /* ---------- 글 보기 ---------- */
   function renderView(){
-    var b = BOARDS[q('b')] ? q('b') : null, id = q('id'), box = $('#pv');
-    if(!box) return;
+    var box = $('#pv'); if(!box) return;
+    var qb = box.getAttribute('data-b') || q('b'), b = BOARDS[qb] ? qb : null, id = box.getAttribute('data-id') || q('id');
     if(!b || !id){ box.innerHTML='<p class="bd-empty">글을 찾을 수 없습니다.</p>'; return; }
-    $('#bd-back').href = 'index.html?b='+b; $('#bd-back').textContent = BOARDS[b].name+' 목록';
-    $('#bd-crumb').innerHTML = '<a href="../">사람과세상</a> · <a href="index.html?b='+b+'">'+BOARDS[b].name+'</a>';
+    $('#bd-back').href = BR+'?b='+b; $('#bd-back').textContent = BOARDS[b].name+' 목록';
+    $('#bd-crumb').innerHTML = '<a href="'+root+'">사람과세상</a> · <a href="'+BR+'?b='+b+'">'+BOARDS[b].name+'</a>';
     Promise.all([ getJSON(D(b)+'posts/'+b+'/'+encodeURIComponent(id)+'.json'), getJSON(D(b)+b+'.json').catch(function(){return {posts:[]};}) ]).then(function(r){
       var p = r[0], L = r[1].posts, i = L.findIndex(function(x){return x.id===id;});
       document.title = p.title + ' | 사람과세상';
@@ -131,8 +136,8 @@
         ((b==='insight'||b==='blog') ? '<aside class="pv-cta"><div><b>'+(b==='insight'?'이 주제로 함께 일해 보고 싶으신가요?':'이런 현장을 함께 만들고 싶으신가요?')+'</b><p>교육·창업지원·CSR·ESG 협력 등 어떤 제안이든 편하게 남겨 주세요. 담당자가 1주일 안에 연락드립니다.</p></div><a class="btn btn-main" href="'+root+'partner/#contact" data-track="글 아래 협업 제안">협업 제안하기</a></aside>' : '')+
         (p.link?'<p><a class="btn btn-line" href="'+esc(p.link)+'" target="_blank" rel="noopener">기사 원문 보기</a></p>':'');
       var nav='';
-      if(i>0) nav+='<a href="view.html?b='+b+'&id='+encodeURIComponent(L[i-1].id)+'"><small>다음 글</small>'+esc(L[i-1].t)+'</a>';
-      if(i>=0 && i<L.length-1) nav+='<a href="view.html?b='+b+'&id='+encodeURIComponent(L[i+1].id)+'"><small>이전 글</small>'+esc(L[i+1].t)+'</a>';
+      if(i>0) nav+='<a href="'+vurl(b,L[i-1].id)+'"><small>다음 글</small>'+esc(L[i-1].t)+'</a>';
+      if(i>=0 && i<L.length-1) nav+='<a href="'+vurl(b,L[i+1].id)+'"><small>이전 글</small>'+esc(L[i+1].t)+'</a>';
       $('#pv-nav').innerHTML = nav;
     }).catch(function(){ box.innerHTML='<p class="bd-empty">글을 불러오지 못했습니다. 주소를 확인하거나 목록에서 다시 찾아 주세요.</p>'; });
   }
@@ -143,10 +148,10 @@
     getJSON(root+'data/latest.json').then(function(L){
       box.innerHTML = ['notice','news','data'].map(function(b){
         return '<div class="board"><h3>'+BOARDS[b].name+' <a href="board/?b='+b+'">더보기</a></h3><ul>'+
-          (L[b]||[]).map(function(p){ return '<li><a href="board/view.html?b='+b+'&id='+encodeURIComponent(p.id)+'"><span class="tag">'+esc(p.c)+'</span><span class="bd-t">'+badge(p.r)+esc(p.t)+'</span></a></li>'; }).join('')+'</ul></div>';
+          (L[b]||[]).map(function(p){ return '<li><a href="'+vurl(b,p.id)+'"><span class="tag">'+esc(p.c)+'</span><span class="bd-t">'+badge(p.r)+esc(p.t)+'</span></a></li>'; }).join('')+'</ul></div>';
       }).join('');
       var bl = $('#home-blog');
-      if(bl) bl.innerHTML = (L.blog||[]).map(function(p){ return '<a class="blog-card" href="board/view.html?b=blog&id='+encodeURIComponent(p.id)+'"><span class="bd-thumb">'+(p.th?'<img src="'+esc(media(p.th))+'" alt="" loading="lazy" onerror="this.remove()">':'')+'</span><span class="blog-txt"><span class="tag">블로그</span><b>'+esc(p.t)+'</b><span class="muted">'+esc(p.s||'')+'</span><time>'+dateText(p)+'</time></span></a>'; }).join('');
+      if(bl) bl.innerHTML = (L.blog||[]).map(function(p){ return '<a class="blog-card" href="'+vurl('blog',p.id)+'"><span class="bd-thumb">'+(p.th?'<img src="'+esc(media(p.th))+'" alt="" loading="lazy" onerror="this.remove()">':'')+'</span><span class="blog-txt"><span class="tag">블로그</span><b>'+esc(p.t)+'</b><span class="muted">'+esc(p.s||'')+'</span><time>'+dateText(p)+'</time></span></a>'; }).join('');
     }).catch(function(){});
   }
 
@@ -158,7 +163,7 @@
       var b = ul.getAttribute('data-feed'), cat = ul.getAttribute('data-cat'), n = +(ul.getAttribute('data-limit')||5);
       getJSON(D(b)+b+'.json').then(function(d){
         var L = d.posts.filter(function(p){ return (!cat || p.c===cat) && (!p.at || p.at <= TODAY); }).slice(0,n);
-        ul.innerHTML = L.map(function(p){ return '<li><a href="'+root+'board/view.html?b='+b+'&id='+encodeURIComponent(p.id)+'"><span class="tag">'+kind(p.t)+'</span><span class="bd-t">'+badge(p.r)+esc(p.t)+'</span><time>'+dateText(p)+'</time></a></li>'; }).join('');
+        ul.innerHTML = L.map(function(p){ return '<li><a href="'+vurl(b,p.id)+'"><span class="tag">'+kind(p.t)+'</span><span class="bd-t">'+badge(p.r)+esc(p.t)+'</span><time>'+dateText(p)+'</time></a></li>'; }).join('');
       }).catch(function(){});
     });
   }
@@ -172,7 +177,7 @@
         var L = d.posts.filter(function(p){ return re.test(p.t); }).slice(0,n);
         return Promise.all(L.map(function(p){ return getJSON(root+'data/posts/blog/'+encodeURIComponent(p.id)+'.json').then(function(x){ p.s=String(x.body||'').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim().slice(0,90); return p; }).catch(function(){ return p; }); }));
       }).then(function(L){
-        box.innerHTML = L.map(function(p){ return '<a class="blog-side" href="'+root+'board/view.html?b=blog&id='+encodeURIComponent(p.id)+'"><span class="bd-thumb">'+(p.th?'<img src="'+esc(media(p.th))+'" alt="" loading="lazy" onerror="this.remove()">':'')+'</span>'+(compact?'':'<span class="tag">블로그</span>')+'<b>'+esc(p.t)+'</b>'+(!compact&&p.s?'<span class="muted">'+esc(p.s)+'</span>':'')+(compact?'':'<time>'+dateText(p)+'</time>')+'</a>'; }).join('');
+        box.innerHTML = L.map(function(p){ return '<a class="blog-side" href="'+vurl('blog',p.id)+'"><span class="bd-thumb">'+(p.th?'<img src="'+esc(media(p.th))+'" alt="" loading="lazy" onerror="this.remove()">':'')+'</span>'+(compact?'':'<span class="tag">블로그</span>')+'<b>'+esc(p.t)+'</b>'+(!compact&&p.s?'<span class="muted">'+esc(p.s)+'</span>':'')+(compact?'':'<time>'+dateText(p)+'</time>')+'</a>'; }).join('');
       }).catch(function(){});
     });
   }
@@ -191,7 +196,7 @@
     document.body.appendChild(o);
   });
   function share(p){
-    var u=encodeURIComponent('https://www.pns.or.kr/board/view.html?b='+(p.board||'')+'&id='+p.id);
+    var u=encodeURIComponent('https://www.pns.or.kr'+(EN?'/en/board/view.html?b='+(p.board||'')+'&id='+p.id:'/board/p/'+(p.board||'')+'/'+p.id));
     return '<div class="pv-share" aria-label="공유하기"><span>공유</span>'+
       '<a href="https://www.linkedin.com/sharing/share-offsite/?url='+u+'" target="_blank" rel="noopener" data-track="공유: 링크드인">링크드인</a>'+
       '<a href="https://www.facebook.com/sharer/sharer.php?u='+u+'" target="_blank" rel="noopener" data-track="공유: 페이스북">페이스북</a>'+

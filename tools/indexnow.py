@@ -12,9 +12,9 @@ names = subprocess.check_output(['git', '-C', R, 'diff', '--name-only', '--diff-
 urls = []
 for n in names:
     m = re.fullmatch(r'data/posts/(\w+)/([\w.-]+)\.json', n)
-    if m: urls.append(f'{SITE}/board/view?b={m[1]}&id={m[2]}'); continue
+    if m: urls.append(f'{SITE}/board/p/{m[1]}/{m[2]}'); continue
     m = re.fullmatch(r'data/en/posts/(\w+)/([\w.-]+)\.json', n)
-    if m: urls.append(f'{SITE}/en/board/view?b={m[1]}&id={m[2]}'); continue
+    if m: urls.append(f'{SITE}/en/board/p/{m[1]}/{m[2]}'); continue
     m = re.fullmatch(r'((?:en/)?(?:[\w-]+/)*)index\.html', n)
     if m and not m[1].startswith(('admin/', 'tools/', 's/')): urls.append(f'{SITE}/{m[1]}')
 urls = list(dict.fromkeys(urls))[:1000]

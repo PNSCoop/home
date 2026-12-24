@@ -14,6 +14,6 @@ jobs:
         with:
           fetch-depth: 0
       - name: 배포 기다리기
-        run: sleep 150
+        run: sleep 240
       - name: IndexNow 보내기
         run: python3 tools/indexnow.py "${{ github.event.before }}" "${{ github.sha }}"
