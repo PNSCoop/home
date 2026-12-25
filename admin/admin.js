@@ -1586,7 +1586,7 @@
     $('#lgf').onsubmit = function (e) { e.preventDefault(); var f = e.target, b = f.querySelector('button'); b.disabled = true; authPost('login', { email: f.email.value, password: f.password.value }).then(function () { location.reload(); }).catch(function (er) { b.disabled = false; toast(er.message); }); };
   }
   /* 회사(Microsoft) 계정 로그인. 신분 확인은 서버(functions/_ms.js)가 함 */
-  function msGo(b, pick) { b.disabled = true; authPost('microsoft/start', { pick: !!pick }).then(function (d) { location.href = d.url; }).catch(function (e) { b.disabled = false; toast(e.message); }); }
+  function msGo(b, pick) { b.disabled = true; try { if (/^#[a-z]+$/.test(location.hash)) sessionStorage.setItem('msBack', location.hash); } catch (e) { } authPost('microsoft/start', { pick: !!pick }).then(function (d) { location.href = d.url; }).catch(function (e) { b.disabled = false; toast(e.message); }); }
   window.addEventListener('pageshow', function (e) { if (e.persisted && document.querySelector('.adm-login')) location.reload(); });
   function msResult(k) {
     var T = { expired: '로그인 시간이 지났거나 다른 창에서 시작한 로그인입니다. 다시 눌러 주세요.', company: '사람과세상 회사 계정으로만 로그인할 수 있습니다.', consent: '회사 Microsoft 관리자가 이 프로그램을 한 번 승인해야 합니다.', key: 'Microsoft 로그인 비밀키가 맞지 않거나 기한이 지났습니다. 이메일과 비밀번호로 로그인해 주세요.', server: 'Microsoft로 로그인하지 못했습니다. 이메일과 비밀번호로 로그인해 주세요.' };
@@ -1708,6 +1708,8 @@
   if (JOIN) { history.replaceState(null, '', location.pathname); joinFlow(JOIN); return; }
   var MSR = (location.hash.match(/^#ms=([a-z]+)$/) || [])[1];
   if (MSR) history.replaceState(null, '', location.pathname);
+  /* Microsoft로 로그인하기 전에 보려던 메뉴로 돌아감 (팀즈의 '잔디 보관함' 탭 등) */
+  else try { var MSB = sessionStorage.getItem('msBack'); sessionStorage.removeItem('msBack'); if (MSB && !location.hash && /^#[a-z]+$/.test(MSB)) history.replaceState(null, '', MSB); } catch (e) { }
   var NEEDLOGIN = false;
   Promise.all([
     api('me').then(function (d) { API.mode = 'live'; USER = d.user; if (d.media) MEDIA = d.media; }).catch(function (e) { if (/명단에 없는|로그인이 필요/.test(e.message)) { NEEDLOGIN = /pages\.dev$|pns\.or\.kr$/.test(location.hostname); if (/명단에 없는/.test(e.message)) toast(e.message); } }),
