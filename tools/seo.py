@@ -109,5 +109,11 @@ for loc, lm, alts in urls:
     xml.append(f'<url><loc>{loc}</loc><lastmod>{lm}</lastmod>' + ''.join(f'<xhtml:link rel="alternate" hreflang="{h}" href="{a}"/>' for h, a in alts) + '</url>')
 xml.append('</urlset>')
 open(os.path.join(R, 'sitemap.xml'), 'w', encoding='utf-8').write('\n'.join(xml) + '\n')
-open(os.path.join(R, 'robots.txt'), 'w').write('# 다음 웹마스터도구 소유 확인 (지우지 말 것)\n#DaumWebMasterTool:c8941df29ac83d11ee8e67dd8a9620186fff38dcb7405cd77d36144e4d2cee01:q1NETlRFWibVKaVco+1Bow==\n\nUser-agent: *\nDisallow: /admin/\nDisallow: /api/\nDisallow: /form/\nAllow: /\n\nSitemap: https://www.pns.or.kr/sitemap.xml\n')
+ROBOTS = ("# 다음 웹마스터도구 소유 확인 (지우지 말 것)\n#DaumWebMasterTool:c8941df29ac83d11ee8e67dd8a9620186fff38dcb7405cd77d36144e4d2cee01:q1NETlRFWibVKaVco+1Bow==\n\n"
+          "# AI 학습·데이터 수집·해외 검색 로봇은 막음 (2026-12-25, Cloudflare 무료 한도 아끼기). 구글·네이버·다음·빙 검색은 그대로\n"
+          + "".join("User-agent: %s\n" % b for b in ['GPTBot', 'CCBot', 'ClaudeBot', 'anthropic-ai', 'Claude-Web', 'Bytespider', 'Amazonbot', 'Applebot-Extended', 'Google-Extended', 'meta-externalagent', 'FacebookBot', 'PerplexityBot', 'Diffbot', 'ImagesiftBot', 'Omgilibot', 'Timpibot', 'cohere-ai', 'DataForSeoBot', 'AhrefsBot', 'SemrushBot', 'MJ12bot', 'DotBot', 'PetalBot', 'BLEXBot', 'Baiduspider', 'YandexBot', 'Sogou']) + "Disallow: /\n\n"
+          "User-agent: *\nDisallow: /admin/\nDisallow: /api/\nDisallow: /form/\nDisallow: /auth/\nDisallow: /t\n"
+          "# 옛 홈페이지 주소(옮긴 글은 새 주소로 사이트맵에 있음)\nDisallow: /default/\nDisallow: /chtml/\nDisallow: /bizdemo76095/\n"
+          "Crawl-delay: 5\nAllow: /\n\nSitemap: https://www.pns.or.kr/sitemap.xml\n")
+open(os.path.join(R, 'robots.txt'), 'w').write(ROBOTS)
 print('pages', len(PAGES), 'urls', len(urls))

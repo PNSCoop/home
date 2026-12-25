@@ -1,10 +1,47 @@
 # 다음 웹마스터도구 소유 확인 (지우지 말 것)
 #DaumWebMasterTool:c8941df29ac83d11ee8e67dd8a9620186fff38dcb7405cd77d36144e4d2cee01:q1NETlRFWibVKaVco+1Bow==
 
+# AI 학습·데이터 수집·해외 검색 로봇은 막음 (2026-12-25, Cloudflare 무료 한도 아끼기). 구글·네이버·다음·빙 검색은 그대로
+User-agent: GPTBot
+User-agent: CCBot
+User-agent: ClaudeBot
+User-agent: anthropic-ai
+User-agent: Claude-Web
+User-agent: Bytespider
+User-agent: Amazonbot
+User-agent: Applebot-Extended
+User-agent: Google-Extended
+User-agent: meta-externalagent
+User-agent: FacebookBot
+User-agent: PerplexityBot
+User-agent: Diffbot
+User-agent: ImagesiftBot
+User-agent: Omgilibot
+User-agent: Timpibot
+User-agent: cohere-ai
+User-agent: DataForSeoBot
+User-agent: AhrefsBot
+User-agent: SemrushBot
+User-agent: MJ12bot
+User-agent: DotBot
+User-agent: PetalBot
+User-agent: BLEXBot
+User-agent: Baiduspider
+User-agent: YandexBot
+User-agent: Sogou
+Disallow: /
+
 User-agent: *
 Disallow: /admin/
 Disallow: /api/
 Disallow: /form/
+Disallow: /auth/
+Disallow: /t
+# 옛 홈페이지 주소(옮긴 글은 새 주소로 사이트맵에 있음)
+Disallow: /default/
+Disallow: /chtml/
+Disallow: /bizdemo76095/
+Crawl-delay: 5
 Allow: /
 
 Sitemap: https://www.pns.or.kr/sitemap.xml
