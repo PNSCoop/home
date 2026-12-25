@@ -1,7 +1,8 @@
 /* 방문 통계 보내기 (개인정보·쿠키 없음). 관리자 > 방문 통계에서 봅니다.
    - 페이지 열람, 머문 시간, 첨부파일 내려받기, 바깥 링크, 배너·버튼 누름, 챗봇 질문, 신청서 작성·제출 */
 (function () {
-  if (navigator.webdriver) return;
+  /* 검색로봇·자동 브라우저는 보내지 않음 (Cloudflare 무료 한도 아끼기, functions/t.js의 BOT과 같은 기준) */
+  if (navigator.webdriver || /bot|crawl|spider|slurp|headless|lighthouse|preview|facebookexternalhit|kakaotalk-scrap|yeti|daum|bing|google(other|-inspection)|chrome-lighthouse|ptst|python|curl|wget|axios|node-fetch/i.test(navigator.userAgent || '')) return;
   var host = location.hostname;
   if (host === 'localhost' && !/stats=1/.test(location.search)) return;
   var END = /pns-home\.pages\.dev$|^(www\.)?pns\.or\.kr$/.test(host) ? '/t' : 'https://www.pns.or.kr/t';
