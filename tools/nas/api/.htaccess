@@ -1,0 +1,7 @@
+# 아파치에서만 쓰임. 프로그램 속 파일·설정·자료는 바깥에서 못 열게
+Options -Indexes
+<FilesMatch "^(config(\.sample)?\.php|.*\.(sqlite|mmdb|md|pem|json|gz|txt))$">
+  Require all denied
+</FilesMatch>
+RedirectMatch 404 ^.*/lib/.*$
+RedirectMatch 404 ^.*/_data_.*$
