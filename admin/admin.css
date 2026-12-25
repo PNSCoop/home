@@ -316,3 +316,21 @@ tr.is-new td,tr.is-new td a{color:#e03131;font-weight:700}
 .adm-seo .seo-k img{display:block;width:100%;aspect-ratio:1.91/1;object-fit:cover;background:#f4f5f6}.adm-seo .seo-k b{display:block;padding:10px 12px 2px;font-size:14px}.adm-seo .seo-k p{margin:0;padding:0 12px;font-size:12.5px;color:#5b636b}.adm-seo .seo-k small{display:block;padding:6px 12px 10px;font-size:11.5px;color:#8a9097}
 .adm-seo .seo-w,.adm-seo .seo-ok{grid-column:1/-1;margin:0;font-size:13.5px}.adm-seo .seo-w{padding-left:18px;color:#a35d00}.adm-seo .seo-ok{color:#1f6b45}
 @media (max-width:760px){.adm-seo{grid-template-columns:1fr}}
+/* 잔디 보관함 */
+.jd{display:grid;grid-template-columns:280px minmax(0,1fr);gap:16px;align-items:start}.jd>.adm-empty{grid-column:1/-1}
+.jd-side{display:grid;gap:8px}.jd-rooms{display:grid;gap:4px;max-height:calc(100vh - 290px);min-height:240px;overflow:auto}
+.jd-room{font:inherit;text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:10px 12px;cursor:pointer}
+.jd-room:hover{background:var(--bg-2)}.jd-room[aria-current]{border-color:var(--main);background:color-mix(in srgb,var(--main) 10%,var(--bg))}
+.jd-room b{display:block;font-size:14px;overflow-wrap:anywhere}.jd-room small{font-size:12px;color:var(--ink-3);line-height:1.5}
+.jd-view{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);min-width:0}
+.jd-h{padding:16px 18px 0;border-bottom:1px solid var(--line)}.jd-h h2{font-size:18px;margin:0 0 4px;overflow-wrap:anywhere}.jd-h p{font-size:13px;color:var(--ink-3);margin:0 0 12px}.jd-h .adm-bar{margin-bottom:12px}#jd-q{flex:1;min-width:180px}
+.jd-back{display:none;margin-bottom:10px}
+.jd-body{padding:14px 18px;height:calc(100vh - 340px);min-height:360px;overflow:auto}
+.jd-day{font-size:13px;color:var(--ink-3);text-align:center;margin:18px 0 10px;font-weight:600}
+.jd-m{padding:8px 0;font-size:15px}.jd-m header{font-size:14px}.jd-m time,.jd-m small,.jd-ref,.jd-cnt{font-size:12.5px;color:var(--ink-3)}.jd-m.re{margin-left:18px;padding-left:12px;border-left:2px solid var(--line)}
+.jd-b{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6}.jd-off{color:var(--ink-3)}.jd-body mark{background:#ffe58a;color:#1f2427}
+.jd-sys{font-size:12.5px;color:var(--ink-3);text-align:center;margin:6px 0}
+.jd-file{display:flex;flex-wrap:wrap;width:fit-content;max-width:100%;gap:2px 10px;align-items:baseline;font:inherit;font-size:14px;text-align:left;margin-top:6px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg-2);color:var(--ink);cursor:pointer}
+.jd-file b{overflow-wrap:anywhere;font-weight:600}.jd-file small{white-space:nowrap}.jd-file:hover{border-color:var(--main)}.jd-file.off{cursor:default;color:var(--ink-3)}.jd-file.off:hover{border-color:var(--line)}
+.jd-more{display:flex;margin:4px auto 12px}.jd-set summary{cursor:pointer;font-weight:700}.jd-set>div{margin-top:12px}.adm-table .jd-file{margin:0}
+@media (max-width:860px){.jd{grid-template-columns:minmax(0,1fr)}.jd-view{display:none}.jd.open .jd-side{display:none}.jd.open .jd-view{display:block}.jd-back{display:inline-flex}.jd-rooms{max-height:none}.jd-body{height:auto;max-height:70vh}}
