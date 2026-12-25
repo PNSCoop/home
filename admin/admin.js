@@ -206,6 +206,7 @@
     if (v === 'chatbot') return viewChatbot();
     if (v === 'settings') return viewSettings();
     if (v === 'share') return viewShare();
+    if (v === 'jandi') return window.PNSJandi({ main: main, api: api, esc: esc, toast: toast, live: API.mode === 'live' });
     if (v === 'staff') return viewStaff();
     if (v === 'pending') return viewPending();
     if (v === 'stats') return viewStats();
