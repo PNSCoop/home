@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "description": "Cloudflare 프로그램(Functions)은 아래 주소에서만 실행. 나머지(게시글·FAQ 등)는 미리 만든 페이지라 무료·무제한",
-  "include": ["/api/*", "/auth/*", "/form/*", "/cron/*", "/default/*", "/chtml/*", "/bizdemo76095/*", "/rss.xml", "/t"],
+  "description": "Cloudflare 프로그램(Functions)은 아래 주소에서만 실행. 나머지(게시글·FAQ·RSS·옛 주소 연결)는 미리 만든 파일이라 무료·무제한",
+  "include": ["/api/*", "/auth/*", "/form/*", "/cron/*", "/t"],
   "exclude": []
 }

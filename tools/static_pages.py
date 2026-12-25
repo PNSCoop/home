@@ -5,6 +5,7 @@
   영문 인사이트 칼럼: data/en/posts/insight/<id>.json → en/board/p/insight/<id>.html
   제목·설명·공유 미리보기·구조화 데이터·본문이 처음부터 들어 있어, 자바스크립트를 돌리지 않는
   검색로봇(네이버·다음)과 카카오톡·페이스북 미리보기도 그대로 읽는다. 화면에서는 board.js가 다시 그림.
+- 새 글 피드: rss.xml (최근 40개)
 - FAQ: assets/chatbot-data.js → faq/index.html 의 질문·답 목록과 FAQPage 구조화 데이터
 GitHub Actions(static-pages.yml)가 글이 바뀔 때마다 돌린다. 손으로: python3 tools/static_pages.py
 """
@@ -161,6 +162,31 @@ def faq():
     print(f'FAQ {len(items)}개')
 
 
+def rss():
+    """새 글 소식 피드 rss.xml (최근 40개). 링크드인 자동 게시 도구 등이 읽어 감"""
+    items = []
+    for b in BN:
+        for x in json.load(open(os.path.join(R, 'data', b + '.json'), encoding='utf-8'))['posts']:
+            if x.get('approx') or (x.get('at') and x['at'] > TODAY):
+                continue
+            items.append((x.get('d') or '', b, x))
+    items.sort(key=lambda t: t[0], reverse=True)
+    out = []
+    for d, b, x in items[:40]:
+        link = f"{SITE}/board/p/{b}/{x['id']}"
+        dt = datetime.datetime.strptime((d or '2026-01-01')[:10], '%Y-%m-%d').replace(hour=0)
+        pub = dt.strftime('%a, %d %b %Y 00:00:00 GMT')
+        cat = BN[b] + (' · ' + x['c'] if x.get('c') else '')
+        out.append(f'<item><title>{html.escape(x.get("t") or "", quote=False)}</title><link>{link}</link><guid isPermaLink="true">{link}</guid>'
+                   + (f'<description>{html.escape(x["s"], quote=False)}</description>' if x.get('s') else '')
+                   + f'<category>{html.escape(cat, quote=False)}</category><pubDate>{pub}</pubDate></item>')
+    xml = ('<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>사회적협동조합 사람과세상 새 글</title>'
+           f'<link>{SITE}/</link><description>사회연대경제 창업·성장 지원 소식</description><language>ko</language>' + ''.join(out) + '</channel></rss>')
+    open(os.path.join(R, 'rss.xml'), 'w', encoding='utf-8').write(xml)
+    print(f'RSS {len(out)}개')
+
+
 if __name__ == '__main__':
     boards()
     faq()
+    rss()
