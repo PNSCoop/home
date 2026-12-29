@@ -16,7 +16,7 @@ window.PNSTemplates = function (C) {
   function btns(a, big) {
     return a.ext.map(function (x) {
       var n = name(a, x), p = 'files/' + v() + '/' + a.id + '.' + x;
-      return '<a class="adm-btn' + (big ? ' pri' : ' sm') + '" href="' + esc(url(p, n)) + '" download="' + esc(n) + '" aria-label="' + esc(a.name) + ' ' + (x === 'pptx' ? '파워포인트' : '한글') + ' 파일 받기">' + (x === 'pptx' ? '파워포인트' : '한글') + ' 받기</a>';
+      return '<a class="adm-btn' + (big ? ' pri' : ' sm') + '" href="' + esc(url(p, n)) + '" download="' + esc(n) + '" aria-label="' + esc(a.name) + ' ' + (x === 'pptx' ? '파워포인트' : '한글') + ' 파일 받기">' + (x === 'pptx' ? 'PPT' : 'HWP') + ' 다운로드</a>';
     }).join('');
   }
   function hit(a) { var q = S.q.replace(/\s/g, '').toLowerCase(); return (!S.k || a.cat === S.k) && (!q || (a.name + (a.tag || '') + (a.ext.indexOf('hwpx') >= 0 ? '한글hwp' : '') + (a.ext.indexOf('pptx') >= 0 ? '파워포인트ppt' : '')).replace(/\s/g, '').toLowerCase().indexOf(q) >= 0); }
