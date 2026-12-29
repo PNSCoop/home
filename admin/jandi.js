@@ -102,7 +102,8 @@ window.PNSJandi = function (C) {
       if (t.super) { $('#jd-top').innerHTML = '<details class="adm-card jd-set"' + (t.member ? '' : ' open') + '><summary>직원 연결 (슈퍼관리자)</summary><div id="jd-link"></div></details>'; var dl = $('.jd-set'), once = false, go = function () { if (dl.open && !once) { once = true; linkCard(t); } }; dl.ontoggle = go; go(); }
       if (!t.member) { $('#jd').innerHTML = '<p class="adm-empty">' + (t.super ? '위에서 본인의 잔디 이름을 이으면 방이 보입니다.' : '아직 잔디 멤버와 연결되지 않은 계정입니다. 슈퍼관리자에게 연결을 요청해 주세요.') + '</p>'; return; }
       return nas('rooms').then(function (d) {
-        if (!alive()) return; AT = d.at; ROOMS = d.rooms.sort(function (a, b) { return (a.last || '') < (b.last || '') ? 1 : -1; });
+        /* 혼자 남은 그룹 채팅은 목록에서 뺌(2026-12-29 사용자 요청). 자료는 나스에 그대로 있음 */
+        if (!alive()) return; AT = d.at; ROOMS = d.rooms.filter(function (r) { return !(r.kind === '그룹 채팅' && r.members.length < 2); }).sort(function (a, b) { return (a.last || '') < (b.last || '') ? 1 : -1; });
         $('#jd-lead').insertAdjacentHTML('beforeend', ' 보관한 날: ' + esc(AT) + ' (그 뒤의 글은 잔디에서 보세요)');
         $('#jd').innerHTML = '<div class="jd-side"><input class="adm-in" id="jd-rq" type="search" placeholder="방·사람 이름 찾기" aria-label="방 찾기"><select class="adm-sel" id="jd-k" aria-label="방 종류"><option value="">모든 방 (' + ROOMS.length + ')</option><option>공개 토픽</option><option>비공개 토픽</option><option>그룹 채팅</option></select><div class="jd-rooms" id="jd-rooms"></div></div><section class="jd-view" id="jd-view"><p class="adm-empty">왼쪽에서 방을 골라 주세요.</p></section>';
         list(); $('#jd-rq').oninput = list; $('#jd-k').onchange = list;
