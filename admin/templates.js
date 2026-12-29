@@ -63,7 +63,7 @@ window.PNSTemplates = function (C) {
     }).catch(function (e) { if (me === OPEN) me.querySelector('.tp-big').innerHTML = '<p class="adm-empty">' + esc(e.message) + '</p>'; });
   }
   function close() { if (!OPEN) return; document.removeEventListener('keydown', OPEN.key); OPEN.remove(); OPEN = null; if (BACK && document.body.contains(BACK)) BACK.focus(); }
-  C.main('<h1>문서 템플릿</h1><p class="lead">메인컬러와 글꼴을 고르면 전체 템플릿이 바뀌어 보입니다. 그림을 누르면 모든 쪽을 크게 볼 수 있습니다.</p><div id="tp"><p class="adm-empty">' + (C.live ? '불러오는 중…' : '로그인한 뒤에 볼 수 있습니다.') + '</p></div>');
+  C.main('<h1>문서 템플릿</h1><p class="lead">메인컬러와 글꼴을 고르면 전체 템플릿이 바뀌어 보입니다. 그림을 누르면 모든 쪽을 크게 볼 수 있습니다.<br><b>모든 서식은 기본 템플릿입니다.</b> 일에 맞게 항목·칸·문구를 더하거나 빼고, 고쳐서 써도 됩니다.</p><div id="tp"><p class="adm-empty">' + (C.live ? '불러오는 중…' : '로그인한 뒤에 볼 수 있습니다.') + '</p></div>');
   box = document.getElementById('tp'); if (!C.live) return;
   C.api('templates').then(function (d) {
     if (!alive()) return; D = d;
