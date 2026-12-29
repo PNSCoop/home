@@ -51,4 +51,10 @@
     e.preventDefault(); var w = window.open('about:blank', '_blank');
     window.fetch('../api/mindmap?json=1').then(function (r) { return r.json(); }).then(function (d) { if (d.url && w) w.location.href = d.url; else { if (w) w.close(); alert(d.error || '마인드맵을 열지 못했습니다.'); } }).catch(function () { if (w) w.close(); alert('마인드맵을 열지 못했습니다.'); });
   }, true);
+  /* 문서 템플릿 등 '../api/…' 내려받기 링크: 입장권을 붙여 받아서 저장 */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href*="api/templates"]'); if (!a || e.defaultPrevented) return;
+    e.preventDefault(); var n = a.getAttribute('download') || '';
+    window.fetch(a.getAttribute('href')).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) { var u = URL.createObjectURL(b), x = document.createElement('a'); x.href = u; x.download = n || 'template'; document.body.appendChild(x); x.click(); x.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 60000); }).catch(function () { alert('파일을 받지 못했습니다. 다시 로그인한 뒤 해 보세요.'); });
+  }, true);
 })();

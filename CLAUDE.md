@@ -9,3 +9,4 @@
 - 관리자 화면 Microsoft 로그인: functions/_ms.js, /auth/microsoft/(start·callback·link). Cloudflare 비밀값 MS_LOGIN_SECRET이 있을 때만 버튼이 보임. 직원과는 비공개 저장소 staff.json의 ms(회사 계정 주소)·msid(고유번호)로 이음. 이메일+비밀번호 로그인은 그대로 둠.
 - 관리자 '잔디 보관함'(2026-12-25): admin/jandi.js(화면), functions/api/jandi.js(입장권·직원 연결), tools/nas/pns-jandi.php(나스에서 글·첨부를 내줌). 본인이 참여한 방만 보이고, 확인은 나스 프로그램이 함. 직원 연결은 비공개 저장소 jandi-map.json. 글·첨부는 나스의 web 바깥 폴더(m10-01/jandi file, 화면용 자료는 그 안의 _jandi_web)에만 두고 저장소(특히 공개 저장소)나 나스 web 폴더에는 절대 넣지 않음.
 - 나스 중계 예비(2026-12-25): Cloudflare 한도가 다시 막히면 쓸 PHP 프로그램 tools/nas/api(설치·전환·되돌리기는 그 안 README.md). 아직 전환 안 함. functions/를 고치면 tools/nas/api/lib/도 같이 고치고 `python3 tools/nas/switch.py --check`로 전환 자리가 그대로인지 확인.
+- 관리자 '문서 템플릿'(2026-12-29): admin/templates.js(화면)와 functions/api/templates.js(파일 내주기, 임시 계정은 못 씀). 템플릿과 그림은 비공개 저장소 templates/에만 둠(공개 저장소 금지). 템플릿을 바꾸면 templates.json의 version도 바꿔야 새 그림이 보임. 나스 예비판은 tools/nas/api/lib/api.php api_templates.

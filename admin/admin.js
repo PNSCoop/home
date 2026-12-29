@@ -207,6 +207,7 @@
     if (v === 'settings') return viewSettings();
     if (v === 'share') return viewShare();
     if (v === 'jandi') return window.PNSJandi({ main: main, api: api, esc: esc, toast: toast, live: API.mode === 'live' });
+    if (v === 'templates') { if (USER.role === 'guest') { main.innerHTML = '<p class="adm-empty">정식 직원만 볼 수 있는 메뉴입니다.</p>'; return; } return window.PNSTemplates({ main: main, api: api, esc: esc, toast: toast, live: API.mode === 'live' }); }
     if (v === 'staff') return viewStaff();
     if (v === 'pending') return viewPending();
     if (v === 'stats') return viewStats();
@@ -1720,6 +1721,7 @@
     $('#adm-mode').textContent = API.mode === 'live' ? (USER.role === 'super' ? '슈퍼관리자' : USER.role === 'admin' ? '관리자' : USER.role === 'approver' ? '글쓰기·승인' : '글쓰기') : '미리보기 모드 · 저장 안 됨';
     $('#adm-mode').classList.toggle('live', API.mode === 'live');
     $$('#adm-nav a[data-r="staff"]').forEach(function (a) { a.hidden = API.mode === 'live' && !isAdmin(); });
+    $$('#adm-nav a[data-r="templates"]').forEach(function (a) { a.hidden = API.mode === 'live' && USER.role === 'guest'; });
     if (NEEDLOGIN && API.mode !== 'live') { if (MSR) msResult(MSR); else loginView(); return; }
     var pb = document.createElement('button'); pb.type = 'button'; pb.className = 'adm-logout'; pb.textContent = '비밀번호 변경'; pb.onclick = pwChange; if (API.mode === 'live') $('#adm-logout').before(pb);
     route();

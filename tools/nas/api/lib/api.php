@@ -17,6 +17,7 @@ function api_route($p, $u) {
     case 'commit': if ($m === 'POST') api_commit($u); break;
     case 'nas-sign': if ($m === 'POST') api_nas_sign(); break;
     case 'jandi': api_jandi($u); break;
+    case 'templates': api_templates(); break;
     case 'mindmap': api_mindmap($u); break;
     case 'donate-id': if ($m === 'POST') api_donate_id($u); break;
     case 'recruit-links': $t = read_file(REPOS['private'], 'recruit-links.json'); out(['links' => $t ? (json_decode($t, true) ?: new stdClass) : new stdClass]);
@@ -291,4 +292,30 @@ function api_upload() {
   $r = http('PUT', rtrim(cfg('DAV_URL'), '/') . '/' . $rel, $auth, file_get_contents($file['tmp_name']), 120);
   if ($r['status'] >= 300) out(['error' => '나스 업로드 실패 ' . $r['status']], 502);
   out(['ok' => true, 'url' => rtrim(cfg('FILES_PUBLIC_BASE'), '/') . '/' . $rel, 'rel' => $rel, 'name' => $file['name'], 'bytes' => $file['size']]);
+}
+
+/* 관리자 '문서 템플릿' — Cloudflare판 functions/api/templates.js와 같은 규칙. 받은 파일은 나스 자료 폴더에 보관(버전별) */
+const TPL_OK = '#^(thumbs/[on]-[fms]\.json|pages/[on]-[fms]/[a-z0-9]+\.json|files/[on]-[fms]/[a-z0-9]+\.(pptx|hwpx)|zip/([on]-[fms]|fonts)\.zip)$#';
+function api_templates() {
+  $f = isset($_GET['f']) ? (string)$_GET['f'] : 'templates.json';
+  if ($f !== 'templates.json' && !preg_match(TPL_OK, $f)) out(['error' => '없는 파일입니다.'], 404);
+  $ver = preg_replace('/[^\w.-]/', '', isset($_GET['v']) ? (string)$_GET['v'] : '');
+  $cache = $f !== 'templates.json' && $ver !== '' ? data_dir() . '/cache-tpl/' . $ver . '/' . str_replace('/', '__', $f) : '';
+  if ($cache && is_file($cache)) $body = file_get_contents($cache);
+  else {
+    $r = http('GET', (cfg('GH_API') ?: 'https://api.github.com') . '/repos/' . owner() . '/' . REPOS['private'] . '/contents/templates/' . $f, ['Authorization' => 'Bearer ' . cfg('GH_TOKEN'), 'Accept' => 'application/vnd.github.raw'], null, 120);
+    if ($r['status'] >= 300) out(['error' => $r['status'] === 404 ? '템플릿 파일이 아직 올라가지 않았습니다.' : '템플릿을 불러오지 못했습니다 (' . $r['status'] . ')'], $r['status'] === 404 ? 404 : 502);
+    $body = $r['body'];
+    if ($cache) { @mkdir(dirname($cache), 0700, true); @file_put_contents($cache, $body, LOCK_EX); }
+  }
+  $ext = substr($f, strrpos($f, '.') + 1);
+  $T = ['json' => 'application/json; charset=utf-8', 'pptx' => 'application/vnd.openxmlformats-officedocument.presentationml.presentation', 'hwpx' => 'application/hwp+zip', 'zip' => 'application/zip'];
+  header('Content-Type: ' . $T[$ext]); header('X-Content-Type-Options: nosniff');
+  header('Cache-Control: ' . ($f === 'templates.json' ? 'no-store' : 'private, max-age=604800'));
+  if ($ext !== 'json') {
+    $n = mb_substr(preg_replace('#[\\\\/:*?"<>|\r\n]#u', '', isset($_GET['n']) ? (string)$_GET['n'] : basename($f)), 0, 120);
+    header('Content-Disposition: attachment; filename="template.' . $ext . '"; filename*=UTF-8\'\'' . rawurlencode($n));
+  }
+  header('Content-Length: ' . strlen($body));
+  echo $body; exit;
 }
