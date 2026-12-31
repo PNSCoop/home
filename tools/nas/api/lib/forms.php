@@ -191,7 +191,9 @@ function form_subscribe() {
   $email = strtolower(clean(fd('email'), 120));
   if (!is_email($email)) out(['error' => '이메일 주소를 확인해 주세요.'], 400);
   if (fd('unsub') === 'y') {
-    out(update_inbox('subscribe', function ($list) use ($email) { foreach ($list as $i => $x) if (($x['email'] ?? '') === $email) { $list[$i]['status'] = 'off'; $list[$i]['offAt'] = kst_now(); } return ['list' => $list, 'result' => ['ok' => true]]; }, [], '알림 수신 거부'));
+    $r = update_inbox('subscribe', function ($list) use ($email) { foreach ($list as $i => $x) if (($x['email'] ?? '') === $email) { $list[$i]['status'] = 'off'; $list[$i]['offAt'] = kst_now(); } return ['list' => $list, 'result' => ['ok' => true]]; }, [], '알림 수신 거부');
+    try { nl_join($email, null, false); } catch (Exception $e) {}
+    out($r);
   }
   if (fd('agree') !== 'y') out(['error' => '개인정보 수집·이용에 동의해 주세요.'], 400);
   $topics = array_values(array_filter(array_map(function ($t) { return clean($t, 30); }, fd_all('topic')), function ($t) use ($TOPICS) { return in_array($t, $TOPICS, true); }));
@@ -202,6 +204,21 @@ function form_subscribe() {
     array_unshift($list, ['id' => new_id(), 'at' => kst_now(), 'email' => $email, 'name' => $name, 'org' => $org, 'topics' => $topics, 'status' => 'on', 'memo' => '']);
     return ['list' => $list, 'result' => ['ok' => true]];
   }, [], '알림 신청 접수');
+  try { nl_join($email, ['name' => $name, 'org' => $org], in_array('소식지(뉴스레터)', $topics, true)); } catch (Exception $e) {}
   if (!empty($res['ok']) && empty($res['again'])) { list($s, $t) = mail_text('subscribe', ['email' => $email, 'name' => $name, 'topics' => $topics]); send_mail($email, $s, $t); }
   out($res);
 }
+
+/* 뉴스레터 수신자 DB(inbox/newsletter.json)에 넣거나 받지 않음으로 (functions/form/subscribe.js toNewsletter와 같음) */
+function nl_join($email, $who, $on) {
+  update_inbox('newsletter', function ($list) use ($email, $who, $on) {
+    foreach ($list as $i => $x) if (($x['email'] ?? '') === $email) {
+      if ($on) { $list[$i] = array_merge($x, ['status' => 'on', 'name' => ($x['name'] ?? '') ?: $who['name'], 'org' => ($x['org'] ?? '') ?: $who['org'], 'at2' => kst_now()]); unset($list[$i]['offAt']); }
+      elseif (($x['status'] ?? '') !== 'off' && (!$who || ($x['src'] ?? '') === 'subscribe')) { $list[$i]['status'] = 'off'; $list[$i]['offAt'] = kst_now(); }
+      return ['list' => $list, 'result' => null];
+    }
+    if ($on) array_unshift($list, ['id' => new_id(), 'at' => kst_now(), 'email' => $email, 'name' => $who['name'], 'org' => $who['org'], 'group' => '일반', 'status' => 'on', 'src' => 'subscribe', 'memo' => '']);
+    return ['list' => $list, 'result' => null];
+  }, [], $on ? '뉴스레터 수신 신청' : '뉴스레터 수신 거부');
+}
+

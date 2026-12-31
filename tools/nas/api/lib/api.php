@@ -24,6 +24,7 @@ function api_route($p, $u) {
     case 'youtube': if ($m === 'POST') { gh('/repos/' . owner() . '/home/actions/workflows/youtube.yml/dispatches', 'POST', ['ref' => 'main']); out(['ok' => true]); } break;
     case 'inbox': api_inbox($u); break;
     case 'mail-backlog': if ($m === 'POST') api_mail_backlog($u); break;
+    case 'newsletter': api_newsletter($u, $m); break;
     case 'reports': api_reports(); break;
     case 'search': require __DIR__ . '/search.php'; api_search(); break;
     case 'shares': api_shares($u); break;
@@ -319,3 +320,58 @@ function api_templates() {
   header('Content-Length: ' . strlen($body));
   echo $body; exit;
 }
+
+/* 관리자 '뉴스레터 수신자' (functions/api/newsletter.js와 같은 동작) */
+function nl_mail($post) {
+  $SITE = 'https://www.pns.or.kr';
+  $p = json_decode(@file_get_contents("$SITE/data/posts/press/$post.json"), true);
+  if (!$p || ($p['cat'] ?? '') !== '뉴스레터') return null;
+  $url = "$SITE/board/p/press/$post";
+  $plain = trim(preg_replace('/\n\s*\n+/', "\n", preg_replace('/<[^>]+>/', "\n", preg_replace('/<(script|style)[\s\S]*?<\/\1>/', '', $p['body'] ?? ''))));
+  $intro = ''; foreach (explode("\n", $plain) as $l) if (mb_strlen($l) > 40) { $intro = mb_substr($l, 0, 400); break; }
+  $h = fn($x) => htmlspecialchars((string)$x, ENT_QUOTES);
+  $html = @file_get_contents("$SITE/data/newsletter-mail/$post.html") ?: '';
+  if (!$html) {
+    $img = !empty($p['thumb']) ? (preg_match('/^https?:/', $p['thumb']) ? $p['thumb'] : $SITE . $p['thumb']) : '';
+    $html = '<div style="background:#eef1f5;padding:20px 0"><table align="center" width="640" cellpadding="0" cellspacing="0" style="max-width:640px;width:100%;background:#fff;border-radius:10px;font-family:\'Apple SD Gothic Neo\',\'Malgun Gothic\',sans-serif">'
+      . ($img ? '<tr><td><a href="' . $url . '"><img src="' . $h($img) . '" width="640" alt="" style="display:block;width:100%"></a></td></tr>' : '')
+      . '<tr><td style="padding:24px 28px;color:#1f2427"><h2 style="font-size:20px;margin:0 0 12px">' . $h($p['title']) . '</h2><p style="font-size:15px;line-height:1.7">' . $h($intro) . '</p><p style="text-align:center"><a href="' . $url . '" style="display:inline-block;background:#1f3a5c;color:#fff;text-decoration:none;font-weight:700;padding:10px 18px;border-radius:6px">뉴스레터 전체 보기</a></p></td></tr></table></div>';
+  }
+  $foot = '<p style="font-size:12px;color:#999;text-align:center;margin:12px 0">이 메일은 사람과세상 소식 받기를 신청하신 분께 보내 드립니다. 더 받지 않으시려면 <a href="' . $SITE . '/notify/#unsub" style="color:#999">수신 거부</a>를 눌러 주세요.</p>';
+  $html = strpos($html, '</body>') !== false ? str_replace('</body>', $foot . '</body>', $html) : $html . $foot;
+  $subject = preg_match('/(\d{4})년\s*(\d{1,2})월호/u', $p['title'] ?? '', $mm) ? "뉴스레터 {$mm[1]}년 {$mm[2]}월호" : ($p['title'] ?? '뉴스레터');
+  return ['subject' => $subject, 'text' => ($p['title'] ?? '') . "\n\n$intro\n\n뉴스레터 보기: $url\n\n수신 거부: $SITE/notify/#unsub", 'html' => $html];
+}
+function api_newsletter($u, $m) {
+  if (!can_staff($u)) out(['error' => '슈퍼관리자·관리자만 할 수 있습니다.'], 403);
+  if ($m === 'GET') out(['items' => read_inbox('newsletter')]);
+  $b = body_json(); $op = $b['op'] ?? ''; $who = $u['name'] ?: $u['email'];
+  if ($op === 'save') {
+    $it = $b['item'] ?? []; $email = strtolower(clean($it['email'] ?? '', 120));
+    if (!is_email($email)) out(['error' => '이메일 주소를 확인해 주세요.'], 400);
+    $v = ['email' => $email, 'name' => clean($it['name'] ?? '', 60), 'org' => clean($it['org'] ?? '', 80), 'group' => clean($it['group'] ?? '', 20) ?: '일반', 'status' => ($it['status'] ?? '') === 'off' ? 'off' : 'on', 'memo' => clean($it['memo'] ?? '', 200)];
+    $id = $it['id'] ?? '';
+    $r = update_inbox('newsletter', function ($list) use ($v, $id, $who, $email) {
+      foreach ($list as $x) if (($x['email'] ?? '') === $email && ($x['id'] ?? '') !== $id) return ['list' => $list, 'result' => ['error' => '이미 있는 이메일입니다: ' . ($x['name'] ?: $email)]];
+      foreach ($list as $i => $x) if ($id && ($x['id'] ?? '') === $id) { $list[$i] = array_merge($x, $v, ['at2' => kst_now(), 'by' => $who]); return ['list' => $list, 'result' => ['ok' => true]]; }
+      array_unshift($list, array_merge(['id' => new_id(), 'at' => kst_now(), 'src' => 'admin', 'by' => $who], $v));
+      return ['list' => $list, 'result' => ['ok' => true]];
+    }, [], '뉴스레터 수신자 저장');
+    out($r, isset($r['error']) ? 400 : 200);
+  }
+  if ($op === 'del') { $id = $b['id'] ?? ''; out(update_inbox('newsletter', function ($list) use ($id) { return ['list' => array_values(array_filter($list, function ($x) use ($id) { return ($x['id'] ?? '') !== $id; })), 'result' => ['ok' => true]]; }, [], '뉴스레터 수신자 삭제')); }
+  if ($op === 'send') {
+    $post = (string)($b['post'] ?? '');
+    if (!preg_match('/^[\w-]{3,40}$/', $post)) out(['error' => '보낼 뉴스레터를 골라 주세요.'], 400);
+    $mm = nl_mail($post); if (!$mm) out(['error' => '뉴스레터 글을 찾지 못했습니다.'], 404);
+    if (!empty($b['test'])) { $ok = send_mail($u['email'], '[테스트] ' . $mm['subject'], $mm['text'], $mm['html']); out($ok ? ['sent' => 1, 'fail' => 0, 'left' => 0, 'to' => $u['email']] : ['error' => '메일을 보내지 못했습니다.'], $ok ? 200 : 500); }
+    $gs = is_array($b['groups'] ?? null) ? $b['groups'] : [];
+    $todo = array_values(array_filter(read_inbox('newsletter'), function ($x) use ($post, $gs) { return ($x['status'] ?? '') !== 'off' && is_email($x['email'] ?? '') && empty($x['sent'][$post]) && (!$gs || in_array($x['group'] ?? '일반', $gs, true)); }));
+    $now = array_slice($todo, 0, 25); $ok = []; $bad = [];
+    foreach ($now as $x) { if (send_mail($x['email'], $mm['subject'], $mm['text'], $mm['html'])) $ok[] = $x['id']; else $bad[] = $x['id']; }
+    if ($ok || $bad) update_inbox('newsletter', function ($list) use ($ok, $bad, $post) { foreach ($list as $i => $x) { if (in_array($x['id'] ?? '', $ok, true)) { $list[$i]['sent'] = array_merge((array)($x['sent'] ?? []), [$post => kst_now()]); unset($list[$i]['fail']); } elseif (in_array($x['id'] ?? '', $bad, true)) $list[$i]['fail'] = kst_now(); } return ['list' => $list, 'result' => null]; }, [], "뉴스레터 발송 $post " . count($ok) . '명');
+    out(['sent' => count($ok), 'fail' => count($bad), 'left' => max(0, count($todo) - count($now)), 'stop' => !$ok]);
+  }
+  out(['error' => 'op 값이 필요합니다.'], 400);
+}
+
