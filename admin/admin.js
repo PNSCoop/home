@@ -747,7 +747,7 @@
     dz.addEventListener('drop', function (e) { if (e.dataTransfer && e.dataTransfer.files) addFiles(e.dataTransfer.files); });
 
     var thumb = null; /* 직접 넣은 썸네일 경로 (media/...) */
-    function thumbRow() { var k = $('#w-board').value; $('#w-thumb-row').hidden = !(k === 'blog' || k === 'data' || k === 'insight'); $('#w-ins-row').hidden = $('#w-thumb-gen').hidden = k !== 'insight'; }
+    function thumbRow() { var k = $('#w-board').value; $('#w-thumb-row').hidden = !(k === 'blog' || k === 'data' || k === 'insight' || k === 'press'); $('#w-ins-row').hidden = $('#w-thumb-gen').hidden = k !== 'insight'; }
     function genThumb() { return insThumb($('#w-title').value.trim() || '제목', $('#w-cat').value).then(function (bl) { return shrink(bl, 1200); }).then(function (r) { thumb = { path: blobs[r.url].path, view: r.url, auto: 1 }; drawThumb(); }); }
     $('#w-thumb-gen').onclick = function () { genThumb().then(function () { toast('썸네일을 만들었습니다.'); }); };
     function firstImg() { var m = bodyHTML(false).match(/src="(media\/[^"]+)"/); return m ? m[1] : null; }
@@ -855,8 +855,9 @@
         if (p.recruit) row.r = typeof p.recruit === 'string' ? p.recruit : { s: p.recruit.s, e: p.recruit.e };
         if (p.pin) row.pin = 1;
         if (p.date > TODAY) row.at = p.date;
-        var th = thumb ? thumb.path : imgs[0];
-        if ((nb === 'blog' || nb === 'data' || nb === 'insight') && th) row.th = th.replace(/^media\//, '');
+        var oldRow = d.posts.filter(function (x) { return x.id === nid; })[0] || {};
+        var th = thumb ? thumb.path : (imgs[0] || (nb === 'press' ? oldRow.th : ''));
+        if ((nb === 'blog' || nb === 'data' || nb === 'insight' || nb === 'press') && th) row.th = th.replace(/^media\//, '');
         if (nb === 'insight') { row.s = p.summary; row.w = (p.wt === 'guest' ? '객원 ' : '') + p.author; if (p.person) row.pk = p.person; if (p.role) row.wr = p.role.split(' · ')[0]; }
         d.posts = d.posts.filter(function (x) { return x.id !== nid; }); d.posts.push(row);
         d.posts.sort(function (a, c) { return (c.d + c.id).localeCompare(a.d + a.id); });
