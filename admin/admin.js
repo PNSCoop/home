@@ -707,7 +707,7 @@
       '<form class="adm-card adm-form" id="w-form" autocomplete="off">' +
       '<div class="adm-row"><label for="w-board">게시판</label><div><select class="adm-sel" id="w-board">' + Object.keys(BOARDS).map(function (k) { return '<option value="' + k + '"' + (k === b ? ' selected' : '') + '>' + BOARDS[k].name + '</option>'; }).join('') + '</select>' + (isNew ? '' : '<div class="hint">게시판을 바꾸면 글이 그 게시판으로 옮겨집니다.</div>') + '</div></div>' +
       '<div class="adm-row"><label for="w-cat">말머리</label><div><select class="adm-sel" id="w-cat"></select></div></div>' +
-      '<div class="adm-row" id="w-outlet-row" hidden><label for="w-outlet">언론사</label><div><div class="adm-inline"><select class="adm-sel" id="w-outlet"><option value="">언론사 고르기</option></select><input class="adm-in" id="w-outlet-in" placeholder="언론사 이름" maxlength="20" hidden></div><div class="hint">고르면 언론사 썸네일이 자동으로 만들어지고, 저장할 때 제목 앞에 (언론사)가 붙습니다. 목록에 없으면 맨 아래 \'직접 입력…\'을 고르고 이름을 쓰세요.</div></div></div>' +
+      '<div class="adm-row" id="w-outlet-row" hidden><label for="w-outlet">언론사</label><div><div class="adm-inline"><select class="adm-sel" id="w-outlet"><option value="">언론사 고르기</option></select><input class="adm-in" id="w-outlet-in" placeholder="언론사 이름" maxlength="20" hidden></div><div class="hint">고르면 언론사 이름으로 썸네일이 자동으로 만들어지고(아래 검색·공유 미리보기에서 확인), 저장할 때 제목 앞에 (언론사)가 붙습니다. 목록에 없으면 맨 아래 \'직접 입력…\'을 고르고 이름을 쓰세요.</div></div></div>' +
       '<div class="adm-row"><label for="w-title">제목</label><div><input class="adm-in" id="w-title" style="width:100%" required maxlength="150"></div></div>' +
       '<div class="adm-row" id="w-ins-row" hidden><label>필자·요약</label><div><div class="adm-inline"><select class="adm-sel" id="w-wt" aria-label="필자 구분"><option value="staff">임직원</option><option value="org">법인</option><option value="guest">객원</option></select><select class="adm-sel" id="w-person" aria-label="임직원 고르기"><option value="">임직원 고르기</option></select><input class="adm-in" id="w-au" placeholder="필자 이름" maxlength="40"><input class="adm-in" id="w-role" placeholder="직함·소속 (예: 창업육성본부장)" maxlength="40"></div><input class="adm-in" id="w-bio" style="width:100%;margin-top:6px" placeholder="필자 한 줄 소개 (글 끝에 나옵니다)" maxlength="120"><textarea class="adm-in" id="w-sum" rows="2" style="width:100%;margin-top:6px" placeholder="목록에 보일 요약 2~3줄 (비우면 본문 앞부분)" maxlength="200"></textarea><div class="hint">본문에 사진이 없고 썸네일도 넣지 않으면, 저장할 때 제목과 분류로 썸네일을 자동으로 만듭니다.</div></div></div>' +
       '<div class="adm-row"><label for="w-date" id="w-date-lb">게시일</label><div><div class="adm-inline"><input class="adm-in" id="w-date" type="date" required><label class="adm-inline"><input type="checkbox" id="w-pin"> 목록 맨 위에 고정</label></div><div class="hint">오늘 이후 날짜를 넣으면 그날부터 보입니다(예약 게시).</div></div></div>' +
@@ -730,7 +730,7 @@
     function drawFiles() { $('#w-files').innerHTML = files.map(function (f, i) { return '<li>📎 ' + esc(f.name) + (f.bytes ? ' <small>' + (f.bytes > 1048576 ? (f.bytes / 1048576).toFixed(1) + 'MB' : Math.max(1, Math.round(f.bytes / 1024)) + 'KB') + '</small>' : '') + (f.file ? ' <span class="adm-chip wait">새 파일</span>' : '') + ' <button class="adm-btn sm del" type="button" data-i="' + i + '">빼기</button></li>'; }).join(''); }
     $('#w-board').onchange = function () { fillCats(this.value); linkRow(); thumbRow(); };
     $('#w-cat').addEventListener('change', function () { linkRow(); thumbRow(); if (thumb && thumb.auto) { thumb = null; drawThumb(); } });
-    $('#w-outlet').onchange = outletChanged; $('#w-outlet-in').onchange = outletChanged; $('#w-psum').addEventListener('input', function () { seo(); }); $('#w-date').addEventListener('change', function () { if (pressNews() && thumb && thumb.auto) genThumb().catch(function () {}); });
+    $('#w-outlet').onchange = outletChanged; $('#w-outlet-in').onchange = outletChanged; $('#w-psum').addEventListener('input', function () { seo(); }); $('#w-date').addEventListener('change', function () { if (pressNews() && outletName()) genThumb().catch(function () {}); });
     $('#w-cat').onchange = linkRow;
     $('#w-rec').onchange = recState;
     $('#w-files').onclick = function (e) { var i = e.target.getAttribute('data-i'); if (i != null) { files.splice(+i, 1); drawFiles(); } };
@@ -760,8 +760,8 @@
       $('#w-outlet').innerHTML = '<option value="">언론사 고르기</option>' + list.map(function (o) { return '<option' + (o === cur ? ' selected' : '') + '>' + esc(o) + '</option>'; }).join('') + '<option value="_">직접 입력…</option>';
       $('#w-outlet-in').hidden = true;
     }
-    function outletChanged() { $('#w-outlet-in').hidden = $('#w-outlet').value !== '_'; if (outletName() && (!thumb || thumb.auto)) genThumb().catch(function () {}); }
-    function thumbRow() { var k = $('#w-board').value; $('#w-thumb-row').hidden = !(k === 'blog' || k === 'data' || k === 'insight' || k === 'press'); $('#w-ins-row').hidden = k !== 'insight'; $('#w-thumb-gen').hidden = !(k === 'insight' || pressNews()); $('#w-outlet-row').hidden = !pressNews(); $('#w-thumb-gen').textContent = pressNews() ? '언론사 이름으로 썸네일 만들기' : '제목으로 썸네일 만들기'; }
+    function outletChanged() { $('#w-outlet-in').hidden = $('#w-outlet').value !== '_'; if (outletName()) genThumb().catch(function () {}); }
+    function thumbRow() { var k = $('#w-board').value; $('#w-thumb-row').hidden = !(k === 'blog' || k === 'data' || k === 'insight' || k === 'press') || pressNews(); $('#w-ins-row').hidden = k !== 'insight'; $('#w-thumb-gen').hidden = !(k === 'insight' || pressNews()); $('#w-outlet-row').hidden = !pressNews(); $('#w-thumb-gen').textContent = pressNews() ? '언론사 이름으로 썸네일 만들기' : '제목으로 썸네일 만들기'; }
     function genThumb() { if (pressNews() && !outletName()) { toast('언론사를 먼저 골라 주세요.'); return Promise.reject(); } return (pressNews() ? pressThumb(outletName(), ($('#w-date').value || TODAY).replace(/-/g, '.')) : insThumb($('#w-title').value.trim() || '제목', $('#w-cat').value)).then(function (bl) { return shrink(bl, 1200); }).then(function (r) { thumb = { path: blobs[r.url].path, view: r.url, auto: 1 }; drawThumb(); }); }
     $('#w-thumb-gen').onclick = function () { genThumb().then(function () { toast('썸네일을 만들었습니다.'); }).catch(function () {}); };
     function firstImg() { var m = bodyHTML(false).match(/src="(media\/[^"]+)"/); return m ? m[1] : null; }
@@ -842,7 +842,7 @@
       if (!title) { toast('제목을 넣어 주세요.'); return; }
       if (pressNews()) { if (!outletName()) { toast('언론사를 골라 주세요.'); return; } if (!$('#w-psum').value.trim()) { toast('요약글을 넣어 주세요.'); return; } if (!$('#w-link').value.trim()) { toast('원문 기사 링크를 넣어 주세요.'); return; } }
       if (nb === 'insight' && !thumb && !/src="media\//.test(bodyHTML(false))) { var fm = this; genThumb().then(function () { fm.onsubmit(e); }); return; }
-      if (pressNews() && !thumb && !id && outletName()) { var fp = this; genThumb().then(function () { fp.onsubmit(e); }); return; }
+      if (pressNews() && !thumb && outletName()) { var fp = this; genThumb().then(function () { fp.onsubmit(e); }); return; }
       var oldRec = window.__pnsOldRec;
       if ($('#w-rec').checked && !$('#w-re').value && !(typeof oldRec === 'string')) { toast('모집 마감일을 넣어 주세요.'); return; }
       var nid = id || 'n' + stamp();
