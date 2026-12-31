@@ -2,7 +2,7 @@
    서버는 /api/newsletter (functions/api/newsletter.js, 나스 예비판 tools/nas/api/lib/api.php api_newsletter) */
 window.PNSNewsletter = function (C) {
   'use strict';
-  var esc = C.esc, L = [], NL = [], F = { g: '', q: '', off: false };
+  var esc = C.esc, L = [], NL = [], F = { g: '', q: '', off: false }, S = { k: 'group', d: 1 };
   var BASE = ['직원', '조합원', '일반'];
   function $(s) { return document.querySelector(s); }
   function post(b) { return C.api('newsletter', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(b) }); }
@@ -42,22 +42,22 @@ window.PNSNewsletter = function (C) {
     };
     $('#nf-e').focus();
   }
+  function last(x) { return x.sent ? Object.keys(x.sent).map(function (k) { return x.sent[k]; }).sort().pop() : ''; }
+  function th(k, t) { return '<th><button type="button" data-sort="' + k + '" style="all:unset;cursor:pointer">' + t + (S.k === k ? (S.d > 0 ? ' ▲' : ' ▼') : ' <span style="opacity:.3">↕</span>') + '</button></th>'; }
   function rows() {
     var q = F.q.toLowerCase();
-    return L.filter(function (x) { return (F.off || x.status !== 'off') && (!F.g || (x.group || '일반') === F.g) && (!q || [x.email, x.name, x.org, x.memo].join(' ').toLowerCase().indexOf(q) >= 0); });
+    var key = { group: function (x) { var g = x.group || '일반', i = BASE.indexOf(g); return (i < 0 ? 9 : i) + g; }, email: function (x) { return x.email || ''; }, name: function (x) { return (x.name || '') + (x.org || ''); }, memo: function (x) { return x.memo || ''; }, last: last }[S.k];
+    return L.filter(function (x) { return (F.off || x.status !== 'off') && (!F.g || (x.group || '일반') === F.g) && (!q || [x.email, x.name, x.org, x.memo, x.group].join(' ').toLowerCase().indexOf(q) >= 0); })
+      .sort(function (a, b) { var A = key(a), B = key(b); return (A < B ? -1 : A > B ? 1 : (a.name || a.email || '').localeCompare(b.name || b.email || '', 'ko')) * S.d; });
   }
   function draw() {
-    var G = groups(), on = L.filter(function (x) { return x.status !== 'off'; }).length, R = rows();
+    var G = groups(), on = L.filter(function (x) { return x.status !== 'off'; }).length;
     $('#nl-box').innerHTML =
       '<div class="adm-card" style="margin-bottom:14px"><b>뉴스레터 보내기</b><div class="adm-inline" style="flex-wrap:wrap;gap:8px;margin-top:10px"><select class="adm-sel" id="ns-p">' + (NL.length ? NL.map(function (p) { return '<option value="' + esc(p.id) + '">' + esc(p.t.replace('사회적협동조합 사람과세상 ', '')) + '</option>'; }).join('') : '<option value="">뉴스레터 글이 없습니다</option>') + '</select> <a class="adm-btn sm" id="ns-view" target="_blank" rel="noopener">글 보기</a></div>' +
       '<div class="adm-inline" style="flex-wrap:wrap;gap:12px;margin-top:10px" id="ns-g"><label class="adm-inline"><input type="checkbox" value="*" checked> <b>전체</b> (' + on + '명)</label>' + Object.keys(G).map(function (g) { return '<label class="adm-inline"><input type="checkbox" value="' + esc(g) + '"> ' + esc(g) + ' (' + G[g] + '명)</label>'; }).join('') + '</div>' +
       '<p class="hint" id="ns-n" style="margin:8px 0"></p><div class="adm-inline" style="gap:8px"><button class="adm-btn" type="button" id="ns-test">나에게 먼저 보내 보기</button><button class="adm-btn pri" type="button" id="ns-go">이메일 보내기</button></div><p class="hint" id="ns-st" style="margin-top:8px"></p></div>' +
-      '<div class="adm-bar">' + gsel('nl-g', F.g, true) + '<input class="adm-in" id="nl-q" placeholder="이름·이메일·소속 찾기" value="' + esc(F.q) + '"><label class="adm-inline"><input type="checkbox" id="nl-off"' + (F.off ? ' checked' : '') + '> 받지 않음도 보기</label><button class="adm-btn pri" type="button" id="nl-add">수신자 추가</button></div><div id="nl-fw"></div>' +
-      '<p class="adm-empty" style="margin:0 0 10px">받는 중 ' + on + '명 · 목록 ' + R.length + '명</p>' +
-      (R.length ? '<div class="adm-scroll"><table class="adm-table"><thead><tr><th>말머리</th><th>이메일</th><th>이름·소속</th><th>메모</th><th>마지막 발송</th><th></th></tr></thead><tbody>' + R.map(function (x) {
-        var last = x.sent ? Object.keys(x.sent).map(function (k) { return x.sent[k]; }).sort().pop() : '';
-        return '<tr' + (x.status === 'off' ? ' style="opacity:.5"' : '') + '><td class="n"><span class="adm-chip">' + esc(x.group || '일반') + '</span></td><td class="t">' + esc(x.email) + (x.status === 'off' ? ' <span class="adm-chip off">받지 않음</span>' : '') + (x.fail ? ' <span class="adm-chip off">발송 실패</span>' : '') + '</td><td>' + esc([x.name, x.org].filter(Boolean).join(' · ') || '—') + '</td><td><small>' + esc(x.memo || '') + '</small></td><td class="n"><small>' + esc(last || '—') + '</small></td><td class="n"><button class="adm-btn sm" type="button" data-ed="' + esc(x.id) + '">고치기</button> <button class="adm-btn sm del" type="button" data-del="' + esc(x.id) + '">삭제</button></td></tr>';
-      }).join('') + '</tbody></table></div>' : '<p class="adm-empty">해당하는 수신자가 없습니다.</p>');
+      '<h2 style="font-size:17px;margin:22px 0 8px">수신자 명단</h2><div class="adm-bar">' + gsel('nl-g', F.g, true) + '<input class="adm-in" id="nl-q" type="search" placeholder="이름·이메일·소속·메모 찾기" style="min-width:240px" value="' + esc(F.q) + '"><label class="adm-inline"><input type="checkbox" id="nl-off"' + (F.off ? ' checked' : '') + '> 받지 않음도 보기</label><button class="adm-btn pri" type="button" id="nl-add">수신자 추가</button></div><div id="nl-fw"></div>' +
+      '<div id="nl-list"></div>';
 
     function picked() { var a = [].slice.call(document.querySelectorAll('#ns-g input:checked')).map(function (i) { return i.value; }); return a.indexOf('*') >= 0 ? [] : a; }
     function count() {
@@ -89,10 +89,19 @@ window.PNSNewsletter = function (C) {
         }).catch(function (e) { $('#ns-st').textContent = '멈춤: ' + e.message + ' (' + sent + '명까지 보냄. 다시 누르면 나머지만 보냅니다)'; b.disabled = false; });
       })();
     };
-    $('#nl-g').onchange = function () { F.g = this.value; draw(); };
-    $('#nl-q').oninput = function () { F.q = this.value; var c = this.selectionStart; draw(); var q = $('#nl-q'); q.focus(); q.setSelectionRange(c, c); };
-    $('#nl-off').onchange = function () { F.off = this.checked; draw(); };
+    $('#nl-g').onchange = function () { F.g = this.value; drawList(); };
+    $('#nl-q').oninput = function () { F.q = this.value; drawList(); };
+    $('#nl-off').onchange = function () { F.off = this.checked; drawList(); };
+    drawList();
     $('#nl-add').onclick = function () { openForm(null); };
+  }
+  function drawList() {
+    var on = L.filter(function (x) { return x.status !== 'off'; }).length, R = rows();
+    $('#nl-list').innerHTML = '<p class="adm-empty" style="margin:0 0 10px">받는 중 ' + on + '명 · 목록 ' + R.length + '명</p>' +
+      (R.length ? '<div class="adm-scroll"><table class="adm-table"><thead><tr>' + th('group', '말머리') + th('email', '이메일') + th('name', '이름·소속') + th('memo', '메모') + th('last', '마지막 발송') + '<th></th></tr></thead><tbody>' + R.map(function (x) {
+        return '<tr' + (x.status === 'off' ? ' style="opacity:.5"' : '') + '><td class="n"><span class="adm-chip">' + esc(x.group || '일반') + '</span></td><td class="t">' + esc(x.email) + (x.status === 'off' ? ' <span class="adm-chip off">받지 않음</span>' : '') + (x.fail ? ' <span class="adm-chip off">발송 실패</span>' : '') + '</td><td>' + esc([x.name, x.org].filter(Boolean).join(' · ') || '—') + '</td><td><small>' + esc(x.memo || '') + '</small></td><td class="n"><small>' + esc(last(x) || '—') + '</small></td><td class="n"><button class="adm-btn sm" type="button" data-ed="' + esc(x.id) + '">고치기</button> <button class="adm-btn sm del" type="button" data-del="' + esc(x.id) + '">삭제</button></td></tr>';
+      }).join('') + '</tbody></table></div>' : '<p class="adm-empty">해당하는 수신자가 없습니다.</p>');
+    [].forEach.call(document.querySelectorAll('[data-sort]'), function (b) { b.onclick = function () { var k = b.getAttribute('data-sort'); if (S.k === k) S.d = -S.d; else { S.k = k; S.d = k === 'last' ? -1 : 1; } drawList(); }; });
     [].forEach.call(document.querySelectorAll('[data-ed]'), function (b) { b.onclick = function () { openForm(L.filter(function (x) { return x.id === b.getAttribute('data-ed'); })[0]); }; });
     [].forEach.call(document.querySelectorAll('[data-del]'), function (b) {
       b.onclick = function () { var x = L.filter(function (y) { return y.id === b.getAttribute('data-del'); })[0]; if (!confirm((x.name || x.email) + '님을 명단에서 지울까요? (받지 않게만 하려면 고치기에서 \'받음\'을 끄세요)')) return; post({ op: 'del', id: x.id }).then(function () { C.toast('지웠습니다.'); load(); }).catch(function (e) { C.toast(e.message); }); };
