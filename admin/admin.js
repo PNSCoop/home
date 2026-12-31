@@ -714,6 +714,7 @@
       '<div class="adm-row" id="w-ap-row"><label>신청 링크</label><div><input class="adm-in" id="w-apply" type="url" style="width:100%" placeholder="신청서 주소 (예: 구글폼·네이버폼) — 글에 [신청하기] 버튼으로 나옵니다"><input class="adm-in" id="w-result" type="url" style="width:100%;margin-top:6px" placeholder="신청 결과 보기 주소 (예: 응답 시트) — 관리자만 봅니다"><div class="hint">신청 결과 주소는 홈페이지에 공개되지 않고 비공개 저장소에만 저장됩니다. 관리자 대시보드 \'지금 모집 중인 글\'에서 [신청 결과 보기]로 열 수 있습니다.</div></div></div>' +
       '<div class="adm-row" id="w-link-row" hidden><label for="w-link">기사 원문 주소</label><div><input class="adm-in" id="w-link" type="url" style="width:100%" placeholder="https://"></div></div>' +
       '<div class="adm-row"><label>본문</label><div><div id="adm-editor"></div><div class="hint">사진은 끌어다 놓거나 붙여 넣으면 들어갑니다. 가로 1600px로 줄이고 위치정보는 지워서 올립니다.</div></div></div>' +
+      '<div class="adm-row" id="w-outlet-row" hidden><label for="w-outlet">언론사</label><div><div class="adm-inline"><select class="adm-sel" id="w-outlet"><option value="">언론사 고르기</option></select><input class="adm-in" id="w-outlet-in" placeholder="언론사 이름" maxlength="20" hidden></div><div class="hint">고르면 썸네일이 자동으로 만들어지고, 저장할 때 제목 앞에 (언론사)가 붙습니다. 본문에는 기사 앞부분 2~3줄과 원문 주소만 넣어 주세요.</div></div></div>' +
       '<div class="adm-row" id="w-thumb-row" hidden><label>썸네일</label><div><div class="adm-thumb-box"><span class="adm-thumb-prev" id="w-thumb-prev"></span><div><label class="adm-drop sm" id="w-thumb-drop"><input type="file" id="w-thumb-file" accept="image/*" hidden><b>썸네일 사진을 끌어다 놓으세요</b><span>안 넣으면 본문 첫 사진을 자동으로 씁니다</span></label><button class="adm-btn sm" type="button" id="w-thumb-clear" hidden>자동으로 되돌리기</button> <button type="button" class="adm-btn sm" id="w-thumb-gen" hidden>제목으로 썸네일 만들기</button></div></div></div></div>' +
       '<div class="adm-row"><label>첨부파일</label><div><ul class="adm-files" id="w-files"></ul><label class="adm-drop" id="w-drop"><input type="file" id="w-file" multiple hidden><b>파일을 여기로 끌어다 놓으세요</b><span>여러 개를 한 번에 놓을 수 있습니다 · 또는 눌러서 고르기</span></label><div class="hint">첨부는 나스에 올라가고 글에는 내려받기 링크가 붙습니다.</div></div></div>' +
       '<div class="adm-row"><label>검색·공유 미리보기</label><div><div class="adm-seo" id="w-seo"></div><div class="hint">구글·네이버 검색 결과와 카카오톡·페이스북에 주소를 붙였을 때 대략 이렇게 보입니다. 저장하면 검색엔진에 새 글이 있다고 바로 알립니다.</div></div></div>' +
@@ -727,6 +728,7 @@
     function drawFiles() { $('#w-files').innerHTML = files.map(function (f, i) { return '<li>📎 ' + esc(f.name) + (f.bytes ? ' <small>' + (f.bytes > 1048576 ? (f.bytes / 1048576).toFixed(1) + 'MB' : Math.max(1, Math.round(f.bytes / 1024)) + 'KB') + '</small>' : '') + (f.file ? ' <span class="adm-chip wait">새 파일</span>' : '') + ' <button class="adm-btn sm del" type="button" data-i="' + i + '">빼기</button></li>'; }).join(''); }
     $('#w-board').onchange = function () { fillCats(this.value); linkRow(); thumbRow(); };
     $('#w-cat').addEventListener('change', function () { thumbRow(); if (thumb && thumb.auto) { thumb = null; drawThumb(); } });
+    $('#w-outlet').onchange = outletChanged; $('#w-outlet-in').onchange = outletChanged; $('#w-date').addEventListener('change', function () { if (pressNews() && thumb && thumb.auto) genThumb().catch(function () {}); });
     $('#w-cat').onchange = linkRow;
     $('#w-rec').onchange = recState;
     $('#w-files').onclick = function (e) { var i = e.target.getAttribute('data-i'); if (i != null) { files.splice(+i, 1); drawFiles(); } };
@@ -748,9 +750,17 @@
 
     var thumb = null; /* 직접 넣은 썸네일 경로 (media/...) */
     function pressNews() { return $('#w-board').value === 'press' && $('#w-cat').value === '언론보도'; }
-    function outletName() { var m = /^\s*\(([^)]+)\)/.exec($('#w-title').value); return m ? m[1].trim() : ''; }
-    function thumbRow() { var k = $('#w-board').value; $('#w-thumb-row').hidden = !(k === 'blog' || k === 'data' || k === 'insight' || k === 'press'); $('#w-ins-row').hidden = k !== 'insight'; $('#w-thumb-gen').hidden = !(k === 'insight' || pressNews()); $('#w-thumb-gen').textContent = pressNews() ? '언론사 이름으로 썸네일 만들기' : '제목으로 썸네일 만들기'; }
-    function genThumb() { if (pressNews() && !outletName()) { toast('제목 맨 앞에 (언론사 이름)을 넣어 주세요. 예: (헤럴드경제) 기사 제목'); return Promise.reject(); } return (pressNews() ? pressThumb(outletName(), ($('#w-date').value || TODAY).replace(/-/g, '.')) : insThumb($('#w-title').value.trim() || '제목', $('#w-cat').value)).then(function (bl) { return shrink(bl, 1200); }).then(function (r) { thumb = { path: blobs[r.url].path, view: r.url, auto: 1 }; drawThumb(); }); }
+    var OUTLETS = ['경기일보', '경인일보', '경제뉴스 TV', '공감신문', '국민일보', '더파워뉴스', '데일리경제', '동아일보', '뉴시스', '뉴스1', '매일경제', '머니투데이', '맘스커리어', '시선뉴스', '연합뉴스', '이로운넷', '이데일리', '중부일보', '중앙일보', '피앤피뉴스', '한국경제', '헤럴드경제'];
+    function titleOutlet() { var m = /^\s*\(([^)]+)\)/.exec($('#w-title').value); return m ? m[1].trim() : ''; }
+    function outletName() { var v = $('#w-outlet').value; if (v === '_') v = $('#w-outlet-in').value.trim(); return v || titleOutlet(); }
+    function fillOutlets(cur) {
+      var list = OUTLETS.slice(); if (cur && list.indexOf(cur) < 0) list.push(cur); list.sort(function (a, b) { return a.localeCompare(b, 'ko'); });
+      $('#w-outlet').innerHTML = '<option value="">언론사 고르기</option>' + list.map(function (o) { return '<option' + (o === cur ? ' selected' : '') + '>' + esc(o) + '</option>'; }).join('') + '<option value="_">직접 입력…</option>';
+      $('#w-outlet-in').hidden = true;
+    }
+    function outletChanged() { $('#w-outlet-in').hidden = $('#w-outlet').value !== '_'; if (outletName() && (!thumb || thumb.auto)) genThumb().catch(function () {}); }
+    function thumbRow() { var k = $('#w-board').value; $('#w-thumb-row').hidden = !(k === 'blog' || k === 'data' || k === 'insight' || k === 'press'); $('#w-ins-row').hidden = k !== 'insight'; $('#w-thumb-gen').hidden = !(k === 'insight' || pressNews()); $('#w-outlet-row').hidden = !pressNews(); $('#w-thumb-gen').textContent = pressNews() ? '언론사 이름으로 썸네일 만들기' : '제목으로 썸네일 만들기'; }
+    function genThumb() { if (pressNews() && !outletName()) { toast('언론사를 먼저 골라 주세요.'); return Promise.reject(); } return (pressNews() ? pressThumb(outletName(), ($('#w-date').value || TODAY).replace(/-/g, '.')) : insThumb($('#w-title').value.trim() || '제목', $('#w-cat').value)).then(function (bl) { return shrink(bl, 1200); }).then(function (r) { thumb = { path: blobs[r.url].path, view: r.url, auto: 1 }; drawThumb(); }); }
     $('#w-thumb-gen').onclick = function () { genThumb().then(function () { toast('썸네일을 만들었습니다.'); }).catch(function () {}); };
     function firstImg() { var m = bodyHTML(false).match(/src="(media\/[^"]+)"/); return m ? m[1] : null; }
     function drawThumb() {
@@ -786,7 +796,7 @@
     tz.addEventListener('drop', function (e) { setThumb(e.dataTransfer.files[0]); });
     $('#w-thumb-clear').onclick = function () { thumb = null; drawThumb(); };
     function start(p) {
-      fillCats(b, p.cat); $('#w-title').value = p.title || ''; $('#w-date').value = p.date || TODAY;
+      fillCats(b, p.cat); $('#w-title').value = p.title || ''; $('#w-date').value = p.date || TODAY; fillOutlets(titleOutlet());
       $('#w-pin').checked = !!p.pin; $('#w-link').value = p.link || '';
       window.__pnsOldRec = p.recruit && p.recruit.status ? p.recruit.status : p.recruit;
       var r = p.recruit && typeof p.recruit === 'object' && !p.recruit.status ? p.recruit : null;
@@ -826,6 +836,7 @@
     $('#w-form').onsubmit = function (e) {
       e.preventDefault();
       var nb = $('#w-board').value, title = $('#w-title').value.trim();
+      if (pressNews() && outletName() && title && titleOutlet() !== outletName()) { title = '(' + outletName() + ')' + title.replace(/^\s*\([^)]*\)\s*/, ''); $('#w-title').value = title; }
       if (!title) { toast('제목을 넣어 주세요.'); return; }
       if (nb === 'insight' && !thumb && !/src="media\//.test(bodyHTML(false))) { var fm = this; genThumb().then(function () { fm.onsubmit(e); }); return; }
       if (pressNews() && !thumb && !id && outletName()) { var fp = this; genThumb().then(function () { fp.onsubmit(e); }); return; }
