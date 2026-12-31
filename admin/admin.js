@@ -726,7 +726,7 @@
     function recState() { var on = $('#w-rec').checked; $('#w-rs').disabled = $('#w-re').disabled = !on; $('#w-ap-row').hidden = !on; }
     function drawFiles() { $('#w-files').innerHTML = files.map(function (f, i) { return '<li>📎 ' + esc(f.name) + (f.bytes ? ' <small>' + (f.bytes > 1048576 ? (f.bytes / 1048576).toFixed(1) + 'MB' : Math.max(1, Math.round(f.bytes / 1024)) + 'KB') + '</small>' : '') + (f.file ? ' <span class="adm-chip wait">새 파일</span>' : '') + ' <button class="adm-btn sm del" type="button" data-i="' + i + '">빼기</button></li>'; }).join(''); }
     $('#w-board').onchange = function () { fillCats(this.value); linkRow(); thumbRow(); };
-    $('#w-cat').addEventListener('change', function () { if (thumb && thumb.auto) { thumb = null; drawThumb(); } });
+    $('#w-cat').addEventListener('change', function () { thumbRow(); if (thumb && thumb.auto) { thumb = null; drawThumb(); } });
     $('#w-cat').onchange = linkRow;
     $('#w-rec').onchange = recState;
     $('#w-files').onclick = function (e) { var i = e.target.getAttribute('data-i'); if (i != null) { files.splice(+i, 1); drawFiles(); } };
@@ -747,9 +747,11 @@
     dz.addEventListener('drop', function (e) { if (e.dataTransfer && e.dataTransfer.files) addFiles(e.dataTransfer.files); });
 
     var thumb = null; /* 직접 넣은 썸네일 경로 (media/...) */
-    function thumbRow() { var k = $('#w-board').value; $('#w-thumb-row').hidden = !(k === 'blog' || k === 'data' || k === 'insight' || k === 'press'); $('#w-ins-row').hidden = $('#w-thumb-gen').hidden = k !== 'insight'; }
-    function genThumb() { return insThumb($('#w-title').value.trim() || '제목', $('#w-cat').value).then(function (bl) { return shrink(bl, 1200); }).then(function (r) { thumb = { path: blobs[r.url].path, view: r.url, auto: 1 }; drawThumb(); }); }
-    $('#w-thumb-gen').onclick = function () { genThumb().then(function () { toast('썸네일을 만들었습니다.'); }); };
+    function pressNews() { return $('#w-board').value === 'press' && $('#w-cat').value === '언론보도'; }
+    function outletName() { var m = /^\s*\(([^)]+)\)/.exec($('#w-title').value); return m ? m[1].trim() : ''; }
+    function thumbRow() { var k = $('#w-board').value; $('#w-thumb-row').hidden = !(k === 'blog' || k === 'data' || k === 'insight' || k === 'press'); $('#w-ins-row').hidden = k !== 'insight'; $('#w-thumb-gen').hidden = !(k === 'insight' || pressNews()); $('#w-thumb-gen').textContent = pressNews() ? '언론사 이름으로 썸네일 만들기' : '제목으로 썸네일 만들기'; }
+    function genThumb() { if (pressNews() && !outletName()) { toast('제목 맨 앞에 (언론사 이름)을 넣어 주세요. 예: (헤럴드경제) 기사 제목'); return Promise.reject(); } return (pressNews() ? pressThumb(outletName(), ($('#w-date').value || TODAY).replace(/-/g, '.')) : insThumb($('#w-title').value.trim() || '제목', $('#w-cat').value)).then(function (bl) { return shrink(bl, 1200); }).then(function (r) { thumb = { path: blobs[r.url].path, view: r.url, auto: 1 }; drawThumb(); }); }
+    $('#w-thumb-gen').onclick = function () { genThumb().then(function () { toast('썸네일을 만들었습니다.'); }).catch(function () {}); };
     function firstImg() { var m = bodyHTML(false).match(/src="(media\/[^"]+)"/); return m ? m[1] : null; }
     function drawThumb() {
       var src = thumb ? thumb.view : null, auto = !thumb;
@@ -826,6 +828,7 @@
       var nb = $('#w-board').value, title = $('#w-title').value.trim();
       if (!title) { toast('제목을 넣어 주세요.'); return; }
       if (nb === 'insight' && !thumb && !/src="media\//.test(bodyHTML(false))) { var fm = this; genThumb().then(function () { fm.onsubmit(e); }); return; }
+      if (pressNews() && !thumb && !id && outletName()) { var fp = this; genThumb().then(function () { fp.onsubmit(e); }); return; }
       var oldRec = window.__pnsOldRec;
       if ($('#w-rec').checked && !$('#w-re').value && !(typeof oldRec === 'string')) { toast('모집 마감일을 넣어 주세요.'); return; }
       var nid = id || 'n' + stamp();
@@ -969,6 +972,24 @@
       lines = wrap(); if (lines.length > 4) { fs = 50; lines = wrap(); }
       g.textBaseline = 'top'; lines.slice(0, 5).forEach(function (ln, i) { g.fillText(ln, 80, 190 + i * fs * 1.32); });
       g.font = '600 26px ' + FN; g.textBaseline = 'alphabetic'; g.fillText('사람과세상 인사이트 칼럼', 80, H - 80);
+      return new Promise(function (res) { c.toBlob(res, 'image/jpeg', 0.9); });
+    });
+  }
+  function pressThumb(name, date) {
+    var FN = '"Pretendard Variable", Pretendard, sans-serif';
+    var logo = new Image(); logo.src = ROOT + 'assets/ci/pns-horizontal-white.png';
+    var ready = Promise.all([document.fonts ? document.fonts.load('800 96px ' + FN, name).catch(function () {}) : 0, new Promise(function (r) { logo.onload = logo.onerror = r; })]);
+    return ready.then(function () {
+      var S = 2, W = 640 * S, H = 400 * S, c = document.createElement('canvas'); c.width = W; c.height = H;
+      var g = c.getContext('2d'); g.fillStyle = '#1f3a5c'; g.fillRect(0, 0, W, H);
+      g.fillStyle = '#27466d'; g.font = '800 ' + 300 * S + 'px ' + FN; g.textBaseline = 'top'; g.fillText('\u201C', W - 150 * S, -10 * S);
+      g.fillStyle = '#2f8f4e'; g.beginPath(); if (g.roundRect) g.roundRect(40 * S, 40 * S, 124 * S, 46 * S, 23 * S); else g.rect(40 * S, 40 * S, 124 * S, 46 * S); g.fill();
+      g.fillStyle = '#fff'; g.font = '700 ' + 22 * S + 'px ' + FN; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('언론보도', 102 * S, 64 * S); g.textAlign = 'left';
+      var fs = 96; g.font = '800 ' + fs * S + 'px ' + FN; while (fs > 30 && g.measureText(name).width > 560 * S) { fs -= 2; g.font = '800 ' + fs * S + 'px ' + FN; }
+      var y = H / 2 - 14 * S; g.fillText(name, 40 * S, y);
+      g.fillStyle = '#b9c7d8'; g.font = '500 ' + 28 * S + 'px ' + FN; g.textBaseline = 'top'; g.fillText(date, 40 * S, y + fs * S * 0.62 + 24 * S);
+      g.strokeStyle = '#3a5679'; g.lineWidth = 2; g.beginPath(); g.moveTo(40 * S, H - 86 * S); g.lineTo(W - 40 * S, H - 86 * S); g.stroke();
+      if (logo.naturalWidth) { var lh = 40 * S; g.drawImage(logo, 40 * S, H - 62 * S, logo.naturalWidth * lh / logo.naturalHeight, lh); }
       return new Promise(function (res) { c.toBlob(res, 'image/jpeg', 0.9); });
     });
   }
