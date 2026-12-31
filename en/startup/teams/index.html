@@ -66,7 +66,7 @@
 <script data-root="/" src="/assets/board.js"></script>
 
 
-<script src="/assets/teams.js?v=6"></script>
+<script src="/assets/teams.js?v=7"></script>
 <script>
 (function(){
   var T=window.TEAMS||[],LOGO='https://pns.or.kr/default/img/page/';
@@ -78,8 +78,8 @@
   function clean(n){return n.replace(/\(.*?\)|주식회사|\(주\)|㈜|사회적협동조합|협동조합|농업회사법인|유한회사/g,'').trim()||n}
   function mono(n){var b=clean(n),h=0;for(var i=0;i<b.length;i++)h=(h*31+b.charCodeAt(i))>>>0;return '<span class="team-logo mono" style="background:'+COLORS[h%COLORS.length]+';font-size:'+(b.length>6?22:28)+'px">'+esc(b.length>10?b.slice(0,10)+'…':b)+'</span>'}
   function card(t){
-    var src=t[6]?(/^https?:/.test(t[6])?t[6]:LOGO+t[6]):'';
-    var logo=src?'<span class="team-logo"><img src="'+esc(src)+'" alt="'+esc(clean(t[1]))+' 로고" loading="lazy" data-n="'+esc(t[1])+'"></span>':mono(t[1]);
+    var src=t[6]?(/^https?:/.test(t[6])?t[6]:(/^teams\//.test(t[6])?'../../assets/':LOGO)+t[6]):'';
+    var logo=src?'<span class="team-logo"'+(/^teams\//.test(t[6])?' style="padding:0"':'')+'><img src="'+esc(src)+'" alt="'+esc(clean(t[1]))+' 로고" loading="lazy" data-n="'+esc(t[1])+'"></span>':mono(t[1]);
     var m=t[4]?'<div class="missions">'+t[4].split(',').map(function(x){return '<i>'+esc(x)+'</i>'}).join('')+'</div>':'';
     var u=t[5]?(/^https?:/.test(t[5])?t[5]:'http://'+t[5]):'';
     var link=u?'<div class="links"><a href="'+esc(u)+'" target="_blank" rel="noopener">'+(/instagram|blog\.naver|facebook|cafe\.daum|youtube/.test(u)?'SNS →':'홈페이지 →')+'</a></div>':'';
