@@ -707,28 +707,30 @@
       '<form class="adm-card adm-form" id="w-form" autocomplete="off">' +
       '<div class="adm-row"><label for="w-board">게시판</label><div><select class="adm-sel" id="w-board">' + Object.keys(BOARDS).map(function (k) { return '<option value="' + k + '"' + (k === b ? ' selected' : '') + '>' + BOARDS[k].name + '</option>'; }).join('') + '</select>' + (isNew ? '' : '<div class="hint">게시판을 바꾸면 글이 그 게시판으로 옮겨집니다.</div>') + '</div></div>' +
       '<div class="adm-row"><label for="w-cat">말머리</label><div><select class="adm-sel" id="w-cat"></select></div></div>' +
+      '<div class="adm-row" id="w-outlet-row" hidden><label for="w-outlet">언론사</label><div><div class="adm-inline"><select class="adm-sel" id="w-outlet"><option value="">언론사 고르기</option></select><input class="adm-in" id="w-outlet-in" placeholder="언론사 이름" maxlength="20" hidden></div><div class="hint">고르면 언론사 썸네일이 자동으로 만들어지고, 저장할 때 제목 앞에 (언론사)가 붙습니다. 목록에 없으면 맨 아래 \'직접 입력…\'을 고르고 이름을 쓰세요.</div></div></div>' +
       '<div class="adm-row"><label for="w-title">제목</label><div><input class="adm-in" id="w-title" style="width:100%" required maxlength="150"></div></div>' +
       '<div class="adm-row" id="w-ins-row" hidden><label>필자·요약</label><div><div class="adm-inline"><select class="adm-sel" id="w-wt" aria-label="필자 구분"><option value="staff">임직원</option><option value="org">법인</option><option value="guest">객원</option></select><select class="adm-sel" id="w-person" aria-label="임직원 고르기"><option value="">임직원 고르기</option></select><input class="adm-in" id="w-au" placeholder="필자 이름" maxlength="40"><input class="adm-in" id="w-role" placeholder="직함·소속 (예: 창업육성본부장)" maxlength="40"></div><input class="adm-in" id="w-bio" style="width:100%;margin-top:6px" placeholder="필자 한 줄 소개 (글 끝에 나옵니다)" maxlength="120"><textarea class="adm-in" id="w-sum" rows="2" style="width:100%;margin-top:6px" placeholder="목록에 보일 요약 2~3줄 (비우면 본문 앞부분)" maxlength="200"></textarea><div class="hint">본문에 사진이 없고 썸네일도 넣지 않으면, 저장할 때 제목과 분류로 썸네일을 자동으로 만듭니다.</div></div></div>' +
-      '<div class="adm-row"><label for="w-date">게시일</label><div><div class="adm-inline"><input class="adm-in" id="w-date" type="date" required><label class="adm-inline"><input type="checkbox" id="w-pin"> 목록 맨 위에 고정</label></div><div class="hint">오늘 이후 날짜를 넣으면 그날부터 보입니다(예약 게시).</div></div></div>' +
-      '<div class="adm-row"><label>모집 기간</label><div><div class="adm-inline"><label class="adm-inline"><input type="checkbox" id="w-rec"> 모집 글입니다</label><input class="adm-in" id="w-rs" type="date" aria-label="모집 시작일"> ~ <input class="adm-in" id="w-re" type="date" aria-label="모집 마감일"></div><div class="hint">마감일이 지나면 \'마감\'으로, 마감 3일 전부터 \'마감 임박\'으로 자동으로 바뀝니다.</div></div></div>' +
+      '<div class="adm-row"><label for="w-date" id="w-date-lb">게시일</label><div><div class="adm-inline"><input class="adm-in" id="w-date" type="date" required><label class="adm-inline"><input type="checkbox" id="w-pin"> 목록 맨 위에 고정</label></div><div class="hint">오늘 이후 날짜를 넣으면 그날부터 보입니다(예약 게시).</div></div></div>' +
+      '<div class="adm-row" id="w-rec-row"><label>모집 기간</label><div><div class="adm-inline"><label class="adm-inline"><input type="checkbox" id="w-rec"> 모집 글입니다</label><input class="adm-in" id="w-rs" type="date" aria-label="모집 시작일"> ~ <input class="adm-in" id="w-re" type="date" aria-label="모집 마감일"></div><div class="hint">마감일이 지나면 \'마감\'으로, 마감 3일 전부터 \'마감 임박\'으로 자동으로 바뀝니다.</div></div></div>' +
       '<div class="adm-row" id="w-ap-row"><label>신청 링크</label><div><input class="adm-in" id="w-apply" type="url" style="width:100%" placeholder="신청서 주소 (예: 구글폼·네이버폼) — 글에 [신청하기] 버튼으로 나옵니다"><input class="adm-in" id="w-result" type="url" style="width:100%;margin-top:6px" placeholder="신청 결과 보기 주소 (예: 응답 시트) — 관리자만 봅니다"><div class="hint">신청 결과 주소는 홈페이지에 공개되지 않고 비공개 저장소에만 저장됩니다. 관리자 대시보드 \'지금 모집 중인 글\'에서 [신청 결과 보기]로 열 수 있습니다.</div></div></div>' +
-      '<div class="adm-row" id="w-link-row" hidden><label for="w-link">기사 원문 주소</label><div><input class="adm-in" id="w-link" type="url" style="width:100%" placeholder="https://"></div></div>' +
-      '<div class="adm-row"><label>본문</label><div><div id="adm-editor"></div><div class="hint">사진은 끌어다 놓거나 붙여 넣으면 들어갑니다. 가로 1600px로 줄이고 위치정보는 지워서 올립니다.</div></div></div>' +
-      '<div class="adm-row" id="w-outlet-row" hidden><label for="w-outlet">언론사</label><div><div class="adm-inline"><select class="adm-sel" id="w-outlet"><option value="">언론사 고르기</option></select><input class="adm-in" id="w-outlet-in" placeholder="언론사 이름" maxlength="20" hidden></div><div class="hint">고르면 썸네일이 자동으로 만들어지고, 저장할 때 제목 앞에 (언론사)가 붙습니다. 본문에는 기사 앞부분 2~3줄과 원문 주소만 넣어 주세요.</div></div></div>' +
+      '<div class="adm-row" id="w-psum-row" hidden><label for="w-psum">요약글</label><div><textarea class="adm-in" id="w-psum" rows="4" style="width:100%" maxlength="400" placeholder="기사 앞부분 2~3줄 (전문은 넣지 않습니다)"></textarea><div class="hint">기사 저작권은 언론사에 있어 전문을 옮기지 않습니다. 끝에 \'기사 원문 보기\' 링크가 자동으로 붙습니다.</div></div></div>' +
+      '<div class="adm-row" id="w-link-row" hidden><label for="w-link">원문 기사 링크</label><div><input class="adm-in" id="w-link" type="url" style="width:100%" placeholder="https://"></div></div>' +
+      '<div class="adm-row" id="w-body-row"><label>본문</label><div><div id="adm-editor"></div><div class="hint">사진은 끌어다 놓거나 붙여 넣으면 들어갑니다. 가로 1600px로 줄이고 위치정보는 지워서 올립니다.</div></div></div>' +
       '<div class="adm-row" id="w-thumb-row" hidden><label>썸네일</label><div><div class="adm-thumb-box"><span class="adm-thumb-prev" id="w-thumb-prev"></span><div><label class="adm-drop sm" id="w-thumb-drop"><input type="file" id="w-thumb-file" accept="image/*" hidden><b>썸네일 사진을 끌어다 놓으세요</b><span>안 넣으면 본문 첫 사진을 자동으로 씁니다</span></label><button class="adm-btn sm" type="button" id="w-thumb-clear" hidden>자동으로 되돌리기</button> <button type="button" class="adm-btn sm" id="w-thumb-gen" hidden>제목으로 썸네일 만들기</button></div></div></div></div>' +
-      '<div class="adm-row"><label>첨부파일</label><div><ul class="adm-files" id="w-files"></ul><label class="adm-drop" id="w-drop"><input type="file" id="w-file" multiple hidden><b>파일을 여기로 끌어다 놓으세요</b><span>여러 개를 한 번에 놓을 수 있습니다 · 또는 눌러서 고르기</span></label><div class="hint">첨부는 나스에 올라가고 글에는 내려받기 링크가 붙습니다.</div></div></div>' +
+      '<div class="adm-row" id="w-file-row"><label>첨부파일</label><div><ul class="adm-files" id="w-files"></ul><label class="adm-drop" id="w-drop"><input type="file" id="w-file" multiple hidden><b>파일을 여기로 끌어다 놓으세요</b><span>여러 개를 한 번에 놓을 수 있습니다 · 또는 눌러서 고르기</span></label><div class="hint">첨부는 나스에 올라가고 글에는 내려받기 링크가 붙습니다.</div></div></div>' +
       '<div class="adm-row"><label>검색·공유 미리보기</label><div><div class="adm-seo" id="w-seo"></div><div class="hint">구글·네이버 검색 결과와 카카오톡·페이스북에 주소를 붙였을 때 대략 이렇게 보입니다. 저장하면 검색엔진에 새 글이 있다고 바로 알립니다.</div></div></div>' +
       '<div class="adm-row"><label>페이스북</label><div><label class="adm-inline"><input type="checkbox" id="w-fb"' + (isNew && /notice|blog|press/.test(b) ? ' checked' : '') + '> 저장할 때 법인 페이스북에도 올리기</label><div class="hint" id="w-fb-hint">제목·본문 앞부분·글 주소가 올라갑니다. 예약 게시 글은 올리지 않습니다.</div></div></div>' +
       '<div class="adm-inline" style="justify-content:flex-end"><a class="adm-btn" href="#board/' + b + '">취소</a>' + (isNew ? '' : '<button class="adm-btn del" type="button" id="w-del">삭제</button>') + '<button class="adm-btn" type="button" id="w-preview">미리보기</button><button class="adm-btn pri" type="submit">' + (isNew ? '게시' : '저장') + '</button></div>' +
       '</form>');
     var files = [];
     function fillCats(k, cur) { $('#w-cat').innerHTML = BOARDS[k].cats.map(function (c) { return '<option' + (c === cur ? ' selected' : '') + '>' + c + '</option>'; }).join('') + (cur && BOARDS[k].cats.indexOf(cur) < 0 ? '<option selected>' + esc(cur) + '</option>' : ''); }
-    function linkRow() { $('#w-link-row').hidden = !($('#w-board').value === 'press' && $('#w-cat').value === '언론보도'); }
+    function linkRow() { var on = $('#w-board').value === 'press' && $('#w-cat').value === '언론보도'; $('#w-link-row').hidden = $('#w-psum-row').hidden = !on; ['#w-rec-row', '#w-ap-row', '#w-body-row', '#w-file-row'].forEach(function (q) { if ($(q)) $(q).hidden = on; }); $('#w-date-lb').textContent = on ? '보도일' : '게시일'; $('#w-title').placeholder = on ? '기사 제목 (언론사는 위에서 고르세요)' : ''; }
+    PRESS_BODY = function () { if (!$('#w-psum') || !($('#w-board').value === 'press' && $('#w-cat').value === '언론보도')) return null; var t = $('#w-psum').value.trim(), l = $('#w-link').value.trim(); return (t ? t.split(/\n+/).map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('') : '') + (l ? '<p><a href="' + esc(l) + '" target="_blank" rel="noopener">기사 원문 보기</a></p>' : ''); };
     function recState() { var on = $('#w-rec').checked; $('#w-rs').disabled = $('#w-re').disabled = !on; $('#w-ap-row').hidden = !on; }
     function drawFiles() { $('#w-files').innerHTML = files.map(function (f, i) { return '<li>📎 ' + esc(f.name) + (f.bytes ? ' <small>' + (f.bytes > 1048576 ? (f.bytes / 1048576).toFixed(1) + 'MB' : Math.max(1, Math.round(f.bytes / 1024)) + 'KB') + '</small>' : '') + (f.file ? ' <span class="adm-chip wait">새 파일</span>' : '') + ' <button class="adm-btn sm del" type="button" data-i="' + i + '">빼기</button></li>'; }).join(''); }
     $('#w-board').onchange = function () { fillCats(this.value); linkRow(); thumbRow(); };
-    $('#w-cat').addEventListener('change', function () { thumbRow(); if (thumb && thumb.auto) { thumb = null; drawThumb(); } });
-    $('#w-outlet').onchange = outletChanged; $('#w-outlet-in').onchange = outletChanged; $('#w-date').addEventListener('change', function () { if (pressNews() && thumb && thumb.auto) genThumb().catch(function () {}); });
+    $('#w-cat').addEventListener('change', function () { linkRow(); thumbRow(); if (thumb && thumb.auto) { thumb = null; drawThumb(); } });
+    $('#w-outlet').onchange = outletChanged; $('#w-outlet-in').onchange = outletChanged; $('#w-psum').addEventListener('input', function () { seo(); }); $('#w-date').addEventListener('change', function () { if (pressNews() && thumb && thumb.auto) genThumb().catch(function () {}); });
     $('#w-cat').onchange = linkRow;
     $('#w-rec').onchange = recState;
     $('#w-files').onclick = function (e) { var i = e.target.getAttribute('data-i'); if (i != null) { files.splice(+i, 1); drawFiles(); } };
@@ -796,7 +798,7 @@
     tz.addEventListener('drop', function (e) { setThumb(e.dataTransfer.files[0]); });
     $('#w-thumb-clear').onclick = function () { thumb = null; drawThumb(); };
     function start(p) {
-      fillCats(b, p.cat); $('#w-title').value = p.title || ''; $('#w-date').value = p.date || TODAY; fillOutlets(titleOutlet());
+      fillCats(b, p.cat); $('#w-psum').value = p.body ? p.body.split(/<\/p>/).filter(function (x) { return x.indexOf('기사 원문 보기') < 0; }).map(function (x) { var d = document.createElement('div'); d.innerHTML = x; return d.textContent.trim(); }).filter(Boolean).join('\n') : ''; $('#w-title').value = (p.title || '').replace(/^\s*\([^)]*\)\s*/, p.cat === '언론보도' ? '' : '$&'); $('#w-date').value = p.date || TODAY; fillOutlets((/^\s*\(([^)]+)\)/.exec(p.title || '') || [])[1] ? (/^\s*\(([^)]+)\)/.exec(p.title || ''))[1].trim() : '');
       $('#w-pin').checked = !!p.pin; $('#w-link').value = p.link || '';
       window.__pnsOldRec = p.recruit && p.recruit.status ? p.recruit.status : p.recruit;
       var r = p.recruit && typeof p.recruit === 'object' && !p.recruit.status ? p.recruit : null;
@@ -838,6 +840,7 @@
       var nb = $('#w-board').value, title = $('#w-title').value.trim();
       if (pressNews() && outletName() && title && titleOutlet() !== outletName()) { title = '(' + outletName() + ')' + title.replace(/^\s*\([^)]*\)\s*/, ''); $('#w-title').value = title; }
       if (!title) { toast('제목을 넣어 주세요.'); return; }
+      if (pressNews()) { if (!outletName()) { toast('언론사를 골라 주세요.'); return; } if (!$('#w-psum').value.trim()) { toast('요약글을 넣어 주세요.'); return; } if (!$('#w-link').value.trim()) { toast('원문 기사 링크를 넣어 주세요.'); return; } }
       if (nb === 'insight' && !thumb && !/src="media\//.test(bodyHTML(false))) { var fm = this; genThumb().then(function () { fm.onsubmit(e); }); return; }
       if (pressNews() && !thumb && !id && outletName()) { var fp = this; genThumb().then(function () { fp.onsubmit(e); }); return; }
       var oldRec = window.__pnsOldRec;
@@ -956,7 +959,9 @@
     });
     window.addEventListener('scroll', function () { if (cur) place(); }, true);
   }
+  var PRESS_BODY = null;
   function bodyHTML(forPreview) {
+    if (PRESS_BODY) { var pb = PRESS_BODY(); if (pb !== null) return pb; }
     var h = editor ? editor.getHTML() : ($('#adm-fallback') ? $('#adm-fallback').value : '');
     h = h.split(MEDIA).join('media/');
     Object.keys(blobs).forEach(function (u) { h = h.split(u).join(forPreview ? u : blobs[u].path); });
