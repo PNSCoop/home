@@ -752,7 +752,7 @@
 
     var thumb = null; /* 직접 넣은 썸네일 경로 (media/...) */
     function pressNews() { return $('#w-board').value === 'press' && $('#w-cat').value === '언론보도'; }
-    var OUTLETS = ['경기일보', '경인일보', '경제뉴스 TV', '공감신문', '국민일보', '더파워뉴스', '데일리경제', '동아일보', '뉴시스', '뉴스1', '매일경제', '머니투데이', '맘스커리어', '시선뉴스', '연합뉴스', '이로운넷', '이데일리', '중부일보', '사회적경제신문', '중앙일보', '피앤피뉴스', '한국경제', '헤럴드경제'];
+    var OUTLETS = ['경기일보', '경인일보', '경제뉴스 TV', '공감신문', '국민일보', '더파워뉴스', '데일리경제', '동아일보', '뉴시스', '뉴스1', '매일경제', '머니투데이', '맘스커리어', '시선뉴스', '연합뉴스', '이로운넷', '이데일리', '중부일보', '사회적경제뉴스', '중앙일보', '피앤피뉴스', '한국경제', '헤럴드경제'];
     function titleOutlet() { var m = /^\s*\(([^)]+)\)/.exec($('#w-title').value); return m ? m[1].trim() : ''; }
     function outletName() { var v = $('#w-outlet').value; if (v === '_') v = $('#w-outlet-in').value.trim(); return v || titleOutlet(); }
     function fillOutlets(cur) {
