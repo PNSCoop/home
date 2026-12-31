@@ -9,18 +9,18 @@ B = '/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc'; M = '/usr/share/fonts
 def F(p, s): return ImageFont.truetype(p, s, index=1)
 def make(name, date, out, W=640, H=400):
     logo = Image.open(os.path.join(ROOT, 'assets/ci/pns-horizontal-white.png')).convert('RGBA')
-    S = 2; im = Image.new('RGB', (W*S, H*S), '#1f3a5c'); d = ImageDraw.Draw(im)
-    d.text((W*S-150*S, -40*S), '“', font=F(B, 300*S), fill='#27466d')
-    d.rounded_rectangle((40*S, 40*S, 164*S, 86*S), radius=23*S, fill='#2f8f4e')
-    d.text((102*S, 63*S), '언론보도', font=F(B, 22*S), fill='white', anchor='mm')
-    size = 96
-    while size > 30 and d.textlength(name, font=F(B, size*S)) > (W-80)*S: size -= 2
+    S = 2; X = 80; im = Image.new('RGB', (W*S, H*S), '#1f3a5c'); d = ImageDraw.Draw(im)
+    d.text((W*S-200*S, -30*S), '“', font=F(B, 260*S), fill='#27466d')
+    d.rounded_rectangle((X*S, 44*S, (X+124)*S, 90*S), radius=23*S, fill='#2f8f4e')
+    d.text(((X+62)*S, 67*S), '언론보도', font=F(B, 22*S), fill='white', anchor='mm')
+    size = 80
+    while size > 28 and d.textlength(name, font=F(B, size*S)) > (W-2*X)*S: size -= 2
     y = H*S/2-14*S
-    d.text((40*S, y), name, font=F(B, size*S), fill='white', anchor='lm')
-    d.text((40*S, y+size*S*0.62+24*S), date, font=F(M, 28*S), fill='#b9c7d8', anchor='lt')
+    d.text((X*S, y), name, font=F(B, size*S), fill='white', anchor='lm')
+    d.text((X*S, y+size*S*0.62+22*S), date, font=F(M, 28*S), fill='#b9c7d8', anchor='lt')
     h = 40*S; lg = logo.resize((int(logo.width*h/logo.height), h), Image.LANCZOS)
-    d.line((40*S, H*S-86*S, W*S-40*S, H*S-86*S), fill='#3a5679', width=2)
-    im.paste(lg, (40*S, H*S-62*S), lg)
+    d.line((X*S, H*S-86*S, W*S-X*S, H*S-86*S), fill='#3a5679', width=2)
+    im.paste(lg, (X*S, H*S-64*S), lg)
     im.resize((W, H), Image.LANCZOS).save(out, quality=88)
 def outlet(t):
     m = re.match(r'\s*\(([^)]+)\)', t); return m.group(1).strip() if m else None
@@ -30,7 +30,7 @@ def run(only=None, name=None):
         if p.get('c') != '언론보도' or (only and p['id'] != only): continue
         n = name or outlet(p['t'])
         if not n: print('언론사 이름 없음:', p['id'], p['t']); continue
-        rel = 'assets/press/%s-c.jpg' % p['id']
+        rel = 'assets/press/%s-c2.jpg' % p['id']
         make(n, p['d'].replace('-', '.'), os.path.join(ROOT, rel))
         p['th'] = '/' + rel; done.append(p['id'])
         f = os.path.join(ROOT, 'data/posts/press/%s.json' % p['id'])

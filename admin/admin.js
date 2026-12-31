@@ -994,18 +994,19 @@
   function pressThumb(name, date) {
     var FN = '"Pretendard Variable", Pretendard, sans-serif';
     var logo = new Image(); logo.src = ROOT + 'assets/ci/pns-horizontal-white.png';
-    var ready = Promise.all([document.fonts ? document.fonts.load('800 96px ' + FN, name).catch(function () {}) : 0, new Promise(function (r) { logo.onload = logo.onerror = r; })]);
+    var ready = Promise.all([document.fonts ? document.fonts.load('800 80px ' + FN, name).catch(function () {}) : 0, new Promise(function (r) { logo.onload = logo.onerror = r; })]);
     return ready.then(function () {
-      var S = 2, W = 640 * S, H = 400 * S, c = document.createElement('canvas'); c.width = W; c.height = H;
+      /* 목록 썸네일(4:3)로 양옆이 잘려도 보이도록 왼쪽 여백 80 */
+      var S = 2, X = 80 * S, W = 640 * S, H = 400 * S, c = document.createElement('canvas'); c.width = W; c.height = H;
       var g = c.getContext('2d'); g.fillStyle = '#1f3a5c'; g.fillRect(0, 0, W, H);
-      g.fillStyle = '#27466d'; g.font = '800 ' + 300 * S + 'px ' + FN; g.textBaseline = 'top'; g.fillText('\u201C', W - 150 * S, -10 * S);
-      g.fillStyle = '#2f8f4e'; g.beginPath(); if (g.roundRect) g.roundRect(40 * S, 40 * S, 124 * S, 46 * S, 23 * S); else g.rect(40 * S, 40 * S, 124 * S, 46 * S); g.fill();
-      g.fillStyle = '#fff'; g.font = '700 ' + 22 * S + 'px ' + FN; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('언론보도', 102 * S, 64 * S); g.textAlign = 'left';
-      var fs = 96; g.font = '800 ' + fs * S + 'px ' + FN; while (fs > 30 && g.measureText(name).width > 560 * S) { fs -= 2; g.font = '800 ' + fs * S + 'px ' + FN; }
-      var y = H / 2 - 14 * S; g.fillText(name, 40 * S, y);
-      g.fillStyle = '#b9c7d8'; g.font = '500 ' + 28 * S + 'px ' + FN; g.textBaseline = 'top'; g.fillText(date, 40 * S, y + fs * S * 0.62 + 24 * S);
-      g.strokeStyle = '#3a5679'; g.lineWidth = 2; g.beginPath(); g.moveTo(40 * S, H - 86 * S); g.lineTo(W - 40 * S, H - 86 * S); g.stroke();
-      if (logo.naturalWidth) { var lh = 40 * S; g.drawImage(logo, 40 * S, H - 62 * S, logo.naturalWidth * lh / logo.naturalHeight, lh); }
+      g.fillStyle = '#27466d'; g.font = '800 ' + 260 * S + 'px ' + FN; g.textBaseline = 'top'; g.fillText('\u201C', W - 200 * S, 0);
+      g.fillStyle = '#2f8f4e'; g.beginPath(); if (g.roundRect) g.roundRect(X, 44 * S, 124 * S, 46 * S, 23 * S); else g.rect(X, 44 * S, 124 * S, 46 * S); g.fill();
+      g.fillStyle = '#fff'; g.font = '700 ' + 22 * S + 'px ' + FN; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('언론보도', X + 62 * S, 68 * S); g.textAlign = 'left';
+      var fs = 80; g.font = '800 ' + fs * S + 'px ' + FN; while (fs > 28 && g.measureText(name).width > W - 2 * X) { fs -= 2; g.font = '800 ' + fs * S + 'px ' + FN; }
+      var y = H / 2 - 14 * S; g.fillText(name, X, y);
+      g.fillStyle = '#b9c7d8'; g.font = '500 ' + 28 * S + 'px ' + FN; g.textBaseline = 'top'; g.fillText(date, X, y + fs * S * 0.62 + 22 * S);
+      g.strokeStyle = '#3a5679'; g.lineWidth = 2; g.beginPath(); g.moveTo(X, H - 86 * S); g.lineTo(W - X, H - 86 * S); g.stroke();
+      if (logo.naturalWidth) { var lh = 40 * S; g.drawImage(logo, X, H - 64 * S, logo.naturalWidth * lh / logo.naturalHeight, lh); }
       return new Promise(function (res) { c.toBlob(res, 'image/jpeg', 0.9); });
     });
   }
