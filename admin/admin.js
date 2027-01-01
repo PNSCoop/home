@@ -1763,6 +1763,7 @@
     $('#adm-mode').classList.toggle('live', API.mode === 'live');
     $$('#adm-nav a[data-r="staff"]').forEach(function (a) { a.hidden = API.mode === 'live' && !isAdmin(); });
     $$('#adm-nav a[data-r="templates"]').forEach(function (a) { a.hidden = API.mode === 'live' && USER.role === 'guest'; });
+    $$('#adm-nav a[data-kpi]').forEach(function (a) { a.hidden = API.mode === 'live' && USER.role === 'guest'; });
     if (NEEDLOGIN && API.mode !== 'live') { if (MSR) msResult(MSR); else loginView(); return; }
     var pb = document.createElement('button'); pb.type = 'button'; pb.className = 'adm-logout'; pb.textContent = '비밀번호 변경'; pb.onclick = pwChange; if (API.mode === 'live') $('#adm-logout').before(pb);
     route();
