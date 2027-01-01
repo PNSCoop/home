@@ -77,7 +77,7 @@
   var state={y:'2026',m:''};
   function esc(t){return String(t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
   function clean(n){return n.replace(/\(.*?\)|주식회사|\(주\)|㈜|사회적협동조합|협동조합|농업회사법인|유한회사/g,'').trim()||n}
-  function mono(n){var b=clean(n),h=0;for(var i=0;i<b.length;i++)h=(h*31+b.charCodeAt(i))>>>0;return '<span class="team-logo mono" style="background:'+COLORS[h%COLORS.length]+';font-size:'+(b.length>6?22:28)+'px">'+esc(b.length>10?b.slice(0,10)+'…':b)+'</span>'}
+  function mono(n){var b=clean(n),h=0;for(var i=0;i<b.length;i++)h=(h*31+b.charCodeAt(i))>>>0;return '<span class="team-logo mono" style="background:#fff;border-bottom:1px solid var(--line);color:'+COLORS[h%COLORS.length]+';font-size:'+(b.length>6?22:28)+'px">'+esc(b.length>10?b.slice(0,10)+'…':b)+'</span>'}
   var PH='제품·서비스 사진';
   function shots(t){var a=t[7]||[];if(!a.length)return '';return '<div class="shots'+(a.length===1?' one':'')+'">'+a.slice(0,2).map(function(x){return '<img src="'+esc(/^https?:/.test(x)?x:'../../assets/'+x)+'" alt="'+esc(clean(t[1]))+' '+PH+'" loading="lazy">'}).join('')+'</div>'}
   function card(t){
@@ -94,6 +94,7 @@
     YEARS.forEach(function(y){
       if(state.y!=='all'&&String(y)!==state.y)return;
       var list=T.filter(function(t){return t[0]===y&&(!state.m||(t[4]||'').split(',').indexOf(state.m)>-1)});
+      var rk=function(t){var l=!!t[6],p=!!(t[7]&&t[7].length);return l&&p?0:l?1:p?2:3};list=list.map(function(t,i){return[t,i]}).sort(function(a,b){return rk(a[0])-rk(b[0])||a[1]-b[1]}).map(function(x){return x[0]});
       var all=T.filter(function(t){return t[0]===y}).length;
       if(state.m&&!list.length)return;
       html+='<section class="year-block" id="y'+y+'"><header><h2>'+y+'</h2><p>'+(all?list.length+'팀 · ':'')+(y===2026?(function(){var g=list.filter(function(t){return t[2]==='성장패키지'}).length;var A='사회적기업 창업지원사업',B='사회적경제 성장패키지 참여기업',U='팀';return A+' ('+(list.length-g)+U+') · '+B+' ('+g+U+')'})():NOTE[y])+'</p></header>'+(list.length?'<ul class="teams" role="list" style="list-style:none;margin:0;padding:0">'+list.map(card).join('')+'</ul>':'<p class="empty">'+y+'년 창업팀 명단은 정리 중입니다.</p>')+'</section>';
