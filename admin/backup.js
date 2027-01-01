@@ -286,5 +286,6 @@ window.PNSBackup = function (C) {
   }
 
   if (!C.live) { C.main.innerHTML = '<h1>HDD 백업</h1><p class="adm-empty">연결 뒤에 쓸 수 있습니다.</p>'; return; }
-  ticket().then(function () { go(SEL ? 'ex' : 'new'); }).catch(function (e) { C.main.innerHTML = '<h1>HDD 백업</h1><p class="adm-empty">' + esc(e.message) + '</p>'; });
+  C.main.innerHTML = '<h1>HDD 백업</h1><p class="adm-empty">불러오는 중…</p>';
+  Promise.race([ticket(), new Promise(function (_, rej) { setTimeout(function () { rej(new Error('서버 응답이 늦습니다. 잠시 뒤 다시 눌러 주세요.')); }, 15000); })]).then(function () { go(SEL ? 'ex' : 'new'); }).catch(function (e) { C.main.innerHTML = '<h1>HDD 백업</h1><p class="adm-empty">' + esc(e.message) + '</p>'; });
 };
