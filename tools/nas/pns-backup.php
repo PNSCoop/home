@@ -1,12 +1,12 @@
 <?php
 /* 사람과세상 관리자 화면 '하드 백업' → 나스에 폴더째 보관 (조각 업로드·이어 올리기)
    설치: 이 파일을 나스의 pns 폴더(pns-upload.php 옆)에 넣습니다. 비밀값은 pns-upload.php에 적어 둔 것을 그대로 읽어 씁니다.
-   보관 위치: 인터넷에서 닿지 않는 'm10-01/pns backup' 폴더(없으면 만듦). 이 프로그램만 거쳐 나갑니다.
+   보관 위치: 인터넷에서 닿지 않는 'm10-01/pns_hdd_backup' 폴더(없으면 만듦). 이 프로그램만 거쳐 나갑니다.
    관리자 화면이 Cloudflare에서 받은 입장권(올린 사람 이메일·슈퍼관리자 여부가 서명됨)이 있어야 하고,
    올린 사람 본인과 슈퍼관리자만 그 백업을 볼 수 있습니다. */
 $ORIGINS = array('https://www.pns.or.kr', 'https://pns.or.kr', 'https://pns-home.pages.dev'); /* 관리자 화면 주소 */
 $SECRET  = '';   /* 비워 두면 pns-upload.php의 값을 씀 */
-$DATA    = '';   /* 비워 두면 'm10-01' 폴더를 스스로 찾아 그 안에 'pns backup'을 씀 */
+$DATA    = '';   /* 비워 두면 'm10-01' 폴더를 스스로 찾아 그 안에 'pns_hdd_backup'을 씀 */
 
 $origin = isset($_SERVER['HTTP_ORIGIN']) ? $_SERVER['HTTP_ORIGIN'] : '';
 if (in_array($origin, $ORIGINS, true)) { header('Access-Control-Allow-Origin: ' . $origin); header('Access-Control-Allow-Methods: POST, OPTIONS'); header('Access-Control-Allow-Headers: Content-Type'); }
@@ -31,7 +31,7 @@ function dataOf($own) {
   $c = array(); $starts = array(__DIR__); if (!empty($_SERVER['DOCUMENT_ROOT'])) $starts[] = $_SERVER['DOCUMENT_ROOT'];
   foreach ($starts as $d) for ($i = 0; $i < 8; $i++) { $c[] = $d . '/m10-01'; $p = dirname($d); if ($p === $d) break; $d = $p; }
   foreach (array('/mnt/*', '/mnt/*/*', '/volume*', '/home', '/home/*', '/share', '/share/*') as $g) { $l = @glob($g . '/m10-01', GLOB_ONLYDIR); if ($l) $c = array_merge($c, $l); }
-  foreach ($c as $d) if (@is_dir($d) && @is_writable($d)) return $d . '/pns backup';
+  foreach ($c as $d) if (@is_dir($d) && @is_writable($d)) return $d . '/pns_hdd_backup';
   return '';
 }
 function readJson($p) { $t = @file_get_contents($p); $j = $t === false ? null : json_decode($t, true); return is_array($j) ? $j : null; }
