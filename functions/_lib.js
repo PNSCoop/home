@@ -144,18 +144,18 @@ export async function makeSession(env, email) {
   const body = b64u(JSON.stringify({ e: email, x: Date.now() + SESSION_HOURS * 3600e3 }));
   return body + '.' + await sig(env, body);
 }
-/* 마인드맵(나스)으로 넘어갈 때 쓰는 90초짜리 입장권. 누구인지는 뜻 없는 번호로만 적고, 로그인 쿠키와 서명 재료가 달라 서로 바꿔 쓸 수 없음 */
-const ticketNo = async (env, who) => (await sig(env, 'mindmap-no:' + who)).slice(0, 32);
-export async function makeTicket(env, who) {
-  const body = b64u(JSON.stringify({ i: await ticketNo(env, who), x: Date.now() + 90e3, j: hex(crypto.getRandomValues(new Uint8Array(8))) }));
-  return body + '.' + await sig(env, 'mindmap:' + body);
+/* 마인드맵·성과관리(나스)로 넘어갈 때 쓰는 90초짜리 입장권. kind가 다르면 서로 바꿔 쓸 수 없음. 누구인지는 뜻 없는 번호로만 적고, 로그인 쿠키와 서명 재료가 달라 서로 바꿔 쓸 수 없음 */
+const ticketNo = async (env, who, kind) => (await sig(env, kind + '-no:' + who)).slice(0, 32);
+export async function makeTicket(env, who, kind = 'mindmap') {
+  const body = b64u(JSON.stringify({ i: await ticketNo(env, who, kind), x: Date.now() + 90e3, j: hex(crypto.getRandomValues(new Uint8Array(8))) }));
+  return body + '.' + await sig(env, kind + ':' + body);
 }
-export async function readTicket(env, t, people) {
+export async function readTicket(env, t, people, kind = 'mindmap') {
   const [body, s] = String(t || '').split('.');
-  if (!body || !s || s !== await sig(env, 'mindmap:' + body)) return null;
+  if (!body || !s || s !== await sig(env, kind + ':' + body)) return null;
   let p; try { p = JSON.parse(unb64u(body)); } catch (e) { return null; }
   if (!(p.x > Date.now())) return null;
-  for (const who of people) if (await ticketNo(env, who) === p.i) return who;
+  for (const who of people) if (await ticketNo(env, who, kind) === p.i) return who;
   return null;
 }
 export function sessionCookie(value, maxAge) {

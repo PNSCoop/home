@@ -43,3 +43,5 @@ Microsoft 로그인을 계속 쓰려면 Entra 앱(28205618-…)의 리디렉션 
 - 봇·검색 수집기는 기록하지 않고 조용히 넘김, 주소별 횟수 제한(`_data_…/rate`)
 - 공개 자료(data/*.json)는 홈페이지 주소가 아니라 GitHub에서 읽음(나스가 홈페이지에 못 닿아도 동작)
 - 임시 계정: 직원 명단에 `role: "guest"`, `exp: "YYYY-MM-DD"` → 기한 지나면 자동으로 로그인 막힘
+
+성과관리(KPI) 로그인 연동: 나스 모드로 전환하면 성과관리 docker-compose.yml의 environment에 `HOME_SSO=…/api/?r=/auth/kpi` 를 넣어야 나스 안에서 확인이 끝남.

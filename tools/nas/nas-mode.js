@@ -51,6 +51,12 @@
     e.preventDefault(); var w = window.open('about:blank', '_blank');
     window.fetch('../api/mindmap?json=1').then(function (r) { return r.json(); }).then(function (d) { if (d.url && w) w.location.href = d.url; else { if (w) w.close(); alert(d.error || '마인드맵을 열지 못했습니다.'); } }).catch(function () { if (w) w.close(); alert('마인드맵을 열지 못했습니다.'); });
   }, true);
+  /* 'KPI 관리' 링크: 나스에서 입장권 붙은 주소를 받아 열기 */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-kpi]'); if (!a) return;
+    e.preventDefault(); var w = window.open('about:blank', '_blank');
+    window.fetch('/auth/kpi').then(function (r) { return r.json(); }).then(function (d) { if (d.url && w) w.location.href = d.url; else { if (w) w.close(); alert(d.error || 'KPI 관리를 열지 못했습니다.'); } }).catch(function () { if (w) w.close(); alert('KPI 관리를 열지 못했습니다.'); });
+  }, true);
   /* 문서 템플릿 등 '../api/…' 내려받기 링크: 입장권을 붙여 받아서 저장 */
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href*="api/templates"]'); if (!a || e.defaultPrevented) return;
