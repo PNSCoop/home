@@ -2,6 +2,7 @@
    파일은 저장소에 없고 브라우저가 나스(pns-backup.php)로 바로 보내고 받음. 올린 사람 본인과 슈퍼관리자만 봄 */
 window.PNSBackup = function (C) {
   'use strict';
+  if (typeof C.main === 'function') { C.main('<div id="bk-root"></div>'); C.main = document.getElementById('bk-root'); }
   var $ = function (s, r) { return (r || document).querySelector(s); }, esc = C.esc;
   var T = null, SETS = [], CUR = null, FILES = [], PATH = '', SORT = { k: 'n', d: 1 }, UP = null, SEL = null;
   var CH = 4 * 1024 * 1024, WORKERS = 3;
