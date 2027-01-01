@@ -81,7 +81,6 @@
     YEARS.forEach(function(y){
       if(state.y!=='all'&&String(y)!==state.y)return;
       var list=T.filter(function(t){return t[0]===y&&(!state.m||(t[4]||'').split(',').indexOf(state.m)>-1)});
-      var rk=function(t){var l=!!t[6],p=!!(t[7]&&t[7].length);return l&&p?0:l?1:p?2:3};list=list.map(function(t,i){return[t,i]}).sort(function(a,b){return rk(a[0])-rk(b[0])||a[1]-b[1]}).map(function(x){return x[0]});
       var all=T.filter(function(t){return t[0]===y}).length;
       if(state.m&&!list.length)return;
       html+='<section class="year-block" id="y'+y+'"><header><h2>'+y+'</h2><p>'+(all?list.length+'팀 · ':'')+(y===2026?(function(){var g=list.filter(function(t){return t[2]==='성장패키지'}).length;var A='사회적기업 창업지원사업',B='사회적경제 성장패키지 참여기업',U='팀';return A+' ('+(list.length-g)+U+') · '+B+' ('+g+U+')'})():NOTE[y])+'</p></header>'+(list.length?'<ul class="teams" role="list" style="list-style:none;margin:0;padding:0">'+list.map(card).join('')+'</ul>':'<p class="empty">'+y+'년 창업팀 명단은 정리 중입니다.</p>')+'</section>';
