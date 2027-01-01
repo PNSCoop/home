@@ -17,6 +17,7 @@ function api_route($p, $u) {
     case 'commit': if ($m === 'POST') api_commit($u); break;
     case 'nas-sign': if ($m === 'POST') api_nas_sign(); break;
     case 'jandi': api_jandi($u); break;
+    case 'backup': api_backup($u); break;
     case 'templates': api_templates(); break;
     case 'mindmap': api_mindmap($u); break;
     case 'donate-id': if ($m === 'POST') api_donate_id($u); break;
@@ -106,6 +107,15 @@ function api_nas_sign() {
     $items[] = ['path' => $p, 'exp' => $exp, 'sig' => hmac_hex(cfg('NAS_SECRET'), "$act|$p|$exp")];
   }
   out(['endpoint' => cfg('NAS_ENDPOINT'), 'base' => rtrim(cfg('FILES_PUBLIC_BASE'), '/'), 'site' => cfg('PUBLIC_SITE', 'https://pnscoop.github.io/home/'), 'act' => $act, 'items' => $items]);
+}
+
+/* 관리자 '하드 백업' — Cloudflare판 functions/api/backup.js와 같은 입장권 */
+function api_backup($u) {
+  if (!cfg('NAS_SECRET') || !cfg('NAS_ENDPOINT')) out(['error' => '나스 연결(NAS_SECRET, NAS_ENDPOINT)이 아직 설정되지 않았습니다.'], 501);
+  $email = strtolower(isset($u['email']) ? $u['email'] : ''); $sup = (isset($u['role']) ? $u['role'] : '') === 'super';
+  $o = substr(hash('sha256', 'pnsbackup|' . $email), 0, 16);
+  $body = b64u(json_encode(['o' => $o, 'e' => $email, 'n' => isset($u['name']) ? $u['name'] : '', 'a' => $sup ? 1 : 0, 'x' => time() + 10800], JSON_UNESCAPED_UNICODE));
+  out(['ticket' => $body . '.' . hmac_hex(cfg('NAS_SECRET'), 'backup1|' . $body), 'owner' => $o, 'super' => $sup, 'endpoint' => preg_replace('#[^/]*$#', 'pns-backup.php', cfg('NAS_ENDPOINT'))]);
 }
 
 function api_jandi($u) {

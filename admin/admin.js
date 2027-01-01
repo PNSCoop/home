@@ -206,6 +206,7 @@
     if (v === 'chatbot') return viewChatbot();
     if (v === 'settings') return viewSettings();
     if (v === 'share') return viewShare();
+    if (v === 'backup') { if (USER.role === 'guest') { main.innerHTML = '<p class="adm-empty">정식 직원만 쓸 수 있는 메뉴입니다.</p>'; return; } return window.PNSBackup({ main: main, api: api, esc: esc, toast: toast, live: API.mode === 'live' }); }
     if (v === 'jandi') return window.PNSJandi({ main: main, api: api, esc: esc, toast: toast, live: API.mode === 'live' });
     if (v === 'templates') { if (USER.role === 'guest') { main.innerHTML = '<p class="adm-empty">정식 직원만 볼 수 있는 메뉴입니다.</p>'; return; } return window.PNSTemplates({ main: main, api: api, esc: esc, toast: toast, live: API.mode === 'live' }); }
     if (v === 'newsletter') return window.PNSNewsletter({ main: main, api: api, esc: esc, toast: toast, live: API.mode === 'live', isAdmin: isAdmin() });
