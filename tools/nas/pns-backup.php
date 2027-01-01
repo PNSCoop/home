@@ -31,7 +31,9 @@ function dataOf($own) {
   $c = array(); $starts = array(__DIR__); if (!empty($_SERVER['DOCUMENT_ROOT'])) $starts[] = $_SERVER['DOCUMENT_ROOT'];
   foreach ($starts as $d) for ($i = 0; $i < 8; $i++) { $c[] = $d . '/m10-01'; $p = dirname($d); if ($p === $d) break; $d = $p; }
   foreach (array('/mnt/*', '/mnt/*/*', '/volume*', '/home', '/home/*', '/share', '/share/*') as $g) { $l = @glob($g . '/m10-01', GLOB_ONLYDIR); if ($l) $c = array_merge($c, $l); }
-  foreach ($c as $d) if (@is_dir($d) && @is_writable($d)) return $d . '/pns_hdd_backup';
+  global $DIAG; $DIAG = array('m10' => false, 'm10w' => false, 'dir' => false, 'dirw' => false);
+  foreach ($c as $d) if (@is_dir($d . '/pns_hdd_backup')) { $DIAG['m10'] = $DIAG['dir'] = true; if (@is_writable($d . '/pns_hdd_backup')) { $DIAG['dirw'] = true; return $d . '/pns_hdd_backup'; } }
+  foreach ($c as $d) if (@is_dir($d)) { $DIAG['m10'] = true; if (@is_writable($d)) { $DIAG['m10w'] = true; return $d . '/pns_hdd_backup'; } }
   return '';
 }
 function readJson($p) { $t = @file_get_contents($p); $j = $t === false ? null : json_decode($t, true); return is_array($j) ? $j : null; }
@@ -47,7 +49,7 @@ function ownerOk($o) { return is_string($o) && preg_match('/^[0-9a-f]{16}$/', $o
 
 $secret = secretOf($SECRET); $root = dataOf($DATA);
 $act = isset($_GET['act']) ? $_GET['act'] : '';
-if ($act === 'ping') out(200, array('ok' => strlen($secret) >= 24 && $root !== '', 'secret' => strlen($secret) >= 24, 'data' => $root !== ''));
+if ($act === 'ping') out(200, array('ok' => strlen($secret) >= 24 && $root !== '', 'secret' => strlen($secret) >= 24, 'data' => $root !== '', 'check' => $DIAG));
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') out(405, array('error' => 'POST만 받습니다.'));
 if (strlen($secret) < 24) out(500, array('error' => '나스 비밀값을 찾지 못했습니다(pns-upload.php 확인).'));
 if ($root === '') out(500, array('error' => '나스에서 보관 폴더(m10-01)를 찾지 못했습니다.'));
