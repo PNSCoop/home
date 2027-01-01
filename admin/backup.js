@@ -171,16 +171,16 @@ window.PNSBackup = function (C) {
   /* ③ 탐색기 */
   function viewEx() {
     var box = $('#bk');
-    box.innerHTML = '<div class="adm-card"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px"><select class="adm-in" id="bk-xs" style="min-width:240px"><option>불러오는 중…</option></select>' +
+    box.innerHTML = '<div class="adm-card"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px">' +
       '<input class="adm-in" id="bk-q" type="search" placeholder="찾기: 이름·폴더·초성(ㅅㄹㄱㅅ) · ext:pdf · -제외 · size>10mb · after:2020-01-01" style="flex:1;min-width:260px" aria-label="백업에서 찾기">' +
-      '<label style="font-size:13px;white-space:nowrap"><input type="checkbox" id="bk-all"> 모든 백업에서</label><button class="adm-btn sm del" id="bk-delset" type="button" hidden>이 백업 지우기</button></div>' +
+      '<label style="font-size:13px;white-space:nowrap"><input type="checkbox" id="bk-all"> 모든 HDD에서 찾기</label><button class="adm-btn sm del" id="bk-delset" type="button" hidden>이 HDD 백업 지우기</button></div>' +
       '<p class="bk-help" id="bk-hint">여러 낱말은 모두 들어간 것만(그리고), <code>"정확한 구절"</code>, <code>-빼기</code>, <code>ext:hwp,pdf</code>, <code>in:폴더이름</code>, <code>size&gt;100mb</code>, <code>size&lt;1mb</code>, <code>after:2019-03</code>, <code>before:2021</code>, 한글 초성(<code>ㅈㅇㅅ</code>)으로 찾을 수 있습니다.</p>' +
-      '<div class="bk-ex"><nav class="bk-tree" id="bk-tree" aria-label="폴더"></nav><div><div class="bk-crumb" id="bk-crumb"></div><div id="bk-list"><p class="adm-empty">백업을 고르세요.</p></div></div></div></div><iframe name="bk-dl" id="bk-dl" hidden></iframe>';
+      '<div class="bk-ex"><div><nav class="bk-tree bk-drives" id="bk-drv" aria-label="HDD 목록"></nav><nav class="bk-tree" id="bk-tree" aria-label="폴더" style="margin-top:10px"></nav></div><div><div class="bk-crumb" id="bk-crumb"></div><div id="bk-list"><p class="adm-empty">왼쪽에서 HDD를 고르세요.</p></div></div></div></div><iframe name="bk-dl" id="bk-dl" hidden></iframe>';
     loadSets().then(function () {
-      $('#bk-xs').innerHTML = SETS.length ? setOpts(false, SEL) : '<option value="">아직 백업이 없습니다</option>';
-      if (SETS.length) openSet($('#bk-xs').value);
+      drives();
+      if (SETS.length) openSet(SEL && SETS.some(function (s) { return s.owner + '/' + s.set === SEL; }) ? SEL : SETS[0].owner + '/' + SETS[0].set);
     }).catch(function (e) { $('#bk-list').innerHTML = '<p class="adm-empty">' + esc(e.message) + '</p>'; });
-    $('#bk-xs').onchange = function () { SEL = this.value; openSet(this.value); };
+    $('#bk-drv').onclick = function (e) { var b = e.target.closest('button'); if (!b) return; SEL = b.dataset.v; openSet(SEL); };
     var tq; $('#bk-q').oninput = function () { clearTimeout(tq); tq = setTimeout(render, 200); };
     $('#bk-all').onchange = function () { if (this.checked) loadAll().then(render); else render(); };
     $('#bk-tree').onclick = function (e) { var b = e.target.closest('button'); if (!b) return; PATH = b.dataset.p; $('#bk-q').value = ''; render(); };
@@ -205,13 +205,19 @@ window.PNSBackup = function (C) {
   function openSet(v) {
     if (!v) return; var o = v.split('/')[0], s = v.split('/').slice(1).join('/');
     CUR = SETS.filter(function (x) { return x.owner === o && x.set === s; })[0] || { owner: o, set: s }; PATH = ''; ALL = null; $('#bk-all').checked = false;
-    $('#bk-delset').hidden = !(CUR.mine || (T && T.super));
+    $('#bk-delset').hidden = !(CUR.mine || (T && T.super)); drives();
     $('#bk-list').innerHTML = '<p class="adm-empty">파일 목록을 불러오는 중…</p>';
     nas('files', { owner: o, set: s }).then(function (d) { FILES = d.files.map(function (f) { return mk(f, o, s); }); tree(); render(); }).catch(function (e) { $('#bk-list').innerHTML = '<p class="adm-empty">' + esc(e.message) + '</p>'; });
   }
+  function drives() {
+    var G = {}; SETS.forEach(function (s) { var k = s.mine ? '내 HDD' : (s.who || s.owner) + '님의 HDD'; (G[k] = G[k] || []).push(s); });
+    $('#bk-drv').innerHTML = SETS.length ? Object.keys(G).sort(function (a, b) { return a === '내 HDD' ? -1 : b === '내 HDD' ? 1 : a.localeCompare(b, 'ko'); }).map(function (k) {
+      return '<p class="bk-help" style="margin:4px 6px"><b>' + esc(k) + '</b> (' + G[k].length + ')</p>' + G[k].map(function (s) { var v = s.owner + '/' + s.set; return '<button data-v="' + esc(v) + '"' + (CUR && CUR.owner + '/' + CUR.set === v ? ' aria-current="true"' : '') + ' title="' + esc(s.set) + '">💽 ' + esc(s.set) + '<small style="display:block;opacity:.75;font-size:12px;padding-left:22px">' + (s.files || 0).toLocaleString() + '개 · ' + size(s.bytes) + (s.done ? '' : ' · 올리는 중') + '</small></button>'; }).join('');
+    }).join('') : '<p class="adm-empty">아직 백업한 HDD가 없습니다.</p>';
+  }
   function dirsOf(list) { var D = {}; list.forEach(function (f) { var a = f.p.split('/'); for (var i = 1; i < a.length; i++) D[a.slice(0, i).join('/')] = 1; }); return Object.keys(D).sort(function (a, b) { return a.localeCompare(b, 'ko'); }); }
   function tree() {
-    var D = dirsOf(FILES), h = '<button data-p=""' + (PATH === '' ? ' aria-current="true"' : '') + '>📁 ' + esc(CUR.set) + '</button>';
+    var D = dirsOf(FILES), h = '<button data-p=""' + (PATH === '' ? ' aria-current="true"' : '') + '>💽 ' + esc(CUR.set) + ' (전체)</button>';
     D.forEach(function (d) { var lv = d.split('/').length; if (lv > 4) return; h += '<button data-p="' + esc(d) + '" style="padding-left:' + (6 + lv * 14) + 'px"' + (PATH === d ? ' aria-current="true"' : '') + ' title="' + esc(d) + '">📁 ' + esc(d.split('/').pop()) + '</button>'; });
     $('#bk-tree').innerHTML = h;
   }
