@@ -72,7 +72,7 @@
 <script src="../../assets/chatbot-data.js?v=10"></script>
 <script src="../../assets/chatbot.js?v=3"></script>
 <style>.year-block{background:var(--bg-2);padding:22px 22px 26px;border-radius:14px;margin-bottom:22px}.year-block .teams{gap:22px}.year-block .team{background:var(--bg);border:1px solid var(--line);box-shadow:0 1px 3px rgba(0,0,0,.04)}.team .shots{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:auto -18px -18px;border-top:1px solid var(--line)}.team .shots.one{grid-template-columns:1fr}.team a+.shots,.team .links+.shots{margin-top:12px}.team .shots img{width:100%;height:100px;object-fit:cover;display:block;background:var(--bg-2);filter:grayscale(.85) brightness(1.05);transition:filter .3s}.team .shots img+img{border-left:1px solid var(--bg)}.team:hover .shots img,.team:focus-within .shots img{filter:none}@media (max-width:600px){.year-block{padding:14px 12px 16px}.year-block .teams{gap:14px}}</style>
-<script src="../../assets/teams.js?v=37"></script>
+<script src="../../assets/teams.js?v=38"></script>
 <script>
 (function(){
   var T=window.TEAMS||[],LOGO='../../assets/';
@@ -84,7 +84,7 @@
   function clean(n){return n.replace(/\(.*?\)|주식회사|\(주\)|㈜|사회적협동조합|협동조합|농업회사법인|유한회사/g,'').trim()||n}
   function mono(n){var b=clean(n),h=0;for(var i=0;i<b.length;i++)h=(h*31+b.charCodeAt(i))>>>0;return '<span class="team-logo mono" style="background:#fff;border-bottom:1px solid var(--line);color:'+COLORS[h%COLORS.length]+';font-size:'+(b.length>6?22:28)+'px">'+esc(b.length>10?b.slice(0,10)+'…':b)+'</span>'}
   var PH='제품·서비스 사진';
-  function shots(t){var a=t[7]||[];if(!a.length)return '';return '<div class="shots'+(a.length===1?' one':'')+'">'+a.slice(0,2).map(function(x){return '<img src="'+esc(/^https?:/.test(x)?x:'../../assets/'+x+'?v=2')+'" alt="'+esc(clean(t[1]))+' '+PH+'" loading="lazy">'}).join('')+'</div>'}
+  function shots(t){var a=t[7]||[];if(!a.length)return '';return '<div class="shots'+(a.length===1?' one':'')+'">'+a.slice(0,2).map(function(x){return '<img src="'+esc(/^https?:/.test(x)?x:'../../assets/'+x+'?v=3')+'" alt="'+esc(clean(t[1]))+' '+PH+'" loading="lazy">'}).join('')+'</div>'}
   function card(t){
     var src=t[6]?(/^https?:/.test(t[6])?t[6]:(/^teams\//.test(t[6])?'../../assets/':LOGO)+t[6]):'';
     var logo=src?'<span class="team-logo"'+(/^teams\//.test(t[6])?' style="padding:0"':'')+'><img src="'+esc(src)+'" alt="'+esc(clean(t[1]))+' 로고" loading="lazy" data-n="'+esc(t[1])+'"></span>':mono(t[1]);
