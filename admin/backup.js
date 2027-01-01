@@ -193,7 +193,7 @@ window.PNSBackup = function (C) {
       var x = e.target.closest('[data-del]'); if (x) { if (!confirm('이 파일을 나스에서 지울까요? 되돌릴 수 없습니다.\n' + x.dataset.del)) return; nas('del', { owner: x.dataset.o, set: x.dataset.s, p: x.dataset.del }).then(function () { C.toast('지웠습니다.'); openSet(CUR.owner + '/' + CUR.set); }).catch(function (er) { C.toast(er.message); }); }
     };
     $('#bk-delset').onclick = function () {
-      if (!CUR) return; var n = prompt('백업 "' + CUR.set + '"의 파일 ' + FILES.length.toLocaleString() + '개를 모두 지웁니다. 되돌릴 수 없습니다.\n지우려면 HDD 이름을 그대로 입력하세요.'); if (n !== CUR.set) return;
+      if (!CUR) return; var n = prompt('백업 "' + CUR.set + '"의 파일 ' + FILES.length.toLocaleString() + '개를 모두 지웁니다. 되돌릴 수 없습니다.\n지우려면 HDD 이름을 그대로 입력하세요.'); if (n === null) return; if (nfc(n).trim() !== nfc(CUR.set).trim()) { C.toast('HDD 이름이 달라서 지우지 않았습니다.'); return; }
       nas('del', { owner: CUR.owner, set: CUR.set }).then(function () { C.toast('지웠습니다.'); SEL = null; viewEx(); }).catch(function (e) { C.toast(e.message); });
     };
   }

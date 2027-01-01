@@ -166,8 +166,10 @@ if ($act === 'del') {
   $ow = ownerFor((string)$P('owner')); $set = (string)$P('set'); $p = (string)$P('p', '');
   if (!setOk($set)) out(400, array('error' => '백업 이름이 맞지 않습니다.'));
   $target = $p === '' ? "$root/$ow/$set" : (relOk($p) ? "$root/$ow/$set/$p" : '');
-  if ($target === '' || !file_exists($target)) out(404, array('error' => '없는 항목입니다.'));
-  if (is_dir($target)) {
+  $meta0 = "$root/$ow/_sets/$set.json";
+  if ($target === '' || (!file_exists($target) && !($p === '' && file_exists($meta0)))) out(404, array('error' => '없는 항목입니다.'));
+  if (!file_exists($target)) { }
+  elseif (is_dir($target)) {
     $it = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($target, FilesystemIterator::SKIP_DOTS), RecursiveIteratorIterator::CHILD_FIRST);
     foreach ($it as $f) { $f->isDir() ? @rmdir($f->getPathname()) : @unlink($f->getPathname()); }
     @rmdir($target);
